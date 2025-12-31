@@ -13,7 +13,7 @@
     <generator>Hugo -- gohugo.io</generator>
     <language>en</language>
     <copyright>bigshans</copyright>
-    <lastBuildDate>Sun, 29 Dec 2024 22:56:17 +0800</lastBuildDate><atom:link href="https://bigshans.github.io/index.xml" rel="self" type="application/rss+xml" />
+    <lastBuildDate>Mon, 29 Dec 2025 20:03:24 +0800</lastBuildDate><atom:link href="https://bigshans.github.io/index.xml" rel="self" type="application/rss+xml" />
     
     <item>
       <title>[置顶] 关于本博客</title>
@@ -51,6 +51,20 @@
 &lt;li&gt;&lt;a href=&#34;../%E8%AF%97&#34;&gt;诗&lt;/a&gt;&lt;/li&gt;
 &lt;li&gt;&lt;a href=&#34;../%E9%87%8D%E8%A3%85arch&#34;&gt;重装 arch&lt;/a&gt;&lt;/li&gt;
 &lt;/ol&gt;</description>
+      
+    </item>
+    
+    
+    
+    <item>
+      <title>2025年年终总结</title>
+      <link>https://bigshans.github.io/post/2025%E5%B9%B4%E5%B9%B4%E7%BB%88%E6%80%BB%E7%BB%93/</link>
+      <pubDate>Mon, 29 Dec 2025 20:03:24 +0800</pubDate>
+      
+      <guid>https://bigshans.github.io/post/2025%E5%B9%B4%E5%B9%B4%E7%BB%88%E6%80%BB%E7%BB%93/</guid>
+      
+      <description>&lt;p&gt;除开年终总结，今年没有写文章，连年中总结也没有写，但年终总结还是要写的。&lt;/p&gt;
+&lt;p&gt;今年过得不好，本以为去年是低谷了，但没想到还能更低。人一旦能够吃苦，遂有更多的苦可以吃。今年我没怎么关注技术了，这大概也是我没有写技术文章的原因。不知道是不是药物的原因，我对我目前的生活抱着一种绝望的死感，像是灰一样，从业已熄灭的残渣吹起，这让我感到——平静。是的，平静，像一潭死水一样。&lt;/p&gt;</description>
       
     </item>
     
@@ -781,32 +795,6 @@ https://forum.ubuntu.org.cn/viewtopic.php?t=491267 。&lt;/p&gt;</description>
 代理的基本原理，但是还不能趋于实用。它只能用于代理 http 网站，由于 https
 是基于 SSL/TSL 的，在传输层上实现，所以单单进行应用层代理无法正确处理
 https 网站。&lt;/p&gt;</description>
-      
-    </item>
-    
-    
-    
-    <item>
-      <title>诗</title>
-      <link>https://bigshans.github.io/post/%E8%AF%97/</link>
-      <pubDate>Mon, 21 Nov 2022 10:12:06 +0800</pubDate>
-      
-      <guid>https://bigshans.github.io/post/%E8%AF%97/</guid>
-      
-      <description>&lt;p&gt;一些无题诗。&lt;/p&gt;
-&lt;h2 id=&#34;一&#34;&gt;一&lt;/h2&gt;
-&lt;div class=&#34;line-block&#34;&gt;世界，把我杀了吧！&lt;br/&gt;
-把我的血&lt;br/&gt;
-我的内脏，还有骨骼&lt;br/&gt;
-哦，我的心，我的心哟！&lt;br/&gt;
-喂给尚还在腐烂的泥土&lt;br/&gt;
-喂给尚还在饥饿的蛆虫&lt;br/&gt;
-喂给尚已死去，已干净的生灵&lt;br/&gt;
-钟声已到，不要留恋&lt;br/&gt;
-天空已开，雨水降下&lt;br/&gt;
-还要再下个一千年&lt;/div&gt;
-&lt;hr/&gt;
-&lt;p&gt;作于 2022年11月20日。&lt;/p&gt;</description>
       
     </item>
     

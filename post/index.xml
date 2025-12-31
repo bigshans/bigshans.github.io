@@ -7,7 +7,7 @@
     <generator>Hugo</generator>
     <language>en</language>
     <copyright>bigshans</copyright>
-    <lastBuildDate>Sun, 29 Dec 2024 22:56:17 +0800</lastBuildDate>
+    <lastBuildDate>Mon, 29 Dec 2025 20:03:24 +0800</lastBuildDate>
     <atom:link href="https://bigshans.github.io/post/index.xml" rel="self" type="application/rss+xml" />
     <item>
       <title>[置顶] 关于本博客</title>
@@ -22,6 +22,13 @@
       <pubDate>Wed, 18 May 2022 09:07:16 +0800</pubDate>
       <guid>https://bigshans.github.io/post/%E5%A4%87%E5%BF%98%E5%BD%95/</guid>
       <description>&lt;p&gt;文章备忘录：&lt;/p&gt;&#xA;&lt;ol&gt;&#xA;&lt;li&gt;&lt;a href=&#34;../arch-pack-memo&#34;&gt;Arch 打包备忘录&lt;/a&gt;&lt;/li&gt;&#xA;&lt;li&gt;&lt;a href=&#34;../trivial&#34;&gt;琐碎备录&lt;/a&gt;&lt;/li&gt;&#xA;&lt;li&gt;&lt;a href=&#34;../git-merge-unrealted-histories&#34;&gt;如何合并 Git 无关历史&lt;/a&gt;&lt;/li&gt;&#xA;&lt;li&gt;&lt;a href=&#34;../latex&#34;&gt;latex 部分常用公式代码&lt;/a&gt;&lt;/li&gt;&#xA;&lt;li&gt;&lt;a href=&#34;../critical-outline&#34;&gt;批判纲要&lt;/a&gt;&lt;/li&gt;&#xA;&lt;li&gt;&lt;a href=&#34;../how-to-use-wine-wechat-setup&#34;&gt;如何使用 wine-wechat-setup&lt;/a&gt;&lt;/li&gt;&#xA;&lt;li&gt;&lt;a href=&#34;../%E8%AF%97&#34;&gt;诗&lt;/a&gt;&lt;/li&gt;&#xA;&lt;li&gt;&lt;a href=&#34;../%E9%87%8D%E8%A3%85arch&#34;&gt;重装 arch&lt;/a&gt;&lt;/li&gt;&#xA;&lt;/ol&gt;</description>
+    </item>
+    <item>
+      <title>2025年年终总结</title>
+      <link>https://bigshans.github.io/post/2025%E5%B9%B4%E5%B9%B4%E7%BB%88%E6%80%BB%E7%BB%93/</link>
+      <pubDate>Mon, 29 Dec 2025 20:03:24 +0800</pubDate>
+      <guid>https://bigshans.github.io/post/2025%E5%B9%B4%E5%B9%B4%E7%BB%88%E6%80%BB%E7%BB%93/</guid>
+      <description>&lt;p&gt;除开年终总结，今年没有写文章，连年中总结也没有写，但年终总结还是要写的。&lt;/p&gt;&#xA;&lt;p&gt;今年过得不好，本以为去年是低谷了，但没想到还能更低。人一旦能够吃苦，遂有更多的苦可以吃。今年我没怎么关注技术了，这大概也是我没有写技术文章的原因。不知道是不是药物的原因，我对我目前的生活抱着一种绝望的死感，像是灰一样，从业已熄灭的残渣吹起，这让我感到——平静。是的，平静，像一潭死水一样。&lt;/p&gt;</description>
     </item>
     <item>
       <title>2024 年年终总结</title>
@@ -351,13 +358,6 @@
       <pubDate>Sun, 04 Sep 2022 19:32:36 +0800</pubDate>
       <guid>https://bigshans.github.io/post/firefox-pwa/</guid>
       <description>&lt;p&gt;Firefox 很久之前就停止支持 PWA 了，但现在 SPA 蓬勃发展，很多所谓的应用不过是网页套壳罢了， PWA 能够更简单的将网页安装为应用，比起要在系统里塞数个 Electron ，我觉得好很多。&lt;/p&gt;</description>
-    </item>
-    <item>
-      <title>机器与人</title>
-      <link>https://bigshans.github.io/post/%E6%9C%BA%E5%99%A8%E4%B8%8E%E4%BA%BA/</link>
-      <pubDate>Sat, 03 Sep 2022 22:39:44 +0800</pubDate>
-      <guid>https://bigshans.github.io/post/%E6%9C%BA%E5%99%A8%E4%B8%8E%E4%BA%BA/</guid>
-      <description>&lt;p&gt;当 AI 将触手伸向人类引以为傲的艺术创作时，人类又一次陷入到类似当年机器大生产的时候。机器与人的对立似乎是近代才有的议题，人们认为，机器高超而稳定的工作能力，夺去在这些岗位上的人的工作，因而机器与人的矛盾产生，这是科技发展与人自身的矛盾。真的是这样吗？&lt;/p&gt;</description>
     </item>
   </channel>
 </rss>

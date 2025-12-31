@@ -57,8 +57,8 @@
 
   <meta itemprop="name" content="Bigshans&#39; Blog">
   <meta itemprop="description" content="Hugo theme even example site.">
-  <meta itemprop="datePublished" content="2024-12-29T22:56:17+08:00">
-  <meta itemprop="dateModified" content="2024-12-29T22:56:17+08:00">
+  <meta itemprop="datePublished" content="2025-12-29T20:03:24+08:00">
+  <meta itemprop="dateModified" content="2025-12-29T20:03:24+08:00">
   <meta name="twitter:card" content="summary">
   <meta name="twitter:title" content="Bigshans&#39; Blog">
   <meta name="twitter:description" content="Hugo theme even example site.">
@@ -182,6 +182,33 @@
       <div class="content-wrapper">
         <div id="content" class="content">
           <section id="posts" class="posts">
+    <article class="post">
+  <header class="post-header">
+    <h1 class="post-title"><a class="post-link" href="/post/%E7%94%A8node%E5%AE%9E%E7%8E%B0%E4%B8%80%E4%B8%AA%E7%AE%80%E5%8D%95%E7%9A%84http%E4%BB%A3%E7%90%86/">用 node 实现一个简单的 http 代理</a></h1>
+    <div class="post-meta">
+      <span class="post-time"> 2022-12-12 </span>
+      <div class="post-category">
+          <a href="/categories/node/"> Node </a>
+          </div>
+        <span class="more-meta"> 约 706 字 </span>
+        <span class="more-meta"> 预计阅读 2 分钟 </span>
+    </div>
+  </header>
+  
+  <div class="post-content">
+    <div class="post-summary">
+    
+      http 代理可分为两种，一种是普通的代理，作为中间人传递两边的信息；另一种则是隧道的方式。
+普通代理 const http = require(&#39;http&#39;); const url = require(&#39;url&#39;); function request(cReq, cRes) { const u = url.parse(cReq.url); const options = { host: u.hostname, port: u.port || 80, path: u.path, method: cReq.method, headers: cReq.headers, }; const pReq = http.request(options, (pRes) =&gt; { cRes.writeHead(pRes.statusCode, pRes.headers); pRes.pipe(cRes); }).on(&#39;error&#39;, (e) =&gt; { console.error(e); cRes.end(); }); cReq.pipe(pReq); } http.createServer().on(&#39;request&#39;, request).listen(8888, &#39;0.0.0.0&#39;); 以上代码简单挑明了一个 http 代理的基本原理，但是还不能趋于实用。它只能用于代理 http 网站，由于 https 是基于 SSL/TSL 的，在传输层上实现，所以单单进行应用层代理无法正确处理 https 网站。
+
+    
+    </div>
+    <div class="read-more">
+      <a href="/post/%E7%94%A8node%E5%AE%9E%E7%8E%B0%E4%B8%80%E4%B8%AA%E7%AE%80%E5%8D%95%E7%9A%84http%E4%BB%A3%E7%90%86/" class="read-more-link">阅读更多 »</a>
+    </div>
+  </div>
+</article>
+
     <article class="post">
   <header class="post-header">
     <h1 class="post-title"><a class="post-link" href="/post/%E8%AF%97/">诗</a></h1>
@@ -366,33 +393,6 @@ PostgreSQL 继承之后，子表和父表是两张表，仅仅具有一部分相
     </div>
     <div class="read-more">
       <a href="/post/konsole-emoji-show/" class="read-more-link">阅读更多 »</a>
-    </div>
-  </div>
-</article>
-
-    <article class="post">
-  <header class="post-header">
-    <h1 class="post-title"><a class="post-link" href="/post/package-snap-to-pkg/">将 snap 打包成 AUR</a></h1>
-    <div class="post-meta">
-      <span class="post-time"> 2022-09-09 </span>
-      <div class="post-category">
-          <a href="/categories/linux/"> Linux </a>
-          </div>
-        <span class="more-meta"> 约 312 字 </span>
-        <span class="more-meta"> 预计阅读 1 分钟 </span>
-    </div>
-  </header>
-  
-  <div class="post-content">
-    <div class="post-summary">
-    
-      masscode 仅仅提供了 snap 包给 Linux 版，但我并不想使用 snap ，所以就想单独打包。由于 masscode 是 electron 应用，所以理论上只需要拿到 resources/app.asar 就万事大吉了。
-snap 包实际上是一个 squashfs ，所以打包需要使用 squashfs-tools 。解包直接运行命令 unsquashfs &lt;snap-name&gt; 即可，包的内容放在当前目录的 squashfs-root 文件夹下。进入文件夹就会发现与一般的 electron 应用无异了。接着可以按照一般的 electron 应用打包。
-
-    
-    </div>
-    <div class="read-more">
-      <a href="/post/package-snap-to-pkg/" class="read-more-link">阅读更多 »</a>
     </div>
   </div>
 </article>

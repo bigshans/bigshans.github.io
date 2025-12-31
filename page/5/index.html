@@ -57,8 +57,8 @@
 
   <meta itemprop="name" content="Bigshans&#39; Blog">
   <meta itemprop="description" content="Hugo theme even example site.">
-  <meta itemprop="datePublished" content="2024-12-29T22:56:17+08:00">
-  <meta itemprop="dateModified" content="2024-12-29T22:56:17+08:00">
+  <meta itemprop="datePublished" content="2025-12-29T20:03:24+08:00">
+  <meta itemprop="dateModified" content="2025-12-29T20:03:24+08:00">
   <meta name="twitter:card" content="summary">
   <meta name="twitter:title" content="Bigshans&#39; Blog">
   <meta name="twitter:description" content="Hugo theme even example site.">
@@ -182,6 +182,33 @@
       <div class="content-wrapper">
         <div id="content" class="content">
           <section id="posts" class="posts">
+    <article class="post">
+  <header class="post-header">
+    <h1 class="post-title"><a class="post-link" href="/post/css-box/">CSS 盒子模型</a></h1>
+    <div class="post-meta">
+      <span class="post-time"> 2023-01-13 </span>
+      <div class="post-category">
+          <a href="/categories/%E5%89%8D%E7%AB%AF/"> 前端 </a>
+          </div>
+        <span class="more-meta"> 约 972 字 </span>
+        <span class="more-meta"> 预计阅读 2 分钟 </span>
+    </div>
+  </header>
+  
+  <div class="post-content">
+    <div class="post-summary">
+    
+      一个 HTML 文档在浏览器内将会被解析为一棵文档树，这是众所周知的。 CSS 的盒子模型则描述了文档上的每一个节点所生成的模型，这是 CSS 布局排版的基础。
+标准盒型 盒子模型示意图 每一个盒子都一块内容（content）区域，围绕内容从内向外分别是内边距、边框和外边距（padding 、 border 、 margin）。
+
+    
+    </div>
+    <div class="read-more">
+      <a href="/post/css-box/" class="read-more-link">阅读更多 »</a>
+    </div>
+  </div>
+</article>
+
     <article class="post">
   <header class="post-header">
     <h1 class="post-title"><a class="post-link" href="/post/css%E4%B8%89%E6%A0%8F%E5%B8%83%E5%B1%80/">CSS 三栏布局</a></h1>
@@ -364,33 +391,6 @@ const name = &#39;world&#39;; console.log`Hello, ${name}!` // Output: [ &#39;Hel
     </div>
     <div class="read-more">
       <a href="/post/await%E7%9A%84%E8%83%8C%E5%90%8E/" class="read-more-link">阅读更多 »</a>
-    </div>
-  </div>
-</article>
-
-    <article class="post">
-  <header class="post-header">
-    <h1 class="post-title"><a class="post-link" href="/post/%E7%94%A8node%E5%AE%9E%E7%8E%B0%E4%B8%80%E4%B8%AA%E7%AE%80%E5%8D%95%E7%9A%84http%E4%BB%A3%E7%90%86/">用 node 实现一个简单的 http 代理</a></h1>
-    <div class="post-meta">
-      <span class="post-time"> 2022-12-12 </span>
-      <div class="post-category">
-          <a href="/categories/node/"> Node </a>
-          </div>
-        <span class="more-meta"> 约 706 字 </span>
-        <span class="more-meta"> 预计阅读 2 分钟 </span>
-    </div>
-  </header>
-  
-  <div class="post-content">
-    <div class="post-summary">
-    
-      http 代理可分为两种，一种是普通的代理，作为中间人传递两边的信息；另一种则是隧道的方式。
-普通代理 const http = require(&#39;http&#39;); const url = require(&#39;url&#39;); function request(cReq, cRes) { const u = url.parse(cReq.url); const options = { host: u.hostname, port: u.port || 80, path: u.path, method: cReq.method, headers: cReq.headers, }; const pReq = http.request(options, (pRes) =&gt; { cRes.writeHead(pRes.statusCode, pRes.headers); pRes.pipe(cRes); }).on(&#39;error&#39;, (e) =&gt; { console.error(e); cRes.end(); }); cReq.pipe(pReq); } http.createServer().on(&#39;request&#39;, request).listen(8888, &#39;0.0.0.0&#39;); 以上代码简单挑明了一个 http 代理的基本原理，但是还不能趋于实用。它只能用于代理 http 网站，由于 https 是基于 SSL/TSL 的，在传输层上实现，所以单单进行应用层代理无法正确处理 https 网站。
-
-    
-    </div>
-    <div class="read-more">
-      <a href="/post/%E7%94%A8node%E5%AE%9E%E7%8E%B0%E4%B8%80%E4%B8%AA%E7%AE%80%E5%8D%95%E7%9A%84http%E4%BB%A3%E7%90%86/" class="read-more-link">阅读更多 »</a>
     </div>
   </div>
 </article>
