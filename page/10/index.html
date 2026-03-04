@@ -57,8 +57,8 @@
 
   <meta itemprop="name" content="Bigshans&#39; Blog">
   <meta itemprop="description" content="Hugo theme even example site.">
-  <meta itemprop="datePublished" content="2025-12-29T20:03:24+08:00">
-  <meta itemprop="dateModified" content="2025-12-29T20:03:24+08:00">
+  <meta itemprop="datePublished" content="2026-03-04T19:46:28+08:00">
+  <meta itemprop="dateModified" content="2026-03-04T19:46:28+08:00">
   <meta name="twitter:card" content="summary">
   <meta name="twitter:title" content="Bigshans&#39; Blog">
   <meta name="twitter:description" content="Hugo theme even example site.">
@@ -182,6 +182,33 @@
       <div class="content-wrapper">
         <div id="content" class="content">
           <section id="posts" class="posts">
+    <article class="post">
+  <header class="post-header">
+    <h1 class="post-title"><a class="post-link" href="/post/%E4%BA%8B%E4%BB%B6%E6%8D%95%E8%8E%B7%E4%B8%8E%E4%BA%8B%E4%BB%B6%E5%86%92%E6%B3%A1/">《事件捕获与事件冒泡》补遗</a></h1>
+    <div class="post-meta">
+      <span class="post-time"> 2022-05-17 </span>
+      <div class="post-category">
+          <a href="/categories/%E5%89%8D%E7%AB%AF/"> 前端 </a>
+          </div>
+        <span class="more-meta"> 约 438 字 </span>
+        <span class="more-meta"> 预计阅读 1 分钟 </span>
+    </div>
+  </header>
+  
+  <div class="post-content">
+    <div class="post-summary">
+    
+      阅读的文章是关于事件捕获与事件冒泡先后执行顺序 ，写得挺好的，就是我读的时候漏了一点。
+&lt;!DOCTYPE html&gt; &lt;html&gt; &lt;head&gt; &lt;meta charset=&quot;utf-8&quot;&gt; &lt;meta name=&quot;viewport&quot; content=&quot;width=device-width&quot;&gt; &lt;title&gt;DOM 冒泡&lt;/title&gt; &lt;style type=&quot;text/css&quot; media=&quot;all&quot;&gt; #parent { height: 100px; width: 100%; background: green; } #child { height: 50px; width: 50%; background: yellow; } #button { height: 30px; width: 10%; background: white; } &lt;/style&gt; &lt;/head&gt; &lt;body&gt; &lt;div id=&quot;parent&quot;&gt; &lt;div id=&quot;child&quot;&gt; &lt;div id=&quot;button&quot;&gt;按钮&lt;/div&gt; &lt;/div&gt; &lt;/div&gt; &lt;script&gt; window.onload = function() { const qId = (name) =&gt; document.getElementById(name); const qTg = (name) =&gt; document.getElementsByTagName(name)[0]; const parent = qId('parent'); const child = qId('child'); const button = qId('button'); parent.addEventListener('click', () =&gt; console.log('parent click 事件'), true); child.addEventListener('click', () =&gt; console.log('child click 事件'), true); button.onclick = () =&gt; console.log('button click 冒泡'); button.addEventListener('click', () =&gt; console.log('button click 事件'), true); parent.onclick = () =&gt; console.log('parent click 冒泡'); child.onclick = () =&gt; console.log('child click 冒泡'); } &lt;/script&gt; &lt;/body&gt; &lt;/html&gt; 首先结论是对的。
+
+    
+    </div>
+    <div class="read-more">
+      <a href="/post/%E4%BA%8B%E4%BB%B6%E6%8D%95%E8%8E%B7%E4%B8%8E%E4%BA%8B%E4%BB%B6%E5%86%92%E6%B3%A1/" class="read-more-link">阅读更多 »</a>
+    </div>
+  </div>
+</article>
+
     <article class="post">
   <header class="post-header">
     <h1 class="post-title"><a class="post-link" href="/post/%E7%AE%80%E8%B0%88%E5%A5%B3%E6%80%A7%E4%B8%BB%E4%B9%89%E7%9A%84%E9%97%AE%E9%A2%98/">简谈女性主义的问题</a></h1>
@@ -372,32 +399,6 @@ require('bufferline').setup{} 如此，安装就安装完成了。
   </div>
 </article>
 
-    <article class="post">
-  <header class="post-header">
-    <h1 class="post-title"><a class="post-link" href="/post/%E7%8E%B0%E5%9C%A8%E4%B8%8D%E8%80%83%E8%99%91%E6%8A%80%E6%9C%AF%E4%BB%80%E4%B9%88%E6%97%B6%E5%80%99%E8%80%83%E8%99%91/">现在不考虑技术什么时候考虑</a></h1>
-    <div class="post-meta">
-      <span class="post-time"> 2022-03-31 </span>
-      <div class="post-category">
-          <a href="/categories/%E7%BC%96%E7%A8%8B%E9%9A%8F%E7%AC%94/"> 编程随笔 </a>
-          </div>
-        <span class="more-meta"> 约 717 字 </span>
-        <span class="more-meta"> 预计阅读 2 分钟 </span>
-    </div>
-  </header>
-  
-  <div class="post-content">
-    <div class="post-summary">
-    
-      技术情结总是一个可以批判的东西，可以被用来批判任何不合时宜的技术优化思想，然而，此种批判也存在着滥用。对于小公司来说，还没有达到可以随意不谈技术，只谈业务的地步。事实上，很多公司的业务短板就是技术短板，然而这些公司的领导往往并不这么认为。他们视此种技术上的需求归为技术人员的一种技术情结，并斥责技术人员“不切实际”。
-
-    
-    </div>
-    <div class="read-more">
-      <a href="/post/%E7%8E%B0%E5%9C%A8%E4%B8%8D%E8%80%83%E8%99%91%E6%8A%80%E6%9C%AF%E4%BB%80%E4%B9%88%E6%97%B6%E5%80%99%E8%80%83%E8%99%91/" class="read-more-link">阅读更多 »</a>
-    </div>
-  </div>
-</article>
-
     </section>
   
   <nav class="pagination">
@@ -439,7 +440,7 @@ require('bufferline').setup{} 如此，安装就安装完成了。
   <span class="copyright-year">
     &copy; 
     2020 - 
-    2025<span class="heart"><i class="iconfont icon-heart"></i></span><span>bigshans</span>
+    2026<span class="heart"><i class="iconfont icon-heart"></i></span><span>bigshans</span>
   </span>
 </div>
 

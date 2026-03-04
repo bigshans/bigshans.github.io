@@ -7,8 +7,15 @@
     <generator>Hugo</generator>
     <language>en</language>
     <copyright>bigshans</copyright>
-    <lastBuildDate>Mon, 29 Dec 2025 20:03:24 +0800</lastBuildDate>
+    <lastBuildDate>Wed, 04 Mar 2026 19:46:28 +0800</lastBuildDate>
     <atom:link href="https://bigshans.github.io/categories/index.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>Vue</title>
+      <link>https://bigshans.github.io/categories/vue/</link>
+      <pubDate>Wed, 04 Mar 2026 19:46:28 +0800</pubDate>
+      <guid>https://bigshans.github.io/categories/vue/</guid>
+      <description></description>
+    </item>
     <item>
       <title>年终总结</title>
       <link>https://bigshans.github.io/categories/%E5%B9%B4%E7%BB%88%E6%80%BB%E7%BB%93/</link>
@@ -245,13 +252,6 @@
       <link>https://bigshans.github.io/categories/objective-c/</link>
       <pubDate>Sun, 12 Sep 2021 20:33:41 +0800</pubDate>
       <guid>https://bigshans.github.io/categories/objective-c/</guid>
-      <description></description>
-    </item>
-    <item>
-      <title>Vue</title>
-      <link>https://bigshans.github.io/categories/vue/</link>
-      <pubDate>Thu, 26 Aug 2021 15:43:34 +0800</pubDate>
-      <guid>https://bigshans.github.io/categories/vue/</guid>
       <description></description>
     </item>
     <item>

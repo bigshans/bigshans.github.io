@@ -57,8 +57,8 @@
 
   <meta itemprop="name" content="Bigshans&#39; Blog">
   <meta itemprop="description" content="Hugo theme even example site.">
-  <meta itemprop="datePublished" content="2025-12-29T20:03:24+08:00">
-  <meta itemprop="dateModified" content="2025-12-29T20:03:24+08:00">
+  <meta itemprop="datePublished" content="2026-03-04T19:46:28+08:00">
+  <meta itemprop="dateModified" content="2026-03-04T19:46:28+08:00">
   <meta name="twitter:card" content="summary">
   <meta name="twitter:title" content="Bigshans&#39; Blog">
   <meta name="twitter:description" content="Hugo theme even example site.">
@@ -182,6 +182,33 @@
       <div class="content-wrapper">
         <div id="content" class="content">
           <section id="posts" class="posts">
+    <article class="post">
+  <header class="post-header">
+    <h1 class="post-title"><a class="post-link" href="/post/konsole-emoji-show/">解决在 Konsole 下的 Emoji 展示问题</a></h1>
+    <div class="post-meta">
+      <span class="post-time"> 2022-09-09 </span>
+      <div class="post-category">
+          <a href="/categories/%E8%A7%A3%E5%86%B3%E6%96%B9%E6%A1%88/"> 解决方案 </a>
+          </div>
+        <span class="more-meta"> 约 204 字 </span>
+        <span class="more-meta"> 预计阅读 1 分钟 </span>
+    </div>
+  </header>
+  
+  <div class="post-content">
+    <div class="post-summary">
+    
+      解决方法很简单，就是配置 fontconfig 。同时，该方案也解决了在其他一些软件内 emoji 显示异常的问题，比如说 qv2ray 。
+这里借助 Noto Emoji 来处理。 Arch 下安装 noto-fonts-emoji 包，然后将下面内容保存到 ~/.config/fontconfig/conf.d/99-noto-mono-color-emoji.conf 中去。
+
+    
+    </div>
+    <div class="read-more">
+      <a href="/post/konsole-emoji-show/" class="read-more-link">阅读更多 »</a>
+    </div>
+  </div>
+</article>
+
     <article class="post">
   <header class="post-header">
     <h1 class="post-title"><a class="post-link" href="/post/package-snap-to-pkg/">将 snap 打包成 AUR</a></h1>
@@ -367,32 +394,6 @@ snap 包实际上是一个 squashfs ，所以打包需要使用 squashfs-tools �
   </div>
 </article>
 
-    <article class="post">
-  <header class="post-header">
-    <h1 class="post-title"><a class="post-link" href="/post/bigfile-problem-for-node/">NodeJs 上的大文件问题</a></h1>
-    <div class="post-meta">
-      <span class="post-time"> 2022-08-07 </span>
-      <div class="post-category">
-          <a href="/categories/node/"> Node </a>
-          </div>
-        <span class="more-meta"> 约 1445 字 </span>
-        <span class="more-meta"> 预计阅读 3 分钟 </span>
-    </div>
-  </header>
-  
-  <div class="post-content">
-    <div class="post-summary">
-    
-      大文件的读取与写入问题，一般使用流（stream）就可以很好的处理了。但大文件的问题并不单单是这样，如果仅仅是单纯的读取或写入，那么解决方案到此为止确实也就可以了。一旦涉及到读写组合，大文件问题并不是一个简单的读取与写入的问题，其问题的更广泛形式，是生产者和消费者问题。
-
-    
-    </div>
-    <div class="read-more">
-      <a href="/post/bigfile-problem-for-node/" class="read-more-link">阅读更多 »</a>
-    </div>
-  </div>
-</article>
-
     </section>
   
   <nav class="pagination">
@@ -434,7 +435,7 @@ snap 包实际上是一个 squashfs ，所以打包需要使用 squashfs-tools �
   <span class="copyright-year">
     &copy; 
     2020 - 
-    2025<span class="heart"><i class="iconfont icon-heart"></i></span><span>bigshans</span>
+    2026<span class="heart"><i class="iconfont icon-heart"></i></span><span>bigshans</span>
   </span>
 </div>
 

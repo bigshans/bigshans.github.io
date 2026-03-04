@@ -57,8 +57,8 @@
 
   <meta itemprop="name" content="Bigshans&#39; Blog">
   <meta itemprop="description" content="Hugo theme even example site.">
-  <meta itemprop="datePublished" content="2025-12-29T20:03:24+08:00">
-  <meta itemprop="dateModified" content="2025-12-29T20:03:24+08:00">
+  <meta itemprop="datePublished" content="2026-03-04T19:46:28+08:00">
+  <meta itemprop="dateModified" content="2026-03-04T19:46:28+08:00">
   <meta name="twitter:card" content="summary">
   <meta name="twitter:title" content="Bigshans&#39; Blog">
   <meta name="twitter:description" content="Hugo theme even example site.">
@@ -233,6 +233,33 @@ Arch 打包备忘录 琐碎备录 如何合并 Git 无关历史 latex 部分常�
 
     <article class="post">
   <header class="post-header">
+    <h1 class="post-title"><a class="post-link" href="/post/vue_s_reactive/">Vue 的响应式原理</a></h1>
+    <div class="post-meta">
+      <span class="post-time"> 2026-03-04 </span>
+      <div class="post-category">
+          <a href="/categories/vue/"> Vue </a>
+          </div>
+        <span class="more-meta"> 约 1769 字 </span>
+        <span class="more-meta"> 预计阅读 4 分钟 </span>
+    </div>
+  </header>
+  
+  <div class="post-content">
+    <div class="post-summary">
+    
+      Vue 3 使用 Proxy 是一大创举，它成功解决了 Vue 2 无法追踪新增属性的问题。不过，仅仅是如此吗？不如我们用简单的代码实现一个 reactive 看看。
+function reactive(target) { return new Proxy(target, { get(target, key, recevier) { return Reflect.get(target, key, recevier); }, set(target, key, value, recevier) { return Reflect.set(target, key, value, recevier); } }); } 这里，Reflect 和 Proxy() 是配套的，等同于我们直接对 target[key] 进行操作，但用 Reflect 更加方便，也更加安全。我们可以通过在拦截器层面增加 console.log() 来查看效果。
+
+    
+    </div>
+    <div class="read-more">
+      <a href="/post/vue_s_reactive/" class="read-more-link">阅读更多 »</a>
+    </div>
+  </div>
+</article>
+
+    <article class="post">
+  <header class="post-header">
     <h1 class="post-title"><a class="post-link" href="/post/2025%E5%B9%B4%E5%B9%B4%E7%BB%88%E6%80%BB%E7%BB%93/">2025年年终总结</a></h1>
     <div class="post-meta">
       <span class="post-time"> 2025-12-29 </span>
@@ -364,31 +391,6 @@ packages: - packages/** 这代表在目录 packages 下寻找子仓库，且深�
   </div>
 </article>
 
-    <article class="post">
-  <header class="post-header">
-    <h1 class="post-title"><a class="post-link" href="/post/coc-delance/">使用 coc 配置 @delance/runtime</a></h1>
-    <div class="post-meta">
-      <span class="post-time"> 2024-02-16 </span>
-      
-        <span class="more-meta"> 约 203 字 </span>
-        <span class="more-meta"> 预计阅读 1 分钟 </span>
-    </div>
-  </header>
-  
-  <div class="post-content">
-    <div class="post-summary">
-    
-      首先需要安装 delance-langserver。
-npm install @delance/runtime 安装完成，第一次使用时报错，通过阅读源码发现是因为第一次安装需要连接网络。由于需要翻墙，所以加个代理即可。直接运行 delance-langserver --sdtio 就会自动去下载内容，然后就会正常运行。
-
-    
-    </div>
-    <div class="read-more">
-      <a href="/post/coc-delance/" class="read-more-link">阅读更多 »</a>
-    </div>
-  </div>
-</article>
-
     </section>
   
   <nav class="pagination">
@@ -427,7 +429,7 @@ npm install @delance/runtime 安装完成，第一次使用时报错，通过阅
   <span class="copyright-year">
     &copy; 
     2020 - 
-    2025<span class="heart"><i class="iconfont icon-heart"></i></span><span>bigshans</span>
+    2026<span class="heart"><i class="iconfont icon-heart"></i></span><span>bigshans</span>
   </span>
 </div>
 
