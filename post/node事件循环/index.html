@@ -7,6 +7,8 @@
 <meta name="author" content="bigshans">
 <meta name="generator" content="Hugo 0.174.0-DEV">
 <link rel="canonical" href="https://bigshans.github.io/post/node%E4%BA%8B%E4%BB%B6%E5%BE%AA%E7%8E%AF/">
+<link rel="preload" href="/fonts/instrument-serif-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/newsreader-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <link rel="sitemap" type="application/xml" href="/sitemap.xml">
 <script>
@@ -17,7 +19,7 @@
     } catch (e) {}
   })();
 </script>
-<link rel="stylesheet" href="/css/main.min.a01cb2cc1462594f9c45910798241076c23a188ff2be5302ae3dca4aaf17392c.css" integrity="sha256-oByyzBRiWU&#43;cRZEHmCQQdsI6GI/yvlMCrj3KSq8XOSw="><meta property="og:url" content="https://bigshans.github.io/post/node%E4%BA%8B%E4%BB%B6%E5%BE%AA%E7%8E%AF/">
+<link rel="stylesheet" href="/css/main.min.5b7213e8c5cae4449f87cf0724cebfdacca692fac594506f5dfc3b188f903b15.css" integrity="sha256-W3IT6MXK5ESfh88HJM6/2symkvrFlFBvXfw7GI&#43;QOxU="><meta property="og:url" content="https://bigshans.github.io/post/node%E4%BA%8B%E4%BB%B6%E5%BE%AA%E7%8E%AF/">
 	<meta property="og:site_name" content="Bigshans&#39; Blog">
 	<meta property="og:title" content="Node 事件循环">
 	<meta property="og:description" content="JavaScript 是一门和事件循环结合非常紧密的语言，它最早出现在浏览器上，因为 JavaScript 为了保持 DOM 与操作相分离，同时协调浏览器上的各种资源，因而不得不有一个总线去处理，这个总线就是事件循环。 ES 标准并没有规定事件循环应该如何编写，因为这很明显取决于运行时，所以各个 Runtime 之间的事件循环存在较大的差别，比如说，之前浏览器和 Node 的事件循环机制就存在较大的差别。最新版的 Node 在事件循环上的表现，基本与浏览器类似了。">
@@ -35,11 +37,15 @@
 </head>
   <body>
     <a class="skip-link" href="#main">跳到正文</a><header class="site-header">
-  <div class="wrap header-inner">
-    <a class="brand" href="/" aria-label="Bigshans&#39; Blog">Bigshans&#39; Blog</a>
+  <div class="wrap header-inner"><a class="brand" href="/" aria-label="Bigshans&#39; Blog">
+      <span class="brand-text"><span class="brand-main">Bigshans&#39;</span>
+        <span class="brand-alt">Blog</span>
+      </span>
+      <span class="brand-seal" aria-hidden="true">山</span>
+    </a>
     <nav class="site-nav" aria-label="主导航">
       <a href="/">首页</a>
-      <a href="/post/">归档</a>
+      <a href="/post/" aria-current="page">归档</a>
       <a href="/tags/">标签</a>
     </nav>
     <button class="theme-toggle" type="button" title="切换深浅色" aria-label="切换深浅色" hidden>

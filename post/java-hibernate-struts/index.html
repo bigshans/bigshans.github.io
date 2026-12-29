@@ -7,6 +7,8 @@
 <meta name="author" content="bigshans">
 <meta name="generator" content="Hugo 0.174.0-DEV">
 <link rel="canonical" href="https://bigshans.github.io/post/java-hibernate-struts/">
+<link rel="preload" href="/fonts/instrument-serif-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/newsreader-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <link rel="sitemap" type="application/xml" href="/sitemap.xml">
 <script>
@@ -17,7 +19,7 @@
     } catch (e) {}
   })();
 </script>
-<link rel="stylesheet" href="/css/main.min.a01cb2cc1462594f9c45910798241076c23a188ff2be5302ae3dca4aaf17392c.css" integrity="sha256-oByyzBRiWU&#43;cRZEHmCQQdsI6GI/yvlMCrj3KSq8XOSw="><meta property="og:url" content="https://bigshans.github.io/post/java-hibernate-struts/">
+<link rel="stylesheet" href="/css/main.min.5b7213e8c5cae4449f87cf0724cebfdacca692fac594506f5dfc3b188f903b15.css" integrity="sha256-W3IT6MXK5ESfh88HJM6/2symkvrFlFBvXfw7GI&#43;QOxU="><meta property="og:url" content="https://bigshans.github.io/post/java-hibernate-struts/">
 	<meta property="og:site_name" content="Bigshans&#39; Blog">
 	<meta property="og:title" content="openjdk 11 配置 struts 2.5 &#43; hibernate 5.3 环境">
 	<meta property="og:description" content="从昨天开始配置这个环境配到吐血，今天终于解决了，采用 idea 默认的配置无法使用，以前的项目可以用现在新建的不行了，我也不是很懂。 struts 一直报找不到 action ，我猜可能生成的目录变了，但改来改去着实难受，我也没耐心去猜，不如重新搞一个，所以本着折腾的精神搞出来了。">
@@ -37,11 +39,15 @@
 </head>
   <body>
     <a class="skip-link" href="#main">跳到正文</a><header class="site-header">
-  <div class="wrap header-inner">
-    <a class="brand" href="/" aria-label="Bigshans&#39; Blog">Bigshans&#39; Blog</a>
+  <div class="wrap header-inner"><a class="brand" href="/" aria-label="Bigshans&#39; Blog">
+      <span class="brand-text"><span class="brand-main">Bigshans&#39;</span>
+        <span class="brand-alt">Blog</span>
+      </span>
+      <span class="brand-seal" aria-hidden="true">山</span>
+    </a>
     <nav class="site-nav" aria-label="主导航">
       <a href="/">首页</a>
-      <a href="/post/">归档</a>
+      <a href="/post/" aria-current="page">归档</a>
       <a href="/tags/">标签</a>
     </nav>
     <button class="theme-toggle" type="button" title="切换深浅色" aria-label="切换深浅色" hidden>

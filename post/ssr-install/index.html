@@ -7,6 +7,8 @@
 <meta name="author" content="bigshans">
 <meta name="generator" content="Hugo 0.174.0-DEV">
 <link rel="canonical" href="https://bigshans.github.io/post/ssr-install/">
+<link rel="preload" href="/fonts/instrument-serif-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/newsreader-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <link rel="sitemap" type="application/xml" href="/sitemap.xml">
 <script>
@@ -17,7 +19,7 @@
     } catch (e) {}
   })();
 </script>
-<link rel="stylesheet" href="/css/main.min.a01cb2cc1462594f9c45910798241076c23a188ff2be5302ae3dca4aaf17392c.css" integrity="sha256-oByyzBRiWU&#43;cRZEHmCQQdsI6GI/yvlMCrj3KSq8XOSw="><meta property="og:url" content="https://bigshans.github.io/post/ssr-install/">
+<link rel="stylesheet" href="/css/main.min.5b7213e8c5cae4449f87cf0724cebfdacca692fac594506f5dfc3b188f903b15.css" integrity="sha256-W3IT6MXK5ESfh88HJM6/2symkvrFlFBvXfw7GI&#43;QOxU="><meta property="og:url" content="https://bigshans.github.io/post/ssr-install/">
 	<meta property="og:site_name" content="Bigshans&#39; Blog">
 	<meta property="og:title" content="在linux 上安装 ssr">
 	<meta property="og:description" content="一直以来我都是用谷歌访问助手来访问谷歌的，不过有时候我还想要上推特和 YouTube ，虽然不经常吧，但一旦想要翻墙的时候还是很麻烦的。翻墙的方法有很多，借住 chrome 的插件可以完成一些，但是不完全，而且我要想白嫖的，那些收费的也未必有免费的好用。不过最近我的几个插件都不好用，于是我决定再增加一些方法。我安装了 ss 来翻墙。我用的是 Debian 的社区源，里面有 ss-qt5 可以用。我从 google&#43; 上找到了一个 ss 的账号尝试了一下，挺快的。不过只有这样一个账号我并不放心，于是有尝试找了找各种白嫖机场。虽然机场都有但是大多是 ssr 的，于是我决定下个 ssr 装上。">
@@ -36,11 +38,15 @@
 </head>
   <body>
     <a class="skip-link" href="#main">跳到正文</a><header class="site-header">
-  <div class="wrap header-inner">
-    <a class="brand" href="/" aria-label="Bigshans&#39; Blog">Bigshans&#39; Blog</a>
+  <div class="wrap header-inner"><a class="brand" href="/" aria-label="Bigshans&#39; Blog">
+      <span class="brand-text"><span class="brand-main">Bigshans&#39;</span>
+        <span class="brand-alt">Blog</span>
+      </span>
+      <span class="brand-seal" aria-hidden="true">山</span>
+    </a>
     <nav class="site-nav" aria-label="主导航">
       <a href="/">首页</a>
-      <a href="/post/">归档</a>
+      <a href="/post/" aria-current="page">归档</a>
       <a href="/tags/">标签</a>
     </nav>
     <button class="theme-toggle" type="button" title="切换深浅色" aria-label="切换深浅色" hidden>
