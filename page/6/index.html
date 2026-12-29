@@ -1,486 +1,117 @@
-<!DOCTYPE html>
-<html lang="zh-cn">
-<head>
-  <meta charset="utf-8">
-  <meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1">
-  <title>Bigshans&#39; Blog</title>
-  <meta name="renderer" content="webkit" />
-<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1"/>
-
-<meta http-equiv="Cache-Control" content="no-transform" />
-<meta http-equiv="Cache-Control" content="no-siteapp" />
-
-<meta name="theme-color" content="#f8f5ec" />
-<meta name="msapplication-navbutton-color" content="#f8f5ec">
-<meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="#f8f5ec">
-
-
-<meta name="author" content="bigshans" />
-<meta name="description" content="Hugo theme even example site." /><meta name="keywords" content="Hugo, theme, even" />
-
-
-
-
-
-
-
-
-<meta name="generator" content="Hugo 0.144.0-DEV with theme even" />
-
-
-<link rel="canonical" href="https://bigshans.github.io/" />
-  <link href="https://bigshans.github.io/index.xml" rel="alternate" type="application/rss+xml" title="Bigshans&#39; Blog" />
-  <link href="https://bigshans.github.io/index.xml" rel="feed" type="application/rss+xml" title="Bigshans&#39; Blog" />
-<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
-<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
-<link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
-<link rel="manifest" href="/manifest.json">
-<link rel="mask-icon" href="/safari-pinned-tab.svg" color="#5bbad5">
-
-
-
-<link href="/sass/main.min.c6ef2387d361fb46f5dea2b762bc4248f3cc8e9c9911aa02e607139e1187f247.css" rel="stylesheet">
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fancyapps/fancybox@3.1.20/dist/jquery.fancybox.min.css" integrity="sha256-7TyXnr2YU040zfSP+rEcz29ggW4j56/ujTPwjMzyqFY=" crossorigin="anonymous">
-<link rel="stylesheet" href="/css/custom.css">
-
-
-
-
-
-<meta property="og:url" content="https://bigshans.github.io/">
-  <meta property="og:site_name" content="Bigshans&#39; Blog">
-  <meta property="og:title" content="Bigshans&#39; Blog">
-  <meta property="og:description" content="Hugo theme even example site.">
-  <meta property="og:locale" content="en">
-  <meta property="og:type" content="website">
-
-  <meta itemprop="name" content="Bigshans&#39; Blog">
-  <meta itemprop="description" content="Hugo theme even example site.">
-  <meta itemprop="datePublished" content="2026-03-04T19:46:28+08:00">
-  <meta itemprop="dateModified" content="2026-03-04T19:46:28+08:00">
-  <meta name="twitter:card" content="summary">
-  <meta name="twitter:title" content="Bigshans&#39; Blog">
-  <meta name="twitter:description" content="Hugo theme even example site.">
-
-
-
-<!--[if lte IE 9]>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/classlist/1.1.20170427/classList.min.js"></script>
-<![endif]-->
-
-<!--[if lt IE 9]>
-  <script src="https://cdn.jsdelivr.net/npm/html5shiv@3.7.3/dist/html5shiv.min.js"></script>
-  <script src="https://cdn.jsdelivr.net/npm/respond.js@1.4.2/dest/respond.min.js"></script>
-<![endif]-->
-
-
-
-<script type="text/javascript" src="/js/filled.js"></script>
-
-</head>
-<body>
-  <div id="mobile-navbar" class="mobile-navbar">
-  <div class="mobile-header-logo">
-    <a href="/" class="logo">Bigshans</a>
-  </div>
-  <div class="mobile-navbar-icon">
-    <span></span>
-    <span></span>
-    <span></span>
-  </div>
-</div>
-<nav id="mobile-menu" class="mobile-menu slideout-menu">
-  <ul class="mobile-menu-list">
-    <a href="/">
-        <li class="mobile-menu-item fa">
-          
-            <i class="fa-home"></i>
-          
-
-          首页
-        </li>
-      </a><a href="/post/">
-        <li class="mobile-menu-item fa">
-          
-            <i class="fa-archives"></i>
-          
-
-          归档
-        </li>
-      </a><a href="/tags/">
-        <li class="mobile-menu-item fa">
-          
-            <i class="fa-tags"></i>
-          
-
-          标签
-        </li>
-      </a><a href="/categories/">
-        <li class="mobile-menu-item fa">
-          
-            <i class="fa-categories"></i>
-          
-
-          分类
-        </li>
-      </a>
-  </ul>
-
-  
-
-
-</nav>
-
-  <div class="container" id="mobile-panel">
-    <header id="header" class="header">
-        <div class="logo-wrapper">
-  <a href="/" class="logo">Bigshans</a>
-</div>
-
-
-
-
-
-<nav class="site-navbar">
-  <ul id="menu" class="menu">
-    <li class="menu-item">
-        <span class="fa">
-          
-            <i class="fa-home"></i>
-          
-        </span>
-        <a class="menu-item-link" href="/">首页</a>
-      </li><li class="menu-item">
-        <span class="fa">
-          
-            <i class="fa-archives"></i>
-          
-        </span>
-        <a class="menu-item-link" href="/post/">归档</a>
-      </li><li class="menu-item">
-        <span class="fa">
-          
-            <i class="fa-tags"></i>
-          
-        </span>
-        <a class="menu-item-link" href="/tags/">标签</a>
-      </li><li class="menu-item">
-        <span class="fa">
-          
-            <i class="fa-categories"></i>
-          
-        </span>
-        <a class="menu-item-link" href="/categories/">分类</a>
-      </li>
-  </ul>
-</nav>
-
-    </header>
-
-    <main id="main" class="main">
-      <div class="content-wrapper">
-        <div id="content" class="content">
-          <section id="posts" class="posts">
-    <article class="post">
-  <header class="post-header">
-    <h1 class="post-title"><a class="post-link" href="/post/await%E7%9A%84%E8%83%8C%E5%90%8E/">await 的背后</a></h1>
-    <div class="post-meta">
-      <span class="post-time"> 2022-12-15 </span>
-      <div class="post-category">
-          <a href="/categories/node/"> Node </a>
-          </div>
-        <span class="more-meta"> 约 621 字 </span>
-        <span class="more-meta"> 预计阅读 2 分钟 </span>
-    </div>
-  </header>
-  
-  <div class="post-content">
-    <div class="post-summary">
-    
-      我们一般会认为 async/await 是 Promise 的语法糖，实际上也没有错。但在 Node 10 的时候，一个 await 会产生三个微任务，导致单个 await 的性能远不如 Promise ，但在 Node 12 时， V8 团队称，其性能已经比一般手动创建处理的 Promise 好了。
-
-    
-    </div>
-    <div class="read-more">
-      <a href="/post/await%E7%9A%84%E8%83%8C%E5%90%8E/" class="read-more-link">阅读更多 »</a>
-    </div>
-  </div>
-</article>
-
-    <article class="post">
-  <header class="post-header">
-    <h1 class="post-title"><a class="post-link" href="/post/%E7%94%A8node%E5%AE%9E%E7%8E%B0%E4%B8%80%E4%B8%AA%E7%AE%80%E5%8D%95%E7%9A%84http%E4%BB%A3%E7%90%86/">用 node 实现一个简单的 http 代理</a></h1>
-    <div class="post-meta">
-      <span class="post-time"> 2022-12-12 </span>
-      <div class="post-category">
-          <a href="/categories/node/"> Node </a>
-          </div>
-        <span class="more-meta"> 约 706 字 </span>
-        <span class="more-meta"> 预计阅读 2 分钟 </span>
-    </div>
-  </header>
-  
-  <div class="post-content">
-    <div class="post-summary">
-    
-      http 代理可分为两种，一种是普通的代理，作为中间人传递两边的信息；另一种则是隧道的方式。
-普通代理 const http = require(&#39;http&#39;); const url = require(&#39;url&#39;); function request(cReq, cRes) { const u = url.parse(cReq.url); const options = { host: u.hostname, port: u.port || 80, path: u.path, method: cReq.method, headers: cReq.headers, }; const pReq = http.request(options, (pRes) =&gt; { cRes.writeHead(pRes.statusCode, pRes.headers); pRes.pipe(cRes); }).on(&#39;error&#39;, (e) =&gt; { console.error(e); cRes.end(); }); cReq.pipe(pReq); } http.createServer().on(&#39;request&#39;, request).listen(8888, &#39;0.0.0.0&#39;); 以上代码简单挑明了一个 http 代理的基本原理，但是还不能趋于实用。它只能用于代理 http 网站，由于 https 是基于 SSL/TSL 的，在传输层上实现，所以单单进行应用层代理无法正确处理 https 网站。
-
-    
-    </div>
-    <div class="read-more">
-      <a href="/post/%E7%94%A8node%E5%AE%9E%E7%8E%B0%E4%B8%80%E4%B8%AA%E7%AE%80%E5%8D%95%E7%9A%84http%E4%BB%A3%E7%90%86/" class="read-more-link">阅读更多 »</a>
-    </div>
-  </div>
-</article>
-
-    <article class="post">
-  <header class="post-header">
-    <h1 class="post-title"><a class="post-link" href="/post/%E8%AF%97/">诗</a></h1>
-    <div class="post-meta">
-      <span class="post-time"> 2022-11-21 </span>
-      <div class="post-category">
-          <a href="/categories/%E9%9A%8F%E7%AC%94/"> 随笔 </a>
-          </div>
-        <span class="more-meta"> 约 1025 字 </span>
-        <span class="more-meta"> 预计阅读 3 分钟 </span>
-    </div>
-  </header>
-  
-  <div class="post-content">
-    <div class="post-summary">
-    
-      一些无题诗。
-一 世界，把我杀了吧！ 把我的血 我的内脏，还有骨骼 哦，我的心，我的心哟！ 喂给尚还在腐烂的泥土 喂给尚还在饥饿的蛆虫 喂给尚已死去，已干净的生灵 钟声已到，不要留恋 天空已开，雨水降下 还要再下个一千年 作于 2022年11月20日。
-
-    
-    </div>
-    <div class="read-more">
-      <a href="/post/%E8%AF%97/" class="read-more-link">阅读更多 »</a>
-    </div>
-  </div>
-</article>
-
-    <article class="post">
-  <header class="post-header">
-    <h1 class="post-title"><a class="post-link" href="/post/%E4%B8%AD%E6%96%87%E7%BC%96%E7%A8%8B%E4%B8%8D%E8%BF%87%E6%98%AF%E5%8F%A6%E4%B8%80%E7%A7%8D%E7%BC%96%E7%A8%8B%E8%AF%AD%E8%A8%80%E6%96%87%E5%AD%A6%E5%8C%96/">中文编程不过是另一种编程语言文学化</a></h1>
-    <div class="post-meta">
-      <span class="post-time"> 2022-11-19 </span>
-      <div class="post-category">
-          <a href="/categories/%E7%BC%96%E7%A8%8B%E9%9A%8F%E7%AC%94/"> 编程随笔 </a>
-          </div>
-        <span class="more-meta"> 约 1088 字 </span>
-        <span class="more-meta"> 预计阅读 3 分钟 </span>
-    </div>
-  </header>
-  
-  <div class="post-content">
-    <div class="post-summary">
-    
-      中文编程不过是另一种编程语言文学化。
-首先，中文编程强调用中文是为了解决代码的可读性问题，这与编程语言文学化的思路不谋而合。
-英语母语者在用英语编程时，可能并不像某些中文编程爱好者所想的那么容易。首先，所谓的英文编程，也不过是拿英文单词，按工程目的进行再造的类英语语言。比如说，isBook 可以用来表示是否是书本，但 “is book” 其实并不符合英语语法，应该是 “is a book” ；又比如说， isBooks 用来表示是否是书本列表，但 “is books” 连复数都不注意。英语母语者能读懂这些，但认真去思考的话，肯定是十分便扭的。但是，他们为什么仍然要用这样一套命名法呢？因为这样命名比较规整，而且，抛弃一部分语法的完整性，能让短命名能够成立，从而大大降低编码的输出。虽然有自动补全等工具，但不用补全，全看心流其实速度更快。而且，不完整的英语语法其实降低了对英语学习的要求，对于他们而言，也没有什么母语障碍，这方面其实是一碗水端平的。
-
-    
-    </div>
-    <div class="read-more">
-      <a href="/post/%E4%B8%AD%E6%96%87%E7%BC%96%E7%A8%8B%E4%B8%8D%E8%BF%87%E6%98%AF%E5%8F%A6%E4%B8%80%E7%A7%8D%E7%BC%96%E7%A8%8B%E8%AF%AD%E8%A8%80%E6%96%87%E5%AD%A6%E5%8C%96/" class="read-more-link">阅读更多 »</a>
-    </div>
-  </div>
-</article>
-
-    <article class="post">
-  <header class="post-header">
-    <h1 class="post-title"><a class="post-link" href="/post/how-to-increase-krunner-font/">如何放大 Krunner 的字体</a></h1>
-    <div class="post-meta">
-      <span class="post-time"> 2022-11-13 </span>
-      <div class="post-category">
-          <a href="/categories/%E8%A7%A3%E5%86%B3%E6%96%B9%E6%A1%88/"> 解决方案 </a>
-          </div>
-        <span class="more-meta"> 约 208 字 </span>
-        <span class="more-meta"> 预计阅读 1 分钟 </span>
-    </div>
-  </header>
-  
-  <div class="post-content">
-    <div class="post-summary">
-    
-      最近 Plasma 不是很稳，于是我切换到了 Xfce 下避难。由于前我一直用的是 Plasma ，很多软件我还是习惯用 KDE ，所以 Krunner 我用的非常习惯。
-Krunner 的字体在 Plasma 下表现不错，但在 Xfce 下显得过小。但改变系统字体似乎并不影响 Krunner 自己的字体，经过一番搜索，终于知道了要修改位于 ~/.config/krunnerrc 位置的文件。但在修改前要提前将 Krunner 退出，不然重启时会自动覆盖文件，使用如下命令：
-
-    
-    </div>
-    <div class="read-more">
-      <a href="/post/how-to-increase-krunner-font/" class="read-more-link">阅读更多 »</a>
-    </div>
-  </div>
-</article>
-
-    <article class="post">
-  <header class="post-header">
-    <h1 class="post-title"><a class="post-link" href="/post/%E5%AF%B9%E6%84%8F%E8%A7%81%E7%9A%84%E5%81%8F%E8%A7%81/">对意见的偏见</a></h1>
-    <div class="post-meta">
-      <span class="post-time"> 2022-10-17 </span>
-      <div class="post-category">
-          <a href="/categories/%E6%80%9D%E8%BE%A8/"> 思辨 </a>
-          </div>
-        <span class="more-meta"> 约 1419 字 </span>
-        <span class="more-meta"> 预计阅读 3 分钟 </span>
-    </div>
-  </header>
-  
-  <div class="post-content">
-    <div class="post-summary">
-    
-      鄙夷意见的传统从巴门尼德就开始了，认为“存在者存在，不存在者不存在”。但这里显然有一个元认识问题，为什么存在者可以被意识，而不存在者也被意识了呢？显然，这个问题很少有哲学家触及，因为这几乎是一个悖伦。如果说意识的认识并不以存在者的存在为基准，那么认识也就成为了完全不可靠的东西，但真的是这样吗？我们真正深入这一维。
-
-    
-    </div>
-    <div class="read-more">
-      <a href="/post/%E5%AF%B9%E6%84%8F%E8%A7%81%E7%9A%84%E5%81%8F%E8%A7%81/" class="read-more-link">阅读更多 »</a>
-    </div>
-  </div>
-</article>
-
-    <article class="post">
-  <header class="post-header">
-    <h1 class="post-title"><a class="post-link" href="/post/a-critique-of-gnu/">对 GNU 的批判</a></h1>
-    <div class="post-meta">
-      <span class="post-time"> 2022-10-02 </span>
-      <div class="post-category">
-          <a href="/categories/%E7%BC%96%E7%A8%8B%E9%9A%8F%E7%AC%94/"> 编程随笔 </a>
-          </div>
-        <span class="more-meta"> 约 735 字 </span>
-        <span class="more-meta"> 预计阅读 2 分钟 </span>
-    </div>
-  </header>
-  
-  <div class="post-content">
-    <div class="post-summary">
-    
-      谈及 GNU ，我们总是称赞他们在过去，铸就了现代互联网的基础，但至于现在，则成了一种小众的趣味。这个问题比较复杂，简单来说，就是个人自由主义在面对资本主义的妥协性。虽然，我们不能整体说，是因为 GNU 的问题，但这并不代表 GNU 毫无问题。所谓为了“为了理想”，不过个人自由主义用以妥协的遮羞布。众人谈论 GNU 时的行为，很容易让我想到鲁迅的话：“中落之胄，故家荒矣，则喋喋语人，谓厥祖在时，其为智慧武怒者何似，尝有闳宇崇楼，珠玉犬马，尊显胜于凡人。有闻其言，孰不腾笑？”
-
-    
-    </div>
-    <div class="read-more">
-      <a href="/post/a-critique-of-gnu/" class="read-more-link">阅读更多 »</a>
-    </div>
-  </div>
-</article>
-
-    <article class="post">
-  <header class="post-header">
-    <h1 class="post-title"><a class="post-link" href="/post/postgre-inheritance/">PostgreSQL 继承的实现</a></h1>
-    <div class="post-meta">
-      <span class="post-time"> 2022-09-29 </span>
-      <div class="post-category">
-          <a href="/categories/postgresql/"> PostgreSQL </a>
-          </div>
-        <span class="more-meta"> 约 273 字 </span>
-        <span class="more-meta"> 预计阅读 1 分钟 </span>
-    </div>
-  </header>
-  
-  <div class="post-content">
-    <div class="post-summary">
-    
-      PostgreSQL 的继承一般都被用来分区。 PostgreSQL 的分区实际上就是用继承实现的，硬要对比起来，就是继承要比单纯分区要灵活很多。
-PostgreSQL 继承之后，子表和父表是两张表，仅仅具有一部分相同的结构而已，除此之外，父子表在查询的时候还带来了一些额外的便利。在无 only 的情况下查询父表，父表将会连带查询子表，因为父表数据是父表的，子表数据是子表的，而查询的时候又需要把他们放在一起，所以只能每个表都查找一遍。在有 only 的情况下，与查询单表相当。
-
-    
-    </div>
-    <div class="read-more">
-      <a href="/post/postgre-inheritance/" class="read-more-link">阅读更多 »</a>
-    </div>
-  </div>
-</article>
-
-    </section>
-  
-  <nav class="pagination">
-    <a class="prev" href="/page/5/">
-        <i class="iconfont icon-left"></i>
-        <span class="prev-text">上一页</span>
-      </a>
-    <a class="next" href="/page/7/">
-        <span class="next-text">下一页</span>
-        <i class="iconfont icon-right"></i>
-      </a>
-  </nav>
-        </div>
-        
-
-      </div>
-    </main>
-
-    <footer id="footer" class="footer">
-      <div class="social-links">
-      <a href="https://github.com/bigshans" class="iconfont icon-github" title="github"></a>
-  
-    <a href="/index.xml" type="application/rss+xml" class="iconfont icon-rss" title="rss"></a>
-  
-</div>
-
-<div class="copyright">
-  <span class="power-by">
-    由 <a class="hexo-link" href="https://gohugo.io">Hugo</a> 强力驱动
-  </span>
-  <span class="division">|</span>
-  <span class="theme-info">
-    主题 - 
-    <a class="theme-link" href="https://github.com/olOwOlo/hugo-theme-even">Even</a>
-  </span>
-
-  
-
-  <span class="copyright-year">
-    &copy; 
-    2020 - 
-    2026<span class="heart"><i class="iconfont icon-heart"></i></span><span>bigshans</span>
-  </span>
-</div>
-
-<script src="https://unpkg.com/mermaid@8.14.0/dist/mermaid.min.js"></script>
+<!doctype html>
+<html lang="zh-CN">
+  <head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bigshans&#39; Blog</title>
+<meta name="description" content="记录技术、阅读与生活。">
+<meta name="author" content="bigshans">
+<meta name="generator" content="Hugo 0.174.0-DEV">
+<link rel="canonical" href="https://bigshans.github.io/">
+<link rel="alternate" type="application/rss+xml" href="https://bigshans.github.io/index.xml" title="Bigshans&#39; Blog">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<link rel="sitemap" type="application/xml" href="/sitemap.xml">
 <script>
-  
-  Array.from(document.getElementsByClassName("language-mermaid")).forEach(
-    (el) => {
-      el.parentElement.outerHTML = `<div class="mermaid">${el.innerText}</div>`;
-    }
-  );
+  (function () {
+    try {
+      var t = localStorage.getItem("theme");
+      if (t === "dark" || t === "light") document.documentElement.dataset.theme = t;
+    } catch (e) {}
+  })();
 </script>
-
-
-    </footer>
-
-    <div class="back-to-top" id="back-to-top">
-      <i class="iconfont icon-up"></i>
-    </div>
+<link rel="stylesheet" href="/css/main.min.30db214a9c1f1a1442e2d7bacaec3047d762a8b029ccc6e06ea8f027dfe291c0.css" integrity="sha256-MNshSpwfGhRC4te6yuwwR9diqLApzMbgbqjwJ9/ikcA=">
+</head>
+  <body>
+    <a class="skip-link" href="#main">跳到正文</a><header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="/" aria-label="Bigshans&#39; Blog">Bigshans</a>
+    <nav class="site-nav" aria-label="主导航">
+      <a href="/" aria-current="page">首页</a>
+      <a href="/post/">归档</a>
+      <a href="/tags/">标签</a>
+    </nav>
+    <button class="theme-toggle" type="button" title="切换深浅色" aria-label="切换深浅色" hidden>
+      <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/>
+      </svg>
+      <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <circle cx="12" cy="12" r="4"/>
+        <path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>
+      </svg>
+    </button>
   </div>
-  <script src="/lib/highlight/highlight.pack.js?v=20171001"></script>
-  <script src="https://cdn.jsdelivr.net/npm/jquery@3.2.1/dist/jquery.min.js" integrity="sha256-hwg4gsxgFZhOsEEamdOYGBf13FyQuiTwlAQgxVSNgt4=" crossorigin="anonymous"></script>
-  <script src="https://cdn.jsdelivr.net/npm/slideout@1.0.1/dist/slideout.min.js" integrity="sha256-t+zJ/g8/KXIJMjSVQdnibt4dlaDxc9zXr/9oNPeWqdg=" crossorigin="anonymous"></script>
-  <script src="https://cdn.jsdelivr.net/npm/@fancyapps/fancybox@3.1.20/dist/jquery.fancybox.min.js" integrity="sha256-XVLffZaxoWfGUEbdzuLi7pwaUJv1cecsQJQqGLe7axY=" crossorigin="anonymous"></script>
+</header>
+<main id="main">
+      <div class="wrap">
+  <div style="padding-top:2.25rem"><ul class="post-list">
+  <li>
+    <time class="post-date" datetime="2022-07-23">2022-07-23</time>
+    <a class="post-link" href="/post/%E5%AD%98%E5%9C%A8%E8%AE%BA%E6%8F%90%E7%BA%B2/">存在论提纲</a>
+  </li>
+  <li>
+    <time class="post-date" datetime="2022-07-07">2022-07-07</time>
+    <a class="post-link" href="/post/%E4%BA%BA-%E7%AE%A1%E7%90%86%E4%B8%8E%E8%BD%AF%E4%BB%B6%E5%BC%80%E5%8F%91/">人、管理与软件开发——从敏捷开发谈起</a>
+  </li>
+  <li>
+    <time class="post-date" datetime="2022-07-07">2022-07-07</time>
+    <a class="post-link" href="/post/%E8%A7%A3%E4%B8%8D%E6%82%A3%E5%AF%A1%E8%80%8C%E6%82%A3%E4%B8%8D%E5%9D%87/">解“不患寡而患不均”</a>
+  </li>
+  <li>
+    <time class="post-date" datetime="2022-07-02">2022-07-02</time>
+    <a class="post-link" href="/post/notion-%E4%BD%BF%E7%94%A8%E4%BD%93%E9%AA%8C/">Notion 使用体验</a>
+  </li>
+  <li>
+    <time class="post-date" datetime="2022-06-24">2022-06-24</time>
+    <a class="post-link" href="/post/critical-outline/">批判纲要</a>
+  </li>
+  <li>
+    <time class="post-date" datetime="2022-06-23">2022-06-23</time>
+    <a class="post-link" href="/post/%E5%AE%9E%E7%94%A8%E4%B8%8E%E5%AE%9E%E8%B7%B5/">实用与实践</a>
+  </li>
+  <li>
+    <time class="post-date" datetime="2022-06-22">2022-06-22</time>
+    <a class="post-link" href="/post/grpc-vs-restful/">gRPC vs RESTful</a>
+  </li>
+  <li>
+    <time class="post-date" datetime="2022-06-11">2022-06-11</time>
+    <a class="post-link" href="/post/%E5%85%B3%E4%BA%8E%E5%94%90%E5%B1%B1%E6%89%93%E4%BA%BA%E4%BA%8B%E4%BB%B6%E7%9A%84%E4%B8%80%E7%82%B9%E8%AF%84%E8%AE%BA/">关于唐山打人事件的一点评论</a>
+  </li>
+  <li>
+    <time class="post-date" datetime="2022-06-02">2022-06-02</time>
+    <a class="post-link" href="/post/%E8%B0%88%E8%B0%88%E5%A2%A8%E5%AD%90/">谈谈墨子</a>
+  </li>
+  <li>
+    <time class="post-date" datetime="2022-05-31">2022-05-31</time>
+    <a class="post-link" href="/post/the-go-scheduler/">GO 的调度器</a>
+  </li>
+  <li>
+    <time class="post-date" datetime="2022-05-30">2022-05-30</time>
+    <a class="post-link" href="/post/%E8%B0%88%E8%B0%88%E7%8E%8B%E5%9E%A0/">谈谈王垠</a>
+  </li>
+  <li>
+    <time class="post-date" datetime="2022-05-22">2022-05-22</time>
+    <a class="post-link" href="/post/%E7%BB%8F%E6%B5%8E%E5%AD%A6%E6%89%B9%E5%88%A4/">现代经济学批判</a>
+  </li>
+</ul>
 
+  </div>
+<nav class="pagination" aria-label="分页">
+  <a href="/page/5/" rel="prev">← 上一页</a>
+  <span class="pager-status">6 / 19</span>
+  <a href="/page/7/" rel="next">下一页 →</a>
+</nav>
 
-
-<script type="text/javascript" src="/js/main.min.b5a8aa8f71d32d3f405f9a3a804592336bdca77c13ae1791f287c8a8e5a9faf9.js"></script>
-  <script type="text/javascript">
-    window.MathJax = {
-      tex: {
-        inlineMath: [['$','$'], ['\\(','\\)']],
-        }
-    };
-  </script>
-  <script async src="https://cdn.jsdelivr.net/npm/mathjax@3.0.5/es5/tex-mml-chtml.js" integrity="sha256-HGLuEfFcsUJGhvB8cQ8nr0gai9EucOOaIxFw7qxmd+w=" crossorigin="anonymous"></script>
-
-
-
-
-
-
-
-
-</body>
+</div>
+    </main><footer class="site-footer">
+  <div class="wrap footer-inner">
+    <span>
+      © 2020–2026 bigshans
+    </span>
+    <span class="footer-links">
+      <a href="/index.xml" target="_blank" rel="noopener">RSS</a>
+      <a href="https://github.com/bigshans" target="_blank" rel="noopener">GitHub</a>
+    </span>
+  </div>
+</footer>
+<script src="/js/main.min.71433f7a9d422ccc0802c12021a1656c68ebfed2f12d43c32e1d4d1dd5734ac1.js" integrity="sha256-cUM/ep1CLMwIAsEgIaFlbGjr/tLxLUPDLh1NHdVzSsE=" defer></script>
+  </body>
 </html>

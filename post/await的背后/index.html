@@ -1,391 +1,126 @@
-<!DOCTYPE html>
-<html lang="zh-cn">
-<head>
-  <meta charset="utf-8">
-  <meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1">
-  <title>await 的背后 - Bigshans&#39; Blog</title>
-  <meta name="renderer" content="webkit" />
-<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1"/>
+<!doctype html>
+<html lang="zh-CN">
+  <head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>await 的背后 · Bigshans&#39; Blog</title>
+<meta name="description" content="我们一般会认为 async/await 是 Promise 的语法糖，实际上也没有错。但在 Node 10 的时候，一个 await 会产生三个微任务，导致单个 await 的性能远不如 Promise ，但在 Node 12 时， V8 团队称，其性能已经比一般手动创建处理的 …">
+<meta name="author" content="bigshans">
+<meta name="generator" content="Hugo 0.174.0-DEV">
+<link rel="canonical" href="https://bigshans.github.io/post/await%E7%9A%84%E8%83%8C%E5%90%8E/">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<link rel="sitemap" type="application/xml" href="/sitemap.xml">
+<script>
+  (function () {
+    try {
+      var t = localStorage.getItem("theme");
+      if (t === "dark" || t === "light") document.documentElement.dataset.theme = t;
+    } catch (e) {}
+  })();
+</script>
+<link rel="stylesheet" href="/css/main.min.30db214a9c1f1a1442e2d7bacaec3047d762a8b029ccc6e06ea8f027dfe291c0.css" integrity="sha256-MNshSpwfGhRC4te6yuwwR9diqLApzMbgbqjwJ9/ikcA="><meta property="og:url" content="https://bigshans.github.io/post/await%E7%9A%84%E8%83%8C%E5%90%8E/">
+	<meta property="og:site_name" content="Bigshans&#39; Blog">
+	<meta property="og:title" content="await 的背后">
+	<meta property="og:description" content="我们一般会认为 async/await 是 Promise 的语法糖，实际上也没有错。但在 Node 10 的时候，一个 await 会产生三个微任务，导致单个 await 的性能远不如 Promise ，但在 Node 12 时， V8 团队称，其性能已经比一般手动创建处理的 Promise 好了。">
+	<meta property="og:locale" content="zh_CN">
+	<meta property="og:type" content="article">
+		<meta property="article:section" content="post">
+		<meta property="article:published_time" content="2022-12-15T21:49:39+08:00">
+		<meta property="article:modified_time" content="2022-12-15T21:49:39+08:00">
+		<meta property="article:tag" content="Node">
+		<meta property="article:tag" content="V8">
 
-<meta http-equiv="Cache-Control" content="no-transform" />
-<meta http-equiv="Cache-Control" content="no-siteapp" />
-
-<meta name="theme-color" content="#f8f5ec" />
-<meta name="msapplication-navbutton-color" content="#f8f5ec">
-<meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="#f8f5ec">
-
-
-<meta name="author" content="bigshans" />
-<meta name="description" content="我们一般会认为 async/await 是 Promise 的语法糖，实际上也没有错。但在 Node 10 的时候，一个 await 会产生三个微任务，导致单个 await 的性能远不如 Promise ，但在 Node 12 时， V8 团队称，其性能已经比一般手动创建处理的 Promise 好了。
-" /><meta name="keywords" content="Hugo, theme, even" />
-
-
-
-
-
-
-
-
-<meta name="generator" content="Hugo 0.144.0-DEV with theme even" />
-
-
-<link rel="canonical" href="https://bigshans.github.io/post/await%E7%9A%84%E8%83%8C%E5%90%8E/" />
-<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
-<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
-<link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
-<link rel="manifest" href="/manifest.json">
-<link rel="mask-icon" href="/safari-pinned-tab.svg" color="#5bbad5">
-
-
-
-<link href="/sass/main.min.c6ef2387d361fb46f5dea2b762bc4248f3cc8e9c9911aa02e607139e1187f247.css" rel="stylesheet">
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fancyapps/fancybox@3.1.20/dist/jquery.fancybox.min.css" integrity="sha256-7TyXnr2YU040zfSP+rEcz29ggW4j56/ujTPwjMzyqFY=" crossorigin="anonymous">
-<link rel="stylesheet" href="/css/custom.css">
-
-
-
-
-
-<meta property="og:url" content="https://bigshans.github.io/post/await%E7%9A%84%E8%83%8C%E5%90%8E/">
-  <meta property="og:site_name" content="Bigshans&#39; Blog">
-  <meta property="og:title" content="await 的背后">
-  <meta property="og:description" content="我们一般会认为 async/await 是 Promise 的语法糖，实际上也没有错。但在 Node 10 的时候，一个 await 会产生三个微任务，导致单个 await 的性能远不如 Promise ，但在 Node 12 时， V8 团队称，其性能已经比一般手动创建处理的 Promise 好了。">
-  <meta property="og:locale" content="en">
-  <meta property="og:type" content="article">
-    <meta property="article:section" content="post">
-    <meta property="article:published_time" content="2022-12-15T21:49:39+08:00">
-    <meta property="article:modified_time" content="2022-12-15T21:49:39+08:00">
-    <meta property="article:tag" content="Node">
-    <meta property="article:tag" content="V8">
-
-  <meta itemprop="name" content="await 的背后">
-  <meta itemprop="description" content="我们一般会认为 async/await 是 Promise 的语法糖，实际上也没有错。但在 Node 10 的时候，一个 await 会产生三个微任务，导致单个 await 的性能远不如 Promise ，但在 Node 12 时， V8 团队称，其性能已经比一般手动创建处理的 Promise 好了。">
-  <meta itemprop="datePublished" content="2022-12-15T21:49:39+08:00">
-  <meta itemprop="dateModified" content="2022-12-15T21:49:39+08:00">
-  <meta itemprop="wordCount" content="621">
-  <meta itemprop="keywords" content="Node,V8">
-  <meta name="twitter:card" content="summary">
-  <meta name="twitter:title" content="await 的背后">
-  <meta name="twitter:description" content="我们一般会认为 async/await 是 Promise 的语法糖，实际上也没有错。但在 Node 10 的时候，一个 await 会产生三个微任务，导致单个 await 的性能远不如 Promise ，但在 Node 12 时， V8 团队称，其性能已经比一般手动创建处理的 Promise 好了。">
-
-
-
-<!--[if lte IE 9]>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/classlist/1.1.20170427/classList.min.js"></script>
-<![endif]-->
-
-<!--[if lt IE 9]>
-  <script src="https://cdn.jsdelivr.net/npm/html5shiv@3.7.3/dist/html5shiv.min.js"></script>
-  <script src="https://cdn.jsdelivr.net/npm/respond.js@1.4.2/dest/respond.min.js"></script>
-<![endif]-->
-
-
-
-<script type="text/javascript" src="/js/filled.js"></script>
+	<meta name="twitter:card" content="summary">
+	<meta name="twitter:title" content="await 的背后">
+	<meta name="twitter:description" content="我们一般会认为 async/await 是 Promise 的语法糖，实际上也没有错。但在 Node 10 的时候，一个 await 会产生三个微任务，导致单个 await 的性能远不如 Promise ，但在 Node 12 时， V8 团队称，其性能已经比一般手动创建处理的 Promise 好了。">
 
 </head>
-<body>
-  <div id="mobile-navbar" class="mobile-navbar">
-  <div class="mobile-header-logo">
-    <a href="/" class="logo">Bigshans</a>
+  <body>
+    <a class="skip-link" href="#main">跳到正文</a><header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="/" aria-label="Bigshans&#39; Blog">Bigshans</a>
+    <nav class="site-nav" aria-label="主导航">
+      <a href="/">首页</a>
+      <a href="/post/">归档</a>
+      <a href="/tags/">标签</a>
+    </nav>
+    <button class="theme-toggle" type="button" title="切换深浅色" aria-label="切换深浅色" hidden>
+      <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/>
+      </svg>
+      <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <circle cx="12" cy="12" r="4"/>
+        <path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>
+      </svg>
+    </button>
   </div>
-  <div class="mobile-navbar-icon">
-    <span></span>
-    <span></span>
-    <span></span>
-  </div>
-</div>
-<nav id="mobile-menu" class="mobile-menu slideout-menu">
-  <ul class="mobile-menu-list">
-    <a href="/">
-        <li class="mobile-menu-item fa">
-          
-            <i class="fa-home"></i>
-          
-
-          首页
-        </li>
-      </a><a href="/post/">
-        <li class="mobile-menu-item fa">
-          
-            <i class="fa-archives"></i>
-          
-
-          归档
-        </li>
-      </a><a href="/tags/">
-        <li class="mobile-menu-item fa">
-          
-            <i class="fa-tags"></i>
-          
-
-          标签
-        </li>
-      </a><a href="/categories/">
-        <li class="mobile-menu-item fa">
-          
-            <i class="fa-categories"></i>
-          
-
-          分类
-        </li>
-      </a>
-  </ul>
-
-  
-
-
-</nav>
-
-  <div class="container" id="mobile-panel">
-    <header id="header" class="header">
-        <div class="logo-wrapper">
-  <a href="/" class="logo">Bigshans</a>
-</div>
-
-
-
-
-
-<nav class="site-navbar">
-  <ul id="menu" class="menu">
-    <li class="menu-item">
-        <span class="fa">
-          
-            <i class="fa-home"></i>
-          
-        </span>
-        <a class="menu-item-link" href="/">首页</a>
-      </li><li class="menu-item">
-        <span class="fa">
-          
-            <i class="fa-archives"></i>
-          
-        </span>
-        <a class="menu-item-link" href="/post/">归档</a>
-      </li><li class="menu-item">
-        <span class="fa">
-          
-            <i class="fa-tags"></i>
-          
-        </span>
-        <a class="menu-item-link" href="/tags/">标签</a>
-      </li><li class="menu-item">
-        <span class="fa">
-          
-            <i class="fa-categories"></i>
-          
-        </span>
-        <a class="menu-item-link" href="/categories/">分类</a>
-      </li>
-  </ul>
-</nav>
-
-    </header>
-
-    <main id="main" class="main">
-      <div class="content-wrapper">
-        <div id="content" class="content">
-          <article class="post">
-    
+</header>
+<main id="main">
+      <div class="wrap">
+  <article class="post">
     <header class="post-header">
-      <h1 class="post-title">await 的背后</h1>
-
+      <div class="post-kicker">
+        <a href="/categories/node/">Node</a>
+      </div>
+      <h1>await 的背后</h1>
       <div class="post-meta">
-        <span class="post-time"> 2022-12-15 </span>
-        <div class="post-category">
-            <a href="/categories/node/"> Node </a>
-            </div>
-          <span class="more-meta"> 约 621 字 </span>
-          <span class="more-meta"> 预计阅读 2 分钟 </span>
-        
+        <span>2022-12-15</span>
+        <span>621 字</span>
+        <span>2 分钟</span>
       </div>
     </header>
 
-    <div class="post-toc" id="post-toc">
-  <h2 class="post-toc-title">文章目录</h2>
-  <div class="post-toc-content"><nav id="TableOfContents">
-  <ul>
-    <li>
-      <ul>
-        <li><a href="#关于-bluebird">关于
-Bluebird</a></li>
-      </ul>
-    </li>
-  </ul>
-</nav></div>
-</div>
-
-    <div class="post-content">
-      
-
-<p>我们一般会认为 <code>async/await</code> 是 <code>Promise</code>
-的语法糖，实际上也没有错。但在 Node 10 的时候，一个 <code>await</code>
-会产生三个微任务，导致单个 <code>await</code> 的性能远不如
-<code>Promise</code> ，但在 Node 12 时， V8
-团队称，其性能已经比一般手动创建处理的 <code>Promise</code> 好了。</p>
+    <div class="prose">
+      <p>我们一般会认为 <code>async/await</code> 是 <code>Promise</code> 的语法糖，实际上也没有错。但在 Node 10 的时候，一个 <code>await</code> 会产生三个微任务，导致单个 <code>await</code> 的性能远不如 <code>Promise</code> ，但在 Node 12 时， V8 团队称，其性能已经比一般手动创建处理的 <code>Promise</code> 好了。</p>
 <p>为什么会这样呢？</p>
-<p>我们首先要理解 <code>async/await</code>
-是如何实现的。一个函数被标记为 <code>async</code> ，它会被 V8 标记为
-resumable 的，意为可暂停的。 V8 首先会创建一个隐式的
-<code>Promise</code> ，等到执行到 <code>await</code> 时，将函数的
-handler 传递给等待执行的 <code>Promise</code> ，然后挂起函数。</p>
+<p>我们首先要理解 <code>async/await</code> 是如何实现的。一个函数被标记为 <code>async</code> ，它会被 V8 标记为 resumable 的，意为可暂停的。 V8 首先会创建一个隐式的 <code>Promise</code> ，等到执行到 <code>await</code> 时，将函数的 handler 传递给等待执行的 <code>Promise</code> ，然后挂起函数。</p>
 <p>在 Node 10 时，代码执行大概是这样的。</p>
-<p><img src="https://v8.dev/_img/fast-async/await-under-the-hood.svg"/></p>
-<p>我们可以看到， V8 无论何时都会包装一边 v ，以确保 thenable 。在中间，
-V8 又创建 throwaway ，这个 <code>Promise</code> 纯粹是为了符合 ES 标准。
-V8 把函数的 handler 传入到了新生成的 <code>Promise</code> 的 then
-里面。最后挂起整个函数。等到前面的 <code>Promise</code>
-完成了执行，就会恢复执行隐式的 <code>Promise</code> 。</p>
+<p><img src="https://v8.dev/_img/fast-async/await-under-the-hood.svg" alt=""></p>
+<p>我们可以看到， V8 无论何时都会包装一边 v ，以确保 thenable 。在中间， V8 又创建 throwaway ，这个 <code>Promise</code> 纯粹是为了符合 ES 标准。 V8 把函数的 handler 传入到了新生成的 <code>Promise</code> 的 then 里面。最后挂起整个函数。等到前面的 <code>Promise</code> 完成了执行，就会恢复执行隐式的 <code>Promise</code> 。</p>
 <p>首先，我们至少会多产生两个 <code>Promise</code> 和三个微任务。</p>
-<p><img src="https://v8.dev/_img/fast-async/await-overhead.svg"/></p>
-<p>为什么呢？一个 <code>await</code> 至少会多产生两个
-<code>Promise</code> ，即 <code>promise</code> 和 <code>throwaway</code>
-。同时一个 <code>await</code> 会多产生三个微任务，即执行
-<code>promise</code> 时的微任务，由 promise
-衍生的，用来决定返回值传播的微任务，即 <code>PromiseReactionJob</code>
-，最后就是下一步执行的函数即 <code>then()</code> 或 <code>catch()</code>
-。</p>
+<p><img src="https://v8.dev/_img/fast-async/await-overhead.svg" alt=""></p>
+<p>为什么呢？一个 <code>await</code> 至少会多产生两个 <code>Promise</code> ，即 <code>promise</code> 和 <code>throwaway</code> 。同时一个 <code>await</code> 会多产生三个微任务，即执行 <code>promise</code> 时的微任务，由 promise 衍生的，用来决定返回值传播的微任务，即 <code>PromiseReactionJob</code> ，最后就是下一步执行的函数即 <code>then()</code> 或 <code>catch()</code> 。</p>
 <p>显然，这里存在这许多优化空间。</p>
-<p>首先，对于已经是 <code>Promise</code> 的 <code>v</code>
-不必再进行一次封装，这是第一步。</p>
-<p><img src="https://v8.dev/_img/fast-async/await-code-comparison.svg"/></p>
-<p>当我们对 <code>Promise</code> 进行 <code>await</code>
-时，只会增加一个 <code>Promise</code> ，和一个 <code>throwaway</code>
-。</p>
-<p>但 <code>throwaway</code> 我们完全不需要，只是 ES 强塞进来的。后面，
-ES 更改了这以规范，使得 <code>throwaway</code> 不再是必须的。</p>
+<p>首先，对于已经是 <code>Promise</code> 的 <code>v</code> 不必再进行一次封装，这是第一步。</p>
+<p><img src="https://v8.dev/_img/fast-async/await-code-comparison.svg" alt=""></p>
+<p>当我们对 <code>Promise</code> 进行 <code>await</code> 时，只会增加一个 <code>Promise</code> ，和一个 <code>throwaway</code> 。</p>
+<p>但 <code>throwaway</code> 我们完全不需要，只是 ES 强塞进来的。后面， ES 更改了这以规范，使得 <code>throwaway</code> 不再是必须的。</p>
 <p>最终我们得到了现在的优化。</p>
-<p><img src="https://v8.dev/_img/fast-async/node-10-vs-node-12.svg"/></p>
+<p><img src="https://v8.dev/_img/fast-async/node-10-vs-node-12.svg" alt=""></p>
 <h2 id="关于-bluebird">关于 Bluebird</h2>
-<p>以前还有关于 Bluebird 还有 V8 哪个更优的争论，但现在， Bluebird
-官方更推荐在最新版的 Node 里使用原生 <code>Promise</code> 。
-<code>Promise</code> 经过几次优化，并历经几年考验之后，完全不输于
-Bluebird 。除非你有特殊情况，比如老版本的 Node ，等等。</p>
-<hr/>
-<p>参考： <a href="https://v8.dev/blog/fast-async">Faster async
-functions and promises</a></p>
-
-
+<p>以前还有关于 Bluebird 还有 V8 哪个更优的争论，但现在， Bluebird 官方更推荐在最新版的 Node 里使用原生 <code>Promise</code> 。 <code>Promise</code> 经过几次优化，并历经几年考验之后，完全不输于 Bluebird 。除非你有特殊情况，比如老版本的 Node ，等等。</p>
+<hr>
+<p>参考： <a href="https://v8.dev/blog/fast-async">Faster async functions and promises</a></p>
 
     </div>
-
-    <div class="post-copyright">
-  <p class="copyright-item">
-    <span class="item-title">文章作者</span>
-    <span class="item-content">bigshans</span>
-  </p>
-  <p class="copyright-item">
-    <span class="item-title">上次更新</span>
-    <span class="item-content">
-        2022-12-15
-        
-    </span>
-  </p>
-  
-  
-</div>
-<footer class="post-footer">
-      <div class="post-tags">
-          <a href="/tags/node/">Node</a>
-          <a href="/tags/v8/">V8</a>
-          </div>
-      <nav class="post-nav">
-        <a class="prev" href="/post/tagged-template-string/">
-            <i class="iconfont icon-left"></i>
-            <span class="prev-text nav-default">JavaScript 的标签模板字符串</span>
-            <span class="prev-text nav-mobile">上一篇</span>
-          </a>
-        <a class="next" href="/post/%E7%94%A8node%E5%AE%9E%E7%8E%B0%E4%B8%80%E4%B8%AA%E7%AE%80%E5%8D%95%E7%9A%84http%E4%BB%A3%E7%90%86/">
-            <span class="next-text nav-default">用 node 实现一个简单的 http 代理</span>
-            <span class="next-text nav-mobile">下一篇</span>
-            <i class="iconfont icon-right"></i>
-          </a>
+    <footer class="post-footer">
+      <ul class="tag-list">
+        <li><a href="/tags/node/"># Node</a></li>
+        <li><a href="/tags/v8/"># V8</a></li>
+      </ul>
+      <nav class="post-nav" aria-label="相邻文章">
+        <a class="prev" href="/post/%E7%94%A8node%E5%AE%9E%E7%8E%B0%E4%B8%80%E4%B8%AA%E7%AE%80%E5%8D%95%E7%9A%84http%E4%BB%A3%E7%90%86/">
+          <span class="nav-label">← 上一篇</span>
+          <span class="nav-title">用 node 实现一个简单的 http 代理</span>
+        </a>
+        <a class="next" href="/post/tagged-template-string/">
+          <span class="nav-label">下一篇 →</span>
+          <span class="nav-title">JavaScript 的标签模板字符串</span>
+        </a>
       </nav>
     </footer>
   </article>
-  <div style="display: flex; align-items: center; justify-content: center;">
-    <a rel="license" href="https://creativecommons.org/licenses/by-nc-sa/4.0/"><img alt="Creative Commons License" style="border-width:0" src="https://i.creativecommons.org/l/by-nc-sa/4.0/88x31.png" /></a>
-  <div style="font-size: 12px; margin-left: 10px">
-    This work is licensed under a <a rel="license" href="https://creativecommons.org/licenses/by-nc-sa/4.0/">Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International License</a>.
-  </div>
-  </div>
-        </div>
-        
-
-  
-
-  
-
-      </div>
-    </main>
-
-    <footer id="footer" class="footer">
-      <div class="social-links">
-      <a href="https://github.com/bigshans" class="iconfont icon-github" title="github"></a>
-  
 </div>
-
-<div class="copyright">
-  <span class="power-by">
-    由 <a class="hexo-link" href="https://gohugo.io">Hugo</a> 强力驱动
-  </span>
-  <span class="division">|</span>
-  <span class="theme-info">
-    主题 - 
-    <a class="theme-link" href="https://github.com/olOwOlo/hugo-theme-even">Even</a>
-  </span>
-
-  
-
-  <span class="copyright-year">
-    &copy; 
-    2020 - 
-    2026<span class="heart"><i class="iconfont icon-heart"></i></span><span>bigshans</span>
-  </span>
-</div>
-
-<script src="https://unpkg.com/mermaid@8.14.0/dist/mermaid.min.js"></script>
-<script>
-  
-  Array.from(document.getElementsByClassName("language-mermaid")).forEach(
-    (el) => {
-      el.parentElement.outerHTML = `<div class="mermaid">${el.innerText}</div>`;
-    }
-  );
-</script>
-
-
-    </footer>
-
-    <div class="back-to-top" id="back-to-top">
-      <i class="iconfont icon-up"></i>
-    </div>
+    </main><footer class="site-footer">
+  <div class="wrap footer-inner">
+    <span>
+      © 2020–2026 bigshans
+    </span>
+    <span class="footer-links">
+      <a href="/index.xml" target="_blank" rel="noopener">RSS</a>
+      <a href="https://github.com/bigshans" target="_blank" rel="noopener">GitHub</a>
+    </span>
   </div>
-  <script src="/lib/highlight/highlight.pack.js?v=20171001"></script>
-  <script src="https://cdn.jsdelivr.net/npm/jquery@3.2.1/dist/jquery.min.js" integrity="sha256-hwg4gsxgFZhOsEEamdOYGBf13FyQuiTwlAQgxVSNgt4=" crossorigin="anonymous"></script>
-  <script src="https://cdn.jsdelivr.net/npm/slideout@1.0.1/dist/slideout.min.js" integrity="sha256-t+zJ/g8/KXIJMjSVQdnibt4dlaDxc9zXr/9oNPeWqdg=" crossorigin="anonymous"></script>
-  <script src="https://cdn.jsdelivr.net/npm/@fancyapps/fancybox@3.1.20/dist/jquery.fancybox.min.js" integrity="sha256-XVLffZaxoWfGUEbdzuLi7pwaUJv1cecsQJQqGLe7axY=" crossorigin="anonymous"></script>
-
-
-
-<script type="text/javascript" src="/js/main.min.b5a8aa8f71d32d3f405f9a3a804592336bdca77c13ae1791f287c8a8e5a9faf9.js"></script>
-  <script type="text/javascript">
-    window.MathJax = {
-      tex: {
-        inlineMath: [['$','$'], ['\\(','\\)']],
-        }
-    };
-  </script>
-  <script async src="https://cdn.jsdelivr.net/npm/mathjax@3.0.5/es5/tex-mml-chtml.js" integrity="sha256-HGLuEfFcsUJGhvB8cQ8nr0gai9EucOOaIxFw7qxmd+w=" crossorigin="anonymous"></script>
-
-
-
-
-
-
-
-
-</body>
+</footer>
+<script src="/js/main.min.71433f7a9d422ccc0802c12021a1656c68ebfed2f12d43c32e1d4d1dd5734ac1.js" integrity="sha256-cUM/ep1CLMwIAsEgIaFlbGjr/tLxLUPDLh1NHdVzSsE=" defer></script>
+  </body>
 </html>

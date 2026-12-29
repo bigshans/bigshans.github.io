@@ -1,485 +1,117 @@
-<!DOCTYPE html>
-<html lang="zh-cn">
-<head>
-  <meta charset="utf-8">
-  <meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1">
-  <title>Bigshans&#39; Blog</title>
-  <meta name="renderer" content="webkit" />
-<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1"/>
-
-<meta http-equiv="Cache-Control" content="no-transform" />
-<meta http-equiv="Cache-Control" content="no-siteapp" />
-
-<meta name="theme-color" content="#f8f5ec" />
-<meta name="msapplication-navbutton-color" content="#f8f5ec">
-<meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="#f8f5ec">
-
-
-<meta name="author" content="bigshans" />
-<meta name="description" content="Hugo theme even example site." /><meta name="keywords" content="Hugo, theme, even" />
-
-
-
-
-
-
-
-
-<meta name="generator" content="Hugo 0.144.0-DEV with theme even" />
-
-
-<link rel="canonical" href="https://bigshans.github.io/" />
-  <link href="https://bigshans.github.io/index.xml" rel="alternate" type="application/rss+xml" title="Bigshans&#39; Blog" />
-  <link href="https://bigshans.github.io/index.xml" rel="feed" type="application/rss+xml" title="Bigshans&#39; Blog" />
-<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
-<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
-<link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
-<link rel="manifest" href="/manifest.json">
-<link rel="mask-icon" href="/safari-pinned-tab.svg" color="#5bbad5">
-
-
-
-<link href="/sass/main.min.c6ef2387d361fb46f5dea2b762bc4248f3cc8e9c9911aa02e607139e1187f247.css" rel="stylesheet">
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fancyapps/fancybox@3.1.20/dist/jquery.fancybox.min.css" integrity="sha256-7TyXnr2YU040zfSP+rEcz29ggW4j56/ujTPwjMzyqFY=" crossorigin="anonymous">
-<link rel="stylesheet" href="/css/custom.css">
-
-
-
-
-
-<meta property="og:url" content="https://bigshans.github.io/">
-  <meta property="og:site_name" content="Bigshans&#39; Blog">
-  <meta property="og:title" content="Bigshans&#39; Blog">
-  <meta property="og:description" content="Hugo theme even example site.">
-  <meta property="og:locale" content="en">
-  <meta property="og:type" content="website">
-
-  <meta itemprop="name" content="Bigshans&#39; Blog">
-  <meta itemprop="description" content="Hugo theme even example site.">
-  <meta itemprop="datePublished" content="2026-03-04T19:46:28+08:00">
-  <meta itemprop="dateModified" content="2026-03-04T19:46:28+08:00">
-  <meta name="twitter:card" content="summary">
-  <meta name="twitter:title" content="Bigshans&#39; Blog">
-  <meta name="twitter:description" content="Hugo theme even example site.">
-
-
-
-<!--[if lte IE 9]>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/classlist/1.1.20170427/classList.min.js"></script>
-<![endif]-->
-
-<!--[if lt IE 9]>
-  <script src="https://cdn.jsdelivr.net/npm/html5shiv@3.7.3/dist/html5shiv.min.js"></script>
-  <script src="https://cdn.jsdelivr.net/npm/respond.js@1.4.2/dest/respond.min.js"></script>
-<![endif]-->
-
-
-
-<script type="text/javascript" src="/js/filled.js"></script>
-
-</head>
-<body>
-  <div id="mobile-navbar" class="mobile-navbar">
-  <div class="mobile-header-logo">
-    <a href="/" class="logo">Bigshans</a>
-  </div>
-  <div class="mobile-navbar-icon">
-    <span></span>
-    <span></span>
-    <span></span>
-  </div>
-</div>
-<nav id="mobile-menu" class="mobile-menu slideout-menu">
-  <ul class="mobile-menu-list">
-    <a href="/">
-        <li class="mobile-menu-item fa">
-          
-            <i class="fa-home"></i>
-          
-
-          首页
-        </li>
-      </a><a href="/post/">
-        <li class="mobile-menu-item fa">
-          
-            <i class="fa-archives"></i>
-          
-
-          归档
-        </li>
-      </a><a href="/tags/">
-        <li class="mobile-menu-item fa">
-          
-            <i class="fa-tags"></i>
-          
-
-          标签
-        </li>
-      </a><a href="/categories/">
-        <li class="mobile-menu-item fa">
-          
-            <i class="fa-categories"></i>
-          
-
-          分类
-        </li>
-      </a>
-  </ul>
-
-  
-
-
-</nav>
-
-  <div class="container" id="mobile-panel">
-    <header id="header" class="header">
-        <div class="logo-wrapper">
-  <a href="/" class="logo">Bigshans</a>
-</div>
-
-
-
-
-
-<nav class="site-navbar">
-  <ul id="menu" class="menu">
-    <li class="menu-item">
-        <span class="fa">
-          
-            <i class="fa-home"></i>
-          
-        </span>
-        <a class="menu-item-link" href="/">首页</a>
-      </li><li class="menu-item">
-        <span class="fa">
-          
-            <i class="fa-archives"></i>
-          
-        </span>
-        <a class="menu-item-link" href="/post/">归档</a>
-      </li><li class="menu-item">
-        <span class="fa">
-          
-            <i class="fa-tags"></i>
-          
-        </span>
-        <a class="menu-item-link" href="/tags/">标签</a>
-      </li><li class="menu-item">
-        <span class="fa">
-          
-            <i class="fa-categories"></i>
-          
-        </span>
-        <a class="menu-item-link" href="/categories/">分类</a>
-      </li>
-  </ul>
-</nav>
-
-    </header>
-
-    <main id="main" class="main">
-      <div class="content-wrapper">
-        <div id="content" class="content">
-          <section id="posts" class="posts">
-    <article class="post">
-  <header class="post-header">
-    <h1 class="post-title"><a class="post-link" href="/post/%E4%BC%A4%E5%8F%98/">伤变</a></h1>
-    <div class="post-meta">
-      <span class="post-time"> 2021-12-19 </span>
-      <div class="post-category">
-          <a href="/categories/%E6%80%9D%E8%BE%A8/"> 思辨 </a>
-          </div>
-        <span class="more-meta"> 约 1529 字 </span>
-        <span class="more-meta"> 预计阅读 4 分钟 </span>
-    </div>
-  </header>
-  
-  <div class="post-content">
-    <div class="post-summary">
-    
-       昔人已乘黄鹤去，白云千载空悠悠。 固知一死生为虚诞，齐彭殇为妄作。
-事物自我总是处于否定的发展之中，他们首先是重复，像是被子上相似的褶皱，随后，这些褶皱因着历史而产生了差异，从而成了与之前完全不同的褶子。事物在重复之中就会产生差异，因为不存在着每次一样的重复。事物在此间之中，就必然联系于此间的事物，事物能够被人所认识，就意味着至少存在一种认识的联系。因此，世界与我最大的联系，就是认识。我们不去质疑世界的存在之类的问题，让世界如世界所是，那么，认识的纽带是不会有错的。
-
-    
-    </div>
-    <div class="read-more">
-      <a href="/post/%E4%BC%A4%E5%8F%98/" class="read-more-link">阅读更多 »</a>
-    </div>
-  </div>
-</article>
-
-    <article class="post">
-  <header class="post-header">
-    <h1 class="post-title"><a class="post-link" href="/post/type-gymnastics-for-typescript/">TypeScript 类型体操之斐波那契</a></h1>
-    <div class="post-meta">
-      <span class="post-time"> 2021-12-17 </span>
-      <div class="post-category">
-          <a href="/categories/typescript/"> Typescript </a>
-          </div>
-        <span class="more-meta"> 约 801 字 </span>
-        <span class="more-meta"> 预计阅读 2 分钟 </span>
-    </div>
-  </header>
-  
-  <div class="post-content">
-    <div class="post-summary">
-    
-      类型体操如果不是写库的话，基本上是屠龙技。 TypeScript 的类型系统本质上是一个小函数式语言，通过类型体操能够更清晰的感受到这一点。不过 TypeScript 类型系统有限制，并不能跟真正的函数式相媲美。但我们仍然可以写一个斐波那契数列小试牛刀。
-
-    
-    </div>
-    <div class="read-more">
-      <a href="/post/type-gymnastics-for-typescript/" class="read-more-link">阅读更多 »</a>
-    </div>
-  </div>
-</article>
-
-    <article class="post">
-  <header class="post-header">
-    <h1 class="post-title"><a class="post-link" href="/post/pain-of-breathing/">呼吸之痛</a></h1>
-    <div class="post-meta">
-      <span class="post-time"> 2021-12-16 </span>
-      <div class="post-category">
-          <a href="/categories/%E9%9A%8F%E7%AC%94/"> 随笔 </a>
-          </div>
-        <span class="more-meta"> 约 938 字 </span>
-        <span class="more-meta"> 预计阅读 2 分钟 </span>
-    </div>
-  </header>
-  
-  <div class="post-content">
-    <div class="post-summary">
-    
-      我的咽喉炎、鼻炎不知道是什么时候落下的病根，也许是初中，也许是高中，我不清楚。但在高中的时候，我这两个病最为严重。最折磨的时候，二病总是接踵，鼻炎差不多干净了，咽喉炎就起来了；咽喉炎差不多干净了，鼻炎又被痰液刺激，来来回回。于是我很怕天寒、感冒、烟，后两者还比较好控制，但天寒就比较麻烦了。待在东北的三年，我每年冬天都要去医院，喉咙都咳得脆弱无比，痰液一吐到纸上，还带着丝丝血迹。
-
-    
-    </div>
-    <div class="read-more">
-      <a href="/post/pain-of-breathing/" class="read-more-link">阅读更多 »</a>
-    </div>
-  </div>
-</article>
-
-    <article class="post">
-  <header class="post-header">
-    <h1 class="post-title"><a class="post-link" href="/post/past-memory-for-high-school/">旧事记——高中</a></h1>
-    <div class="post-meta">
-      <span class="post-time"> 2021-12-10 </span>
-      <div class="post-category">
-          <a href="/categories/%E9%9A%8F%E7%AC%94/"> 随笔 </a>
-          </div>
-        <span class="more-meta"> 约 2021 字 </span>
-        <span class="more-meta"> 预计阅读 5 分钟 </span>
-    </div>
-  </header>
-  
-  <div class="post-content">
-    <div class="post-summary">
-    
-      想起了一些旧事。
-我不是很喜欢我的高中，我中考那年赶上合校，几所市里几所学校与差校就合并起来，一些学校废掉了高中部，然后高中部的教资就和其他学校合并在一起，独立出一个高中部来。我后来入学的学校——姑且称之为 E 校——由于学校占地狭小，容不下那么多人，于是就新建了一个校区。
-
-    
-    </div>
-    <div class="read-more">
-      <a href="/post/past-memory-for-high-school/" class="read-more-link">阅读更多 »</a>
-    </div>
-  </div>
-</article>
-
-    <article class="post">
-  <header class="post-header">
-    <h1 class="post-title"><a class="post-link" href="/post/getting-started-with-angular/">Angular 简易入门</a></h1>
-    <div class="post-meta">
-      <span class="post-time"> 2021-12-06 </span>
-      <div class="post-category">
-          <a href="/categories/angular/"> Angular </a>
-          </div>
-        <span class="more-meta"> 约 3648 字 </span>
-        <span class="more-meta"> 预计阅读 8 分钟 </span>
-    </div>
-  </header>
-  
-  <div class="post-content">
-    <div class="post-summary">
-    
-      因为最近重新用了用 Angular ，在有了 Vue 和 React 的使用经验之后，对 Angular 又有了新的理解。 Angular 是真正意义上与 Vue 和 React 区分的框架，因为其思想与二者截然不同。不过我不讨论这个，我是来讲 Angular 入门。
-
-    
-    </div>
-    <div class="read-more">
-      <a href="/post/getting-started-with-angular/" class="read-more-link">阅读更多 »</a>
-    </div>
-  </div>
-</article>
-
-    <article class="post">
-  <header class="post-header">
-    <h1 class="post-title"><a class="post-link" href="/post/chun-qiu-zuozhuan-zhu-1/">抄书——春秋左传注（一）</a></h1>
-    <div class="post-meta">
-      <span class="post-time"> 2021-12-04 </span>
-      <div class="post-category">
-          <a href="/categories/%E7%AC%94%E8%AE%B0/"> 笔记 </a>
-          </div>
-        <span class="more-meta"> 约 2550 字 </span>
-        <span class="more-meta"> 预计阅读 6 分钟 </span>
-    </div>
-  </header>
-  
-  <div class="post-content">
-    <div class="post-summary">
-    
-      由于内容是竖排繁体，不太好读，所以抄下来读，至于以后怎样再说。
-正文 前言 （一）春秋名义 《春秋》本是当时各国史书的通名，所以《国语晋语》七说：“羊舌肸习于春秋。”《楚语》上也说：“教之《春秋》”《墨子明鬼篇》也曾记各国鬼怪之事，一则说：“著在周之《春秋》。”二则说：“著在燕之《春秋》。”三则说：“著在宋之《春秋》。”四则说：“著在齐之《春秋》。”《隋书李德林传》载其《答魏收书》也说：“《墨子》又云：‘吾见百国春秋。’”（今本无此文，孙诒让《闲诂》辑入《佚文》中。）
-
-    
-    </div>
-    <div class="read-more">
-      <a href="/post/chun-qiu-zuozhuan-zhu-1/" class="read-more-link">阅读更多 »</a>
-    </div>
-  </div>
-</article>
-
-    <article class="post">
-  <header class="post-header">
-    <h1 class="post-title"><a class="post-link" href="/post/drop-shadow-hidden-origin-image/">drop-shadow 隐藏原始图像</a></h1>
-    <div class="post-meta">
-      <span class="post-time"> 2021-12-03 </span>
-      <div class="post-category">
-          <a href="/categories/%E5%89%8D%E7%AB%AF/"> 前端 </a>
-          </div>
-        <span class="more-meta"> 约 276 字 </span>
-        <span class="more-meta"> 预计阅读 1 分钟 </span>
-    </div>
-  </header>
-  
-  <div class="post-content">
-    <div class="post-summary">
-    
-      看到张鑫大佬的这篇文章很有意思。
-张鑫大佬讲述了如何使用 filter 中的 drop-shadow 实现 png 图标改颜色的技巧，本质上是利用阴影偏移实现的。不过我有一点我一直没有搞明白就是如何将原始图像遮住。
-
-    
-    </div>
-    <div class="read-more">
-      <a href="/post/drop-shadow-hidden-origin-image/" class="read-more-link">阅读更多 »</a>
-    </div>
-  </div>
-</article>
-
-    <article class="post">
-  <header class="post-header">
-    <h1 class="post-title"><a class="post-link" href="/post/nginx-route-to-different-items-by-address/">Nginx 按路由分流请求</a></h1>
-    <div class="post-meta">
-      <span class="post-time"> 2021-11-30 </span>
-      <div class="post-category">
-          <a href="/categories/%E5%90%8E%E7%AB%AF/"> 后端 </a>
-          </div>
-        <span class="more-meta"> 约 609 字 </span>
-        <span class="more-meta"> 预计阅读 2 分钟 </span>
-    </div>
-  </header>
-  
-  <div class="post-content">
-    <div class="post-summary">
-    
-      一个很恶心的需求，到部署最后部署的时候才发现问题很大，但只好死马当活马医了。
-我们目前搞了两个项目，其中一个项目是传统 Vue 项目，另一个是 Angular SSR ，刚开始的时候，我们设想两个项目会由 Nginx 根据路由进行分流请求到不同项目，这样我们就可以不用将全部项目改造为 SSR 。设想很美好，但是我们漏考虑了一个点，我接下来就会说。
-
-    
-    </div>
-    <div class="read-more">
-      <a href="/post/nginx-route-to-different-items-by-address/" class="read-more-link">阅读更多 »</a>
-    </div>
-  </div>
-</article>
-
-    </section>
-  
-  <nav class="pagination">
-    <a class="prev" href="/page/13/">
-        <i class="iconfont icon-left"></i>
-        <span class="prev-text">上一页</span>
-      </a>
-    <a class="next" href="/page/15/">
-        <span class="next-text">下一页</span>
-        <i class="iconfont icon-right"></i>
-      </a>
-  </nav>
-        </div>
-        
-
-      </div>
-    </main>
-
-    <footer id="footer" class="footer">
-      <div class="social-links">
-      <a href="https://github.com/bigshans" class="iconfont icon-github" title="github"></a>
-  
-    <a href="/index.xml" type="application/rss+xml" class="iconfont icon-rss" title="rss"></a>
-  
-</div>
-
-<div class="copyright">
-  <span class="power-by">
-    由 <a class="hexo-link" href="https://gohugo.io">Hugo</a> 强力驱动
-  </span>
-  <span class="division">|</span>
-  <span class="theme-info">
-    主题 - 
-    <a class="theme-link" href="https://github.com/olOwOlo/hugo-theme-even">Even</a>
-  </span>
-
-  
-
-  <span class="copyright-year">
-    &copy; 
-    2020 - 
-    2026<span class="heart"><i class="iconfont icon-heart"></i></span><span>bigshans</span>
-  </span>
-</div>
-
-<script src="https://unpkg.com/mermaid@8.14.0/dist/mermaid.min.js"></script>
+<!doctype html>
+<html lang="zh-CN">
+  <head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bigshans&#39; Blog</title>
+<meta name="description" content="记录技术、阅读与生活。">
+<meta name="author" content="bigshans">
+<meta name="generator" content="Hugo 0.174.0-DEV">
+<link rel="canonical" href="https://bigshans.github.io/">
+<link rel="alternate" type="application/rss+xml" href="https://bigshans.github.io/index.xml" title="Bigshans&#39; Blog">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<link rel="sitemap" type="application/xml" href="/sitemap.xml">
 <script>
-  
-  Array.from(document.getElementsByClassName("language-mermaid")).forEach(
-    (el) => {
-      el.parentElement.outerHTML = `<div class="mermaid">${el.innerText}</div>`;
-    }
-  );
+  (function () {
+    try {
+      var t = localStorage.getItem("theme");
+      if (t === "dark" || t === "light") document.documentElement.dataset.theme = t;
+    } catch (e) {}
+  })();
 </script>
-
-
-    </footer>
-
-    <div class="back-to-top" id="back-to-top">
-      <i class="iconfont icon-up"></i>
-    </div>
+<link rel="stylesheet" href="/css/main.min.30db214a9c1f1a1442e2d7bacaec3047d762a8b029ccc6e06ea8f027dfe291c0.css" integrity="sha256-MNshSpwfGhRC4te6yuwwR9diqLApzMbgbqjwJ9/ikcA=">
+</head>
+  <body>
+    <a class="skip-link" href="#main">跳到正文</a><header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="/" aria-label="Bigshans&#39; Blog">Bigshans</a>
+    <nav class="site-nav" aria-label="主导航">
+      <a href="/" aria-current="page">首页</a>
+      <a href="/post/">归档</a>
+      <a href="/tags/">标签</a>
+    </nav>
+    <button class="theme-toggle" type="button" title="切换深浅色" aria-label="切换深浅色" hidden>
+      <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/>
+      </svg>
+      <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <circle cx="12" cy="12" r="4"/>
+        <path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>
+      </svg>
+    </button>
   </div>
-  <script src="/lib/highlight/highlight.pack.js?v=20171001"></script>
-  <script src="https://cdn.jsdelivr.net/npm/jquery@3.2.1/dist/jquery.min.js" integrity="sha256-hwg4gsxgFZhOsEEamdOYGBf13FyQuiTwlAQgxVSNgt4=" crossorigin="anonymous"></script>
-  <script src="https://cdn.jsdelivr.net/npm/slideout@1.0.1/dist/slideout.min.js" integrity="sha256-t+zJ/g8/KXIJMjSVQdnibt4dlaDxc9zXr/9oNPeWqdg=" crossorigin="anonymous"></script>
-  <script src="https://cdn.jsdelivr.net/npm/@fancyapps/fancybox@3.1.20/dist/jquery.fancybox.min.js" integrity="sha256-XVLffZaxoWfGUEbdzuLi7pwaUJv1cecsQJQqGLe7axY=" crossorigin="anonymous"></script>
+</header>
+<main id="main">
+      <div class="wrap">
+  <div style="padding-top:2.25rem"><ul class="post-list">
+  <li>
+    <time class="post-date" datetime="2021-04-11">2021-04-11</time>
+    <a class="post-link" href="/post/study-front-end-way/">前端学习之路</a>
+  </li>
+  <li>
+    <time class="post-date" datetime="2021-04-11">2021-04-11</time>
+    <a class="post-link" href="/post/essay-%E7%A7%91%E5%B9%BB%E5%B0%8F%E8%AF%B4%E4%B8%AD%E7%9A%84%E6%9C%BA%E5%99%A8%E4%BA%BA/">关于科幻小说中的机器人，或者是人工智能的讨论</a>
+  </li>
+  <li>
+    <time class="post-date" datetime="2021-04-10">2021-04-10</time>
+    <a class="post-link" href="/post/philosophy-weimingzi/">对未明子视频的评价</a>
+  </li>
+  <li>
+    <time class="post-date" datetime="2021-04-05">2021-04-05</time>
+    <a class="post-link" href="/post/philosophy-miletos/">哲学原著选读笔记——米利都学派</a>
+  </li>
+  <li>
+    <time class="post-date" datetime="2021-03-21">2021-03-21</time>
+    <a class="post-link" href="/post/npm-pack-guide/">npm 打包指南</a>
+  </li>
+  <li>
+    <time class="post-date" datetime="2021-02-28">2021-02-28</time>
+    <a class="post-link" href="/post/jest-api-test-supertest/">使用 jest 和 supertest 进行接口测试</a>
+  </li>
+  <li>
+    <time class="post-date" datetime="2021-02-21">2021-02-21</time>
+    <a class="post-link" href="/post/rn-android-docker/">在 Docker 内编译 React Native</a>
+  </li>
+  <li>
+    <time class="post-date" datetime="2021-02-16">2021-02-16</time>
+    <a class="post-link" href="/post/svelte-todo/">用 Svelte 写个简单的 Todo</a>
+  </li>
+  <li>
+    <time class="post-date" datetime="2021-01-24">2021-01-24</time>
+    <a class="post-link" href="/post/for-recent-things/">为了一些近期的新闻所写的随笔</a>
+  </li>
+  <li>
+    <time class="post-date" datetime="2021-01-03">2021-01-03</time>
+    <a class="post-link" href="/post/2020-summary/">2020 总结</a>
+  </li>
+  <li>
+    <time class="post-date" datetime="2020-12-02">2020-12-02</time>
+    <a class="post-link" href="/post/react-native-begin/">初识 React Native （一）</a>
+  </li>
+  <li>
+    <time class="post-date" datetime="2020-11-15">2020-11-15</time>
+    <a class="post-link" href="/post/how-to-use-webhook-to-deploy-project/">如何使用 Webhook 来实现自动部署项目</a>
+  </li>
+</ul>
 
+  </div>
+<nav class="pagination" aria-label="分页">
+  <a href="/page/13/" rel="prev">← 上一页</a>
+  <span class="pager-status">14 / 19</span>
+  <a href="/page/15/" rel="next">下一页 →</a>
+</nav>
 
-
-<script type="text/javascript" src="/js/main.min.b5a8aa8f71d32d3f405f9a3a804592336bdca77c13ae1791f287c8a8e5a9faf9.js"></script>
-  <script type="text/javascript">
-    window.MathJax = {
-      tex: {
-        inlineMath: [['$','$'], ['\\(','\\)']],
-        }
-    };
-  </script>
-  <script async src="https://cdn.jsdelivr.net/npm/mathjax@3.0.5/es5/tex-mml-chtml.js" integrity="sha256-HGLuEfFcsUJGhvB8cQ8nr0gai9EucOOaIxFw7qxmd+w=" crossorigin="anonymous"></script>
-
-
-
-
-
-
-
-
-</body>
+</div>
+    </main><footer class="site-footer">
+  <div class="wrap footer-inner">
+    <span>
+      © 2020–2026 bigshans
+    </span>
+    <span class="footer-links">
+      <a href="/index.xml" target="_blank" rel="noopener">RSS</a>
+      <a href="https://github.com/bigshans" target="_blank" rel="noopener">GitHub</a>
+    </span>
+  </div>
+</footer>
+<script src="/js/main.min.71433f7a9d422ccc0802c12021a1656c68ebfed2f12d43c32e1d4d1dd5734ac1.js" integrity="sha256-cUM/ep1CLMwIAsEgIaFlbGjr/tLxLUPDLh1NHdVzSsE=" defer></script>
+  </body>
 </html>

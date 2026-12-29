@@ -1,234 +1,104 @@
-<!DOCTYPE html>
-<html lang="zh-cn">
-<head>
-  <meta charset="utf-8">
-  <meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1">
-  <title>认知复杂度——代码质量初探 - Bigshans&#39; Blog</title>
-  <meta name="renderer" content="webkit" />
-<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1"/>
-
-<meta http-equiv="Cache-Control" content="no-transform" />
-<meta http-equiv="Cache-Control" content="no-siteapp" />
-
-<meta name="theme-color" content="#f8f5ec" />
-<meta name="msapplication-navbutton-color" content="#f8f5ec">
-<meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="#f8f5ec">
-
-
-<meta name="author" content="bigshans" />
+<!doctype html>
+<html lang="zh-CN">
+  <head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>认知复杂度——代码质量初探 · Bigshans&#39; Blog</title>
 <meta name="description" content="Cognitive Complexity ，即认知复杂度，是来自于 Sonar 官方的一个概念。认知复杂度主要是以可测量的方式，将代码估算成一个数字，用以衡量代码的理解难度的。它基于一下三条准则：
-" /><meta name="keywords" content="Hugo, theme, even" />
+">
+<meta name="author" content="bigshans">
+<meta name="generator" content="Hugo 0.174.0-DEV">
+<link rel="canonical" href="https://bigshans.github.io/post/cognitive-complexity/">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<link rel="sitemap" type="application/xml" href="/sitemap.xml">
+<script>
+  (function () {
+    try {
+      var t = localStorage.getItem("theme");
+      if (t === "dark" || t === "light") document.documentElement.dataset.theme = t;
+    } catch (e) {}
+  })();
+</script>
+<link rel="stylesheet" href="/css/main.min.30db214a9c1f1a1442e2d7bacaec3047d762a8b029ccc6e06ea8f027dfe291c0.css" integrity="sha256-MNshSpwfGhRC4te6yuwwR9diqLApzMbgbqjwJ9/ikcA="><meta property="og:url" content="https://bigshans.github.io/post/cognitive-complexity/">
+	<meta property="og:site_name" content="Bigshans&#39; Blog">
+	<meta property="og:title" content="认知复杂度——代码质量初探">
+	<meta property="og:description" content="Cognitive Complexity ，即认知复杂度，是来自于 Sonar 官方的一个概念。认知复杂度主要是以可测量的方式，将代码估算成一个数字，用以衡量代码的理解难度的。它基于一下三条准则：">
+	<meta property="og:locale" content="zh_CN">
+	<meta property="og:type" content="article">
+		<meta property="article:section" content="post">
+		<meta property="article:published_time" content="2021-05-06T11:51:53+08:00">
+		<meta property="article:modified_time" content="2021-05-06T11:51:53+08:00">
+		<meta property="article:tag" content="认知复杂度">
+		<meta property="article:tag" content="代码质量">
+		<meta property="article:tag" content="Sonar">
 
-
-
-
-
-
-
-
-<meta name="generator" content="Hugo 0.144.0-DEV with theme even" />
-
-
-<link rel="canonical" href="https://bigshans.github.io/post/cognitive-complexity/" />
-<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
-<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
-<link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
-<link rel="manifest" href="/manifest.json">
-<link rel="mask-icon" href="/safari-pinned-tab.svg" color="#5bbad5">
-
-
-
-<link href="/sass/main.min.c6ef2387d361fb46f5dea2b762bc4248f3cc8e9c9911aa02e607139e1187f247.css" rel="stylesheet">
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fancyapps/fancybox@3.1.20/dist/jquery.fancybox.min.css" integrity="sha256-7TyXnr2YU040zfSP+rEcz29ggW4j56/ujTPwjMzyqFY=" crossorigin="anonymous">
-<link rel="stylesheet" href="/css/custom.css">
-
-
-
-
-
-<meta property="og:url" content="https://bigshans.github.io/post/cognitive-complexity/">
-  <meta property="og:site_name" content="Bigshans&#39; Blog">
-  <meta property="og:title" content="认知复杂度——代码质量初探">
-  <meta property="og:description" content="Cognitive Complexity ，即认知复杂度，是来自于 Sonar 官方的一个概念。认知复杂度主要是以可测量的方式，将代码估算成一个数字，用以衡量代码的理解难度的。它基于一下三条准则：">
-  <meta property="og:locale" content="en">
-  <meta property="og:type" content="article">
-    <meta property="article:section" content="post">
-    <meta property="article:published_time" content="2021-05-06T11:51:53+08:00">
-    <meta property="article:modified_time" content="2021-05-06T11:51:53+08:00">
-    <meta property="article:tag" content="认知复杂度">
-    <meta property="article:tag" content="代码质量">
-    <meta property="article:tag" content="Sonar">
-
-  <meta itemprop="name" content="认知复杂度——代码质量初探">
-  <meta itemprop="description" content="Cognitive Complexity ，即认知复杂度，是来自于 Sonar 官方的一个概念。认知复杂度主要是以可测量的方式，将代码估算成一个数字，用以衡量代码的理解难度的。它基于一下三条准则：">
-  <meta itemprop="datePublished" content="2021-05-06T11:51:53+08:00">
-  <meta itemprop="dateModified" content="2021-05-06T11:51:53+08:00">
-  <meta itemprop="wordCount" content="2681">
-  <meta itemprop="keywords" content="认知复杂度,代码质量,Sonar">
-  <meta name="twitter:card" content="summary">
-  <meta name="twitter:title" content="认知复杂度——代码质量初探">
-  <meta name="twitter:description" content="Cognitive Complexity ，即认知复杂度，是来自于 Sonar 官方的一个概念。认知复杂度主要是以可测量的方式，将代码估算成一个数字，用以衡量代码的理解难度的。它基于一下三条准则：">
-
-
-
-<!--[if lte IE 9]>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/classlist/1.1.20170427/classList.min.js"></script>
-<![endif]-->
-
-<!--[if lt IE 9]>
-  <script src="https://cdn.jsdelivr.net/npm/html5shiv@3.7.3/dist/html5shiv.min.js"></script>
-  <script src="https://cdn.jsdelivr.net/npm/respond.js@1.4.2/dest/respond.min.js"></script>
-<![endif]-->
-
-
-
-<script type="text/javascript" src="/js/filled.js"></script>
+	<meta name="twitter:card" content="summary">
+	<meta name="twitter:title" content="认知复杂度——代码质量初探">
+	<meta name="twitter:description" content="Cognitive Complexity ，即认知复杂度，是来自于 Sonar 官方的一个概念。认知复杂度主要是以可测量的方式，将代码估算成一个数字，用以衡量代码的理解难度的。它基于一下三条准则：">
 
 </head>
-<body>
-  <div id="mobile-navbar" class="mobile-navbar">
-  <div class="mobile-header-logo">
-    <a href="/" class="logo">Bigshans</a>
+  <body>
+    <a class="skip-link" href="#main">跳到正文</a><header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="/" aria-label="Bigshans&#39; Blog">Bigshans</a>
+    <nav class="site-nav" aria-label="主导航">
+      <a href="/">首页</a>
+      <a href="/post/">归档</a>
+      <a href="/tags/">标签</a>
+    </nav>
+    <button class="theme-toggle" type="button" title="切换深浅色" aria-label="切换深浅色" hidden>
+      <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/>
+      </svg>
+      <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <circle cx="12" cy="12" r="4"/>
+        <path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>
+      </svg>
+    </button>
   </div>
-  <div class="mobile-navbar-icon">
-    <span></span>
-    <span></span>
-    <span></span>
-  </div>
-</div>
-<nav id="mobile-menu" class="mobile-menu slideout-menu">
-  <ul class="mobile-menu-list">
-    <a href="/">
-        <li class="mobile-menu-item fa">
-          
-            <i class="fa-home"></i>
-          
-
-          首页
-        </li>
-      </a><a href="/post/">
-        <li class="mobile-menu-item fa">
-          
-            <i class="fa-archives"></i>
-          
-
-          归档
-        </li>
-      </a><a href="/tags/">
-        <li class="mobile-menu-item fa">
-          
-            <i class="fa-tags"></i>
-          
-
-          标签
-        </li>
-      </a><a href="/categories/">
-        <li class="mobile-menu-item fa">
-          
-            <i class="fa-categories"></i>
-          
-
-          分类
-        </li>
-      </a>
-  </ul>
-
-  
-
-
-</nav>
-
-  <div class="container" id="mobile-panel">
-    <header id="header" class="header">
-        <div class="logo-wrapper">
-  <a href="/" class="logo">Bigshans</a>
-</div>
-
-
-
-
-
-<nav class="site-navbar">
-  <ul id="menu" class="menu">
-    <li class="menu-item">
-        <span class="fa">
-          
-            <i class="fa-home"></i>
-          
-        </span>
-        <a class="menu-item-link" href="/">首页</a>
-      </li><li class="menu-item">
-        <span class="fa">
-          
-            <i class="fa-archives"></i>
-          
-        </span>
-        <a class="menu-item-link" href="/post/">归档</a>
-      </li><li class="menu-item">
-        <span class="fa">
-          
-            <i class="fa-tags"></i>
-          
-        </span>
-        <a class="menu-item-link" href="/tags/">标签</a>
-      </li><li class="menu-item">
-        <span class="fa">
-          
-            <i class="fa-categories"></i>
-          
-        </span>
-        <a class="menu-item-link" href="/categories/">分类</a>
-      </li>
-  </ul>
-</nav>
-
-    </header>
-
-    <main id="main" class="main">
-      <div class="content-wrapper">
-        <div id="content" class="content">
-          <article class="post">
-    
+</header>
+<main id="main">
+      <div class="wrap">
+  <article class="post">
     <header class="post-header">
-      <h1 class="post-title">认知复杂度——代码质量初探</h1>
-
+      <div class="post-kicker">
+        <a href="/categories/%E7%BC%96%E7%A8%8B%E9%9A%8F%E7%AC%94/">编程随笔</a>
+      </div>
+      <h1>认知复杂度——代码质量初探</h1>
       <div class="post-meta">
-        <span class="post-time"> 2021-05-06 </span>
-        <div class="post-category">
-            <a href="/categories/%E7%BC%96%E7%A8%8B%E9%9A%8F%E7%AC%94/"> 编程随笔 </a>
-            </div>
-          <span class="more-meta"> 约 2681 字 </span>
-          <span class="more-meta"> 预计阅读 6 分钟 </span>
-        
+        <span>2021-05-06</span>
+        <span>2681 字</span>
+        <span>6 分钟</span>
       </div>
     </header>
-
-    <div class="post-toc" id="post-toc">
-  <h2 class="post-toc-title">文章目录</h2>
-  <div class="post-toc-content"><nav id="TableOfContents">
+    <details class="toc">
+      <summary>目录</summary>
+      <nav id="TableOfContents">
   <ul>
-    <li>
+    <li><a href="#复杂度得分的来源">复杂度得分的来源</a></li>
+    <li><a href="#复杂度的具体评估">复杂度的具体评估</a>
       <ul>
-        <li><a href="#复杂度得分的来源">复杂度得分的来源</a></li>
-        <li><a href="#复杂度的具体评估">复杂度的具体评估</a>
+        <li><a href="#忽略语法糖带来的简写">忽略语法糖带来的简写</a></li>
+        <li><a href="#打断线性代码流程导致复杂度增加">打断线性代码流程导致复杂度增加</a>
           <ul>
-            <li><a href="#忽略语法糖带来的简写">忽略语法糖带来的简写</a></li>
-            <li><a href="#打断线性代码流程导致复杂度增加">打断线性代码流程导致复杂度增加</a></li>
-            <li><a href="#嵌套打断思路造成的复杂度增加">嵌套打断思路造成的复杂度增加</a></li>
+            <li><a href="#catches">Catches</a></li>
+            <li><a href="#switches">Switches</a></li>
+            <li><a href="#一系列的逻辑操作">一系列的逻辑操作</a></li>
+            <li><a href="#递归">递归</a></li>
+            <li><a href="#jumps-to-labels">Jumps to labels</a></li>
           </ul>
         </li>
-        <li><a href="#认知复杂度的意义">认知复杂度的意义</a></li>
-        <li><a href="#表驱动编程法">表驱动编程法</a></li>
-        <li><a href="#总结">总结</a></li>
-        <li><a href="#附">附</a></li>
+        <li><a href="#嵌套打断思路造成的复杂度增加">嵌套打断思路造成的复杂度增加</a></li>
       </ul>
     </li>
+    <li><a href="#认知复杂度的意义">认知复杂度的意义</a></li>
+    <li><a href="#表驱动编程法">表驱动编程法</a></li>
+    <li><a href="#总结">总结</a></li>
+    <li><a href="#附">附</a></li>
   </ul>
-</nav></div>
-</div>
+</nav>
+    </details>
 
-    <div class="post-content">
+    <div class="prose">
       <p>Cognitive Complexity ，即认知复杂度，是来自于 Sonar 官方的一个概念。认知复杂度主要是以可测量的方式，将代码估算成一个数字，用以衡量代码的理解难度的。它基于一下三条准则：</p>
 <ul>
 <li>鼓励在代码中使用一些语法糖，将多句代码合并成一句。</li>
@@ -241,21 +111,20 @@
 <p>A. Nesting：把一段代码逻辑嵌套在另一段逻辑中；
 B. Structural：被嵌套的控制流结构；
 C. Fundamental：不受嵌套影响的语句；
-D. Hybrid：一些控制流结构，但不包含在嵌套中；</p></blockquote>
+D. Hybrid：一些控制流结构，但不包含在嵌套中；</p>
+</blockquote>
 <p>具体的内容解释有点抽象，我们将结合后续代码进行理解。</p>
 <h2 id="复杂度的具体评估">复杂度的具体评估</h2>
 <h3 id="忽略语法糖带来的简写">忽略语法糖带来的简写</h3>
 <p>在认知复杂度的制定想法中，一个指导性的原则是：激励使用者写出好的编码规范。也就是说，需要无视或低估让代码更可读的 feature（不计算进复杂度）。</p>
 <p>举个例子：</p>
-<pre><code class="language-javascript">let myObj = null;
-if (a !== null) {
-    myObj = a.myObj;
-}
-</code></pre>
-<p>其认知复杂度将会 +1 。</p>
-<pre><code class="language-javascript">let myObj = a?.myObj;
-</code></pre>
-<p>认知复杂度不变。</p>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-javascript" data-lang="javascript"><span class="line"><span class="cl"><span class="kd">let</span> <span class="nx">myObj</span> <span class="o">=</span> <span class="kc">null</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl"><span class="k">if</span> <span class="p">(</span><span class="nx">a</span> <span class="o">!==</span> <span class="kc">null</span><span class="p">)</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">    <span class="nx">myObj</span> <span class="o">=</span> <span class="nx">a</span><span class="p">.</span><span class="nx">myObj</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl"><span class="p">}</span>
+</span></span></code></pre></div><p>其认知复杂度将会 +1 。</p>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-javascript" data-lang="javascript"><span class="line"><span class="cl"><span class="kd">let</span> <span class="nx">myObj</span> <span class="o">=</span> <span class="nx">a</span><span class="o">?</span><span class="p">.</span><span class="nx">myObj</span><span class="p">;</span>
+</span></span></code></pre></div><p>认知复杂度不变。</p>
 <p>二者的代码是等效的，但后者可能要理解一下，不过，一旦理解了这种语法(null-coalescing)，后者的代码就变得直观了起来，同时代码也变得简洁。出于这样的原因，计算认知复杂度时就会忽略掉 null-coalescing 操作。</p>
 <h3 id="打断线性代码流程导致复杂度增加">打断线性代码流程导致复杂度增加</h3>
 <p>在认知复杂度的制定想法中，另一项指导原则是：结构控制会打断一条线性的流从头到尾走完，使代码的维护者需要花更大功夫来理解代码。在认定了这会导致额外负担的前提下，认知复杂度评估了以下几种会增加复杂度的 Structural 类型：</p>
@@ -274,26 +143,22 @@ if (a !== null) {
 <p>但以代码维护的视角来看，一个switch：将单个变量与一组显式的值比较，要比if-else链易于理解，因为if-else链可以用任意条件做比较。就是说if-else if链必须仔细的逐个阅读条件，而switch通常是可以一目了然的。</p>
 <h4 id="一系列的逻辑操作">一系列的逻辑操作</h4>
 <p>认知复杂度不对每一个逻辑运算符计分，而是考虑对连续的一组逻辑操作加分。比如一下代码是不加分的：</p>
-<pre><code class="language-javascript">a &amp;&amp; b
-a &amp;&amp; b &amp;&amp; c &amp;&amp; d
-a || b
-a || b || c || d
-</code></pre>
-<p>理解后一行并不比前一行困难，但对于下面两行，理解难度有质的区别：</p>
-<pre><code class="language-javascript">a &amp;&amp; b &amp;&amp; c &amp;&amp; d
-a || b &amp;&amp; c || d
-</code></pre>
-<p>boolean 操作表达式混合使用会打断人之前的思维，使得理解更为困难，因此对此类操作没出现一个，认知复杂度都会不断递增。例如：</p>
-<pre><code class="language-javascript">if (a              // +1 for if          
-    &amp;&amp; b &amp;&amp; c      // +1
-    || d || e      // +1
-    &amp;&amp; f)          // +1
-</code></pre>
-<pre><code class="language-javascript">if (a              // +1 for if
-   &amp;&amp;              // +1
-   !(b &amp;&amp; c))      // +1
-</code></pre>
-<h4 id="递归">递归</h4>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-javascript" data-lang="javascript"><span class="line"><span class="cl"><span class="nx">a</span> <span class="o">&amp;&amp;</span> <span class="nx">b</span>
+</span></span><span class="line"><span class="cl"><span class="nx">a</span> <span class="o">&amp;&amp;</span> <span class="nx">b</span> <span class="o">&amp;&amp;</span> <span class="nx">c</span> <span class="o">&amp;&amp;</span> <span class="nx">d</span>
+</span></span><span class="line"><span class="cl"><span class="nx">a</span> <span class="o">||</span> <span class="nx">b</span>
+</span></span><span class="line"><span class="cl"><span class="nx">a</span> <span class="o">||</span> <span class="nx">b</span> <span class="o">||</span> <span class="nx">c</span> <span class="o">||</span> <span class="nx">d</span>
+</span></span></code></pre></div><p>理解后一行并不比前一行困难，但对于下面两行，理解难度有质的区别：</p>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-javascript" data-lang="javascript"><span class="line"><span class="cl"><span class="nx">a</span> <span class="o">&amp;&amp;</span> <span class="nx">b</span> <span class="o">&amp;&amp;</span> <span class="nx">c</span> <span class="o">&amp;&amp;</span> <span class="nx">d</span>
+</span></span><span class="line"><span class="cl"><span class="nx">a</span> <span class="o">||</span> <span class="nx">b</span> <span class="o">&amp;&amp;</span> <span class="nx">c</span> <span class="o">||</span> <span class="nx">d</span>
+</span></span></code></pre></div><p>boolean 操作表达式混合使用会打断人之前的思维，使得理解更为困难，因此对此类操作没出现一个，认知复杂度都会不断递增。例如：</p>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-javascript" data-lang="javascript"><span class="line"><span class="cl"><span class="k">if</span> <span class="p">(</span><span class="nx">a</span>              <span class="c1">// +1 for if          
+</span></span></span><span class="line"><span class="cl">    <span class="o">&amp;&amp;</span> <span class="nx">b</span> <span class="o">&amp;&amp;</span> <span class="nx">c</span>      <span class="c1">// +1
+</span></span></span><span class="line"><span class="cl">    <span class="o">||</span> <span class="nx">d</span> <span class="o">||</span> <span class="nx">e</span>      <span class="c1">// +1
+</span></span></span><span class="line"><span class="cl">    <span class="o">&amp;&amp;</span> <span class="nx">f</span><span class="p">)</span>          <span class="c1">// +1
+</span></span></span></code></pre></div><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-javascript" data-lang="javascript"><span class="line"><span class="cl"><span class="k">if</span> <span class="p">(</span><span class="nx">a</span>              <span class="c1">// +1 for if
+</span></span></span><span class="line"><span class="cl">   <span class="o">&amp;&amp;</span>              <span class="c1">// +1
+</span></span></span><span class="line"><span class="cl">   <span class="o">!</span><span class="p">(</span><span class="nx">b</span> <span class="o">&amp;&amp;</span> <span class="nx">c</span><span class="p">))</span>      <span class="c1">// +1
+</span></span></span></code></pre></div><h4 id="递归">递归</h4>
 <p>与圈复杂度不同，认知复杂度对每一个递归调用，都增加一点Fundamental类复杂计分，不论是直接还是间接的。有两个这样做的动机：</p>
 <ul>
 <li>递归表达了一种“元循环”，并且循环会增加认知复杂度；</li>
@@ -303,49 +168,47 @@ a || b &amp;&amp; c || d
 <p>goto 增加了认知复杂度，因为 do、break、continue 等标签和其他多级跳转（例如break 或 continue）已经在某些语言中找到了确切的位置。但是，由于提早返回通常可以使代码更清晰，因此没有其他跳跃或提早退出引起增量。</p>
 <h3 id="嵌套打断思路造成的复杂度增加">嵌套打断思路造成的复杂度增加</h3>
 <p>一种非常直观的感受，即相比连续嵌套的五个结构，线性连续的五个 if 或 for 会好理解的多，因此，认知复杂度在计算时会将其视为一个 Nesting 类型的增加。特别地，每增加一个嵌套，就会增加一个 Nesting 。我们直接看例子：</p>
-<pre><code class="language-javascript">try {
-    if (condition1) {                     // +1
-        for (int i = 0; i &lt; 10; i++) {    // +2 (nesting=1)
-            while (condition2) {}         // +3 (nesting=2)
-        }
-    }
-} catch (e) {                             // +1
-    if (condition2) {}                    // +2 (nesting=1)
-}                                         // total 9
-</code></pre>
-<h2 id="认知复杂度的意义">认知复杂度的意义</h2>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-javascript" data-lang="javascript"><span class="line"><span class="cl"><span class="k">try</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">    <span class="k">if</span> <span class="p">(</span><span class="nx">condition1</span><span class="p">)</span> <span class="p">{</span>                     <span class="c1">// +1
+</span></span></span><span class="line"><span class="cl">        <span class="k">for</span> <span class="p">(</span><span class="kr">int</span> <span class="nx">i</span> <span class="o">=</span> <span class="mi">0</span><span class="p">;</span> <span class="nx">i</span> <span class="o">&lt;</span> <span class="mi">10</span><span class="p">;</span> <span class="nx">i</span><span class="o">++</span><span class="p">)</span> <span class="p">{</span>    <span class="c1">// +2 (nesting=1)
+</span></span></span><span class="line"><span class="cl">            <span class="k">while</span> <span class="p">(</span><span class="nx">condition2</span><span class="p">)</span> <span class="p">{}</span>         <span class="c1">// +3 (nesting=2)
+</span></span></span><span class="line"><span class="cl">        <span class="p">}</span>
+</span></span><span class="line"><span class="cl">    <span class="p">}</span>
+</span></span><span class="line"><span class="cl"><span class="p">}</span> <span class="k">catch</span> <span class="p">(</span><span class="nx">e</span><span class="p">)</span> <span class="p">{</span>                             <span class="c1">// +1
+</span></span></span><span class="line"><span class="cl">    <span class="k">if</span> <span class="p">(</span><span class="nx">condition2</span><span class="p">)</span> <span class="p">{}</span>                    <span class="c1">// +2 (nesting=1)
+</span></span></span><span class="line"><span class="cl"><span class="p">}</span>                                         <span class="c1">// total 9
+</span></span></span></code></pre></div><h2 id="认知复杂度的意义">认知复杂度的意义</h2>
 <p>认知复杂度制定的主要目标，是为方法计算出一个得分，准确地反应出此方法的相对理解难度。它的次要目标，是解决现代语言结构的问题，并产生在方法级别以上也有价值的指标。编写和维护代码是一个人为过程，它们的输出必须遵守数学模型，但它们本身不适合数学模型。 这就是为什么数学模型不足以评估其所需的工作量的原因。</p>
 <p>认知复杂性不同于使用数学模型评估软件可维护性的实践。 它从圈复杂度设定的先例开始，但是使用人工判断来评估应如何对结构进行计数，并决定应向模型整体添加哪些内容。 结果，它得出的方法复杂性得分比以前的模型更能吸引程序员，因为它们是对可理解性的更公平的相对评估。 此外，由于认知复杂性不收取任何方法的“入门成本”，因此它不仅在方法级别，而且在类和服务级别，都产生了更加准确的评估结果。</p>
 <h2 id="表驱动编程法">表驱动编程法</h2>
 <blockquote>
-<p>数据比程序逻辑更易驾驭。尽可能把设计的复杂度从代码转移至数据是个好实践。——《 Unix 编程艺术》</p></blockquote>
+<p>数据比程序逻辑更易驾驭。尽可能把设计的复杂度从代码转移至数据是个好实践。——《 Unix 编程艺术》</p>
+</blockquote>
 <p>最后讲一下表驱动编程法，这是一个很好的降低认知复杂度的方法，但第一眼往往不太直观。</p>
 <p>我们举个例子：</p>
-<pre><code class="language-javascript">const { id, name, status, address } = res.body;
-let update = {};
-if (id !== undefined &amp;&amp; id !== null) {
-    update.id = id;
-}
-if (name !== undefined &amp;&amp; name !== null) {
-    update.name = name;
-}
-if (status !== undefined &amp;&amp; status !== null) {
-    update.status = status;
-}
-if (address !== undefined &amp;&amp; address !== null) {
-    update.address = address;
-}
-</code></pre>
-<p>我们发现我们的几处 <code>if</code> 结构类似，这里隐隐提示我们这里存在着优化的可能，在这里我们尝试用表驱动编程法去优化该段代码：</p>
-<pre><code class="language-javascript">let update = {};
-for (const field of ['id', 'name', 'status', 'address']) {
-    const t = res.body[field];
-    if (t !== undefined &amp;&amp; t !== null) {
-        update[field] = t;
-    }
-}
-</code></pre>
-<p>代码就短很多了。</p>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-javascript" data-lang="javascript"><span class="line"><span class="cl"><span class="kr">const</span> <span class="p">{</span> <span class="nx">id</span><span class="p">,</span> <span class="nx">name</span><span class="p">,</span> <span class="nx">status</span><span class="p">,</span> <span class="nx">address</span> <span class="p">}</span> <span class="o">=</span> <span class="nx">res</span><span class="p">.</span><span class="nx">body</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl"><span class="kd">let</span> <span class="nx">update</span> <span class="o">=</span> <span class="p">{};</span>
+</span></span><span class="line"><span class="cl"><span class="k">if</span> <span class="p">(</span><span class="nx">id</span> <span class="o">!==</span> <span class="kc">undefined</span> <span class="o">&amp;&amp;</span> <span class="nx">id</span> <span class="o">!==</span> <span class="kc">null</span><span class="p">)</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">    <span class="nx">update</span><span class="p">.</span><span class="nx">id</span> <span class="o">=</span> <span class="nx">id</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl"><span class="p">}</span>
+</span></span><span class="line"><span class="cl"><span class="k">if</span> <span class="p">(</span><span class="nx">name</span> <span class="o">!==</span> <span class="kc">undefined</span> <span class="o">&amp;&amp;</span> <span class="nx">name</span> <span class="o">!==</span> <span class="kc">null</span><span class="p">)</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">    <span class="nx">update</span><span class="p">.</span><span class="nx">name</span> <span class="o">=</span> <span class="nx">name</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl"><span class="p">}</span>
+</span></span><span class="line"><span class="cl"><span class="k">if</span> <span class="p">(</span><span class="nx">status</span> <span class="o">!==</span> <span class="kc">undefined</span> <span class="o">&amp;&amp;</span> <span class="nx">status</span> <span class="o">!==</span> <span class="kc">null</span><span class="p">)</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">    <span class="nx">update</span><span class="p">.</span><span class="nx">status</span> <span class="o">=</span> <span class="nx">status</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl"><span class="p">}</span>
+</span></span><span class="line"><span class="cl"><span class="k">if</span> <span class="p">(</span><span class="nx">address</span> <span class="o">!==</span> <span class="kc">undefined</span> <span class="o">&amp;&amp;</span> <span class="nx">address</span> <span class="o">!==</span> <span class="kc">null</span><span class="p">)</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">    <span class="nx">update</span><span class="p">.</span><span class="nx">address</span> <span class="o">=</span> <span class="nx">address</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl"><span class="p">}</span>
+</span></span></code></pre></div><p>我们发现我们的几处 <code>if</code> 结构类似，这里隐隐提示我们这里存在着优化的可能，在这里我们尝试用表驱动编程法去优化该段代码：</p>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-javascript" data-lang="javascript"><span class="line"><span class="cl"><span class="kd">let</span> <span class="nx">update</span> <span class="o">=</span> <span class="p">{};</span>
+</span></span><span class="line"><span class="cl"><span class="k">for</span> <span class="p">(</span><span class="kr">const</span> <span class="nx">field</span> <span class="k">of</span> <span class="p">[</span><span class="s1">&#39;id&#39;</span><span class="p">,</span> <span class="s1">&#39;name&#39;</span><span class="p">,</span> <span class="s1">&#39;status&#39;</span><span class="p">,</span> <span class="s1">&#39;address&#39;</span><span class="p">])</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">    <span class="kr">const</span> <span class="nx">t</span> <span class="o">=</span> <span class="nx">res</span><span class="p">.</span><span class="nx">body</span><span class="p">[</span><span class="nx">field</span><span class="p">];</span>
+</span></span><span class="line"><span class="cl">    <span class="k">if</span> <span class="p">(</span><span class="nx">t</span> <span class="o">!==</span> <span class="kc">undefined</span> <span class="o">&amp;&amp;</span> <span class="nx">t</span> <span class="o">!==</span> <span class="kc">null</span><span class="p">)</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">        <span class="nx">update</span><span class="p">[</span><span class="nx">field</span><span class="p">]</span> <span class="o">=</span> <span class="nx">t</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">    <span class="p">}</span>
+</span></span><span class="line"><span class="cl"><span class="p">}</span>
+</span></span></code></pre></div><p>代码就短很多了。</p>
 <p>后一段代码不直观的原因在于它更抽象了，它将数据与逻辑抽离，但我们因此得到了好处。因为前一段代码的逻辑冗余，使得每多加一个字段的校验，就得多写一段 <code>if</code> 去处理，如果需要校验的字段足够多，我们就根本无法从这些代码里直观得到代码逻辑的相似之处，最终因为坚持直观而丧失了直观。后一段的优点在于，这里的逻辑复杂度并没有增加，复杂的是数据，而且，比起逻辑， <strong>人更擅长处理数据</strong> 。</p>
 <h2 id="总结">总结</h2>
 <p>总结一下，我们为什么要用认知复杂度，因为我们要有一个可衡量的指标去量化我们的直观，但这种直观是不可量化的，因此认知复杂度并不能完全替代我们对代码难度的理解，但可以指导我们优化我们代码。</p>
@@ -354,123 +217,36 @@ for (const field of ['id', 'name', 'status', 'address']) {
 <p>论文原文，我的一些内容从里面翻译： <a href="https://www.sonarsource.com/docs/CognitiveComplexity.pdf">https://www.sonarsource.com/docs/CognitiveComplexity.pdf</a> 。</p>
 
     </div>
-
-    <div class="post-copyright">
-  <p class="copyright-item">
-    <span class="item-title">文章作者</span>
-    <span class="item-content">bigshans</span>
-  </p>
-  <p class="copyright-item">
-    <span class="item-title">上次更新</span>
-    <span class="item-content">
-        2021-05-06
-        
-    </span>
-  </p>
-  
-  
-</div>
-<footer class="post-footer">
-      <div class="post-tags">
-          <a href="/tags/%E8%AE%A4%E7%9F%A5%E5%A4%8D%E6%9D%82%E5%BA%A6/">认知复杂度</a>
-          <a href="/tags/%E4%BB%A3%E7%A0%81%E8%B4%A8%E9%87%8F/">代码质量</a>
-          <a href="/tags/sonar/">Sonar</a>
-          </div>
-      <nav class="post-nav">
-        <a class="prev" href="/post/troubleshoot-pleroma/">
-            <i class="iconfont icon-left"></i>
-            <span class="prev-text nav-default">Pleroma 安装排雷</span>
-            <span class="prev-text nav-mobile">上一篇</span>
-          </a>
-        <a class="next" href="/post/%E6%94%BF%E6%B2%BB%E8%A1%8C%E5%8A%A8%E8%AE%BA%E8%AE%A2%E6%AD%A3/">
-            <span class="next-text nav-default">关于政治行动论的修正</span>
-            <span class="next-text nav-mobile">下一篇</span>
-            <i class="iconfont icon-right"></i>
-          </a>
+    <footer class="post-footer">
+      <ul class="tag-list">
+        <li><a href="/tags/%E8%AE%A4%E7%9F%A5%E5%A4%8D%E6%9D%82%E5%BA%A6/"># 认知复杂度</a></li>
+        <li><a href="/tags/%E4%BB%A3%E7%A0%81%E8%B4%A8%E9%87%8F/"># 代码质量</a></li>
+        <li><a href="/tags/sonar/"># Sonar</a></li>
+      </ul>
+      <nav class="post-nav" aria-label="相邻文章">
+        <a class="prev" href="/post/%E6%94%BF%E6%B2%BB%E8%A1%8C%E5%8A%A8%E8%AE%BA%E8%AE%A2%E6%AD%A3/">
+          <span class="nav-label">← 上一篇</span>
+          <span class="nav-title">关于政治行动论的修正</span>
+        </a>
+        <a class="next" href="/post/troubleshoot-pleroma/">
+          <span class="nav-label">下一篇 →</span>
+          <span class="nav-title">Pleroma 安装排雷</span>
+        </a>
       </nav>
     </footer>
   </article>
-  <div style="display: flex; align-items: center; justify-content: center;">
-    <a rel="license" href="https://creativecommons.org/licenses/by-nc-sa/4.0/"><img alt="Creative Commons License" style="border-width:0" src="https://i.creativecommons.org/l/by-nc-sa/4.0/88x31.png" /></a>
-  <div style="font-size: 12px; margin-left: 10px">
-    This work is licensed under a <a rel="license" href="https://creativecommons.org/licenses/by-nc-sa/4.0/">Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International License</a>.
-  </div>
-  </div>
-        </div>
-        
-
-  
-
-  
-
-      </div>
-    </main>
-
-    <footer id="footer" class="footer">
-      <div class="social-links">
-      <a href="https://github.com/bigshans" class="iconfont icon-github" title="github"></a>
-  
 </div>
-
-<div class="copyright">
-  <span class="power-by">
-    由 <a class="hexo-link" href="https://gohugo.io">Hugo</a> 强力驱动
-  </span>
-  <span class="division">|</span>
-  <span class="theme-info">
-    主题 - 
-    <a class="theme-link" href="https://github.com/olOwOlo/hugo-theme-even">Even</a>
-  </span>
-
-  
-
-  <span class="copyright-year">
-    &copy; 
-    2020 - 
-    2026<span class="heart"><i class="iconfont icon-heart"></i></span><span>bigshans</span>
-  </span>
-</div>
-
-<script src="https://unpkg.com/mermaid@8.14.0/dist/mermaid.min.js"></script>
-<script>
-  
-  Array.from(document.getElementsByClassName("language-mermaid")).forEach(
-    (el) => {
-      el.parentElement.outerHTML = `<div class="mermaid">${el.innerText}</div>`;
-    }
-  );
-</script>
-
-
-    </footer>
-
-    <div class="back-to-top" id="back-to-top">
-      <i class="iconfont icon-up"></i>
-    </div>
+    </main><footer class="site-footer">
+  <div class="wrap footer-inner">
+    <span>
+      © 2020–2026 bigshans
+    </span>
+    <span class="footer-links">
+      <a href="/index.xml" target="_blank" rel="noopener">RSS</a>
+      <a href="https://github.com/bigshans" target="_blank" rel="noopener">GitHub</a>
+    </span>
   </div>
-  <script src="/lib/highlight/highlight.pack.js?v=20171001"></script>
-  <script src="https://cdn.jsdelivr.net/npm/jquery@3.2.1/dist/jquery.min.js" integrity="sha256-hwg4gsxgFZhOsEEamdOYGBf13FyQuiTwlAQgxVSNgt4=" crossorigin="anonymous"></script>
-  <script src="https://cdn.jsdelivr.net/npm/slideout@1.0.1/dist/slideout.min.js" integrity="sha256-t+zJ/g8/KXIJMjSVQdnibt4dlaDxc9zXr/9oNPeWqdg=" crossorigin="anonymous"></script>
-  <script src="https://cdn.jsdelivr.net/npm/@fancyapps/fancybox@3.1.20/dist/jquery.fancybox.min.js" integrity="sha256-XVLffZaxoWfGUEbdzuLi7pwaUJv1cecsQJQqGLe7axY=" crossorigin="anonymous"></script>
-
-
-
-<script type="text/javascript" src="/js/main.min.b5a8aa8f71d32d3f405f9a3a804592336bdca77c13ae1791f287c8a8e5a9faf9.js"></script>
-  <script type="text/javascript">
-    window.MathJax = {
-      tex: {
-        inlineMath: [['$','$'], ['\\(','\\)']],
-        }
-    };
-  </script>
-  <script async src="https://cdn.jsdelivr.net/npm/mathjax@3.0.5/es5/tex-mml-chtml.js" integrity="sha256-HGLuEfFcsUJGhvB8cQ8nr0gai9EucOOaIxFw7qxmd+w=" crossorigin="anonymous"></script>
-
-
-
-
-
-
-
-
-</body>
+</footer>
+<script src="/js/main.min.71433f7a9d422ccc0802c12021a1656c68ebfed2f12d43c32e1d4d1dd5734ac1.js" integrity="sha256-cUM/ep1CLMwIAsEgIaFlbGjr/tLxLUPDLh1NHdVzSsE=" defer></script>
+  </body>
 </html>

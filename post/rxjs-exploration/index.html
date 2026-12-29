@@ -1,255 +1,122 @@
-<!DOCTYPE html>
-<html lang="zh-cn">
-<head>
-  <meta charset="utf-8">
-  <meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1">
-  <title>RxJs 初探 —— 基于事件为中心的编程 - Bigshans&#39; Blog</title>
-  <meta name="renderer" content="webkit" />
-<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1"/>
-
-<meta http-equiv="Cache-Control" content="no-transform" />
-<meta http-equiv="Cache-Control" content="no-siteapp" />
-
-<meta name="theme-color" content="#f8f5ec" />
-<meta name="msapplication-navbutton-color" content="#f8f5ec">
-<meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="#f8f5ec">
-
-
-<meta name="author" content="bigshans" />
+<!doctype html>
+<html lang="zh-CN">
+  <head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RxJs 初探 —— 基于事件为中心的编程 · Bigshans&#39; Blog</title>
 <meta name="description" content="这是我学习 RxJs 的一些整理 ，其实 RxJs 是个 FRP 库，理解它应该从 FRP 来落脚，但一开始就讲函数式就太难了，而且放在初学者面前未免喧宾夺主了，所以我从事件开始讲，把函数式放到一边，然而这个其实也是 FRP 的重点——事件建模。
-" /><meta name="keywords" content="Hugo, theme, even" />
+">
+<meta name="author" content="bigshans">
+<meta name="generator" content="Hugo 0.174.0-DEV">
+<link rel="canonical" href="https://bigshans.github.io/post/rxjs-exploration/">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<link rel="sitemap" type="application/xml" href="/sitemap.xml">
+<script>
+  (function () {
+    try {
+      var t = localStorage.getItem("theme");
+      if (t === "dark" || t === "light") document.documentElement.dataset.theme = t;
+    } catch (e) {}
+  })();
+</script>
+<link rel="stylesheet" href="/css/main.min.30db214a9c1f1a1442e2d7bacaec3047d762a8b029ccc6e06ea8f027dfe291c0.css" integrity="sha256-MNshSpwfGhRC4te6yuwwR9diqLApzMbgbqjwJ9/ikcA="><meta property="og:url" content="https://bigshans.github.io/post/rxjs-exploration/">
+	<meta property="og:site_name" content="Bigshans&#39; Blog">
+	<meta property="og:title" content="RxJs 初探 —— 基于事件为中心的编程">
+	<meta property="og:description" content="这是我学习 RxJs 的一些整理 ，其实 RxJs 是个 FRP 库，理解它应该从 FRP 来落脚，但一开始就讲函数式就太难了，而且放在初学者面前未免喧宾夺主了，所以我从事件开始讲，把函数式放到一边，然而这个其实也是 FRP 的重点——事件建模。">
+	<meta property="og:locale" content="zh_CN">
+	<meta property="og:type" content="article">
+		<meta property="article:section" content="post">
+		<meta property="article:published_time" content="2021-10-02T22:19:12+08:00">
+		<meta property="article:modified_time" content="2021-10-02T22:19:12+08:00">
+		<meta property="article:tag" content="Rxjs">
+		<meta property="article:tag" content="JavaScript">
 
-
-
-
-
-
-
-
-<meta name="generator" content="Hugo 0.144.0-DEV with theme even" />
-
-
-<link rel="canonical" href="https://bigshans.github.io/post/rxjs-exploration/" />
-<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
-<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
-<link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
-<link rel="manifest" href="/manifest.json">
-<link rel="mask-icon" href="/safari-pinned-tab.svg" color="#5bbad5">
-
-
-
-<link href="/sass/main.min.c6ef2387d361fb46f5dea2b762bc4248f3cc8e9c9911aa02e607139e1187f247.css" rel="stylesheet">
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fancyapps/fancybox@3.1.20/dist/jquery.fancybox.min.css" integrity="sha256-7TyXnr2YU040zfSP+rEcz29ggW4j56/ujTPwjMzyqFY=" crossorigin="anonymous">
-<link rel="stylesheet" href="/css/custom.css">
-
-
-
-
-
-<meta property="og:url" content="https://bigshans.github.io/post/rxjs-exploration/">
-  <meta property="og:site_name" content="Bigshans&#39; Blog">
-  <meta property="og:title" content="RxJs 初探 —— 基于事件为中心的编程">
-  <meta property="og:description" content="这是我学习 RxJs 的一些整理 ，其实 RxJs 是个 FRP 库，理解它应该从 FRP 来落脚，但一开始就讲函数式就太难了，而且放在初学者面前未免喧宾夺主了，所以我从事件开始讲，把函数式放到一边，然而这个其实也是 FRP 的重点——事件建模。">
-  <meta property="og:locale" content="en">
-  <meta property="og:type" content="article">
-    <meta property="article:section" content="post">
-    <meta property="article:published_time" content="2021-10-02T22:19:12+08:00">
-    <meta property="article:modified_time" content="2021-10-02T22:19:12+08:00">
-    <meta property="article:tag" content="Rxjs">
-    <meta property="article:tag" content="Javascript">
-
-  <meta itemprop="name" content="RxJs 初探 —— 基于事件为中心的编程">
-  <meta itemprop="description" content="这是我学习 RxJs 的一些整理 ，其实 RxJs 是个 FRP 库，理解它应该从 FRP 来落脚，但一开始就讲函数式就太难了，而且放在初学者面前未免喧宾夺主了，所以我从事件开始讲，把函数式放到一边，然而这个其实也是 FRP 的重点——事件建模。">
-  <meta itemprop="datePublished" content="2021-10-02T22:19:12+08:00">
-  <meta itemprop="dateModified" content="2021-10-02T22:19:12+08:00">
-  <meta itemprop="wordCount" content="4276">
-  <meta itemprop="keywords" content="Rxjs,Javascript">
-  <meta name="twitter:card" content="summary">
-  <meta name="twitter:title" content="RxJs 初探 —— 基于事件为中心的编程">
-  <meta name="twitter:description" content="这是我学习 RxJs 的一些整理 ，其实 RxJs 是个 FRP 库，理解它应该从 FRP 来落脚，但一开始就讲函数式就太难了，而且放在初学者面前未免喧宾夺主了，所以我从事件开始讲，把函数式放到一边，然而这个其实也是 FRP 的重点——事件建模。">
-
-
-
-<!--[if lte IE 9]>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/classlist/1.1.20170427/classList.min.js"></script>
-<![endif]-->
-
-<!--[if lt IE 9]>
-  <script src="https://cdn.jsdelivr.net/npm/html5shiv@3.7.3/dist/html5shiv.min.js"></script>
-  <script src="https://cdn.jsdelivr.net/npm/respond.js@1.4.2/dest/respond.min.js"></script>
-<![endif]-->
-
-
-
-<script type="text/javascript" src="/js/filled.js"></script>
+	<meta name="twitter:card" content="summary">
+	<meta name="twitter:title" content="RxJs 初探 —— 基于事件为中心的编程">
+	<meta name="twitter:description" content="这是我学习 RxJs 的一些整理 ，其实 RxJs 是个 FRP 库，理解它应该从 FRP 来落脚，但一开始就讲函数式就太难了，而且放在初学者面前未免喧宾夺主了，所以我从事件开始讲，把函数式放到一边，然而这个其实也是 FRP 的重点——事件建模。">
 
 </head>
-<body>
-  <div id="mobile-navbar" class="mobile-navbar">
-  <div class="mobile-header-logo">
-    <a href="/" class="logo">Bigshans</a>
+  <body>
+    <a class="skip-link" href="#main">跳到正文</a><header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="/" aria-label="Bigshans&#39; Blog">Bigshans</a>
+    <nav class="site-nav" aria-label="主导航">
+      <a href="/">首页</a>
+      <a href="/post/">归档</a>
+      <a href="/tags/">标签</a>
+    </nav>
+    <button class="theme-toggle" type="button" title="切换深浅色" aria-label="切换深浅色" hidden>
+      <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/>
+      </svg>
+      <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <circle cx="12" cy="12" r="4"/>
+        <path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>
+      </svg>
+    </button>
   </div>
-  <div class="mobile-navbar-icon">
-    <span></span>
-    <span></span>
-    <span></span>
-  </div>
-</div>
-<nav id="mobile-menu" class="mobile-menu slideout-menu">
-  <ul class="mobile-menu-list">
-    <a href="/">
-        <li class="mobile-menu-item fa">
-          
-            <i class="fa-home"></i>
-          
-
-          首页
-        </li>
-      </a><a href="/post/">
-        <li class="mobile-menu-item fa">
-          
-            <i class="fa-archives"></i>
-          
-
-          归档
-        </li>
-      </a><a href="/tags/">
-        <li class="mobile-menu-item fa">
-          
-            <i class="fa-tags"></i>
-          
-
-          标签
-        </li>
-      </a><a href="/categories/">
-        <li class="mobile-menu-item fa">
-          
-            <i class="fa-categories"></i>
-          
-
-          分类
-        </li>
-      </a>
-  </ul>
-
-  
-
-
-</nav>
-
-  <div class="container" id="mobile-panel">
-    <header id="header" class="header">
-        <div class="logo-wrapper">
-  <a href="/" class="logo">Bigshans</a>
-</div>
-
-
-
-
-
-<nav class="site-navbar">
-  <ul id="menu" class="menu">
-    <li class="menu-item">
-        <span class="fa">
-          
-            <i class="fa-home"></i>
-          
-        </span>
-        <a class="menu-item-link" href="/">首页</a>
-      </li><li class="menu-item">
-        <span class="fa">
-          
-            <i class="fa-archives"></i>
-          
-        </span>
-        <a class="menu-item-link" href="/post/">归档</a>
-      </li><li class="menu-item">
-        <span class="fa">
-          
-            <i class="fa-tags"></i>
-          
-        </span>
-        <a class="menu-item-link" href="/tags/">标签</a>
-      </li><li class="menu-item">
-        <span class="fa">
-          
-            <i class="fa-categories"></i>
-          
-        </span>
-        <a class="menu-item-link" href="/categories/">分类</a>
-      </li>
-  </ul>
-</nav>
-
-    </header>
-
-    <main id="main" class="main">
-      <div class="content-wrapper">
-        <div id="content" class="content">
-          <article class="post">
-    
+</header>
+<main id="main">
+      <div class="wrap">
+  <article class="post">
     <header class="post-header">
-      <h1 class="post-title">RxJs 初探 —— 基于事件为中心的编程</h1>
-
+      <div class="post-kicker">
+        <a href="/categories/javascript/">Javascript</a>
+      </div>
+      <h1>RxJs 初探 —— 基于事件为中心的编程</h1>
       <div class="post-meta">
-        <span class="post-time"> 2021-10-02 </span>
-        <div class="post-category">
-            <a href="/categories/javascript/"> Javascript </a>
-            </div>
-          <span class="more-meta"> 约 4276 字 </span>
-          <span class="more-meta"> 预计阅读 9 分钟 </span>
-        
+        <span>2021-10-02</span>
+        <span>4276 字</span>
+        <span>9 分钟</span>
       </div>
     </header>
-
-    <div class="post-toc" id="post-toc">
-  <h2 class="post-toc-title">文章目录</h2>
-  <div class="post-toc-content"><nav id="TableOfContents">
+    <details class="toc">
+      <summary>目录</summary>
+      <nav id="TableOfContents">
   <ul>
-    <li>
+    <li><a href="#rxjs-的基本方法">RxJs 的基本方法</a></li>
+    <li><a href="#observable"><code>Observable</code></a></li>
+    <li><a href="#observer"><code>Observer</code></a></li>
+    <li><a href="#subscription"><code>Subscription</code></a></li>
+    <li><a href="#operators"><code>Operators</code></a></li>
+    <li><a href="#高阶-observable">高阶 <code>Observable</code></a>
       <ul>
-        <li><a href="#rxjs-的基本方法">RxJs 的基本方法</a></li>
-        <li><a href="#observable"><code>Observable</code></a></li>
-        <li><a href="#observer"><code>Observer</code></a></li>
-        <li><a href="#subscription"><code>Subscription</code></a></li>
-        <li><a href="#operators"><code>Operators</code></a></li>
-        <li><a href="#高阶-observable">高阶 <code>Observable</code></a>
-          <ul>
-            <li><a href="#concatall"><code>concatAll()</code></a></li>
-            <li><a href="#mergeall"><code>mergeAll()</code></a></li>
-            <li><a href="#switchall"><code>switchAll</code></a></li>
-            <li><a href="#exhaustall"><code>exhaustAll()</code></a></li>
-          </ul>
-        </li>
-        <li><a href="#subject"><code>Subject</code></a>
-          <ul>
-            <li><a href="#多播的-observable">多播的 <code>Observable</code></a></li>
-            <li><a href="#behaviorsubject"><code>BehaviorSubject</code></a></li>
-            <li><a href="#replaysubject"><code>ReplaySubject</code></a></li>
-            <li><a href="#asyncsubject"><code>AsyncSubject</code></a></li>
-          </ul>
-        </li>
-        <li><a href="#scheduler"><code>Scheduler</code></a>
-          <ul>
-            <li><a href="#调度器类别">调度器类别</a></li>
-            <li><a href="#更多的内容">更多的内容</a></li>
-          </ul>
-        </li>
-        <li><a href="#结语">结语</a></li>
+        <li><a href="#concatall"><code>concatAll()</code></a></li>
+        <li><a href="#mergeall"><code>mergeAll()</code></a></li>
+        <li><a href="#switchall"><code>switchAll</code></a></li>
+        <li><a href="#exhaustall"><code>exhaustAll()</code></a></li>
       </ul>
     </li>
+    <li><a href="#subject"><code>Subject</code></a>
+      <ul>
+        <li><a href="#多播的-observable">多播的 <code>Observable</code></a>
+          <ul>
+            <li><a href="#多播订阅的管理">多播订阅的管理</a></li>
+          </ul>
+        </li>
+        <li><a href="#behaviorsubject"><code>BehaviorSubject</code></a></li>
+        <li><a href="#replaysubject"><code>ReplaySubject</code></a></li>
+        <li><a href="#asyncsubject"><code>AsyncSubject</code></a></li>
+      </ul>
+    </li>
+    <li><a href="#scheduler"><code>Scheduler</code></a>
+      <ul>
+        <li><a href="#调度器类别">调度器类别</a></li>
+        <li><a href="#更多的内容">更多的内容</a></li>
+      </ul>
+    </li>
+    <li><a href="#结语">结语</a></li>
   </ul>
-</nav></div>
-</div>
+</nav>
+    </details>
 
-    <div class="post-content">
+    <div class="prose">
       <p>这是我学习 RxJs 的一些整理 ，其实 RxJs 是个 FRP 库，理解它应该从 FRP 来落脚，但一开始就讲函数式就太难了，而且放在初学者面前未免喧宾夺主了，所以我从事件开始讲，把函数式放到一边，然而这个其实也是 FRP 的重点——事件建模。</p>
 <p>全文内容有点长，可以顺着思路慢慢看，结尾比较匆忙，看不看随意。另外代码基于 RxJs 6 的，因此会与网上的一些版本有着明显的区别，建议阅读英文文档，中文文档旧了。</p>
 <hr>
 <p>RxJs 是以事件为核心的库，正如它官网所说的那样：</p>
 <blockquote>
-<p>RxJS is a library for composing asynchronous and event-based programs by using observable sequences.</p></blockquote>
+<p>RxJS is a library for composing asynchronous and event-based programs by using observable sequences.</p>
+</blockquote>
 <p>初学者学习的时候很多会被函数式给唬住，而网上的诸多教程基本上也是对函数式大吹特吹，而不讲 RxJs 实际要处理的核心问题：事件。如果要我为  RxJs 的风格命名的话，我会命名为“面向事件编程”（OEP）（实际上不是，方便法门而已）。我接下来的叙述也会按照这个理解去处理。</p>
 <h2 id="rxjs-的基本方法">RxJs 的基本方法</h2>
 <p>RxJs 基本概念很多，像什么 <code>Observable</code> 啦， <code>Observer</code> 啦， <code>Subject</code> 啦，但这些实际上都是处理工具， RxJs 的处理方法主要有三个：观察者模式、迭代器模式和函数式编程。</p>
@@ -258,94 +125,86 @@
 <p>然后，是函数式编程。对于数据的管理即是对于事件发生的管理， RxJs  利用了函数式编程无副作用的特点并结合链式调用去流动数据，并将函数作为值传递，做了高层次的抽象。而对于 RxJs  初学者来说，函数式部分其实是最难的，初学的时候应该先跳过函数式，当你明白用非函数式如何实现之后再去看函数式实现之后，为什么要用函数式这个问题就豁然开朗了。而且，你不要总想着函数式，这个是皮。</p>
 <h2 id="observable"><code>Observable</code></h2>
 <p><code>Observable</code> 对象的使用体现了 RxJs 最为基础的方法。 <code>Observable</code> 意为可订阅的，这里表示该对象可以被订阅。</p>
-<pre><code class="language-javascript">const { Observable } from 'rxjs';
-
-const observable = new Observable(subscriber =&gt; {
-  // 迭代控制同事件的发生
-  subscriber.next(1);
-  subscriber.next(2);
-  subscriber.next(3);
-  setTimeout(() =&gt; {
-    subscriber.next(4);
-    subscriber.complete();
-  }, 1000);
-});
- 
-console.log('just before subscribe');
-// 事件入口控制
-observable.subscribe({
-  next(x) { console.log('got value ' + x); }, // 事件处理
-  error(err) { console.error('something wrong occurred: ' + err); },
-  complete() { console.log('done'); }
-});
-console.log('just after subscribe');
-</code></pre>
-<p><code>Observable</code> 对象生成了一个事件的入口，在 <code>subscribe</code> 的时候，我们的事件便在事件中心注册了。而 <code>next</code> 是迭代器， <code>next</code> 代表下一个值，它控制了同一个事件触发的时序， <code>complete</code> 代表时序的结束，不再被触发。这里就是观察者和迭代器模式的结合，我们还没有到要讲函数式的时候。</p>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-javascript" data-lang="javascript"><span class="line"><span class="cl"><span class="kr">const</span> <span class="p">{</span> <span class="nx">Observable</span> <span class="p">}</span> <span class="nx">from</span> <span class="s1">&#39;rxjs&#39;</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="kr">const</span> <span class="nx">observable</span> <span class="o">=</span> <span class="k">new</span> <span class="nx">Observable</span><span class="p">(</span><span class="nx">subscriber</span> <span class="p">=&gt;</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">  <span class="c1">// 迭代控制同事件的发生
+</span></span></span><span class="line"><span class="cl">  <span class="nx">subscriber</span><span class="p">.</span><span class="nx">next</span><span class="p">(</span><span class="mi">1</span><span class="p">);</span>
+</span></span><span class="line"><span class="cl">  <span class="nx">subscriber</span><span class="p">.</span><span class="nx">next</span><span class="p">(</span><span class="mi">2</span><span class="p">);</span>
+</span></span><span class="line"><span class="cl">  <span class="nx">subscriber</span><span class="p">.</span><span class="nx">next</span><span class="p">(</span><span class="mi">3</span><span class="p">);</span>
+</span></span><span class="line"><span class="cl">  <span class="nx">setTimeout</span><span class="p">(()</span> <span class="p">=&gt;</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">    <span class="nx">subscriber</span><span class="p">.</span><span class="nx">next</span><span class="p">(</span><span class="mi">4</span><span class="p">);</span>
+</span></span><span class="line"><span class="cl">    <span class="nx">subscriber</span><span class="p">.</span><span class="nx">complete</span><span class="p">();</span>
+</span></span><span class="line"><span class="cl">  <span class="p">},</span> <span class="mi">1000</span><span class="p">);</span>
+</span></span><span class="line"><span class="cl"><span class="p">});</span>
+</span></span><span class="line"><span class="cl"> 
+</span></span><span class="line"><span class="cl"><span class="nx">console</span><span class="p">.</span><span class="nx">log</span><span class="p">(</span><span class="s1">&#39;just before subscribe&#39;</span><span class="p">);</span>
+</span></span><span class="line"><span class="cl"><span class="c1">// 事件入口控制
+</span></span></span><span class="line"><span class="cl"><span class="nx">observable</span><span class="p">.</span><span class="nx">subscribe</span><span class="p">({</span>
+</span></span><span class="line"><span class="cl">  <span class="nx">next</span><span class="p">(</span><span class="nx">x</span><span class="p">)</span> <span class="p">{</span> <span class="nx">console</span><span class="p">.</span><span class="nx">log</span><span class="p">(</span><span class="s1">&#39;got value &#39;</span> <span class="o">+</span> <span class="nx">x</span><span class="p">);</span> <span class="p">},</span> <span class="c1">// 事件处理
+</span></span></span><span class="line"><span class="cl">  <span class="nx">error</span><span class="p">(</span><span class="nx">err</span><span class="p">)</span> <span class="p">{</span> <span class="nx">console</span><span class="p">.</span><span class="nx">error</span><span class="p">(</span><span class="s1">&#39;something wrong occurred: &#39;</span> <span class="o">+</span> <span class="nx">err</span><span class="p">);</span> <span class="p">},</span>
+</span></span><span class="line"><span class="cl">  <span class="nx">complete</span><span class="p">()</span> <span class="p">{</span> <span class="nx">console</span><span class="p">.</span><span class="nx">log</span><span class="p">(</span><span class="s1">&#39;done&#39;</span><span class="p">);</span> <span class="p">}</span>
+</span></span><span class="line"><span class="cl"><span class="p">});</span>
+</span></span><span class="line"><span class="cl"><span class="nx">console</span><span class="p">.</span><span class="nx">log</span><span class="p">(</span><span class="s1">&#39;just after subscribe&#39;</span><span class="p">);</span>
+</span></span></code></pre></div><p><code>Observable</code> 对象生成了一个事件的入口，在 <code>subscribe</code> 的时候，我们的事件便在事件中心注册了。而 <code>next</code> 是迭代器， <code>next</code> 代表下一个值，它控制了同一个事件触发的时序， <code>complete</code> 代表时序的结束，不再被触发。这里就是观察者和迭代器模式的结合，我们还没有到要讲函数式的时候。</p>
 <p>除此之外，我们还可以终止事件的发生。</p>
-<pre><code class="language-javascript">const { from } = require('rxjs');
-const observable = from([10, 20, 30]);
-const subscription = observable.subscribe(x =&gt; console.log(x));
-// Later:
-subscription.unsubscribe();
-</code></pre>
-<p>我们也可以在创建 <code>Observable</code> 时定义好 <code>unsubscribe</code> ，来做一些扫尾工作。</p>
-<pre><code class="language-javascript">const observable = new Observable(function subscribe(subscriber) {
-  // Keep track of the interval resource
-  const intervalId = setInterval(() =&gt; {
-    subscriber.next('hi');
-  }, 1000);
-
-  // Provide a way of canceling and disposing the interval resource
-  return function unsubscribe() {
-    clearInterval(intervalId);
-  };
-});
-</code></pre>
-<h2 id="observer"><code>Observer</code></h2>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-javascript" data-lang="javascript"><span class="line"><span class="cl"><span class="kr">const</span> <span class="p">{</span> <span class="nx">from</span> <span class="p">}</span> <span class="o">=</span> <span class="nx">require</span><span class="p">(</span><span class="s1">&#39;rxjs&#39;</span><span class="p">);</span>
+</span></span><span class="line"><span class="cl"><span class="kr">const</span> <span class="nx">observable</span> <span class="o">=</span> <span class="nx">from</span><span class="p">([</span><span class="mi">10</span><span class="p">,</span> <span class="mi">20</span><span class="p">,</span> <span class="mi">30</span><span class="p">]);</span>
+</span></span><span class="line"><span class="cl"><span class="kr">const</span> <span class="nx">subscription</span> <span class="o">=</span> <span class="nx">observable</span><span class="p">.</span><span class="nx">subscribe</span><span class="p">(</span><span class="nx">x</span> <span class="p">=&gt;</span> <span class="nx">console</span><span class="p">.</span><span class="nx">log</span><span class="p">(</span><span class="nx">x</span><span class="p">));</span>
+</span></span><span class="line"><span class="cl"><span class="c1">// Later:
+</span></span></span><span class="line"><span class="cl"><span class="nx">subscription</span><span class="p">.</span><span class="nx">unsubscribe</span><span class="p">();</span>
+</span></span></code></pre></div><p>我们也可以在创建 <code>Observable</code> 时定义好 <code>unsubscribe</code> ，来做一些扫尾工作。</p>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-javascript" data-lang="javascript"><span class="line"><span class="cl"><span class="kr">const</span> <span class="nx">observable</span> <span class="o">=</span> <span class="k">new</span> <span class="nx">Observable</span><span class="p">(</span><span class="kd">function</span> <span class="nx">subscribe</span><span class="p">(</span><span class="nx">subscriber</span><span class="p">)</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">  <span class="c1">// Keep track of the interval resource
+</span></span></span><span class="line"><span class="cl">  <span class="kr">const</span> <span class="nx">intervalId</span> <span class="o">=</span> <span class="nx">setInterval</span><span class="p">(()</span> <span class="p">=&gt;</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">    <span class="nx">subscriber</span><span class="p">.</span><span class="nx">next</span><span class="p">(</span><span class="s1">&#39;hi&#39;</span><span class="p">);</span>
+</span></span><span class="line"><span class="cl">  <span class="p">},</span> <span class="mi">1000</span><span class="p">);</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">  <span class="c1">// Provide a way of canceling and disposing the interval resource
+</span></span></span><span class="line"><span class="cl">  <span class="k">return</span> <span class="kd">function</span> <span class="nx">unsubscribe</span><span class="p">()</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">    <span class="nx">clearInterval</span><span class="p">(</span><span class="nx">intervalId</span><span class="p">);</span>
+</span></span><span class="line"><span class="cl">  <span class="p">};</span>
+</span></span><span class="line"><span class="cl"><span class="p">});</span>
+</span></span></code></pre></div><h2 id="observer"><code>Observer</code></h2>
 <p><code>Observer</code> 是什么？它意为观察者，就是观察者模式中的消费者，其实也就对应我们的一个事件。</p>
-<pre><code class="language-javascript">observable.subscribe(x =&gt; console.log('Observer got a next value: ' + x));
-</code></pre>
-<p><code>Observer</code> 可以是一个简单的函数，或者是像下面这样的结构：</p>
-<pre><code class="language-javascript">const observer = {
-  next: x =&gt; console.log('Observer got a next value: ' + x),
-  error: err =&gt; console.error('Observer got an error: ' + err),
-  complete: () =&gt; console.log('Observer got a complete notification'),
-};
-observable.subscribe(observer);
-</code></pre>
-<p>其中 <code>next</code> 是必须得有的，不然没法迭代。</p>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-javascript" data-lang="javascript"><span class="line"><span class="cl"><span class="nx">observable</span><span class="p">.</span><span class="nx">subscribe</span><span class="p">(</span><span class="nx">x</span> <span class="p">=&gt;</span> <span class="nx">console</span><span class="p">.</span><span class="nx">log</span><span class="p">(</span><span class="s1">&#39;Observer got a next value: &#39;</span> <span class="o">+</span> <span class="nx">x</span><span class="p">));</span>
+</span></span></code></pre></div><p><code>Observer</code> 可以是一个简单的函数，或者是像下面这样的结构：</p>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-javascript" data-lang="javascript"><span class="line"><span class="cl"><span class="kr">const</span> <span class="nx">observer</span> <span class="o">=</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">  <span class="nx">next</span><span class="o">:</span> <span class="nx">x</span> <span class="p">=&gt;</span> <span class="nx">console</span><span class="p">.</span><span class="nx">log</span><span class="p">(</span><span class="s1">&#39;Observer got a next value: &#39;</span> <span class="o">+</span> <span class="nx">x</span><span class="p">),</span>
+</span></span><span class="line"><span class="cl">  <span class="nx">error</span><span class="o">:</span> <span class="nx">err</span> <span class="p">=&gt;</span> <span class="nx">console</span><span class="p">.</span><span class="nx">error</span><span class="p">(</span><span class="s1">&#39;Observer got an error: &#39;</span> <span class="o">+</span> <span class="nx">err</span><span class="p">),</span>
+</span></span><span class="line"><span class="cl">  <span class="nx">complete</span><span class="o">:</span> <span class="p">()</span> <span class="p">=&gt;</span> <span class="nx">console</span><span class="p">.</span><span class="nx">log</span><span class="p">(</span><span class="s1">&#39;Observer got a complete notification&#39;</span><span class="p">),</span>
+</span></span><span class="line"><span class="cl"><span class="p">};</span>
+</span></span><span class="line"><span class="cl"><span class="nx">observable</span><span class="p">.</span><span class="nx">subscribe</span><span class="p">(</span><span class="nx">observer</span><span class="p">);</span>
+</span></span></code></pre></div><p>其中 <code>next</code> 是必须得有的，不然没法迭代。</p>
 <h2 id="subscription"><code>Subscription</code></h2>
 <p><code>Subscription</code> 就是订阅对象，是在调用 <code>subscribe</code> 后返回的。它只有一个无参的方法 <code>unsubscribe()</code> ，作用是取消订阅。订阅的取消显然是只有一次的。</p>
-<pre><code class="language-javascript">import { interval } from 'rxjs';
-
-const observable = interval(1000);
-const subscription = observable.subscribe(x =&gt; console.log(x));
-subscription.unsubscribe();
-</code></pre>
-<p>这里对象化订阅最大的好处就是方便管理订阅。</p>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-javascript" data-lang="javascript"><span class="line"><span class="cl"><span class="kr">import</span> <span class="p">{</span> <span class="nx">interval</span> <span class="p">}</span> <span class="nx">from</span> <span class="s1">&#39;rxjs&#39;</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="kr">const</span> <span class="nx">observable</span> <span class="o">=</span> <span class="nx">interval</span><span class="p">(</span><span class="mi">1000</span><span class="p">);</span>
+</span></span><span class="line"><span class="cl"><span class="kr">const</span> <span class="nx">subscription</span> <span class="o">=</span> <span class="nx">observable</span><span class="p">.</span><span class="nx">subscribe</span><span class="p">(</span><span class="nx">x</span> <span class="p">=&gt;</span> <span class="nx">console</span><span class="p">.</span><span class="nx">log</span><span class="p">(</span><span class="nx">x</span><span class="p">));</span>
+</span></span><span class="line"><span class="cl"><span class="nx">subscription</span><span class="p">.</span><span class="nx">unsubscribe</span><span class="p">();</span>
+</span></span></code></pre></div><p>这里对象化订阅最大的好处就是方便管理订阅。</p>
 <h2 id="operators"><code>Operators</code></h2>
 <p><code>Operators</code> 一般翻译为操作符，是用处最大的部分，借助操作符，我们可以很方便地写出函数式的 RxJs 。换句话说，这里是 RxJs 函数式编程部分，用以更好的抽象 RxJs 的实现。</p>
 <p>操作符分文两类，一类是管道式的操作符（Pipeable Operators），一类是创建式的运算符（Creation Operators）。两类运算符都是在对数据流下手，管道式针修改流中数据从而生成了新的 <code>Observable</code> ，而创建式又分为两种——创建新数据和创建新的 <code>Observable</code> 。</p>
 <p>我们首先讲讲管道式的操作符。管道式操作符只有一个 <code>pipe()</code> ，且是在 <code>Observable</code> 的一个方法，这个方法传入至少一个只有一个参数的函数， <code>pipe()</code> 随后会传出一个新的 <code>Observable</code> 。为什么会传出新的 <code>Observable</code> 呢？是为了保持数据的不可变性。</p>
-<pre><code class="language-javascript">const { of } = require('rxjs');
-const { map } = require('rxjs/operators');
-
-const ob = of(1, 2, 3)
-const ob1 = ob.pipe(map(x =&gt; x * 2));
-const ob2 = ob.pipe(map(x =&gt; x + 1));
-
-ob1.subscribe(v =&gt; console.log('ob1 ' + v));
-ob2.subscribe(v =&gt; console.log('ob2 ' + v));
-</code></pre>
-<p>这样 <code>ob1</code> 和 <code>ob2</code> 引用的都是 <code>ob</code> 的数据，二者不互相影响，这就是函数式的好处。</p>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-javascript" data-lang="javascript"><span class="line"><span class="cl"><span class="kr">const</span> <span class="p">{</span> <span class="k">of</span> <span class="p">}</span> <span class="o">=</span> <span class="nx">require</span><span class="p">(</span><span class="s1">&#39;rxjs&#39;</span><span class="p">);</span>
+</span></span><span class="line"><span class="cl"><span class="kr">const</span> <span class="p">{</span> <span class="nx">map</span> <span class="p">}</span> <span class="o">=</span> <span class="nx">require</span><span class="p">(</span><span class="s1">&#39;rxjs/operators&#39;</span><span class="p">);</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="kr">const</span> <span class="nx">ob</span> <span class="o">=</span> <span class="k">of</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">3</span><span class="p">)</span>
+</span></span><span class="line"><span class="cl"><span class="kr">const</span> <span class="nx">ob1</span> <span class="o">=</span> <span class="nx">ob</span><span class="p">.</span><span class="nx">pipe</span><span class="p">(</span><span class="nx">map</span><span class="p">(</span><span class="nx">x</span> <span class="p">=&gt;</span> <span class="nx">x</span> <span class="o">*</span> <span class="mi">2</span><span class="p">));</span>
+</span></span><span class="line"><span class="cl"><span class="kr">const</span> <span class="nx">ob2</span> <span class="o">=</span> <span class="nx">ob</span><span class="p">.</span><span class="nx">pipe</span><span class="p">(</span><span class="nx">map</span><span class="p">(</span><span class="nx">x</span> <span class="p">=&gt;</span> <span class="nx">x</span> <span class="o">+</span> <span class="mi">1</span><span class="p">));</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="nx">ob1</span><span class="p">.</span><span class="nx">subscribe</span><span class="p">(</span><span class="nx">v</span> <span class="p">=&gt;</span> <span class="nx">console</span><span class="p">.</span><span class="nx">log</span><span class="p">(</span><span class="s1">&#39;ob1 &#39;</span> <span class="o">+</span> <span class="nx">v</span><span class="p">));</span>
+</span></span><span class="line"><span class="cl"><span class="nx">ob2</span><span class="p">.</span><span class="nx">subscribe</span><span class="p">(</span><span class="nx">v</span> <span class="p">=&gt;</span> <span class="nx">console</span><span class="p">.</span><span class="nx">log</span><span class="p">(</span><span class="s1">&#39;ob2 &#39;</span> <span class="o">+</span> <span class="nx">v</span><span class="p">));</span>
+</span></span></code></pre></div><p>这样 <code>ob1</code> 和 <code>ob2</code> 引用的都是 <code>ob</code> 的数据，二者不互相影响，这就是函数式的好处。</p>
 <p>然后是创建式，分为两类，一类是创建 <code>Observable</code> 的，一类是创建数据的。</p>
 <p>像上面代码的例子， <code>of()</code> 是创建了一个新的 <code>Observable</code> ， <code>map</code> 则根据输入的数据创建了一个新的数据。这里仍然要注意副作用的问题，所以不要有副作用。</p>
 <p>除了 <code>of()</code> 之外， <code>interval()</code> 也是个常见的运算符。</p>
-<pre><code class="language-javascript">import { interval } from 'rxjs';
-
-const observable = interval(1000 /* number of milliseconds */);
-</code></pre>
-<p>当然，运算的内容特别多，也不需要全部都记住，自己那里写得麻烦再去找找有没有好用的运算简化，这样就行了。</p>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-javascript" data-lang="javascript"><span class="line"><span class="cl"><span class="kr">import</span> <span class="p">{</span> <span class="nx">interval</span> <span class="p">}</span> <span class="nx">from</span> <span class="s1">&#39;rxjs&#39;</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="kr">const</span> <span class="nx">observable</span> <span class="o">=</span> <span class="nx">interval</span><span class="p">(</span><span class="mi">1000</span> <span class="cm">/* number of milliseconds */</span><span class="p">);</span>
+</span></span></code></pre></div><p>当然，运算的内容特别多，也不需要全部都记住，自己那里写得麻烦再去找找有没有好用的运算简化，这样就行了。</p>
 <h2 id="高阶-observable">高阶 <code>Observable</code></h2>
 <p>我们之前讲了 <code>Observable</code> 对象，在我们学习了操作符之后，我们更深入地学习一下高价 <code>Observable</code> 。高阶听上去很高级，但实际上，我们要说的高阶就是多个 <code>Observable</code> 对象如何组合成一个 <code>Observable</code> 对象。</p>
 <p>这里得用到创建式操作符中的合并操作符（join operators），它会处理多个 <code>Observable</code> 并返回一个新的 <code>Observable</code> 。</p>
@@ -359,389 +218,374 @@ const observable = interval(1000 /* number of milliseconds */);
 <p>我们一个个来讲。</p>
 <h3 id="concatall"><code>concatAll()</code></h3>
 <p><code>concatAll()</code> 从它的名字上就知道它是将所有的 <code>Observable</code> 线性连接成一个数据的代码。</p>
-<pre><code class="language-javascript">const { of } = require('rxjs');
-const { map, concatAll } = require('rxjs/operators');
-
-of(1, 2, {a : 1})
-  .pipe(map(e =&gt; of(e)))
-  .pipe(concatAll())
-  .subscribe(e =&gt; console.log(e));
-</code></pre>
-<h3 id="mergeall"><code>mergeAll()</code></h3>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-javascript" data-lang="javascript"><span class="line"><span class="cl"><span class="kr">const</span> <span class="p">{</span> <span class="k">of</span> <span class="p">}</span> <span class="o">=</span> <span class="nx">require</span><span class="p">(</span><span class="s1">&#39;rxjs&#39;</span><span class="p">);</span>
+</span></span><span class="line"><span class="cl"><span class="kr">const</span> <span class="p">{</span> <span class="nx">map</span><span class="p">,</span> <span class="nx">concatAll</span> <span class="p">}</span> <span class="o">=</span> <span class="nx">require</span><span class="p">(</span><span class="s1">&#39;rxjs/operators&#39;</span><span class="p">);</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="k">of</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="p">{</span><span class="nx">a</span> <span class="o">:</span> <span class="mi">1</span><span class="p">})</span>
+</span></span><span class="line"><span class="cl">  <span class="p">.</span><span class="nx">pipe</span><span class="p">(</span><span class="nx">map</span><span class="p">(</span><span class="nx">e</span> <span class="p">=&gt;</span> <span class="k">of</span><span class="p">(</span><span class="nx">e</span><span class="p">)))</span>
+</span></span><span class="line"><span class="cl">  <span class="p">.</span><span class="nx">pipe</span><span class="p">(</span><span class="nx">concatAll</span><span class="p">())</span>
+</span></span><span class="line"><span class="cl">  <span class="p">.</span><span class="nx">subscribe</span><span class="p">(</span><span class="nx">e</span> <span class="p">=&gt;</span> <span class="nx">console</span><span class="p">.</span><span class="nx">log</span><span class="p">(</span><span class="nx">e</span><span class="p">));</span>
+</span></span></code></pre></div><h3 id="mergeall"><code>mergeAll()</code></h3>
 <p><code>mergeAll()</code> 是将高阶 <code>Observable</code> 打平合并，合成一个一阶的 <code>Observable</code> 。它可以传入一个参数，就是同一事件最大的并发数，默认是 <code>Infinity</code> 。</p>
-<pre><code class="language-javascript">const { map, mergeAll, take } = require('rxjs/operators');
-const { of } = require('rxjs');
-
-const myPromise = val =&gt;
-  new Promise(resolve =&gt; setTimeout(() =&gt; resolve(`Result: ${val}`), 2000));
-// 发出 1,2,3
-const source = of(1, 2, 3);
-
-const example = source.pipe(
-  // 将每个值映射成 promise
-  map(val =&gt; myPromise(val)),
-  // 发出 source 的结果
-  mergeAll()
-);
-
-const subscribe = example.subscribe(val =&gt; console.log(val, Date.now()));
-</code></pre>
-<p>运行上述代码，你会发现除了第一个事件不同之外，其他事件的发生都是同一时间的，这也是它与 <code>concatAll()</code> 不一样的地方。</p>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-javascript" data-lang="javascript"><span class="line"><span class="cl"><span class="kr">const</span> <span class="p">{</span> <span class="nx">map</span><span class="p">,</span> <span class="nx">mergeAll</span><span class="p">,</span> <span class="nx">take</span> <span class="p">}</span> <span class="o">=</span> <span class="nx">require</span><span class="p">(</span><span class="s1">&#39;rxjs/operators&#39;</span><span class="p">);</span>
+</span></span><span class="line"><span class="cl"><span class="kr">const</span> <span class="p">{</span> <span class="k">of</span> <span class="p">}</span> <span class="o">=</span> <span class="nx">require</span><span class="p">(</span><span class="s1">&#39;rxjs&#39;</span><span class="p">);</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="kr">const</span> <span class="nx">myPromise</span> <span class="o">=</span> <span class="nx">val</span> <span class="p">=&gt;</span>
+</span></span><span class="line"><span class="cl">  <span class="k">new</span> <span class="nb">Promise</span><span class="p">(</span><span class="nx">resolve</span> <span class="p">=&gt;</span> <span class="nx">setTimeout</span><span class="p">(()</span> <span class="p">=&gt;</span> <span class="nx">resolve</span><span class="p">(</span><span class="sb">`Result: </span><span class="si">${</span><span class="nx">val</span><span class="si">}</span><span class="sb">`</span><span class="p">),</span> <span class="mi">2000</span><span class="p">));</span>
+</span></span><span class="line"><span class="cl"><span class="c1">// 发出 1,2,3
+</span></span></span><span class="line"><span class="cl"><span class="kr">const</span> <span class="nx">source</span> <span class="o">=</span> <span class="k">of</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">3</span><span class="p">);</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="kr">const</span> <span class="nx">example</span> <span class="o">=</span> <span class="nx">source</span><span class="p">.</span><span class="nx">pipe</span><span class="p">(</span>
+</span></span><span class="line"><span class="cl">  <span class="c1">// 将每个值映射成 promise
+</span></span></span><span class="line"><span class="cl">  <span class="nx">map</span><span class="p">(</span><span class="nx">val</span> <span class="p">=&gt;</span> <span class="nx">myPromise</span><span class="p">(</span><span class="nx">val</span><span class="p">)),</span>
+</span></span><span class="line"><span class="cl">  <span class="c1">// 发出 source 的结果
+</span></span></span><span class="line"><span class="cl">  <span class="nx">mergeAll</span><span class="p">()</span>
+</span></span><span class="line"><span class="cl"><span class="p">);</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="kr">const</span> <span class="nx">subscribe</span> <span class="o">=</span> <span class="nx">example</span><span class="p">.</span><span class="nx">subscribe</span><span class="p">(</span><span class="nx">val</span> <span class="p">=&gt;</span> <span class="nx">console</span><span class="p">.</span><span class="nx">log</span><span class="p">(</span><span class="nx">val</span><span class="p">,</span> <span class="nb">Date</span><span class="p">.</span><span class="nx">now</span><span class="p">()));</span>
+</span></span></code></pre></div><p>运行上述代码，你会发现除了第一个事件不同之外，其他事件的发生都是同一时间的，这也是它与 <code>concatAll()</code> 不一样的地方。</p>
 <h3 id="switchall"><code>switchAll</code></h3>
 <p><code>switchAll()</code>  的作用与 <code>mergeAll()</code> 的作用类似，都是将高阶 <code>Observable</code> 转换为一阶 <code>Observable</code> 。</p>
 <p>那么，它与 <code>mergeAll()</code> 有什么不同呢？ <code>switchAll()</code> 会处理最新的订阅，每当有新的订阅来的时候，就会退订旧的订阅。它们在并发冲突时的表现不同。</p>
-<pre><code class="language-javascript">const { interval } = require('rxjs');
-const { map, take, switchAll } = require('rxjs/operators');
-
-const a = interval(500).pipe(map((v) =&gt; 'a' + v), take(3));
-const b = interval(500).pipe(map((v) =&gt; 'b' + v), take(3));
-const higherOrderObservable = interval(1000).pipe(take(2), map(i =&gt; [a, b][i]));
-
-higherOrderObservable.pipe(switchAll()).subscribe((value) =&gt; console.log(value));
-/*
-output:
-a0
-a1
-b0
-b1
-*/
-</code></pre>
-<pre><code class="language-javascript">const { interval } = require('rxjs');
-const { map, take, mergeAll } = require('rxjs/operators');
-
-const a = interval(500).pipe(map((v) =&gt; 'a' + v), take(3));
-const b = interval(500).pipe(map((v) =&gt; 'b' + v), take(3));
-const higherOrderObservable = interval(1000).pipe(take(2), map(i =&gt; [a, b][i]));
-
-higherOrderObservable.pipe(mergeAll()).subscribe((value) =&gt; console.log(value));
-/*
-output:
-a0
-a1
-b0
-a2
-b1
-b2
-*/
-</code></pre>
-<p>因为有并发，所以输出是不唯一的，这一点在 <code>switchAll()</code> 上面体现得尤为明显，大家可以自己想想为什么会这么输出。</p>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-javascript" data-lang="javascript"><span class="line"><span class="cl"><span class="kr">const</span> <span class="p">{</span> <span class="nx">interval</span> <span class="p">}</span> <span class="o">=</span> <span class="nx">require</span><span class="p">(</span><span class="s1">&#39;rxjs&#39;</span><span class="p">);</span>
+</span></span><span class="line"><span class="cl"><span class="kr">const</span> <span class="p">{</span> <span class="nx">map</span><span class="p">,</span> <span class="nx">take</span><span class="p">,</span> <span class="nx">switchAll</span> <span class="p">}</span> <span class="o">=</span> <span class="nx">require</span><span class="p">(</span><span class="s1">&#39;rxjs/operators&#39;</span><span class="p">);</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="kr">const</span> <span class="nx">a</span> <span class="o">=</span> <span class="nx">interval</span><span class="p">(</span><span class="mi">500</span><span class="p">).</span><span class="nx">pipe</span><span class="p">(</span><span class="nx">map</span><span class="p">((</span><span class="nx">v</span><span class="p">)</span> <span class="p">=&gt;</span> <span class="s1">&#39;a&#39;</span> <span class="o">+</span> <span class="nx">v</span><span class="p">),</span> <span class="nx">take</span><span class="p">(</span><span class="mi">3</span><span class="p">));</span>
+</span></span><span class="line"><span class="cl"><span class="kr">const</span> <span class="nx">b</span> <span class="o">=</span> <span class="nx">interval</span><span class="p">(</span><span class="mi">500</span><span class="p">).</span><span class="nx">pipe</span><span class="p">(</span><span class="nx">map</span><span class="p">((</span><span class="nx">v</span><span class="p">)</span> <span class="p">=&gt;</span> <span class="s1">&#39;b&#39;</span> <span class="o">+</span> <span class="nx">v</span><span class="p">),</span> <span class="nx">take</span><span class="p">(</span><span class="mi">3</span><span class="p">));</span>
+</span></span><span class="line"><span class="cl"><span class="kr">const</span> <span class="nx">higherOrderObservable</span> <span class="o">=</span> <span class="nx">interval</span><span class="p">(</span><span class="mi">1000</span><span class="p">).</span><span class="nx">pipe</span><span class="p">(</span><span class="nx">take</span><span class="p">(</span><span class="mi">2</span><span class="p">),</span> <span class="nx">map</span><span class="p">(</span><span class="nx">i</span> <span class="p">=&gt;</span> <span class="p">[</span><span class="nx">a</span><span class="p">,</span> <span class="nx">b</span><span class="p">][</span><span class="nx">i</span><span class="p">]));</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="nx">higherOrderObservable</span><span class="p">.</span><span class="nx">pipe</span><span class="p">(</span><span class="nx">switchAll</span><span class="p">()).</span><span class="nx">subscribe</span><span class="p">((</span><span class="nx">value</span><span class="p">)</span> <span class="p">=&gt;</span> <span class="nx">console</span><span class="p">.</span><span class="nx">log</span><span class="p">(</span><span class="nx">value</span><span class="p">));</span>
+</span></span><span class="line"><span class="cl"><span class="cm">/*
+</span></span></span><span class="line"><span class="cl"><span class="cm">output:
+</span></span></span><span class="line"><span class="cl"><span class="cm">a0
+</span></span></span><span class="line"><span class="cl"><span class="cm">a1
+</span></span></span><span class="line"><span class="cl"><span class="cm">b0
+</span></span></span><span class="line"><span class="cl"><span class="cm">b1
+</span></span></span><span class="line"><span class="cl"><span class="cm">*/</span>
+</span></span></code></pre></div><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-javascript" data-lang="javascript"><span class="line"><span class="cl"><span class="kr">const</span> <span class="p">{</span> <span class="nx">interval</span> <span class="p">}</span> <span class="o">=</span> <span class="nx">require</span><span class="p">(</span><span class="s1">&#39;rxjs&#39;</span><span class="p">);</span>
+</span></span><span class="line"><span class="cl"><span class="kr">const</span> <span class="p">{</span> <span class="nx">map</span><span class="p">,</span> <span class="nx">take</span><span class="p">,</span> <span class="nx">mergeAll</span> <span class="p">}</span> <span class="o">=</span> <span class="nx">require</span><span class="p">(</span><span class="s1">&#39;rxjs/operators&#39;</span><span class="p">);</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="kr">const</span> <span class="nx">a</span> <span class="o">=</span> <span class="nx">interval</span><span class="p">(</span><span class="mi">500</span><span class="p">).</span><span class="nx">pipe</span><span class="p">(</span><span class="nx">map</span><span class="p">((</span><span class="nx">v</span><span class="p">)</span> <span class="p">=&gt;</span> <span class="s1">&#39;a&#39;</span> <span class="o">+</span> <span class="nx">v</span><span class="p">),</span> <span class="nx">take</span><span class="p">(</span><span class="mi">3</span><span class="p">));</span>
+</span></span><span class="line"><span class="cl"><span class="kr">const</span> <span class="nx">b</span> <span class="o">=</span> <span class="nx">interval</span><span class="p">(</span><span class="mi">500</span><span class="p">).</span><span class="nx">pipe</span><span class="p">(</span><span class="nx">map</span><span class="p">((</span><span class="nx">v</span><span class="p">)</span> <span class="p">=&gt;</span> <span class="s1">&#39;b&#39;</span> <span class="o">+</span> <span class="nx">v</span><span class="p">),</span> <span class="nx">take</span><span class="p">(</span><span class="mi">3</span><span class="p">));</span>
+</span></span><span class="line"><span class="cl"><span class="kr">const</span> <span class="nx">higherOrderObservable</span> <span class="o">=</span> <span class="nx">interval</span><span class="p">(</span><span class="mi">1000</span><span class="p">).</span><span class="nx">pipe</span><span class="p">(</span><span class="nx">take</span><span class="p">(</span><span class="mi">2</span><span class="p">),</span> <span class="nx">map</span><span class="p">(</span><span class="nx">i</span> <span class="p">=&gt;</span> <span class="p">[</span><span class="nx">a</span><span class="p">,</span> <span class="nx">b</span><span class="p">][</span><span class="nx">i</span><span class="p">]));</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="nx">higherOrderObservable</span><span class="p">.</span><span class="nx">pipe</span><span class="p">(</span><span class="nx">mergeAll</span><span class="p">()).</span><span class="nx">subscribe</span><span class="p">((</span><span class="nx">value</span><span class="p">)</span> <span class="p">=&gt;</span> <span class="nx">console</span><span class="p">.</span><span class="nx">log</span><span class="p">(</span><span class="nx">value</span><span class="p">));</span>
+</span></span><span class="line"><span class="cl"><span class="cm">/*
+</span></span></span><span class="line"><span class="cl"><span class="cm">output:
+</span></span></span><span class="line"><span class="cl"><span class="cm">a0
+</span></span></span><span class="line"><span class="cl"><span class="cm">a1
+</span></span></span><span class="line"><span class="cl"><span class="cm">b0
+</span></span></span><span class="line"><span class="cl"><span class="cm">a2
+</span></span></span><span class="line"><span class="cl"><span class="cm">b1
+</span></span></span><span class="line"><span class="cl"><span class="cm">b2
+</span></span></span><span class="line"><span class="cl"><span class="cm">*/</span>
+</span></span></code></pre></div><p>因为有并发，所以输出是不唯一的，这一点在 <code>switchAll()</code> 上面体现得尤为明显，大家可以自己想想为什么会这么输出。</p>
 <h3 id="exhaustall"><code>exhaustAll()</code></h3>
 <p><code>exhaustAll()</code> ，在前一个内部观测值尚未完成时，通过放弃内部观测值，将一个高阶观测值转换为一阶观测值。<code>exhaust</code> 意为用尽、耗尽，这里指代这样的行为，即观察某一个订阅完全耗尽之后再进行下一个订阅的观察，期间的所有订阅都忽视掉。</p>
 <p>它与其他操作符的作用区别还是挺明显的。</p>
-<pre><code class="language-javascript">const { of, interval } = require('rxjs');
-const { map, take, exhaustAll } = require('rxjs/operators');
-
-of(1, 2, 3)
-  .pipe(map(ev =&gt; interval(100).pipe(take(5))))
-  .pipe(exhaustAll())
-  .subscribe(x =&gt; console.log(x))
-
-/*
-0
-1
-2
-3
-4
-*/
-</code></pre>
-<p>除此之外，还有 <code>concatMap()</code> 、 <code>mergeMap()</code> 、 <code>switchMap()</code> 和 <code>exhaustMap()</code>  ，它们实际上是对应操作符与 <code>map()</code> 的结合，在此就不赘述了。</p>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-javascript" data-lang="javascript"><span class="line"><span class="cl"><span class="kr">const</span> <span class="p">{</span> <span class="k">of</span><span class="p">,</span> <span class="nx">interval</span> <span class="p">}</span> <span class="o">=</span> <span class="nx">require</span><span class="p">(</span><span class="s1">&#39;rxjs&#39;</span><span class="p">);</span>
+</span></span><span class="line"><span class="cl"><span class="kr">const</span> <span class="p">{</span> <span class="nx">map</span><span class="p">,</span> <span class="nx">take</span><span class="p">,</span> <span class="nx">exhaustAll</span> <span class="p">}</span> <span class="o">=</span> <span class="nx">require</span><span class="p">(</span><span class="s1">&#39;rxjs/operators&#39;</span><span class="p">);</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="k">of</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">3</span><span class="p">)</span>
+</span></span><span class="line"><span class="cl">  <span class="p">.</span><span class="nx">pipe</span><span class="p">(</span><span class="nx">map</span><span class="p">(</span><span class="nx">ev</span> <span class="p">=&gt;</span> <span class="nx">interval</span><span class="p">(</span><span class="mi">100</span><span class="p">).</span><span class="nx">pipe</span><span class="p">(</span><span class="nx">take</span><span class="p">(</span><span class="mi">5</span><span class="p">))))</span>
+</span></span><span class="line"><span class="cl">  <span class="p">.</span><span class="nx">pipe</span><span class="p">(</span><span class="nx">exhaustAll</span><span class="p">())</span>
+</span></span><span class="line"><span class="cl">  <span class="p">.</span><span class="nx">subscribe</span><span class="p">(</span><span class="nx">x</span> <span class="p">=&gt;</span> <span class="nx">console</span><span class="p">.</span><span class="nx">log</span><span class="p">(</span><span class="nx">x</span><span class="p">))</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="cm">/*
+</span></span></span><span class="line"><span class="cl"><span class="cm">0
+</span></span></span><span class="line"><span class="cl"><span class="cm">1
+</span></span></span><span class="line"><span class="cl"><span class="cm">2
+</span></span></span><span class="line"><span class="cl"><span class="cm">3
+</span></span></span><span class="line"><span class="cl"><span class="cm">4
+</span></span></span><span class="line"><span class="cl"><span class="cm">*/</span>
+</span></span></code></pre></div><p>除此之外，还有 <code>concatMap()</code> 、 <code>mergeMap()</code> 、 <code>switchMap()</code> 和 <code>exhaustMap()</code>  ，它们实际上是对应操作符与 <code>map()</code> 的结合，在此就不赘述了。</p>
 <h2 id="subject"><code>Subject</code></h2>
 <p><code>Subject</code> 对象是什么呢？官方是这么描述的：</p>
 <blockquote>
-<p>A Subject is like an Observable, but can multicast to many Observers. Subjects are like EventEmitters: they maintain a registry of many listeners.</p></blockquote>
+<p>A Subject is like an Observable, but can multicast to many Observers. Subjects are like EventEmitters: they maintain a registry of many listeners.</p>
+</blockquote>
 <p>挺玄乎的。 <code>subject</code> 这个词在这里并不好翻译，这里翻译成主体。主体意味着两层意思，一是它是主动的，强调它的主动性，二是它是被动的，强调它的中介性。综合起来更像是 <code>agent</code> ，这里 <code>Subject</code> 对象也更像是一个代理层。</p>
 <p>首先， <code>Subject</code> 可以像 <code>Observable</code> 使用。</p>
-<pre><code class="language-javascript">const { Subject } = require('rxjs');
-
-const subject = new Subject();
-
-subject.subscribe(v =&gt; console.log('Observer A: ' + v));
-subject.subscribe(v =&gt; console.log('Observer B: ' + v));
-
-subject.next(1);
-subject.next(2);
-</code></pre>
-<p>也可以像 <code>Observer</code> 一样被一个 <code>Observable</code> 接收。</p>
-<pre><code class="language-javascript">const { Subject, from } = require('rxjs');
-
-const subject = new Subject();
-
-subject.subscribe(v =&gt; console.log('Observer A: ' + v));
-subject.subscribe(v =&gt; console.log('Observer B: ' + v));
-
-from([1, 2, 3])
-  .subscribe(subject)
-</code></pre>
-<h3 id="多播的-observable">多播的 <code>Observable</code></h3>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-javascript" data-lang="javascript"><span class="line"><span class="cl"><span class="kr">const</span> <span class="p">{</span> <span class="nx">Subject</span> <span class="p">}</span> <span class="o">=</span> <span class="nx">require</span><span class="p">(</span><span class="s1">&#39;rxjs&#39;</span><span class="p">);</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="kr">const</span> <span class="nx">subject</span> <span class="o">=</span> <span class="k">new</span> <span class="nx">Subject</span><span class="p">();</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="nx">subject</span><span class="p">.</span><span class="nx">subscribe</span><span class="p">(</span><span class="nx">v</span> <span class="p">=&gt;</span> <span class="nx">console</span><span class="p">.</span><span class="nx">log</span><span class="p">(</span><span class="s1">&#39;Observer A: &#39;</span> <span class="o">+</span> <span class="nx">v</span><span class="p">));</span>
+</span></span><span class="line"><span class="cl"><span class="nx">subject</span><span class="p">.</span><span class="nx">subscribe</span><span class="p">(</span><span class="nx">v</span> <span class="p">=&gt;</span> <span class="nx">console</span><span class="p">.</span><span class="nx">log</span><span class="p">(</span><span class="s1">&#39;Observer B: &#39;</span> <span class="o">+</span> <span class="nx">v</span><span class="p">));</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="nx">subject</span><span class="p">.</span><span class="nx">next</span><span class="p">(</span><span class="mi">1</span><span class="p">);</span>
+</span></span><span class="line"><span class="cl"><span class="nx">subject</span><span class="p">.</span><span class="nx">next</span><span class="p">(</span><span class="mi">2</span><span class="p">);</span>
+</span></span></code></pre></div><p>也可以像 <code>Observer</code> 一样被一个 <code>Observable</code> 接收。</p>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-javascript" data-lang="javascript"><span class="line"><span class="cl"><span class="kr">const</span> <span class="p">{</span> <span class="nx">Subject</span><span class="p">,</span> <span class="nx">from</span> <span class="p">}</span> <span class="o">=</span> <span class="nx">require</span><span class="p">(</span><span class="s1">&#39;rxjs&#39;</span><span class="p">);</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="kr">const</span> <span class="nx">subject</span> <span class="o">=</span> <span class="k">new</span> <span class="nx">Subject</span><span class="p">();</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="nx">subject</span><span class="p">.</span><span class="nx">subscribe</span><span class="p">(</span><span class="nx">v</span> <span class="p">=&gt;</span> <span class="nx">console</span><span class="p">.</span><span class="nx">log</span><span class="p">(</span><span class="s1">&#39;Observer A: &#39;</span> <span class="o">+</span> <span class="nx">v</span><span class="p">));</span>
+</span></span><span class="line"><span class="cl"><span class="nx">subject</span><span class="p">.</span><span class="nx">subscribe</span><span class="p">(</span><span class="nx">v</span> <span class="p">=&gt;</span> <span class="nx">console</span><span class="p">.</span><span class="nx">log</span><span class="p">(</span><span class="s1">&#39;Observer B: &#39;</span> <span class="o">+</span> <span class="nx">v</span><span class="p">));</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="nx">from</span><span class="p">([</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">3</span><span class="p">])</span>
+</span></span><span class="line"><span class="cl">  <span class="p">.</span><span class="nx">subscribe</span><span class="p">(</span><span class="nx">subject</span><span class="p">)</span>
+</span></span></code></pre></div><h3 id="多播的-observable">多播的 <code>Observable</code></h3>
 <p>借助 <code>Subject</code> ，我们只需要调动一次 <code>subscribe()</code> ，就可以同时广播到两个 <code>Observer</code> 上。</p>
 <p>我们看看下面的代码：</p>
-<pre><code class="language-javascript">const { Observable } = require('rxjs');
-
-const obs = new Observable(observer =&gt; {
-  let counter = 0;
-  const handler = setInterval(() =&gt; {
-    console.log(&quot;producer: &quot; + counter);
-    observer.next(counter);
-    counter++;
-  }, 1000);
-  return () =&gt; clearInterval(handler);
-});
-
-obs.subscribe((v) =&gt; console.log('subscription 1: ' + v));
-obs.subscribe((v) =&gt; console.log('subscription 2: ' + v));
-/*
-output:
-producer: 0
-subscription 1: 0
-producer: 0
-subscription 2: 0
-producer: 1
-subscription 1: 1
-producer: 1
-subscription 2: 1
-producer: 2
-subscription 1: 2
-producer: 2
-subscription 2: 2
-producer: 3
-subscription 1: 3
-producer: 3
-subscription 2: 3
-producer: 4
-subscription 1: 4
-producer: 4
-subscription 2: 4
-*/
-</code></pre>
-<p>你会发现每次 subscription 被调用前， producer 都被调用了一下，这不是我们期望的，因为 producer 被重复调用了，并生产了一样的值，这是无意义且多余的动作。于是我们用 <code>Subject</code> 进行改造。</p>
-<pre><code class="language-javascript">const { Observable, Subject } = require('rxjs');
-
-const obs = new Observable(observer =&gt; {
-  let counter = 0;
-  const handler = setInterval(() =&gt; {
-    console.log(&quot;producer: &quot; + counter);
-    observer.next(counter);
-    counter++;
-  }, 1000);
-  return () =&gt; clearInterval(handler);
-});
-
-const shared = new Subject();
-
-shared.subscribe((v) =&gt; console.log('subscription 1: ' + v));
-shared.subscribe((v) =&gt; console.log('subscription 2: ' + v));
-
-obs.subscribe(shared);
-/*
-output:
-producer: 0
-subscription 1: 0
-subscription 2: 0
-producer: 1
-subscription 1: 1
-subscription 2: 1
-producer: 2
-subscription 1: 2
-subscription 2: 2
-producer: 3
-subscription 1: 3
-subscription 2: 3
-producer: 4
-subscription 1: 4
-subscription 2: 4
-*/
-</code></pre>
-<p>可以了，现在我们达到了我们想要的结果，但我们想要更进一步。</p>
-<pre><code class="language-javascript">const { Observable, Subject, connectable } = require('rxjs');
-
-const obs = new Observable(observer =&gt; {
-  let counter = 0;
-  const handler = setInterval(() =&gt; {
-    console.log(&quot;producer: &quot; + counter);
-    observer.next(counter);
-    counter++;
-  }, 1000);
-  return () =&gt; clearInterval(handler);
-});
-
-const shared = connectable(obs, {
-  connector: () =&gt; new Subject(),
-  resetOnDisconnect: false
-});
-
-shared.subscribe((v) =&gt; console.log('subscription 1: ' + v));
-shared.subscribe((v) =&gt; console.log('subscription 2: ' + v));
-
-shared.connect();
-</code></pre>
-<p>这里我们使用 <code>connectable</code> 将 <code>obs</code> 变成了一个 <code>ConnetableObservable</code> ，赋予了 <code>obs</code> 的多播的能力。其中， <code>Subject</code> 是作为二者桥接的桥梁而存在的。这里的代码与上面的代码实际上就是等效的。</p>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-javascript" data-lang="javascript"><span class="line"><span class="cl"><span class="kr">const</span> <span class="p">{</span> <span class="nx">Observable</span> <span class="p">}</span> <span class="o">=</span> <span class="nx">require</span><span class="p">(</span><span class="s1">&#39;rxjs&#39;</span><span class="p">);</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="kr">const</span> <span class="nx">obs</span> <span class="o">=</span> <span class="k">new</span> <span class="nx">Observable</span><span class="p">(</span><span class="nx">observer</span> <span class="p">=&gt;</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">  <span class="kd">let</span> <span class="nx">counter</span> <span class="o">=</span> <span class="mi">0</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">  <span class="kr">const</span> <span class="nx">handler</span> <span class="o">=</span> <span class="nx">setInterval</span><span class="p">(()</span> <span class="p">=&gt;</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">    <span class="nx">console</span><span class="p">.</span><span class="nx">log</span><span class="p">(</span><span class="s2">&#34;producer: &#34;</span> <span class="o">+</span> <span class="nx">counter</span><span class="p">);</span>
+</span></span><span class="line"><span class="cl">    <span class="nx">observer</span><span class="p">.</span><span class="nx">next</span><span class="p">(</span><span class="nx">counter</span><span class="p">);</span>
+</span></span><span class="line"><span class="cl">    <span class="nx">counter</span><span class="o">++</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">  <span class="p">},</span> <span class="mi">1000</span><span class="p">);</span>
+</span></span><span class="line"><span class="cl">  <span class="k">return</span> <span class="p">()</span> <span class="p">=&gt;</span> <span class="nx">clearInterval</span><span class="p">(</span><span class="nx">handler</span><span class="p">);</span>
+</span></span><span class="line"><span class="cl"><span class="p">});</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="nx">obs</span><span class="p">.</span><span class="nx">subscribe</span><span class="p">((</span><span class="nx">v</span><span class="p">)</span> <span class="p">=&gt;</span> <span class="nx">console</span><span class="p">.</span><span class="nx">log</span><span class="p">(</span><span class="s1">&#39;subscription 1: &#39;</span> <span class="o">+</span> <span class="nx">v</span><span class="p">));</span>
+</span></span><span class="line"><span class="cl"><span class="nx">obs</span><span class="p">.</span><span class="nx">subscribe</span><span class="p">((</span><span class="nx">v</span><span class="p">)</span> <span class="p">=&gt;</span> <span class="nx">console</span><span class="p">.</span><span class="nx">log</span><span class="p">(</span><span class="s1">&#39;subscription 2: &#39;</span> <span class="o">+</span> <span class="nx">v</span><span class="p">));</span>
+</span></span><span class="line"><span class="cl"><span class="cm">/*
+</span></span></span><span class="line"><span class="cl"><span class="cm">output:
+</span></span></span><span class="line"><span class="cl"><span class="cm">producer: 0
+</span></span></span><span class="line"><span class="cl"><span class="cm">subscription 1: 0
+</span></span></span><span class="line"><span class="cl"><span class="cm">producer: 0
+</span></span></span><span class="line"><span class="cl"><span class="cm">subscription 2: 0
+</span></span></span><span class="line"><span class="cl"><span class="cm">producer: 1
+</span></span></span><span class="line"><span class="cl"><span class="cm">subscription 1: 1
+</span></span></span><span class="line"><span class="cl"><span class="cm">producer: 1
+</span></span></span><span class="line"><span class="cl"><span class="cm">subscription 2: 1
+</span></span></span><span class="line"><span class="cl"><span class="cm">producer: 2
+</span></span></span><span class="line"><span class="cl"><span class="cm">subscription 1: 2
+</span></span></span><span class="line"><span class="cl"><span class="cm">producer: 2
+</span></span></span><span class="line"><span class="cl"><span class="cm">subscription 2: 2
+</span></span></span><span class="line"><span class="cl"><span class="cm">producer: 3
+</span></span></span><span class="line"><span class="cl"><span class="cm">subscription 1: 3
+</span></span></span><span class="line"><span class="cl"><span class="cm">producer: 3
+</span></span></span><span class="line"><span class="cl"><span class="cm">subscription 2: 3
+</span></span></span><span class="line"><span class="cl"><span class="cm">producer: 4
+</span></span></span><span class="line"><span class="cl"><span class="cm">subscription 1: 4
+</span></span></span><span class="line"><span class="cl"><span class="cm">producer: 4
+</span></span></span><span class="line"><span class="cl"><span class="cm">subscription 2: 4
+</span></span></span><span class="line"><span class="cl"><span class="cm">*/</span>
+</span></span></code></pre></div><p>你会发现每次 subscription 被调用前， producer 都被调用了一下，这不是我们期望的，因为 producer 被重复调用了，并生产了一样的值，这是无意义且多余的动作。于是我们用 <code>Subject</code> 进行改造。</p>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-javascript" data-lang="javascript"><span class="line"><span class="cl"><span class="kr">const</span> <span class="p">{</span> <span class="nx">Observable</span><span class="p">,</span> <span class="nx">Subject</span> <span class="p">}</span> <span class="o">=</span> <span class="nx">require</span><span class="p">(</span><span class="s1">&#39;rxjs&#39;</span><span class="p">);</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="kr">const</span> <span class="nx">obs</span> <span class="o">=</span> <span class="k">new</span> <span class="nx">Observable</span><span class="p">(</span><span class="nx">observer</span> <span class="p">=&gt;</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">  <span class="kd">let</span> <span class="nx">counter</span> <span class="o">=</span> <span class="mi">0</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">  <span class="kr">const</span> <span class="nx">handler</span> <span class="o">=</span> <span class="nx">setInterval</span><span class="p">(()</span> <span class="p">=&gt;</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">    <span class="nx">console</span><span class="p">.</span><span class="nx">log</span><span class="p">(</span><span class="s2">&#34;producer: &#34;</span> <span class="o">+</span> <span class="nx">counter</span><span class="p">);</span>
+</span></span><span class="line"><span class="cl">    <span class="nx">observer</span><span class="p">.</span><span class="nx">next</span><span class="p">(</span><span class="nx">counter</span><span class="p">);</span>
+</span></span><span class="line"><span class="cl">    <span class="nx">counter</span><span class="o">++</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">  <span class="p">},</span> <span class="mi">1000</span><span class="p">);</span>
+</span></span><span class="line"><span class="cl">  <span class="k">return</span> <span class="p">()</span> <span class="p">=&gt;</span> <span class="nx">clearInterval</span><span class="p">(</span><span class="nx">handler</span><span class="p">);</span>
+</span></span><span class="line"><span class="cl"><span class="p">});</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="kr">const</span> <span class="nx">shared</span> <span class="o">=</span> <span class="k">new</span> <span class="nx">Subject</span><span class="p">();</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="nx">shared</span><span class="p">.</span><span class="nx">subscribe</span><span class="p">((</span><span class="nx">v</span><span class="p">)</span> <span class="p">=&gt;</span> <span class="nx">console</span><span class="p">.</span><span class="nx">log</span><span class="p">(</span><span class="s1">&#39;subscription 1: &#39;</span> <span class="o">+</span> <span class="nx">v</span><span class="p">));</span>
+</span></span><span class="line"><span class="cl"><span class="nx">shared</span><span class="p">.</span><span class="nx">subscribe</span><span class="p">((</span><span class="nx">v</span><span class="p">)</span> <span class="p">=&gt;</span> <span class="nx">console</span><span class="p">.</span><span class="nx">log</span><span class="p">(</span><span class="s1">&#39;subscription 2: &#39;</span> <span class="o">+</span> <span class="nx">v</span><span class="p">));</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="nx">obs</span><span class="p">.</span><span class="nx">subscribe</span><span class="p">(</span><span class="nx">shared</span><span class="p">);</span>
+</span></span><span class="line"><span class="cl"><span class="cm">/*
+</span></span></span><span class="line"><span class="cl"><span class="cm">output:
+</span></span></span><span class="line"><span class="cl"><span class="cm">producer: 0
+</span></span></span><span class="line"><span class="cl"><span class="cm">subscription 1: 0
+</span></span></span><span class="line"><span class="cl"><span class="cm">subscription 2: 0
+</span></span></span><span class="line"><span class="cl"><span class="cm">producer: 1
+</span></span></span><span class="line"><span class="cl"><span class="cm">subscription 1: 1
+</span></span></span><span class="line"><span class="cl"><span class="cm">subscription 2: 1
+</span></span></span><span class="line"><span class="cl"><span class="cm">producer: 2
+</span></span></span><span class="line"><span class="cl"><span class="cm">subscription 1: 2
+</span></span></span><span class="line"><span class="cl"><span class="cm">subscription 2: 2
+</span></span></span><span class="line"><span class="cl"><span class="cm">producer: 3
+</span></span></span><span class="line"><span class="cl"><span class="cm">subscription 1: 3
+</span></span></span><span class="line"><span class="cl"><span class="cm">subscription 2: 3
+</span></span></span><span class="line"><span class="cl"><span class="cm">producer: 4
+</span></span></span><span class="line"><span class="cl"><span class="cm">subscription 1: 4
+</span></span></span><span class="line"><span class="cl"><span class="cm">subscription 2: 4
+</span></span></span><span class="line"><span class="cl"><span class="cm">*/</span>
+</span></span></code></pre></div><p>可以了，现在我们达到了我们想要的结果，但我们想要更进一步。</p>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-javascript" data-lang="javascript"><span class="line"><span class="cl"><span class="kr">const</span> <span class="p">{</span> <span class="nx">Observable</span><span class="p">,</span> <span class="nx">Subject</span><span class="p">,</span> <span class="nx">connectable</span> <span class="p">}</span> <span class="o">=</span> <span class="nx">require</span><span class="p">(</span><span class="s1">&#39;rxjs&#39;</span><span class="p">);</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="kr">const</span> <span class="nx">obs</span> <span class="o">=</span> <span class="k">new</span> <span class="nx">Observable</span><span class="p">(</span><span class="nx">observer</span> <span class="p">=&gt;</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">  <span class="kd">let</span> <span class="nx">counter</span> <span class="o">=</span> <span class="mi">0</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">  <span class="kr">const</span> <span class="nx">handler</span> <span class="o">=</span> <span class="nx">setInterval</span><span class="p">(()</span> <span class="p">=&gt;</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">    <span class="nx">console</span><span class="p">.</span><span class="nx">log</span><span class="p">(</span><span class="s2">&#34;producer: &#34;</span> <span class="o">+</span> <span class="nx">counter</span><span class="p">);</span>
+</span></span><span class="line"><span class="cl">    <span class="nx">observer</span><span class="p">.</span><span class="nx">next</span><span class="p">(</span><span class="nx">counter</span><span class="p">);</span>
+</span></span><span class="line"><span class="cl">    <span class="nx">counter</span><span class="o">++</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">  <span class="p">},</span> <span class="mi">1000</span><span class="p">);</span>
+</span></span><span class="line"><span class="cl">  <span class="k">return</span> <span class="p">()</span> <span class="p">=&gt;</span> <span class="nx">clearInterval</span><span class="p">(</span><span class="nx">handler</span><span class="p">);</span>
+</span></span><span class="line"><span class="cl"><span class="p">});</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="kr">const</span> <span class="nx">shared</span> <span class="o">=</span> <span class="nx">connectable</span><span class="p">(</span><span class="nx">obs</span><span class="p">,</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">  <span class="nx">connector</span><span class="o">:</span> <span class="p">()</span> <span class="p">=&gt;</span> <span class="k">new</span> <span class="nx">Subject</span><span class="p">(),</span>
+</span></span><span class="line"><span class="cl">  <span class="nx">resetOnDisconnect</span><span class="o">:</span> <span class="kc">false</span>
+</span></span><span class="line"><span class="cl"><span class="p">});</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="nx">shared</span><span class="p">.</span><span class="nx">subscribe</span><span class="p">((</span><span class="nx">v</span><span class="p">)</span> <span class="p">=&gt;</span> <span class="nx">console</span><span class="p">.</span><span class="nx">log</span><span class="p">(</span><span class="s1">&#39;subscription 1: &#39;</span> <span class="o">+</span> <span class="nx">v</span><span class="p">));</span>
+</span></span><span class="line"><span class="cl"><span class="nx">shared</span><span class="p">.</span><span class="nx">subscribe</span><span class="p">((</span><span class="nx">v</span><span class="p">)</span> <span class="p">=&gt;</span> <span class="nx">console</span><span class="p">.</span><span class="nx">log</span><span class="p">(</span><span class="s1">&#39;subscription 2: &#39;</span> <span class="o">+</span> <span class="nx">v</span><span class="p">));</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="nx">shared</span><span class="p">.</span><span class="nx">connect</span><span class="p">();</span>
+</span></span></code></pre></div><p>这里我们使用 <code>connectable</code> 将 <code>obs</code> 变成了一个 <code>ConnetableObservable</code> ，赋予了 <code>obs</code> 的多播的能力。其中， <code>Subject</code> 是作为二者桥接的桥梁而存在的。这里的代码与上面的代码实际上就是等效的。</p>
 <h4 id="多播订阅的管理">多播订阅的管理</h4>
 <p>在多播里面，我们通常希望第一个订阅到达时进行 <code>connect()</code> ，最后一个离开时做 <code>unsubscribe()</code> ，这样能方便我们管理订阅。</p>
-<pre><code class="language-javascript">const { interval, Observable, Subject, connectable } = require('rxjs');
-
-const multicasted = connectable(interval(500), { connector: () =&gt; new Subject(), resetOnDisconnect: false });
-const subscription = multicasted.subscribe(v =&gt; console.log('observer A: ' + v));
-
-const subscriptionConnect = multicasted.connect();
-let subscription2;
-
-setTimeout(() =&gt; {
-  subscription2 = multicasted.subscribe(v =&gt; console.log('observer B: ' + v));
-}, 600);
-
-setTimeout(() =&gt; {
-  subscription.unsubscribe();
-}, 1200);
-
-
-setTimeout(() =&gt; {
-  subscription2.unsubscribe();
-  subscriptionConnect.unsubscribe();
-}, 2000);
-</code></pre>
-<p>然后你会发现这个代码非常麻烦。</p>
-<pre><code class="language-javascript">const { interval, Observable, Subject, connectable } = require(&quot;rxjs&quot;);
-const { share } = require(&quot;rxjs/operators&quot;);
-
-const multicasted = interval(500).pipe(
-  share({ connector: () =&gt; new Subject(), resetOnDisconnect: false })
-);
-const subscription = multicasted.subscribe((v) =&gt;
-  console.log(&quot;observer A: &quot; + v)
-);
-
-let subscription2;
-
-setTimeout(() =&gt; {
-  subscription2 = multicasted.subscribe((v) =&gt; console.log(&quot;observer B: &quot; + v));
-}, 600);
-
-setTimeout(() =&gt; {
-  subscription.unsubscribe();
-}, 1200);
-
-setTimeout(() =&gt; {
-  subscription2.unsubscribe();
-}, 2000);
-</code></pre>
-<p>这样我们就不需要自己管理 <code>connect</code> 了，当所有订阅取消之后，连接也会被断开。</p>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-javascript" data-lang="javascript"><span class="line"><span class="cl"><span class="kr">const</span> <span class="p">{</span> <span class="nx">interval</span><span class="p">,</span> <span class="nx">Observable</span><span class="p">,</span> <span class="nx">Subject</span><span class="p">,</span> <span class="nx">connectable</span> <span class="p">}</span> <span class="o">=</span> <span class="nx">require</span><span class="p">(</span><span class="s1">&#39;rxjs&#39;</span><span class="p">);</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="kr">const</span> <span class="nx">multicasted</span> <span class="o">=</span> <span class="nx">connectable</span><span class="p">(</span><span class="nx">interval</span><span class="p">(</span><span class="mi">500</span><span class="p">),</span> <span class="p">{</span> <span class="nx">connector</span><span class="o">:</span> <span class="p">()</span> <span class="p">=&gt;</span> <span class="k">new</span> <span class="nx">Subject</span><span class="p">(),</span> <span class="nx">resetOnDisconnect</span><span class="o">:</span> <span class="kc">false</span> <span class="p">});</span>
+</span></span><span class="line"><span class="cl"><span class="kr">const</span> <span class="nx">subscription</span> <span class="o">=</span> <span class="nx">multicasted</span><span class="p">.</span><span class="nx">subscribe</span><span class="p">(</span><span class="nx">v</span> <span class="p">=&gt;</span> <span class="nx">console</span><span class="p">.</span><span class="nx">log</span><span class="p">(</span><span class="s1">&#39;observer A: &#39;</span> <span class="o">+</span> <span class="nx">v</span><span class="p">));</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="kr">const</span> <span class="nx">subscriptionConnect</span> <span class="o">=</span> <span class="nx">multicasted</span><span class="p">.</span><span class="nx">connect</span><span class="p">();</span>
+</span></span><span class="line"><span class="cl"><span class="kd">let</span> <span class="nx">subscription2</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="nx">setTimeout</span><span class="p">(()</span> <span class="p">=&gt;</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">  <span class="nx">subscription2</span> <span class="o">=</span> <span class="nx">multicasted</span><span class="p">.</span><span class="nx">subscribe</span><span class="p">(</span><span class="nx">v</span> <span class="p">=&gt;</span> <span class="nx">console</span><span class="p">.</span><span class="nx">log</span><span class="p">(</span><span class="s1">&#39;observer B: &#39;</span> <span class="o">+</span> <span class="nx">v</span><span class="p">));</span>
+</span></span><span class="line"><span class="cl"><span class="p">},</span> <span class="mi">600</span><span class="p">);</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="nx">setTimeout</span><span class="p">(()</span> <span class="p">=&gt;</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">  <span class="nx">subscription</span><span class="p">.</span><span class="nx">unsubscribe</span><span class="p">();</span>
+</span></span><span class="line"><span class="cl"><span class="p">},</span> <span class="mi">1200</span><span class="p">);</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="nx">setTimeout</span><span class="p">(()</span> <span class="p">=&gt;</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">  <span class="nx">subscription2</span><span class="p">.</span><span class="nx">unsubscribe</span><span class="p">();</span>
+</span></span><span class="line"><span class="cl">  <span class="nx">subscriptionConnect</span><span class="p">.</span><span class="nx">unsubscribe</span><span class="p">();</span>
+</span></span><span class="line"><span class="cl"><span class="p">},</span> <span class="mi">2000</span><span class="p">);</span>
+</span></span></code></pre></div><p>然后你会发现这个代码非常麻烦。</p>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-javascript" data-lang="javascript"><span class="line"><span class="cl"><span class="kr">const</span> <span class="p">{</span> <span class="nx">interval</span><span class="p">,</span> <span class="nx">Observable</span><span class="p">,</span> <span class="nx">Subject</span><span class="p">,</span> <span class="nx">connectable</span> <span class="p">}</span> <span class="o">=</span> <span class="nx">require</span><span class="p">(</span><span class="s2">&#34;rxjs&#34;</span><span class="p">);</span>
+</span></span><span class="line"><span class="cl"><span class="kr">const</span> <span class="p">{</span> <span class="nx">share</span> <span class="p">}</span> <span class="o">=</span> <span class="nx">require</span><span class="p">(</span><span class="s2">&#34;rxjs/operators&#34;</span><span class="p">);</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="kr">const</span> <span class="nx">multicasted</span> <span class="o">=</span> <span class="nx">interval</span><span class="p">(</span><span class="mi">500</span><span class="p">).</span><span class="nx">pipe</span><span class="p">(</span>
+</span></span><span class="line"><span class="cl">  <span class="nx">share</span><span class="p">({</span> <span class="nx">connector</span><span class="o">:</span> <span class="p">()</span> <span class="p">=&gt;</span> <span class="k">new</span> <span class="nx">Subject</span><span class="p">(),</span> <span class="nx">resetOnDisconnect</span><span class="o">:</span> <span class="kc">false</span> <span class="p">})</span>
+</span></span><span class="line"><span class="cl"><span class="p">);</span>
+</span></span><span class="line"><span class="cl"><span class="kr">const</span> <span class="nx">subscription</span> <span class="o">=</span> <span class="nx">multicasted</span><span class="p">.</span><span class="nx">subscribe</span><span class="p">((</span><span class="nx">v</span><span class="p">)</span> <span class="p">=&gt;</span>
+</span></span><span class="line"><span class="cl">  <span class="nx">console</span><span class="p">.</span><span class="nx">log</span><span class="p">(</span><span class="s2">&#34;observer A: &#34;</span> <span class="o">+</span> <span class="nx">v</span><span class="p">)</span>
+</span></span><span class="line"><span class="cl"><span class="p">);</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="kd">let</span> <span class="nx">subscription2</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="nx">setTimeout</span><span class="p">(()</span> <span class="p">=&gt;</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">  <span class="nx">subscription2</span> <span class="o">=</span> <span class="nx">multicasted</span><span class="p">.</span><span class="nx">subscribe</span><span class="p">((</span><span class="nx">v</span><span class="p">)</span> <span class="p">=&gt;</span> <span class="nx">console</span><span class="p">.</span><span class="nx">log</span><span class="p">(</span><span class="s2">&#34;observer B: &#34;</span> <span class="o">+</span> <span class="nx">v</span><span class="p">));</span>
+</span></span><span class="line"><span class="cl"><span class="p">},</span> <span class="mi">600</span><span class="p">);</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="nx">setTimeout</span><span class="p">(()</span> <span class="p">=&gt;</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">  <span class="nx">subscription</span><span class="p">.</span><span class="nx">unsubscribe</span><span class="p">();</span>
+</span></span><span class="line"><span class="cl"><span class="p">},</span> <span class="mi">1200</span><span class="p">);</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="nx">setTimeout</span><span class="p">(()</span> <span class="p">=&gt;</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">  <span class="nx">subscription2</span><span class="p">.</span><span class="nx">unsubscribe</span><span class="p">();</span>
+</span></span><span class="line"><span class="cl"><span class="p">},</span> <span class="mi">2000</span><span class="p">);</span>
+</span></span></code></pre></div><p>这样我们就不需要自己管理 <code>connect</code> 了，当所有订阅取消之后，连接也会被断开。</p>
 <p>这其实就是操作符一个很重要的作用，简化代码。</p>
 <h3 id="behaviorsubject"><code>BehaviorSubject</code></h3>
 <p><code>BehaviorSubject</code> 是 <code>Subject</code> 的变体，它在原有 <code>Subject</code> 的基础上多了个当前值的概念。看代码的应该就能理解了。</p>
-<pre><code class="language-javascript">const { BehaviorSubject } = require('rxjs');
-
-const subject = new BehaviorSubject(0); // 初始值
-
-subject.subscribe(v =&gt; console.log('observerA: ' + v));
-
-subject.next(1);
-subject.next(2);
-
-subject.subscribe(v =&gt; console.log('observerB: ' + v));
-
-subject.next(3);
-
-/*
-output:
-observerA: 0
-observerA: 1
-observerA: 2
-observerB: 2
-observerA: 3
-observerB: 3
-*/
-</code></pre>
-<h3 id="replaysubject"><code>ReplaySubject</code></h3>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-javascript" data-lang="javascript"><span class="line"><span class="cl"><span class="kr">const</span> <span class="p">{</span> <span class="nx">BehaviorSubject</span> <span class="p">}</span> <span class="o">=</span> <span class="nx">require</span><span class="p">(</span><span class="s1">&#39;rxjs&#39;</span><span class="p">);</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="kr">const</span> <span class="nx">subject</span> <span class="o">=</span> <span class="k">new</span> <span class="nx">BehaviorSubject</span><span class="p">(</span><span class="mi">0</span><span class="p">);</span> <span class="c1">// 初始值
+</span></span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="nx">subject</span><span class="p">.</span><span class="nx">subscribe</span><span class="p">(</span><span class="nx">v</span> <span class="p">=&gt;</span> <span class="nx">console</span><span class="p">.</span><span class="nx">log</span><span class="p">(</span><span class="s1">&#39;observerA: &#39;</span> <span class="o">+</span> <span class="nx">v</span><span class="p">));</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="nx">subject</span><span class="p">.</span><span class="nx">next</span><span class="p">(</span><span class="mi">1</span><span class="p">);</span>
+</span></span><span class="line"><span class="cl"><span class="nx">subject</span><span class="p">.</span><span class="nx">next</span><span class="p">(</span><span class="mi">2</span><span class="p">);</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="nx">subject</span><span class="p">.</span><span class="nx">subscribe</span><span class="p">(</span><span class="nx">v</span> <span class="p">=&gt;</span> <span class="nx">console</span><span class="p">.</span><span class="nx">log</span><span class="p">(</span><span class="s1">&#39;observerB: &#39;</span> <span class="o">+</span> <span class="nx">v</span><span class="p">));</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="nx">subject</span><span class="p">.</span><span class="nx">next</span><span class="p">(</span><span class="mi">3</span><span class="p">);</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="cm">/*
+</span></span></span><span class="line"><span class="cl"><span class="cm">output:
+</span></span></span><span class="line"><span class="cl"><span class="cm">observerA: 0
+</span></span></span><span class="line"><span class="cl"><span class="cm">observerA: 1
+</span></span></span><span class="line"><span class="cl"><span class="cm">observerA: 2
+</span></span></span><span class="line"><span class="cl"><span class="cm">observerB: 2
+</span></span></span><span class="line"><span class="cl"><span class="cm">observerA: 3
+</span></span></span><span class="line"><span class="cl"><span class="cm">observerB: 3
+</span></span></span><span class="line"><span class="cl"><span class="cm">*/</span>
+</span></span></code></pre></div><h3 id="replaysubject"><code>ReplaySubject</code></h3>
 <p><code>ReplaySubject</code> 与 <code>BehaviorSubject</code> 还是比较像的， <code>ReplaySubject</code> 是一个带有缓存的 <code>Subject</code> ，当缓存为为 0 或 1 时，它的表现与 <code>BehaviorSubject</code> 基本上一样了。</p>
-<pre><code class="language-javascript">const { ReplaySubject } = require('rxjs');
-
-const subject = new ReplaySubject(3); // buffer 大小
-
-subject.subscribe(v =&gt; console.log('observerA: ' + v));
-
-subject.next(1);
-subject.next(2);
-subject.next(3);
-subject.next(4);
-
-subject.subscribe(v =&gt; console.log('observerB: ' + v));
-
-subject.next(5);
-/*
-output:
-observerA: 1
-observerA: 2
-observerA: 3
-observerA: 4
-observerB: 2
-observerB: 3
-observerB: 4
-observerA: 5
-observerB: 5
-*/
-</code></pre>
-<h3 id="asyncsubject"><code>AsyncSubject</code></h3>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-javascript" data-lang="javascript"><span class="line"><span class="cl"><span class="kr">const</span> <span class="p">{</span> <span class="nx">ReplaySubject</span> <span class="p">}</span> <span class="o">=</span> <span class="nx">require</span><span class="p">(</span><span class="s1">&#39;rxjs&#39;</span><span class="p">);</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="kr">const</span> <span class="nx">subject</span> <span class="o">=</span> <span class="k">new</span> <span class="nx">ReplaySubject</span><span class="p">(</span><span class="mi">3</span><span class="p">);</span> <span class="c1">// buffer 大小
+</span></span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="nx">subject</span><span class="p">.</span><span class="nx">subscribe</span><span class="p">(</span><span class="nx">v</span> <span class="p">=&gt;</span> <span class="nx">console</span><span class="p">.</span><span class="nx">log</span><span class="p">(</span><span class="s1">&#39;observerA: &#39;</span> <span class="o">+</span> <span class="nx">v</span><span class="p">));</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="nx">subject</span><span class="p">.</span><span class="nx">next</span><span class="p">(</span><span class="mi">1</span><span class="p">);</span>
+</span></span><span class="line"><span class="cl"><span class="nx">subject</span><span class="p">.</span><span class="nx">next</span><span class="p">(</span><span class="mi">2</span><span class="p">);</span>
+</span></span><span class="line"><span class="cl"><span class="nx">subject</span><span class="p">.</span><span class="nx">next</span><span class="p">(</span><span class="mi">3</span><span class="p">);</span>
+</span></span><span class="line"><span class="cl"><span class="nx">subject</span><span class="p">.</span><span class="nx">next</span><span class="p">(</span><span class="mi">4</span><span class="p">);</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="nx">subject</span><span class="p">.</span><span class="nx">subscribe</span><span class="p">(</span><span class="nx">v</span> <span class="p">=&gt;</span> <span class="nx">console</span><span class="p">.</span><span class="nx">log</span><span class="p">(</span><span class="s1">&#39;observerB: &#39;</span> <span class="o">+</span> <span class="nx">v</span><span class="p">));</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="nx">subject</span><span class="p">.</span><span class="nx">next</span><span class="p">(</span><span class="mi">5</span><span class="p">);</span>
+</span></span><span class="line"><span class="cl"><span class="cm">/*
+</span></span></span><span class="line"><span class="cl"><span class="cm">output:
+</span></span></span><span class="line"><span class="cl"><span class="cm">observerA: 1
+</span></span></span><span class="line"><span class="cl"><span class="cm">observerA: 2
+</span></span></span><span class="line"><span class="cl"><span class="cm">observerA: 3
+</span></span></span><span class="line"><span class="cl"><span class="cm">observerA: 4
+</span></span></span><span class="line"><span class="cl"><span class="cm">observerB: 2
+</span></span></span><span class="line"><span class="cl"><span class="cm">observerB: 3
+</span></span></span><span class="line"><span class="cl"><span class="cm">observerB: 4
+</span></span></span><span class="line"><span class="cl"><span class="cm">observerA: 5
+</span></span></span><span class="line"><span class="cl"><span class="cm">observerB: 5
+</span></span></span><span class="line"><span class="cl"><span class="cm">*/</span>
+</span></span></code></pre></div><h3 id="asyncsubject"><code>AsyncSubject</code></h3>
 <p><code>AsyncSubject</code> 在多个值返回时，会取最后一个值。</p>
-<pre><code class="language-javascript">const { AsyncSubject } = require('rxjs');
-const subject = new AsyncSubject();
- 
-subject.subscribe({
-  next: (v) =&gt; console.log(`observerA: ${v}`)
-});
- 
-subject.next(1);
-subject.next(2);
-subject.next(3);
-subject.next(4);
- 
-subject.subscribe({
-  next: (v) =&gt; console.log(`observerB: ${v}`)
-});
- 
-subject.next(5);
-subject.complete();
- 
-// Logs:
-// observerA: 5
-// observerB: 5
-</code></pre>
-<p>看起来好像没什么用，不过可以举一个场景，比如在多个 http 请求时，重复获取时可以保证只获取最后一个。</p>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-javascript" data-lang="javascript"><span class="line"><span class="cl"><span class="kr">const</span> <span class="p">{</span> <span class="nx">AsyncSubject</span> <span class="p">}</span> <span class="o">=</span> <span class="nx">require</span><span class="p">(</span><span class="s1">&#39;rxjs&#39;</span><span class="p">);</span>
+</span></span><span class="line"><span class="cl"><span class="kr">const</span> <span class="nx">subject</span> <span class="o">=</span> <span class="k">new</span> <span class="nx">AsyncSubject</span><span class="p">();</span>
+</span></span><span class="line"><span class="cl"> 
+</span></span><span class="line"><span class="cl"><span class="nx">subject</span><span class="p">.</span><span class="nx">subscribe</span><span class="p">({</span>
+</span></span><span class="line"><span class="cl">  <span class="nx">next</span><span class="o">:</span> <span class="p">(</span><span class="nx">v</span><span class="p">)</span> <span class="p">=&gt;</span> <span class="nx">console</span><span class="p">.</span><span class="nx">log</span><span class="p">(</span><span class="sb">`observerA: </span><span class="si">${</span><span class="nx">v</span><span class="si">}</span><span class="sb">`</span><span class="p">)</span>
+</span></span><span class="line"><span class="cl"><span class="p">});</span>
+</span></span><span class="line"><span class="cl"> 
+</span></span><span class="line"><span class="cl"><span class="nx">subject</span><span class="p">.</span><span class="nx">next</span><span class="p">(</span><span class="mi">1</span><span class="p">);</span>
+</span></span><span class="line"><span class="cl"><span class="nx">subject</span><span class="p">.</span><span class="nx">next</span><span class="p">(</span><span class="mi">2</span><span class="p">);</span>
+</span></span><span class="line"><span class="cl"><span class="nx">subject</span><span class="p">.</span><span class="nx">next</span><span class="p">(</span><span class="mi">3</span><span class="p">);</span>
+</span></span><span class="line"><span class="cl"><span class="nx">subject</span><span class="p">.</span><span class="nx">next</span><span class="p">(</span><span class="mi">4</span><span class="p">);</span>
+</span></span><span class="line"><span class="cl"> 
+</span></span><span class="line"><span class="cl"><span class="nx">subject</span><span class="p">.</span><span class="nx">subscribe</span><span class="p">({</span>
+</span></span><span class="line"><span class="cl">  <span class="nx">next</span><span class="o">:</span> <span class="p">(</span><span class="nx">v</span><span class="p">)</span> <span class="p">=&gt;</span> <span class="nx">console</span><span class="p">.</span><span class="nx">log</span><span class="p">(</span><span class="sb">`observerB: </span><span class="si">${</span><span class="nx">v</span><span class="si">}</span><span class="sb">`</span><span class="p">)</span>
+</span></span><span class="line"><span class="cl"><span class="p">});</span>
+</span></span><span class="line"><span class="cl"> 
+</span></span><span class="line"><span class="cl"><span class="nx">subject</span><span class="p">.</span><span class="nx">next</span><span class="p">(</span><span class="mi">5</span><span class="p">);</span>
+</span></span><span class="line"><span class="cl"><span class="nx">subject</span><span class="p">.</span><span class="nx">complete</span><span class="p">();</span>
+</span></span><span class="line"><span class="cl"> 
+</span></span><span class="line"><span class="cl"><span class="c1">// Logs:
+</span></span></span><span class="line"><span class="cl"><span class="c1">// observerA: 5
+</span></span></span><span class="line"><span class="cl"><span class="c1">// observerB: 5
+</span></span></span></code></pre></div><p>看起来好像没什么用，不过可以举一个场景，比如在多个 http 请求时，重复获取时可以保证只获取最后一个。</p>
 <h2 id="scheduler"><code>Scheduler</code></h2>
 <p><code>Scheduler</code> ，意为调度器，它控制了订阅数据的发送。</p>
-<pre><code class="language-javascript">const { Observable, asyncScheduler } = require('rxjs');
-const { observeOn } = require('rxjs/operators');
- 
-const observable = new Observable((observer) =&gt; {
-  observer.next(1);
-  observer.next(2);
-  observer.next(3);
-  observer.complete();
-}).pipe(
-  observeOn(asyncScheduler)
-);
- 
-console.log('just before subscribe');
-observable.subscribe({
-  next(x) {
-    console.log('got value ' + x)
-  },
-  error(err) {
-    console.error('something wrong occurred: ' + err);
-  },
-  complete() {
-     console.log('done');
-  }
-});
-console.log('just after subscribe');
-// Logs:
-// just before subscribe
-// just after subscribe
-// got value 1
-// got value 2
-// got value 3
-// done
-</code></pre>
-<p>比如说上面使用了 <code>asyncScheduler</code> ，使得数据数据被异步发送，事件也被异步触发。</p>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-javascript" data-lang="javascript"><span class="line"><span class="cl"><span class="kr">const</span> <span class="p">{</span> <span class="nx">Observable</span><span class="p">,</span> <span class="nx">asyncScheduler</span> <span class="p">}</span> <span class="o">=</span> <span class="nx">require</span><span class="p">(</span><span class="s1">&#39;rxjs&#39;</span><span class="p">);</span>
+</span></span><span class="line"><span class="cl"><span class="kr">const</span> <span class="p">{</span> <span class="nx">observeOn</span> <span class="p">}</span> <span class="o">=</span> <span class="nx">require</span><span class="p">(</span><span class="s1">&#39;rxjs/operators&#39;</span><span class="p">);</span>
+</span></span><span class="line"><span class="cl"> 
+</span></span><span class="line"><span class="cl"><span class="kr">const</span> <span class="nx">observable</span> <span class="o">=</span> <span class="k">new</span> <span class="nx">Observable</span><span class="p">((</span><span class="nx">observer</span><span class="p">)</span> <span class="p">=&gt;</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">  <span class="nx">observer</span><span class="p">.</span><span class="nx">next</span><span class="p">(</span><span class="mi">1</span><span class="p">);</span>
+</span></span><span class="line"><span class="cl">  <span class="nx">observer</span><span class="p">.</span><span class="nx">next</span><span class="p">(</span><span class="mi">2</span><span class="p">);</span>
+</span></span><span class="line"><span class="cl">  <span class="nx">observer</span><span class="p">.</span><span class="nx">next</span><span class="p">(</span><span class="mi">3</span><span class="p">);</span>
+</span></span><span class="line"><span class="cl">  <span class="nx">observer</span><span class="p">.</span><span class="nx">complete</span><span class="p">();</span>
+</span></span><span class="line"><span class="cl"><span class="p">}).</span><span class="nx">pipe</span><span class="p">(</span>
+</span></span><span class="line"><span class="cl">  <span class="nx">observeOn</span><span class="p">(</span><span class="nx">asyncScheduler</span><span class="p">)</span>
+</span></span><span class="line"><span class="cl"><span class="p">);</span>
+</span></span><span class="line"><span class="cl"> 
+</span></span><span class="line"><span class="cl"><span class="nx">console</span><span class="p">.</span><span class="nx">log</span><span class="p">(</span><span class="s1">&#39;just before subscribe&#39;</span><span class="p">);</span>
+</span></span><span class="line"><span class="cl"><span class="nx">observable</span><span class="p">.</span><span class="nx">subscribe</span><span class="p">({</span>
+</span></span><span class="line"><span class="cl">  <span class="nx">next</span><span class="p">(</span><span class="nx">x</span><span class="p">)</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">    <span class="nx">console</span><span class="p">.</span><span class="nx">log</span><span class="p">(</span><span class="s1">&#39;got value &#39;</span> <span class="o">+</span> <span class="nx">x</span><span class="p">)</span>
+</span></span><span class="line"><span class="cl">  <span class="p">},</span>
+</span></span><span class="line"><span class="cl">  <span class="nx">error</span><span class="p">(</span><span class="nx">err</span><span class="p">)</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">    <span class="nx">console</span><span class="p">.</span><span class="nx">error</span><span class="p">(</span><span class="s1">&#39;something wrong occurred: &#39;</span> <span class="o">+</span> <span class="nx">err</span><span class="p">);</span>
+</span></span><span class="line"><span class="cl">  <span class="p">},</span>
+</span></span><span class="line"><span class="cl">  <span class="nx">complete</span><span class="p">()</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">     <span class="nx">console</span><span class="p">.</span><span class="nx">log</span><span class="p">(</span><span class="s1">&#39;done&#39;</span><span class="p">);</span>
+</span></span><span class="line"><span class="cl">  <span class="p">}</span>
+</span></span><span class="line"><span class="cl"><span class="p">});</span>
+</span></span><span class="line"><span class="cl"><span class="nx">console</span><span class="p">.</span><span class="nx">log</span><span class="p">(</span><span class="s1">&#39;just after subscribe&#39;</span><span class="p">);</span>
+</span></span><span class="line"><span class="cl"><span class="c1">// Logs:
+</span></span></span><span class="line"><span class="cl"><span class="c1">// just before subscribe
+</span></span></span><span class="line"><span class="cl"><span class="c1">// just after subscribe
+</span></span></span><span class="line"><span class="cl"><span class="c1">// got value 1
+</span></span></span><span class="line"><span class="cl"><span class="c1">// got value 2
+</span></span></span><span class="line"><span class="cl"><span class="c1">// got value 3
+</span></span></span><span class="line"><span class="cl"><span class="c1">// done
+</span></span></span></code></pre></div><p>比如说上面使用了 <code>asyncScheduler</code> ，使得数据数据被异步发送，事件也被异步触发。</p>
 <h3 id="调度器类别">调度器类别</h3>
 <ul>
 <li><code>null</code>，默认的调度，即同步调度。</li>
@@ -756,122 +600,35 @@ console.log('just after subscribe');
 <p>这篇文章断断续续写了好几天，虽然是有参考官方文档的，但是呢，官方也有些东西也没讲清楚。我来来回回看了几次，大概抓住了一个点，然后顺着讲了下去。有些内容根本没有讲完，比如说调度器部分，再比如自定义操作符，有兴趣的自己可以看看，即使没看也暂时不影响。写完就觉得非常累，但也非常值，终于把 RxJs 看进去了。希望你也能顺着文章的轨迹，进入 RxJs 的大门。</p>
 
     </div>
-
-    <div class="post-copyright">
-  <p class="copyright-item">
-    <span class="item-title">文章作者</span>
-    <span class="item-content">bigshans</span>
-  </p>
-  <p class="copyright-item">
-    <span class="item-title">上次更新</span>
-    <span class="item-content">
-        2021-10-02
-        
-    </span>
-  </p>
-  
-  
-</div>
-<footer class="post-footer">
-      <div class="post-tags">
-          <a href="/tags/rxjs/">Rxjs</a>
-          <a href="/tags/javascript/">Javascript</a>
-          </div>
-      <nav class="post-nav">
-        <a class="prev" href="/post/win-numb/">
-            <i class="iconfont icon-left"></i>
-            <span class="prev-text nav-default">赢麻了</span>
-            <span class="prev-text nav-mobile">上一篇</span>
-          </a>
-        <a class="next" href="/post/on-concrete-people-and-abstract-people/">
-            <span class="next-text nav-default">论具体的人与抽象的人</span>
-            <span class="next-text nav-mobile">下一篇</span>
-            <i class="iconfont icon-right"></i>
-          </a>
+    <footer class="post-footer">
+      <ul class="tag-list">
+        <li><a href="/tags/rxjs/"># Rxjs</a></li>
+        <li><a href="/tags/javascript/"># JavaScript</a></li>
+      </ul>
+      <nav class="post-nav" aria-label="相邻文章">
+        <a class="prev" href="/post/on-concrete-people-and-abstract-people/">
+          <span class="nav-label">← 上一篇</span>
+          <span class="nav-title">论具体的人与抽象的人</span>
+        </a>
+        <a class="next" href="/post/win-numb/">
+          <span class="nav-label">下一篇 →</span>
+          <span class="nav-title">赢麻了</span>
+        </a>
       </nav>
     </footer>
   </article>
-  <div style="display: flex; align-items: center; justify-content: center;">
-    <a rel="license" href="https://creativecommons.org/licenses/by-nc-sa/4.0/"><img alt="Creative Commons License" style="border-width:0" src="https://i.creativecommons.org/l/by-nc-sa/4.0/88x31.png" /></a>
-  <div style="font-size: 12px; margin-left: 10px">
-    This work is licensed under a <a rel="license" href="https://creativecommons.org/licenses/by-nc-sa/4.0/">Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International License</a>.
-  </div>
-  </div>
-        </div>
-        
-
-  
-
-  
-
-      </div>
-    </main>
-
-    <footer id="footer" class="footer">
-      <div class="social-links">
-      <a href="https://github.com/bigshans" class="iconfont icon-github" title="github"></a>
-  
 </div>
-
-<div class="copyright">
-  <span class="power-by">
-    由 <a class="hexo-link" href="https://gohugo.io">Hugo</a> 强力驱动
-  </span>
-  <span class="division">|</span>
-  <span class="theme-info">
-    主题 - 
-    <a class="theme-link" href="https://github.com/olOwOlo/hugo-theme-even">Even</a>
-  </span>
-
-  
-
-  <span class="copyright-year">
-    &copy; 
-    2020 - 
-    2026<span class="heart"><i class="iconfont icon-heart"></i></span><span>bigshans</span>
-  </span>
-</div>
-
-<script src="https://unpkg.com/mermaid@8.14.0/dist/mermaid.min.js"></script>
-<script>
-  
-  Array.from(document.getElementsByClassName("language-mermaid")).forEach(
-    (el) => {
-      el.parentElement.outerHTML = `<div class="mermaid">${el.innerText}</div>`;
-    }
-  );
-</script>
-
-
-    </footer>
-
-    <div class="back-to-top" id="back-to-top">
-      <i class="iconfont icon-up"></i>
-    </div>
+    </main><footer class="site-footer">
+  <div class="wrap footer-inner">
+    <span>
+      © 2020–2026 bigshans
+    </span>
+    <span class="footer-links">
+      <a href="/index.xml" target="_blank" rel="noopener">RSS</a>
+      <a href="https://github.com/bigshans" target="_blank" rel="noopener">GitHub</a>
+    </span>
   </div>
-  <script src="/lib/highlight/highlight.pack.js?v=20171001"></script>
-  <script src="https://cdn.jsdelivr.net/npm/jquery@3.2.1/dist/jquery.min.js" integrity="sha256-hwg4gsxgFZhOsEEamdOYGBf13FyQuiTwlAQgxVSNgt4=" crossorigin="anonymous"></script>
-  <script src="https://cdn.jsdelivr.net/npm/slideout@1.0.1/dist/slideout.min.js" integrity="sha256-t+zJ/g8/KXIJMjSVQdnibt4dlaDxc9zXr/9oNPeWqdg=" crossorigin="anonymous"></script>
-  <script src="https://cdn.jsdelivr.net/npm/@fancyapps/fancybox@3.1.20/dist/jquery.fancybox.min.js" integrity="sha256-XVLffZaxoWfGUEbdzuLi7pwaUJv1cecsQJQqGLe7axY=" crossorigin="anonymous"></script>
-
-
-
-<script type="text/javascript" src="/js/main.min.b5a8aa8f71d32d3f405f9a3a804592336bdca77c13ae1791f287c8a8e5a9faf9.js"></script>
-  <script type="text/javascript">
-    window.MathJax = {
-      tex: {
-        inlineMath: [['$','$'], ['\\(','\\)']],
-        }
-    };
-  </script>
-  <script async src="https://cdn.jsdelivr.net/npm/mathjax@3.0.5/es5/tex-mml-chtml.js" integrity="sha256-HGLuEfFcsUJGhvB8cQ8nr0gai9EucOOaIxFw7qxmd+w=" crossorigin="anonymous"></script>
-
-
-
-
-
-
-
-
-</body>
+</footer>
+<script src="/js/main.min.71433f7a9d422ccc0802c12021a1656c68ebfed2f12d43c32e1d4d1dd5734ac1.js" integrity="sha256-cUM/ep1CLMwIAsEgIaFlbGjr/tLxLUPDLh1NHdVzSsE=" defer></script>
+  </body>
 </html>

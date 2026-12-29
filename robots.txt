@@ -1,2 +1,1 @@
 User-agent: *
-Sitemap: https://bigshans.github.io/sitemap.xml

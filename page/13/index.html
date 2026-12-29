@@ -1,485 +1,117 @@
-<!DOCTYPE html>
-<html lang="zh-cn">
-<head>
-  <meta charset="utf-8">
-  <meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1">
-  <title>Bigshans&#39; Blog</title>
-  <meta name="renderer" content="webkit" />
-<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1"/>
-
-<meta http-equiv="Cache-Control" content="no-transform" />
-<meta http-equiv="Cache-Control" content="no-siteapp" />
-
-<meta name="theme-color" content="#f8f5ec" />
-<meta name="msapplication-navbutton-color" content="#f8f5ec">
-<meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="#f8f5ec">
-
-
-<meta name="author" content="bigshans" />
-<meta name="description" content="Hugo theme even example site." /><meta name="keywords" content="Hugo, theme, even" />
-
-
-
-
-
-
-
-
-<meta name="generator" content="Hugo 0.144.0-DEV with theme even" />
-
-
-<link rel="canonical" href="https://bigshans.github.io/" />
-  <link href="https://bigshans.github.io/index.xml" rel="alternate" type="application/rss+xml" title="Bigshans&#39; Blog" />
-  <link href="https://bigshans.github.io/index.xml" rel="feed" type="application/rss+xml" title="Bigshans&#39; Blog" />
-<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
-<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
-<link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
-<link rel="manifest" href="/manifest.json">
-<link rel="mask-icon" href="/safari-pinned-tab.svg" color="#5bbad5">
-
-
-
-<link href="/sass/main.min.c6ef2387d361fb46f5dea2b762bc4248f3cc8e9c9911aa02e607139e1187f247.css" rel="stylesheet">
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fancyapps/fancybox@3.1.20/dist/jquery.fancybox.min.css" integrity="sha256-7TyXnr2YU040zfSP+rEcz29ggW4j56/ujTPwjMzyqFY=" crossorigin="anonymous">
-<link rel="stylesheet" href="/css/custom.css">
-
-
-
-
-
-<meta property="og:url" content="https://bigshans.github.io/">
-  <meta property="og:site_name" content="Bigshans&#39; Blog">
-  <meta property="og:title" content="Bigshans&#39; Blog">
-  <meta property="og:description" content="Hugo theme even example site.">
-  <meta property="og:locale" content="en">
-  <meta property="og:type" content="website">
-
-  <meta itemprop="name" content="Bigshans&#39; Blog">
-  <meta itemprop="description" content="Hugo theme even example site.">
-  <meta itemprop="datePublished" content="2026-03-04T19:46:28+08:00">
-  <meta itemprop="dateModified" content="2026-03-04T19:46:28+08:00">
-  <meta name="twitter:card" content="summary">
-  <meta name="twitter:title" content="Bigshans&#39; Blog">
-  <meta name="twitter:description" content="Hugo theme even example site.">
-
-
-
-<!--[if lte IE 9]>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/classlist/1.1.20170427/classList.min.js"></script>
-<![endif]-->
-
-<!--[if lt IE 9]>
-  <script src="https://cdn.jsdelivr.net/npm/html5shiv@3.7.3/dist/html5shiv.min.js"></script>
-  <script src="https://cdn.jsdelivr.net/npm/respond.js@1.4.2/dest/respond.min.js"></script>
-<![endif]-->
-
-
-
-<script type="text/javascript" src="/js/filled.js"></script>
-
-</head>
-<body>
-  <div id="mobile-navbar" class="mobile-navbar">
-  <div class="mobile-header-logo">
-    <a href="/" class="logo">Bigshans</a>
-  </div>
-  <div class="mobile-navbar-icon">
-    <span></span>
-    <span></span>
-    <span></span>
-  </div>
-</div>
-<nav id="mobile-menu" class="mobile-menu slideout-menu">
-  <ul class="mobile-menu-list">
-    <a href="/">
-        <li class="mobile-menu-item fa">
-          
-            <i class="fa-home"></i>
-          
-
-          首页
-        </li>
-      </a><a href="/post/">
-        <li class="mobile-menu-item fa">
-          
-            <i class="fa-archives"></i>
-          
-
-          归档
-        </li>
-      </a><a href="/tags/">
-        <li class="mobile-menu-item fa">
-          
-            <i class="fa-tags"></i>
-          
-
-          标签
-        </li>
-      </a><a href="/categories/">
-        <li class="mobile-menu-item fa">
-          
-            <i class="fa-categories"></i>
-          
-
-          分类
-        </li>
-      </a>
-  </ul>
-
-  
-
-
-</nav>
-
-  <div class="container" id="mobile-panel">
-    <header id="header" class="header">
-        <div class="logo-wrapper">
-  <a href="/" class="logo">Bigshans</a>
-</div>
-
-
-
-
-
-<nav class="site-navbar">
-  <ul id="menu" class="menu">
-    <li class="menu-item">
-        <span class="fa">
-          
-            <i class="fa-home"></i>
-          
-        </span>
-        <a class="menu-item-link" href="/">首页</a>
-      </li><li class="menu-item">
-        <span class="fa">
-          
-            <i class="fa-archives"></i>
-          
-        </span>
-        <a class="menu-item-link" href="/post/">归档</a>
-      </li><li class="menu-item">
-        <span class="fa">
-          
-            <i class="fa-tags"></i>
-          
-        </span>
-        <a class="menu-item-link" href="/tags/">标签</a>
-      </li><li class="menu-item">
-        <span class="fa">
-          
-            <i class="fa-categories"></i>
-          
-        </span>
-        <a class="menu-item-link" href="/categories/">分类</a>
-      </li>
-  </ul>
-</nav>
-
-    </header>
-
-    <main id="main" class="main">
-      <div class="content-wrapper">
-        <div id="content" class="content">
-          <section id="posts" class="posts">
-    <article class="post">
-  <header class="post-header">
-    <h1 class="post-title"><a class="post-link" href="/post/open-source-is-dying/">开源正在死亡</a></h1>
-    <div class="post-meta">
-      <span class="post-time"> 2022-01-11 </span>
-      <div class="post-category">
-          <a href="/categories/%E7%BC%96%E7%A8%8B%E9%9A%8F%E7%AC%94/"> 编程随笔 </a>
-          </div>
-        <span class="more-meta"> 约 911 字 </span>
-        <span class="more-meta"> 预计阅读 2 分钟 </span>
-    </div>
-  </header>
-  
-  <div class="post-content">
-    <div class="post-summary">
-    
-      开源正在死亡，或者说，已经死亡。
-起因是 Faker.js 作者破坏代码的行为，本来这种行为按我以前的肯定是会批判作者的，但我想想不对，为什么每次遇上这样的问题都是作者的错？那么作为始作俑者的商业公司，不就在这样的指责声中遁逃了吗？作者去进行他错误的行为的原因，就是因为那些吸血的商业公司，不去批判根本原因，而去批判作者，本质上就是挑软柿子捏，甚至是宽他人之容。
-
-    
-    </div>
-    <div class="read-more">
-      <a href="/post/open-source-is-dying/" class="read-more-link">阅读更多 »</a>
-    </div>
-  </div>
-</article>
-
-    <article class="post">
-  <header class="post-header">
-    <h1 class="post-title"><a class="post-link" href="/post/lua-quickly-begin/">lua 快速入门</a></h1>
-    <div class="post-meta">
-      <span class="post-time"> 2022-01-09 </span>
-      <div class="post-category">
-          <a href="/categories/lua/"> Lua </a>
-          </div>
-        <span class="more-meta"> 约 2588 字 </span>
-        <span class="more-meta"> 预计阅读 6 分钟 </span>
-    </div>
-  </header>
-  
-  <div class="post-content">
-    <div class="post-summary">
-    
-      lua 是一门用标准 C 语言编写的、轻量小巧的脚本语言，它常常被嵌入到各种 C 语言项目中做扩展语言。它与 C 的兼容性不必多说，本身也是用 C 写的，速度也是非常的快。像 Redis 、 Nginx 、 AwesomeWM 等都拿它做扩展语言，现在 Neovim 也加入了增强 lua 语言扩展，性能也是非常好。虽然我目前没有用 lua 语言扩展的打算，但也不打算未来不用。总之，先学起来。
-
-    
-    </div>
-    <div class="read-more">
-      <a href="/post/lua-quickly-begin/" class="read-more-link">阅读更多 »</a>
-    </div>
-  </div>
-</article>
-
-    <article class="post">
-  <header class="post-header">
-    <h1 class="post-title"><a class="post-link" href="/post/%E5%AF%B9%E8%AE%A4%E8%AF%86%E8%AE%BA%E7%9A%84%E7%BA%AF%E7%B2%B9%E6%89%B9%E5%88%A4/">对认识论的纯粹批判</a></h1>
-    <div class="post-meta">
-      <span class="post-time"> 2022-01-06 </span>
-      <div class="post-category">
-          <a href="/categories/%E6%80%9D%E8%BE%A8/"> 思辨 </a>
-          </div>
-        <span class="more-meta"> 约 1641 字 </span>
-        <span class="more-meta"> 预计阅读 4 分钟 </span>
-    </div>
-  </header>
-  
-  <div class="post-content">
-    <div class="post-summary">
-    
-      早上突然想到的就写了，唯我论批判部分还算清楚，后面认识论批判部分就稍显吃力了，但全文论证还算清晰吧！
-唯我论认为世界除了我之外没有别的存在，这就造成了一个问题，首先我之内外就被取消了，一切都在我之内，一切具足于我之内。其次，我也不得不面临分裂，就是依其能动性进行分裂。唯我论不能让人满意的地方在于，它给予了我不可承受之重量。在世界具足于我之内时，我的界限也消失了，我不得不化身为世界，而这种化身又缺乏持存的基础，其保持自我一致性的能力令人怀疑。因为，世界不得不成为我们主观的一部分，但有限的我不足以为无限的世界提供基础，从而结构不稳。再者，随着我的界限的消失，主观能动性成了可疑的东西，甚至是一种矛盾。世界成了我身体的一部分，而我却不能像控制身体一样控制世界，如此一来，世界便化身为了我的一种病症，这是不能令人满意的。当然，也有唯我论者认为，我们本就不能控制自身，而世界就是我们不可控制的部分。诚然如此，但控制与否不能代替客观性本身，人的梦境也是无法控制的，但它也不是客观的，我们无法像对梦境施加控制一样，对世界施加控制。虽然，意识也存在客观性，但意识的客观性是掺杂主观的，与世界的纯粹客观性是完全不同的。唯我论在这方面的最大问题在于，世界超出了意识的范畴，而唯我论却反其道而行之，将有限的意识无限化，其结果必然是不断地对意识进行弥补。
-
-    
-    </div>
-    <div class="read-more">
-      <a href="/post/%E5%AF%B9%E8%AE%A4%E8%AF%86%E8%AE%BA%E7%9A%84%E7%BA%AF%E7%B2%B9%E6%89%B9%E5%88%A4/" class="read-more-link">阅读更多 »</a>
-    </div>
-  </div>
-</article>
-
-    <article class="post">
-  <header class="post-header">
-    <h1 class="post-title"><a class="post-link" href="/post/%E4%B8%BA%E4%BB%80%E4%B9%88%E8%BF%98%E6%98%AF%E7%BA%B8%E8%B4%A8%E4%B9%A6/">为什么还是纸质书？</a></h1>
-    <div class="post-meta">
-      <span class="post-time"> 2021-12-30 </span>
-      <div class="post-category">
-          <a href="/categories/%E9%9A%8F%E7%AC%94/"> 随笔 </a>
-          </div>
-        <span class="more-meta"> 约 1080 字 </span>
-        <span class="more-meta"> 预计阅读 3 分钟 </span>
-    </div>
-  </header>
-  
-  <div class="post-content">
-    <div class="post-summary">
-    
-      我还是读电子书居多，没有为什么，因为量大，轻便，但正经读书的时候我还是喜欢纸质书。我不是什么传统的人，喜欢纸质书，主要还是因为读起来舒服，但现在纸质书购买已经很难了，一则是我狭小的家，二则是负担不起价格。一本两本还好，但多了就是负担，高中的时候我像是小仓鼠屯了好多书到了宿舍的书架，但我妈总埋怨我没事买书占空间。现在我虽然可以自由屯书了，但跟我妈当年一样，占着空间，而且频繁要搬家，太麻烦，就很少买了。电子书好啊，小小的手机和平板可以存好多书，但基本上是看不完的——一种屯书癖。
-
-    
-    </div>
-    <div class="read-more">
-      <a href="/post/%E4%B8%BA%E4%BB%80%E4%B9%88%E8%BF%98%E6%98%AF%E7%BA%B8%E8%B4%A8%E4%B9%A6/" class="read-more-link">阅读更多 »</a>
-    </div>
-  </div>
-</article>
-
-    <article class="post">
-  <header class="post-header">
-    <h1 class="post-title"><a class="post-link" href="/post/2021%E5%B9%B4%E5%B9%B4%E7%BB%88%E6%80%BB%E7%BB%93/">2021 年年终总结</a></h1>
-    <div class="post-meta">
-      <span class="post-time"> 2021-12-28 </span>
-      <div class="post-category">
-          <a href="/categories/%E5%B9%B4%E7%BB%88%E6%80%BB%E7%BB%93/"> 年终总结 </a>
-          </div>
-        <span class="more-meta"> 约 977 字 </span>
-        <span class="more-meta"> 预计阅读 2 分钟 </span>
-    </div>
-  </header>
-  
-  <div class="post-content">
-    <div class="post-summary">
-    
-      大概是比较奇怪的一年吧！写这篇 blog 底时候，距离年底还差几天，不过大差不差了。
-今年公司扩张，从原来几十个人的小公司，变成了现在一百多号人的小公司。怎么说呢？隐约有点违和，公司大了之后，公司之间也有了业务旳割裂、部门旳分歧。我也说不清楚。
-
-    
-    </div>
-    <div class="read-more">
-      <a href="/post/2021%E5%B9%B4%E5%B9%B4%E7%BB%88%E6%80%BB%E7%BB%93/" class="read-more-link">阅读更多 »</a>
-    </div>
-  </div>
-</article>
-
-    <article class="post">
-  <header class="post-header">
-    <h1 class="post-title"><a class="post-link" href="/post/cc/">圈复杂度</a></h1>
-    <div class="post-meta">
-      <span class="post-time"> 2021-12-28 </span>
-      <div class="post-category">
-          <a href="/categories/%E7%BC%96%E7%A8%8B%E9%9A%8F%E7%AC%94/"> 编程随笔 </a>
-          </div>
-        <span class="more-meta"> 约 1152 字 </span>
-        <span class="more-meta"> 预计阅读 3 分钟 </span>
-    </div>
-  </header>
-  
-  <div class="post-content">
-    <div class="post-summary">
-    
-      eslint 有个圈复杂度底配置，于是就顺便看了看。圈复杂度（Cyclomatic, CC），又称条件复杂度，是一种衡量代码复杂度底标准，其标记为 V(G) 。
-相比于认知复杂度，圈复杂度更倾向于用数学模型来构建对代码复杂度底描述。与认知复杂度类似的是，圈复杂度越越高，程序出错底风险也就越大，其缺陷个数也可能越多。圈复杂度的说明程序代码底判断逻辑复杂，可能质量低，且难于测试和维护。
-
-    
-    </div>
-    <div class="read-more">
-      <a href="/post/cc/" class="read-more-link">阅读更多 »</a>
-    </div>
-  </div>
-</article>
-
-    <article class="post">
-  <header class="post-header">
-    <h1 class="post-title"><a class="post-link" href="/post/programer-quotes/">广为流传的程序员语录摘抄</a></h1>
-    <div class="post-meta">
-      <span class="post-time"> 2021-12-28 </span>
-      <div class="post-category">
-          <a href="/categories/%E7%BC%96%E7%A8%8B%E9%9A%8F%E7%AC%94/"> 编程随笔 </a>
-          </div>
-        <span class="more-meta"> 约 2821 字 </span>
-        <span class="more-meta"> 预计阅读 6 分钟 </span>
-    </div>
-  </header>
-  
-  <div class="post-content">
-    <div class="post-summary">
-    
-      这些网上传得到处都是，一些语录真是犀利，一针见血。我在这里也是简单吐槽一下，放松放松身心。
-程序员编程语录 一个好的程序员是那种过单行线马路都要往两边看的人。(Doug Linder)
-
-    
-    </div>
-    <div class="read-more">
-      <a href="/post/programer-quotes/" class="read-more-link">阅读更多 »</a>
-    </div>
-  </div>
-</article>
-
-    <article class="post">
-  <header class="post-header">
-    <h1 class="post-title"><a class="post-link" href="/post/%E6%8B%9F%E5%90%88%E8%AE%BA%E4%B8%8E%E8%83%BD%E5%8A%A8%E6%80%A7/">拟合论与能动性</a></h1>
-    <div class="post-meta">
-      <span class="post-time"> 2021-12-26 </span>
-      <div class="post-category">
-          <a href="/categories/%E6%80%9D%E8%BE%A8/"> 思辨 </a>
-          </div>
-        <span class="more-meta"> 约 1148 字 </span>
-        <span class="more-meta"> 预计阅读 3 分钟 </span>
-    </div>
-  </header>
-  
-  <div class="post-content">
-    <div class="post-summary">
-    
-      拟合论 人的认识事物的本质，是人在拟合外在事物。拟合论与符合论是不同的，人拟合事物并不要求观念与对象的一致，因为不一致也能够实践。人所拟合的观念，最终是要落到实践，并经过实践检验的，人的拟合机制就是出于这样的目的去运作的，人无法落回到反实践的拟合中去。当然，这里也存在一些反驳，比如说神话观念，但神话本身也是用于解释实践的，它经过实践且被批驳，只要人们认同其中的反实践意义，神话也就只能是神话。人的观念，必然是关于某一实践的观念。同时，拟合论也不同于反射论，反射是一种同态的变换，但拟合是可以完全不同态的，拟合与被拟合物可以是完全不一致的，这个道理我们前面讲过。
-
-    
-    </div>
-    <div class="read-more">
-      <a href="/post/%E6%8B%9F%E5%90%88%E8%AE%BA%E4%B8%8E%E8%83%BD%E5%8A%A8%E6%80%A7/" class="read-more-link">阅读更多 »</a>
-    </div>
-  </div>
-</article>
-
-    </section>
-  
-  <nav class="pagination">
-    <a class="prev" href="/page/12/">
-        <i class="iconfont icon-left"></i>
-        <span class="prev-text">上一页</span>
-      </a>
-    <a class="next" href="/page/14/">
-        <span class="next-text">下一页</span>
-        <i class="iconfont icon-right"></i>
-      </a>
-  </nav>
-        </div>
-        
-
-      </div>
-    </main>
-
-    <footer id="footer" class="footer">
-      <div class="social-links">
-      <a href="https://github.com/bigshans" class="iconfont icon-github" title="github"></a>
-  
-    <a href="/index.xml" type="application/rss+xml" class="iconfont icon-rss" title="rss"></a>
-  
-</div>
-
-<div class="copyright">
-  <span class="power-by">
-    由 <a class="hexo-link" href="https://gohugo.io">Hugo</a> 强力驱动
-  </span>
-  <span class="division">|</span>
-  <span class="theme-info">
-    主题 - 
-    <a class="theme-link" href="https://github.com/olOwOlo/hugo-theme-even">Even</a>
-  </span>
-
-  
-
-  <span class="copyright-year">
-    &copy; 
-    2020 - 
-    2026<span class="heart"><i class="iconfont icon-heart"></i></span><span>bigshans</span>
-  </span>
-</div>
-
-<script src="https://unpkg.com/mermaid@8.14.0/dist/mermaid.min.js"></script>
+<!doctype html>
+<html lang="zh-CN">
+  <head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bigshans&#39; Blog</title>
+<meta name="description" content="记录技术、阅读与生活。">
+<meta name="author" content="bigshans">
+<meta name="generator" content="Hugo 0.174.0-DEV">
+<link rel="canonical" href="https://bigshans.github.io/">
+<link rel="alternate" type="application/rss+xml" href="https://bigshans.github.io/index.xml" title="Bigshans&#39; Blog">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<link rel="sitemap" type="application/xml" href="/sitemap.xml">
 <script>
-  
-  Array.from(document.getElementsByClassName("language-mermaid")).forEach(
-    (el) => {
-      el.parentElement.outerHTML = `<div class="mermaid">${el.innerText}</div>`;
-    }
-  );
+  (function () {
+    try {
+      var t = localStorage.getItem("theme");
+      if (t === "dark" || t === "light") document.documentElement.dataset.theme = t;
+    } catch (e) {}
+  })();
 </script>
-
-
-    </footer>
-
-    <div class="back-to-top" id="back-to-top">
-      <i class="iconfont icon-up"></i>
-    </div>
+<link rel="stylesheet" href="/css/main.min.30db214a9c1f1a1442e2d7bacaec3047d762a8b029ccc6e06ea8f027dfe291c0.css" integrity="sha256-MNshSpwfGhRC4te6yuwwR9diqLApzMbgbqjwJ9/ikcA=">
+</head>
+  <body>
+    <a class="skip-link" href="#main">跳到正文</a><header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="/" aria-label="Bigshans&#39; Blog">Bigshans</a>
+    <nav class="site-nav" aria-label="主导航">
+      <a href="/" aria-current="page">首页</a>
+      <a href="/post/">归档</a>
+      <a href="/tags/">标签</a>
+    </nav>
+    <button class="theme-toggle" type="button" title="切换深浅色" aria-label="切换深浅色" hidden>
+      <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/>
+      </svg>
+      <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <circle cx="12" cy="12" r="4"/>
+        <path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>
+      </svg>
+    </button>
   </div>
-  <script src="/lib/highlight/highlight.pack.js?v=20171001"></script>
-  <script src="https://cdn.jsdelivr.net/npm/jquery@3.2.1/dist/jquery.min.js" integrity="sha256-hwg4gsxgFZhOsEEamdOYGBf13FyQuiTwlAQgxVSNgt4=" crossorigin="anonymous"></script>
-  <script src="https://cdn.jsdelivr.net/npm/slideout@1.0.1/dist/slideout.min.js" integrity="sha256-t+zJ/g8/KXIJMjSVQdnibt4dlaDxc9zXr/9oNPeWqdg=" crossorigin="anonymous"></script>
-  <script src="https://cdn.jsdelivr.net/npm/@fancyapps/fancybox@3.1.20/dist/jquery.fancybox.min.js" integrity="sha256-XVLffZaxoWfGUEbdzuLi7pwaUJv1cecsQJQqGLe7axY=" crossorigin="anonymous"></script>
+</header>
+<main id="main">
+      <div class="wrap">
+  <div style="padding-top:2.25rem"><ul class="post-list">
+  <li>
+    <time class="post-date" datetime="2021-07-11">2021-07-11</time>
+    <a class="post-link" href="/post/v8-study-1/">v8 学习（一）——编译个v8 好麻烦啊！</a>
+  </li>
+  <li>
+    <time class="post-date" datetime="2021-07-10">2021-07-10</time>
+    <a class="post-link" href="/post/flex/">flex 布局简说</a>
+  </li>
+  <li>
+    <time class="post-date" datetime="2021-06-08">2021-06-08</time>
+    <a class="post-link" href="/post/postgresql-tricks-1/">Postgresql 创建用户和数据库并赋权</a>
+  </li>
+  <li>
+    <time class="post-date" datetime="2021-05-30">2021-05-30</time>
+    <a class="post-link" href="/post/whoogle-self-host/">使用 Whoogle 自建搜索网站</a>
+  </li>
+  <li>
+    <time class="post-date" datetime="2021-05-24">2021-05-24</time>
+    <a class="post-link" href="/post/art-html/">写了一个基于 art 的静态网页模块化项目</a>
+  </li>
+  <li>
+    <time class="post-date" datetime="2021-05-21">2021-05-21</time>
+    <a class="post-link" href="/post/troubleshoot-pleroma/">Pleroma 安装排雷</a>
+  </li>
+  <li>
+    <time class="post-date" datetime="2021-05-06">2021-05-06</time>
+    <a class="post-link" href="/post/cognitive-complexity/">认知复杂度——代码质量初探</a>
+  </li>
+  <li>
+    <time class="post-date" datetime="2021-05-05">2021-05-05</time>
+    <a class="post-link" href="/post/%E6%94%BF%E6%B2%BB%E8%A1%8C%E5%8A%A8%E8%AE%BA%E8%AE%A2%E6%AD%A3/">关于政治行动论的修正</a>
+  </li>
+  <li>
+    <time class="post-date" datetime="2021-05-04">2021-05-04</time>
+    <a class="post-link" href="/post/%E6%94%BF%E6%B2%BB%E8%A1%8C%E5%8A%A8%E8%AE%BA/">政治行动论——反政治光谱的新政治光谱</a>
+  </li>
+  <li>
+    <time class="post-date" datetime="2021-04-27">2021-04-27</time>
+    <a class="post-link" href="/post/unlock-screen-sercet/">在 root 下去除 MIUI 锁屏密码</a>
+  </li>
+  <li>
+    <time class="post-date" datetime="2021-04-26">2021-04-26</time>
+    <a class="post-link" href="/post/fix-locale/">修复 Broken 了的 locale</a>
+  </li>
+  <li>
+    <time class="post-date" datetime="2021-04-11">2021-04-11</time>
+    <a class="post-link" href="/post/why-choose-linux-desktop/">为什么选择 Linux 桌面</a>
+  </li>
+</ul>
 
+  </div>
+<nav class="pagination" aria-label="分页">
+  <a href="/page/12/" rel="prev">← 上一页</a>
+  <span class="pager-status">13 / 19</span>
+  <a href="/page/14/" rel="next">下一页 →</a>
+</nav>
 
-
-<script type="text/javascript" src="/js/main.min.b5a8aa8f71d32d3f405f9a3a804592336bdca77c13ae1791f287c8a8e5a9faf9.js"></script>
-  <script type="text/javascript">
-    window.MathJax = {
-      tex: {
-        inlineMath: [['$','$'], ['\\(','\\)']],
-        }
-    };
-  </script>
-  <script async src="https://cdn.jsdelivr.net/npm/mathjax@3.0.5/es5/tex-mml-chtml.js" integrity="sha256-HGLuEfFcsUJGhvB8cQ8nr0gai9EucOOaIxFw7qxmd+w=" crossorigin="anonymous"></script>
-
-
-
-
-
-
-
-
-</body>
+</div>
+    </main><footer class="site-footer">
+  <div class="wrap footer-inner">
+    <span>
+      © 2020–2026 bigshans
+    </span>
+    <span class="footer-links">
+      <a href="/index.xml" target="_blank" rel="noopener">RSS</a>
+      <a href="https://github.com/bigshans" target="_blank" rel="noopener">GitHub</a>
+    </span>
+  </div>
+</footer>
+<script src="/js/main.min.71433f7a9d422ccc0802c12021a1656c68ebfed2f12d43c32e1d4d1dd5734ac1.js" integrity="sha256-cUM/ep1CLMwIAsEgIaFlbGjr/tLxLUPDLh1NHdVzSsE=" defer></script>
+  </body>
 </html>

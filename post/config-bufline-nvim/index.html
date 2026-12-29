@@ -1,500 +1,252 @@
-<!DOCTYPE html>
-<html lang="zh-cn">
-<head>
-  <meta charset="utf-8">
-  <meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1">
-  <title>配置 bufferline.nvim - Bigshans&#39; Blog</title>
-  <meta name="renderer" content="webkit" />
-<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1"/>
-
-<meta http-equiv="Cache-Control" content="no-transform" />
-<meta http-equiv="Cache-Control" content="no-siteapp" />
-
-<meta name="theme-color" content="#f8f5ec" />
-<meta name="msapplication-navbutton-color" content="#f8f5ec">
-<meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="#f8f5ec">
-
-
-<meta name="author" content="bigshans" />
+<!doctype html>
+<html lang="zh-CN">
+  <head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>配置 bufferline.nvim · Bigshans&#39; Blog</title>
 <meta name="description" content="眼馋这个 bufferline 很久了，最近想尝试一下。
 安装 首先，安装就是很简单的使用 vim-plug 。
-Plug &#39;akinsho/bufferline.nvim&#39;, { &#39;tag&#39;: &#39;*&#39; } 然后需要在 lua 的配置文件中再次 setup 一下。
-require(&#39;bufferline&#39;).setup{} 如此，安装就安装完成了。
-配置 bufferline 默认的配置对我来说有些不太适应，应为之前我更习惯使用 tab ，不过纯 tab 弊病也挺多的，于是我改变了一下思维方式。
-" /><meta name="keywords" content="Hugo, theme, even" />
-
-
-
-
-
-
-
-
-<meta name="generator" content="Hugo 0.144.0-DEV with theme even" />
-
-
-<link rel="canonical" href="https://bigshans.github.io/post/config-bufline-nvim/" />
-<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
-<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
-<link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
-<link rel="manifest" href="/manifest.json">
-<link rel="mask-icon" href="/safari-pinned-tab.svg" color="#5bbad5">
-
-
-
-<link href="/sass/main.min.c6ef2387d361fb46f5dea2b762bc4248f3cc8e9c9911aa02e607139e1187f247.css" rel="stylesheet">
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fancyapps/fancybox@3.1.20/dist/jquery.fancybox.min.css" integrity="sha256-7TyXnr2YU040zfSP+rEcz29ggW4j56/ujTPwjMzyqFY=" crossorigin="anonymous">
-<link rel="stylesheet" href="/css/custom.css">
-
-
-
-
-
-<meta property="og:url" content="https://bigshans.github.io/post/config-bufline-nvim/">
-  <meta property="og:site_name" content="Bigshans&#39; Blog">
-  <meta property="og:title" content="配置 bufferline.nvim">
-  <meta property="og:description" content="眼馋这个 bufferline 很久了，最近想尝试一下。
+Plug &#39;akinsho/bufferline.nvim&#39;, { &#39;tag&#39;: &#39;*&#39; } 然后需要在 lua 的配置文件中再次 setup 一下。 …">
+<meta name="author" content="bigshans">
+<meta name="generator" content="Hugo 0.174.0-DEV">
+<link rel="canonical" href="https://bigshans.github.io/post/config-bufline-nvim/">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<link rel="sitemap" type="application/xml" href="/sitemap.xml">
+<script>
+  (function () {
+    try {
+      var t = localStorage.getItem("theme");
+      if (t === "dark" || t === "light") document.documentElement.dataset.theme = t;
+    } catch (e) {}
+  })();
+</script>
+<link rel="stylesheet" href="/css/main.min.30db214a9c1f1a1442e2d7bacaec3047d762a8b029ccc6e06ea8f027dfe291c0.css" integrity="sha256-MNshSpwfGhRC4te6yuwwR9diqLApzMbgbqjwJ9/ikcA="><meta property="og:url" content="https://bigshans.github.io/post/config-bufline-nvim/">
+	<meta property="og:site_name" content="Bigshans&#39; Blog">
+	<meta property="og:title" content="配置 bufferline.nvim">
+	<meta property="og:description" content="眼馋这个 bufferline 很久了，最近想尝试一下。
 安装 首先，安装就是很简单的使用 vim-plug 。
 Plug &#39;akinsho/bufferline.nvim&#39;, { &#39;tag&#39;: &#39;*&#39; } 然后需要在 lua 的配置文件中再次 setup 一下。
 require(&#39;bufferline&#39;).setup{} 如此，安装就安装完成了。
 配置 bufferline 默认的配置对我来说有些不太适应，应为之前我更习惯使用 tab ，不过纯 tab 弊病也挺多的，于是我改变了一下思维方式。">
-  <meta property="og:locale" content="en">
-  <meta property="og:type" content="article">
-    <meta property="article:section" content="post">
-    <meta property="article:published_time" content="2022-04-20T15:55:27+08:00">
-    <meta property="article:modified_time" content="2022-04-20T15:55:27+08:00">
-    <meta property="article:tag" content="NVim">
-    <meta property="article:tag" content="Bufferline.nvim">
+	<meta property="og:locale" content="zh_CN">
+	<meta property="og:type" content="article">
+		<meta property="article:section" content="post">
+		<meta property="article:published_time" content="2022-04-20T15:55:27+08:00">
+		<meta property="article:modified_time" content="2022-04-20T15:55:27+08:00">
+		<meta property="article:tag" content="NVim">
+		<meta property="article:tag" content="Bufferline.nvim">
 
-  <meta itemprop="name" content="配置 bufferline.nvim">
-  <meta itemprop="description" content="眼馋这个 bufferline 很久了，最近想尝试一下。
+	<meta name="twitter:card" content="summary">
+	<meta name="twitter:title" content="配置 bufferline.nvim">
+	<meta name="twitter:description" content="眼馋这个 bufferline 很久了，最近想尝试一下。
 安装 首先，安装就是很简单的使用 vim-plug 。
 Plug &#39;akinsho/bufferline.nvim&#39;, { &#39;tag&#39;: &#39;*&#39; } 然后需要在 lua 的配置文件中再次 setup 一下。
 require(&#39;bufferline&#39;).setup{} 如此，安装就安装完成了。
 配置 bufferline 默认的配置对我来说有些不太适应，应为之前我更习惯使用 tab ，不过纯 tab 弊病也挺多的，于是我改变了一下思维方式。">
-  <meta itemprop="datePublished" content="2022-04-20T15:55:27+08:00">
-  <meta itemprop="dateModified" content="2022-04-20T15:55:27+08:00">
-  <meta itemprop="wordCount" content="748">
-  <meta itemprop="keywords" content="NVim,Bufferline.nvim">
-  <meta name="twitter:card" content="summary">
-  <meta name="twitter:title" content="配置 bufferline.nvim">
-  <meta name="twitter:description" content="眼馋这个 bufferline 很久了，最近想尝试一下。
-安装 首先，安装就是很简单的使用 vim-plug 。
-Plug &#39;akinsho/bufferline.nvim&#39;, { &#39;tag&#39;: &#39;*&#39; } 然后需要在 lua 的配置文件中再次 setup 一下。
-require(&#39;bufferline&#39;).setup{} 如此，安装就安装完成了。
-配置 bufferline 默认的配置对我来说有些不太适应，应为之前我更习惯使用 tab ，不过纯 tab 弊病也挺多的，于是我改变了一下思维方式。">
-
-
-
-<!--[if lte IE 9]>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/classlist/1.1.20170427/classList.min.js"></script>
-<![endif]-->
-
-<!--[if lt IE 9]>
-  <script src="https://cdn.jsdelivr.net/npm/html5shiv@3.7.3/dist/html5shiv.min.js"></script>
-  <script src="https://cdn.jsdelivr.net/npm/respond.js@1.4.2/dest/respond.min.js"></script>
-<![endif]-->
-
-
-
-<script type="text/javascript" src="/js/filled.js"></script>
 
 </head>
-<body>
-  <div id="mobile-navbar" class="mobile-navbar">
-  <div class="mobile-header-logo">
-    <a href="/" class="logo">Bigshans</a>
+  <body>
+    <a class="skip-link" href="#main">跳到正文</a><header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="/" aria-label="Bigshans&#39; Blog">Bigshans</a>
+    <nav class="site-nav" aria-label="主导航">
+      <a href="/">首页</a>
+      <a href="/post/">归档</a>
+      <a href="/tags/">标签</a>
+    </nav>
+    <button class="theme-toggle" type="button" title="切换深浅色" aria-label="切换深浅色" hidden>
+      <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/>
+      </svg>
+      <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <circle cx="12" cy="12" r="4"/>
+        <path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>
+      </svg>
+    </button>
   </div>
-  <div class="mobile-navbar-icon">
-    <span></span>
-    <span></span>
-    <span></span>
-  </div>
-</div>
-<nav id="mobile-menu" class="mobile-menu slideout-menu">
-  <ul class="mobile-menu-list">
-    <a href="/">
-        <li class="mobile-menu-item fa">
-          
-            <i class="fa-home"></i>
-          
-
-          首页
-        </li>
-      </a><a href="/post/">
-        <li class="mobile-menu-item fa">
-          
-            <i class="fa-archives"></i>
-          
-
-          归档
-        </li>
-      </a><a href="/tags/">
-        <li class="mobile-menu-item fa">
-          
-            <i class="fa-tags"></i>
-          
-
-          标签
-        </li>
-      </a><a href="/categories/">
-        <li class="mobile-menu-item fa">
-          
-            <i class="fa-categories"></i>
-          
-
-          分类
-        </li>
-      </a>
-  </ul>
-
-  
-
-
-</nav>
-
-  <div class="container" id="mobile-panel">
-    <header id="header" class="header">
-        <div class="logo-wrapper">
-  <a href="/" class="logo">Bigshans</a>
-</div>
-
-
-
-
-
-<nav class="site-navbar">
-  <ul id="menu" class="menu">
-    <li class="menu-item">
-        <span class="fa">
-          
-            <i class="fa-home"></i>
-          
-        </span>
-        <a class="menu-item-link" href="/">首页</a>
-      </li><li class="menu-item">
-        <span class="fa">
-          
-            <i class="fa-archives"></i>
-          
-        </span>
-        <a class="menu-item-link" href="/post/">归档</a>
-      </li><li class="menu-item">
-        <span class="fa">
-          
-            <i class="fa-tags"></i>
-          
-        </span>
-        <a class="menu-item-link" href="/tags/">标签</a>
-      </li><li class="menu-item">
-        <span class="fa">
-          
-            <i class="fa-categories"></i>
-          
-        </span>
-        <a class="menu-item-link" href="/categories/">分类</a>
-      </li>
-  </ul>
-</nav>
-
-    </header>
-
-    <main id="main" class="main">
-      <div class="content-wrapper">
-        <div id="content" class="content">
-          <article class="post">
-    
+</header>
+<main id="main">
+      <div class="wrap">
+  <article class="post">
     <header class="post-header">
-      <h1 class="post-title">配置 bufferline.nvim</h1>
-
+      <div class="post-kicker">
+        <a href="/categories/nvim/">NVim</a>
+      </div>
+      <h1>配置 bufferline.nvim</h1>
       <div class="post-meta">
-        <span class="post-time"> 2022-04-20 </span>
-        <div class="post-category">
-            <a href="/categories/nvim/"> NVim </a>
-            </div>
-          <span class="more-meta"> 约 748 字 </span>
-          <span class="more-meta"> 预计阅读 2 分钟 </span>
-        
+        <span>2022-04-20</span>
+        <span>746 字</span>
+        <span>2 分钟</span>
       </div>
     </header>
 
-    <div class="post-toc" id="post-toc">
-  <h2 class="post-toc-title">文章目录</h2>
-  <div class="post-toc-content"><nav id="TableOfContents">
-  <ul>
-    <li>
-      <ul>
-        <li><a href="#安装">安装</a></li>
-        <li><a href="#配置">配置</a></li>
-      </ul>
-    </li>
-  </ul>
-</nav></div>
-</div>
-
-    <div class="post-content">
+    <div class="prose">
       <p>眼馋这个 bufferline 很久了，最近想尝试一下。</p>
 <h2 id="安装">安装</h2>
 <p>首先，安装就是很简单的使用 vim-plug 。</p>
-<pre><code class="language-vimscript">Plug 'akinsho/bufferline.nvim', { 'tag': '*' }
-</code></pre>
-<p>然后需要在 lua 的配置文件中再次 setup 一下。</p>
-<pre><code class="language-lua">require('bufferline').setup{}
-</code></pre>
-<p>如此，安装就安装完成了。</p>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-fallback" data-lang="fallback"><span class="line"><span class="cl">Plug &#39;akinsho/bufferline.nvim&#39;, { &#39;tag&#39;: &#39;*&#39; }
+</span></span></code></pre></div><p>然后需要在 lua 的配置文件中再次 setup 一下。</p>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-lua" data-lang="lua"><span class="line"><span class="cl"><span class="n">require</span><span class="p">(</span><span class="s1">&#39;bufferline&#39;</span><span class="p">).</span><span class="n">setup</span><span class="p">{}</span>
+</span></span></code></pre></div><p>如此，安装就安装完成了。</p>
 <h2 id="配置">配置</h2>
 <p>bufferline 默认的配置对我来说有些不太适应，应为之前我更习惯使用 tab ，不过纯 tab 弊病也挺多的，于是我改变了一下思维方式。</p>
 <p>整体的配置思路是这样的，将一个 tab 作为一个 workspace ，切换到对应的 tab 下会隐藏其他 tab 下的 buffer ，而一个 tab 下的 buffer 和各个 tab id 的展示就交由 bufferline 来处理。切换 buffer 借助 bufferline.nvim 提供命令来执行。</p>
 <p>这里要额外处理的工作是，需要再绑定一个 <code>autocmd</code> 来记录各个 tab 下有哪些 buffer 被打开。之所以需要额外记录，是因为当你使用 <code>BufferLineGoto</code> 进行跳转时会把其他 buffer 都给隐藏掉。</p>
 <p>然后是 lua 配置：</p>
-<pre><code class="language-lua">function plugin_config:bufferline()
-    local tab_group = {}
-    local tabpagenr = vim.fn['tabpagenr'];
-    local bufnr = vim.fn['bufnr']
-    local buflisted = vim.fn['buflisted']
-    vim.api.nvim_create_autocmd({ &quot;BufEnter&quot; }, {
-        pattern = '*',
-        callback = function ()
-            local tabId = tabpagenr()
-            local buf = bufnr()
-            if tab_group[tabId] then
-                for _, v in ipairs(tab_group[tabId]) do
-                    if v == buf then
-                        return
-                    end
-                end
-                table.insert(tab_group[tabId], buf)
-            else
-                tab_group[tabId] = { buf }
-            end
-        end
-    })
-    vim.api.nvim_create_autocmd({ &quot;BufDelete&quot; }, {
-        pattern = '*',
-        callback = function ()
-            local tabId = tabpagenr()
-            if tab_group[tabId] then
-                local new_tab_group = {}
-                for k, tab_list in ipairs(tab_group) do
-                    local list = {}
-                    for _, v in ipairs(tab_list) do
-                        if buflisted(v) &gt; 0 then
-                            table.insert(list, v)
-                        end
-                    end
-                    if #list ~= 0 then
-                        new_tab_group[k] = list
-                    end
-                end
-                tab_group = new_tab_group
-            end
-        end
-    })
-    require('bufferline').setup{
-        options = {
-            enforce_regular_tabs = false,
-            diagnostics = &quot;coc&quot;,
-            diagnostics_update_in_insert = true,
-            diagnostics_indicator = function(count, level)
-                local icon = level:match(&quot;error&quot;) and &quot; &quot; or &quot; &quot;
-                return &quot; &quot; .. icon .. count
-            end,
-            numbers = function(opts)
-                return string.format(' %s/%s', vim.fn['tabpagenr'](), opts.ordinal)
-            end,
-            offsets = {
-                {
-                    filetype = &quot;NvimTree&quot;,
-                    text = &quot;File Explorer&quot;,
-                    highlight = &quot;Directory&quot;,
-                    text_align = &quot;left&quot;
-                },
-                {
-                    filetype = &quot;coc-explorer&quot;,
-                    text = function()
-                        return vim.fn.getcwd()
-                    end,
-                    highlight = &quot;Directory&quot;,
-                    text_align = &quot;left&quot;
-                },
-                {
-                    filetype = 'vista',
-                    text = function()
-                        return vim.fn.getcwd()
-                    end,
-                    highlight = &quot;Tags&quot;,
-                    text_align = &quot;right&quot;
-                }
-            },
-            separator_style = &quot;slant&quot;,
-            custom_filter = function (buf_number)
-                if string.match(vim.fn['bufname'](buf_number), &quot;^term://&quot;) then
-                    return false
-                end
-                local tabId = tabpagenr()
-                if tab_group[tabId] then
-                    for _, p in ipairs(tab_group[tabId]) do
-                        if p == buf_number then
-                            return true
-                        end
-                    end
-                end
-                return false
-            end
-        }
-    };
-end
-
-</code></pre>
-<p>然后 keybindings 在 vim 中配置：</p>
-<pre><code class="language-vimscript">function BufferLineKeys()
-    nnoremap &lt;silent&gt;&lt;M-1&gt; &lt;Cmd&gt;BufferLineGoToBuffer 1&lt;CR&gt;
-    nnoremap &lt;silent&gt;&lt;M-2&gt; &lt;Cmd&gt;BufferLineGoToBuffer 2&lt;CR&gt;
-    nnoremap &lt;silent&gt;&lt;M-3&gt; &lt;Cmd&gt;BufferLineGoToBuffer 3&lt;CR&gt;
-    nnoremap &lt;silent&gt;&lt;M-4&gt; &lt;Cmd&gt;BufferLineGoToBuffer 4&lt;CR&gt;
-    nnoremap &lt;silent&gt;&lt;M-5&gt; &lt;Cmd&gt;BufferLineGoToBuffer 5&lt;CR&gt;
-    nnoremap &lt;silent&gt;&lt;M-6&gt; &lt;Cmd&gt;BufferLineGoToBuffer 6&lt;CR&gt;
-    nnoremap &lt;silent&gt;&lt;M-7&gt; &lt;Cmd&gt;BufferLineGoToBuffer 7&lt;CR&gt;
-    nnoremap &lt;silent&gt;&lt;M-8&gt; &lt;Cmd&gt;BufferLineGoToBuffer 8&lt;CR&gt;
-    nnoremap &lt;silent&gt;&lt;M-9&gt; &lt;Cmd&gt;BufferLineGoToBuffer 9&lt;CR&gt;
-    nnoremap &lt;silent&gt;&lt;leader&gt;bn  :BufferLineCycleNext&lt;CR&gt;
-    nnoremap &lt;silent&gt;&lt;leader&gt;bp  :BufferLineCyclePrev&lt;CR&gt;
-    nn &lt;silent&gt; gb :BufferLinePick&lt;CR&gt;
-endfunction
-</code></pre>
-<p>不过，虽然配置好了，但这个退出的快捷键我仍然不够满意，因为现在的命令是绑定 <code>:q</code> 的，使得我们不得不拆称两个快捷键来处理。一个用来退出，一个用来杀死 buffer 。</p>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-lua" data-lang="lua"><span class="line"><span class="cl"><span class="kr">function</span> <span class="nc">plugin_config</span><span class="p">:</span><span class="nf">bufferline</span><span class="p">()</span>
+</span></span><span class="line"><span class="cl">    <span class="kd">local</span> <span class="n">tab_group</span> <span class="o">=</span> <span class="p">{}</span>
+</span></span><span class="line"><span class="cl">    <span class="kd">local</span> <span class="n">tabpagenr</span> <span class="o">=</span> <span class="n">vim.fn</span><span class="p">[</span><span class="s1">&#39;tabpagenr&#39;</span><span class="p">];</span>
+</span></span><span class="line"><span class="cl">    <span class="kd">local</span> <span class="n">bufnr</span> <span class="o">=</span> <span class="n">vim.fn</span><span class="p">[</span><span class="s1">&#39;bufnr&#39;</span><span class="p">]</span>
+</span></span><span class="line"><span class="cl">    <span class="kd">local</span> <span class="n">buflisted</span> <span class="o">=</span> <span class="n">vim.fn</span><span class="p">[</span><span class="s1">&#39;buflisted&#39;</span><span class="p">]</span>
+</span></span><span class="line"><span class="cl">    <span class="n">vim.api</span><span class="p">.</span><span class="n">nvim_create_autocmd</span><span class="p">({</span> <span class="s2">&#34;BufEnter&#34;</span> <span class="p">},</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">        <span class="n">pattern</span> <span class="o">=</span> <span class="s1">&#39;*&#39;</span><span class="p">,</span>
+</span></span><span class="line"><span class="cl">        <span class="n">callback</span> <span class="o">=</span> <span class="kr">function</span> <span class="p">()</span>
+</span></span><span class="line"><span class="cl">            <span class="kd">local</span> <span class="n">tabId</span> <span class="o">=</span> <span class="n">tabpagenr</span><span class="p">()</span>
+</span></span><span class="line"><span class="cl">            <span class="kd">local</span> <span class="n">buf</span> <span class="o">=</span> <span class="n">bufnr</span><span class="p">()</span>
+</span></span><span class="line"><span class="cl">            <span class="kr">if</span> <span class="n">tab_group</span><span class="p">[</span><span class="n">tabId</span><span class="p">]</span> <span class="kr">then</span>
+</span></span><span class="line"><span class="cl">                <span class="kr">for</span> <span class="n">_</span><span class="p">,</span> <span class="n">v</span> <span class="kr">in</span> <span class="n">ipairs</span><span class="p">(</span><span class="n">tab_group</span><span class="p">[</span><span class="n">tabId</span><span class="p">])</span> <span class="kr">do</span>
+</span></span><span class="line"><span class="cl">                    <span class="kr">if</span> <span class="n">v</span> <span class="o">==</span> <span class="n">buf</span> <span class="kr">then</span>
+</span></span><span class="line"><span class="cl">                        <span class="kr">return</span>
+</span></span><span class="line"><span class="cl">                    <span class="kr">end</span>
+</span></span><span class="line"><span class="cl">                <span class="kr">end</span>
+</span></span><span class="line"><span class="cl">                <span class="n">table.insert</span><span class="p">(</span><span class="n">tab_group</span><span class="p">[</span><span class="n">tabId</span><span class="p">],</span> <span class="n">buf</span><span class="p">)</span>
+</span></span><span class="line"><span class="cl">            <span class="kr">else</span>
+</span></span><span class="line"><span class="cl">                <span class="n">tab_group</span><span class="p">[</span><span class="n">tabId</span><span class="p">]</span> <span class="o">=</span> <span class="p">{</span> <span class="n">buf</span> <span class="p">}</span>
+</span></span><span class="line"><span class="cl">            <span class="kr">end</span>
+</span></span><span class="line"><span class="cl">        <span class="kr">end</span>
+</span></span><span class="line"><span class="cl">    <span class="p">})</span>
+</span></span><span class="line"><span class="cl">    <span class="n">vim.api</span><span class="p">.</span><span class="n">nvim_create_autocmd</span><span class="p">({</span> <span class="s2">&#34;BufDelete&#34;</span> <span class="p">},</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">        <span class="n">pattern</span> <span class="o">=</span> <span class="s1">&#39;*&#39;</span><span class="p">,</span>
+</span></span><span class="line"><span class="cl">        <span class="n">callback</span> <span class="o">=</span> <span class="kr">function</span> <span class="p">()</span>
+</span></span><span class="line"><span class="cl">            <span class="kd">local</span> <span class="n">tabId</span> <span class="o">=</span> <span class="n">tabpagenr</span><span class="p">()</span>
+</span></span><span class="line"><span class="cl">            <span class="kr">if</span> <span class="n">tab_group</span><span class="p">[</span><span class="n">tabId</span><span class="p">]</span> <span class="kr">then</span>
+</span></span><span class="line"><span class="cl">                <span class="kd">local</span> <span class="n">new_tab_group</span> <span class="o">=</span> <span class="p">{}</span>
+</span></span><span class="line"><span class="cl">                <span class="kr">for</span> <span class="n">k</span><span class="p">,</span> <span class="n">tab_list</span> <span class="kr">in</span> <span class="n">ipairs</span><span class="p">(</span><span class="n">tab_group</span><span class="p">)</span> <span class="kr">do</span>
+</span></span><span class="line"><span class="cl">                    <span class="kd">local</span> <span class="n">list</span> <span class="o">=</span> <span class="p">{}</span>
+</span></span><span class="line"><span class="cl">                    <span class="kr">for</span> <span class="n">_</span><span class="p">,</span> <span class="n">v</span> <span class="kr">in</span> <span class="n">ipairs</span><span class="p">(</span><span class="n">tab_list</span><span class="p">)</span> <span class="kr">do</span>
+</span></span><span class="line"><span class="cl">                        <span class="kr">if</span> <span class="n">buflisted</span><span class="p">(</span><span class="n">v</span><span class="p">)</span> <span class="o">&gt;</span> <span class="mi">0</span> <span class="kr">then</span>
+</span></span><span class="line"><span class="cl">                            <span class="n">table.insert</span><span class="p">(</span><span class="n">list</span><span class="p">,</span> <span class="n">v</span><span class="p">)</span>
+</span></span><span class="line"><span class="cl">                        <span class="kr">end</span>
+</span></span><span class="line"><span class="cl">                    <span class="kr">end</span>
+</span></span><span class="line"><span class="cl">                    <span class="kr">if</span> <span class="o">#</span><span class="n">list</span> <span class="o">~=</span> <span class="mi">0</span> <span class="kr">then</span>
+</span></span><span class="line"><span class="cl">                        <span class="n">new_tab_group</span><span class="p">[</span><span class="n">k</span><span class="p">]</span> <span class="o">=</span> <span class="n">list</span>
+</span></span><span class="line"><span class="cl">                    <span class="kr">end</span>
+</span></span><span class="line"><span class="cl">                <span class="kr">end</span>
+</span></span><span class="line"><span class="cl">                <span class="n">tab_group</span> <span class="o">=</span> <span class="n">new_tab_group</span>
+</span></span><span class="line"><span class="cl">            <span class="kr">end</span>
+</span></span><span class="line"><span class="cl">        <span class="kr">end</span>
+</span></span><span class="line"><span class="cl">    <span class="p">})</span>
+</span></span><span class="line"><span class="cl">    <span class="n">require</span><span class="p">(</span><span class="s1">&#39;bufferline&#39;</span><span class="p">).</span><span class="n">setup</span><span class="p">{</span>
+</span></span><span class="line"><span class="cl">        <span class="n">options</span> <span class="o">=</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">            <span class="n">enforce_regular_tabs</span> <span class="o">=</span> <span class="kc">false</span><span class="p">,</span>
+</span></span><span class="line"><span class="cl">            <span class="n">diagnostics</span> <span class="o">=</span> <span class="s2">&#34;coc&#34;</span><span class="p">,</span>
+</span></span><span class="line"><span class="cl">            <span class="n">diagnostics_update_in_insert</span> <span class="o">=</span> <span class="kc">true</span><span class="p">,</span>
+</span></span><span class="line"><span class="cl">            <span class="n">diagnostics_indicator</span> <span class="o">=</span> <span class="kr">function</span><span class="p">(</span><span class="n">count</span><span class="p">,</span> <span class="n">level</span><span class="p">)</span>
+</span></span><span class="line"><span class="cl">                <span class="kd">local</span> <span class="n">icon</span> <span class="o">=</span> <span class="n">level</span><span class="p">:</span><span class="n">match</span><span class="p">(</span><span class="s2">&#34;error&#34;</span><span class="p">)</span> <span class="ow">and</span> <span class="s2">&#34; &#34;</span> <span class="ow">or</span> <span class="s2">&#34; &#34;</span>
+</span></span><span class="line"><span class="cl">                <span class="kr">return</span> <span class="s2">&#34; &#34;</span> <span class="o">..</span> <span class="n">icon</span> <span class="o">..</span> <span class="n">count</span>
+</span></span><span class="line"><span class="cl">            <span class="kr">end</span><span class="p">,</span>
+</span></span><span class="line"><span class="cl">            <span class="n">numbers</span> <span class="o">=</span> <span class="kr">function</span><span class="p">(</span><span class="n">opts</span><span class="p">)</span>
+</span></span><span class="line"><span class="cl">                <span class="kr">return</span> <span class="n">string.format</span><span class="p">(</span><span class="s1">&#39; %s/%s&#39;</span><span class="p">,</span> <span class="n">vim.fn</span><span class="p">[</span><span class="s1">&#39;tabpagenr&#39;</span><span class="p">](),</span> <span class="n">opts.ordinal</span><span class="p">)</span>
+</span></span><span class="line"><span class="cl">            <span class="kr">end</span><span class="p">,</span>
+</span></span><span class="line"><span class="cl">            <span class="n">offsets</span> <span class="o">=</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">                <span class="p">{</span>
+</span></span><span class="line"><span class="cl">                    <span class="n">filetype</span> <span class="o">=</span> <span class="s2">&#34;NvimTree&#34;</span><span class="p">,</span>
+</span></span><span class="line"><span class="cl">                    <span class="n">text</span> <span class="o">=</span> <span class="s2">&#34;File Explorer&#34;</span><span class="p">,</span>
+</span></span><span class="line"><span class="cl">                    <span class="n">highlight</span> <span class="o">=</span> <span class="s2">&#34;Directory&#34;</span><span class="p">,</span>
+</span></span><span class="line"><span class="cl">                    <span class="n">text_align</span> <span class="o">=</span> <span class="s2">&#34;left&#34;</span>
+</span></span><span class="line"><span class="cl">                <span class="p">},</span>
+</span></span><span class="line"><span class="cl">                <span class="p">{</span>
+</span></span><span class="line"><span class="cl">                    <span class="n">filetype</span> <span class="o">=</span> <span class="s2">&#34;coc-explorer&#34;</span><span class="p">,</span>
+</span></span><span class="line"><span class="cl">                    <span class="n">text</span> <span class="o">=</span> <span class="kr">function</span><span class="p">()</span>
+</span></span><span class="line"><span class="cl">                        <span class="kr">return</span> <span class="n">vim.fn</span><span class="p">.</span><span class="n">getcwd</span><span class="p">()</span>
+</span></span><span class="line"><span class="cl">                    <span class="kr">end</span><span class="p">,</span>
+</span></span><span class="line"><span class="cl">                    <span class="n">highlight</span> <span class="o">=</span> <span class="s2">&#34;Directory&#34;</span><span class="p">,</span>
+</span></span><span class="line"><span class="cl">                    <span class="n">text_align</span> <span class="o">=</span> <span class="s2">&#34;left&#34;</span>
+</span></span><span class="line"><span class="cl">                <span class="p">},</span>
+</span></span><span class="line"><span class="cl">                <span class="p">{</span>
+</span></span><span class="line"><span class="cl">                    <span class="n">filetype</span> <span class="o">=</span> <span class="s1">&#39;vista&#39;</span><span class="p">,</span>
+</span></span><span class="line"><span class="cl">                    <span class="n">text</span> <span class="o">=</span> <span class="kr">function</span><span class="p">()</span>
+</span></span><span class="line"><span class="cl">                        <span class="kr">return</span> <span class="n">vim.fn</span><span class="p">.</span><span class="n">getcwd</span><span class="p">()</span>
+</span></span><span class="line"><span class="cl">                    <span class="kr">end</span><span class="p">,</span>
+</span></span><span class="line"><span class="cl">                    <span class="n">highlight</span> <span class="o">=</span> <span class="s2">&#34;Tags&#34;</span><span class="p">,</span>
+</span></span><span class="line"><span class="cl">                    <span class="n">text_align</span> <span class="o">=</span> <span class="s2">&#34;right&#34;</span>
+</span></span><span class="line"><span class="cl">                <span class="p">}</span>
+</span></span><span class="line"><span class="cl">            <span class="p">},</span>
+</span></span><span class="line"><span class="cl">            <span class="n">separator_style</span> <span class="o">=</span> <span class="s2">&#34;slant&#34;</span><span class="p">,</span>
+</span></span><span class="line"><span class="cl">            <span class="n">custom_filter</span> <span class="o">=</span> <span class="kr">function</span> <span class="p">(</span><span class="n">buf_number</span><span class="p">)</span>
+</span></span><span class="line"><span class="cl">                <span class="kr">if</span> <span class="n">string.match</span><span class="p">(</span><span class="n">vim.fn</span><span class="p">[</span><span class="s1">&#39;bufname&#39;</span><span class="p">](</span><span class="n">buf_number</span><span class="p">),</span> <span class="s2">&#34;^term://&#34;</span><span class="p">)</span> <span class="kr">then</span>
+</span></span><span class="line"><span class="cl">                    <span class="kr">return</span> <span class="kc">false</span>
+</span></span><span class="line"><span class="cl">                <span class="kr">end</span>
+</span></span><span class="line"><span class="cl">                <span class="kd">local</span> <span class="n">tabId</span> <span class="o">=</span> <span class="n">tabpagenr</span><span class="p">()</span>
+</span></span><span class="line"><span class="cl">                <span class="kr">if</span> <span class="n">tab_group</span><span class="p">[</span><span class="n">tabId</span><span class="p">]</span> <span class="kr">then</span>
+</span></span><span class="line"><span class="cl">                    <span class="kr">for</span> <span class="n">_</span><span class="p">,</span> <span class="n">p</span> <span class="kr">in</span> <span class="n">ipairs</span><span class="p">(</span><span class="n">tab_group</span><span class="p">[</span><span class="n">tabId</span><span class="p">])</span> <span class="kr">do</span>
+</span></span><span class="line"><span class="cl">                        <span class="kr">if</span> <span class="n">p</span> <span class="o">==</span> <span class="n">buf_number</span> <span class="kr">then</span>
+</span></span><span class="line"><span class="cl">                            <span class="kr">return</span> <span class="kc">true</span>
+</span></span><span class="line"><span class="cl">                        <span class="kr">end</span>
+</span></span><span class="line"><span class="cl">                    <span class="kr">end</span>
+</span></span><span class="line"><span class="cl">                <span class="kr">end</span>
+</span></span><span class="line"><span class="cl">                <span class="kr">return</span> <span class="kc">false</span>
+</span></span><span class="line"><span class="cl">            <span class="kr">end</span>
+</span></span><span class="line"><span class="cl">        <span class="p">}</span>
+</span></span><span class="line"><span class="cl">    <span class="p">};</span>
+</span></span><span class="line"><span class="cl"><span class="kr">end</span>
+</span></span></code></pre></div><p>然后 keybindings 在 vim 中配置：</p>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-fallback" data-lang="fallback"><span class="line"><span class="cl">function BufferLineKeys()
+</span></span><span class="line"><span class="cl">    nnoremap &lt;silent&gt;&lt;M-1&gt; &lt;Cmd&gt;BufferLineGoToBuffer 1&lt;CR&gt;
+</span></span><span class="line"><span class="cl">    nnoremap &lt;silent&gt;&lt;M-2&gt; &lt;Cmd&gt;BufferLineGoToBuffer 2&lt;CR&gt;
+</span></span><span class="line"><span class="cl">    nnoremap &lt;silent&gt;&lt;M-3&gt; &lt;Cmd&gt;BufferLineGoToBuffer 3&lt;CR&gt;
+</span></span><span class="line"><span class="cl">    nnoremap &lt;silent&gt;&lt;M-4&gt; &lt;Cmd&gt;BufferLineGoToBuffer 4&lt;CR&gt;
+</span></span><span class="line"><span class="cl">    nnoremap &lt;silent&gt;&lt;M-5&gt; &lt;Cmd&gt;BufferLineGoToBuffer 5&lt;CR&gt;
+</span></span><span class="line"><span class="cl">    nnoremap &lt;silent&gt;&lt;M-6&gt; &lt;Cmd&gt;BufferLineGoToBuffer 6&lt;CR&gt;
+</span></span><span class="line"><span class="cl">    nnoremap &lt;silent&gt;&lt;M-7&gt; &lt;Cmd&gt;BufferLineGoToBuffer 7&lt;CR&gt;
+</span></span><span class="line"><span class="cl">    nnoremap &lt;silent&gt;&lt;M-8&gt; &lt;Cmd&gt;BufferLineGoToBuffer 8&lt;CR&gt;
+</span></span><span class="line"><span class="cl">    nnoremap &lt;silent&gt;&lt;M-9&gt; &lt;Cmd&gt;BufferLineGoToBuffer 9&lt;CR&gt;
+</span></span><span class="line"><span class="cl">    nnoremap &lt;silent&gt;&lt;leader&gt;bn  :BufferLineCycleNext&lt;CR&gt;
+</span></span><span class="line"><span class="cl">    nnoremap &lt;silent&gt;&lt;leader&gt;bp  :BufferLineCyclePrev&lt;CR&gt;
+</span></span><span class="line"><span class="cl">    nn &lt;silent&gt; gb :BufferLinePick&lt;CR&gt;
+</span></span><span class="line"><span class="cl">endfunction
+</span></span></code></pre></div><p>不过，虽然配置好了，但这个退出的快捷键我仍然不够满意，因为现在的命令是绑定 <code>:q</code> 的，使得我们不得不拆称两个快捷键来处理。一个用来退出，一个用来杀死 buffer 。</p>
 <p>于是我写了个方法来处理。</p>
-<pre><code class="language-vimscript">function! functions#bufQuit() abort
-    if len(filter(range(1, bufnr('$')), 'buflisted(v:val)')) &gt; 1
-        execute 'bdelete'
-    else
-        execute 'quit'
-    endif
-endfunction
-</code></pre>
-<p>然后快捷键绑定就可以了。</p>
-<pre><code class="language-vimscript">nmap &lt;silent&gt;&lt;leader&gt;q :call functions#bufQuit()&lt;CR&gt;
-</code></pre>
-<p>现在，这个 buffer 就真的像是 tab 了。</p>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-fallback" data-lang="fallback"><span class="line"><span class="cl">function! functions#bufQuit() abort
+</span></span><span class="line"><span class="cl">    if len(filter(range(1, bufnr(&#39;$&#39;)), &#39;buflisted(v:val)&#39;)) &gt; 1
+</span></span><span class="line"><span class="cl">        execute &#39;bdelete&#39;
+</span></span><span class="line"><span class="cl">    else
+</span></span><span class="line"><span class="cl">        execute &#39;quit&#39;
+</span></span><span class="line"><span class="cl">    endif
+</span></span><span class="line"><span class="cl">endfunction
+</span></span></code></pre></div><p>然后快捷键绑定就可以了。</p>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-fallback" data-lang="fallback"><span class="line"><span class="cl">nmap &lt;silent&gt;&lt;leader&gt;q :call functions#bufQuit()&lt;CR&gt;
+</span></span></code></pre></div><p>现在，这个 buffer 就真的像是 tab 了。</p>
 
     </div>
-
-    <div class="post-copyright">
-  <p class="copyright-item">
-    <span class="item-title">文章作者</span>
-    <span class="item-content">bigshans</span>
-  </p>
-  <p class="copyright-item">
-    <span class="item-title">上次更新</span>
-    <span class="item-content">
-        2022-04-20
-        
-    </span>
-  </p>
-  
-  
-</div>
-<footer class="post-footer">
-      <div class="post-tags">
-          <a href="/tags/nvim/">NVim</a>
-          <a href="/tags/bufferline.nvim/">bufferline.nvim</a>
-          </div>
-      <nav class="post-nav">
-        <a class="prev" href="/post/%E5%85%B3%E4%BA%8Eip%E6%89%80%E5%B1%9E%E5%9C%B0%E7%9A%84%E5%85%AC%E5%BC%80/">
-            <i class="iconfont icon-left"></i>
-            <span class="prev-text nav-default">关于 IP 所属地的公开</span>
-            <span class="prev-text nav-mobile">上一篇</span>
-          </a>
-        <a class="next" href="/post/learn-deno-by-example/">
-            <span class="next-text nav-default">从例子开始学习 Deno</span>
-            <span class="next-text nav-mobile">下一篇</span>
-            <i class="iconfont icon-right"></i>
-          </a>
+    <footer class="post-footer">
+      <ul class="tag-list">
+        <li><a href="/tags/nvim/"># NVim</a></li>
+        <li><a href="/tags/bufferline.nvim/"># Bufferline.nvim</a></li>
+      </ul>
+      <nav class="post-nav" aria-label="相邻文章">
+        <a class="prev" href="/post/learn-deno-by-example/">
+          <span class="nav-label">← 上一篇</span>
+          <span class="nav-title">从例子开始学习 Deno</span>
+        </a>
+        <a class="next" href="/post/%E5%85%B3%E4%BA%8Eip%E6%89%80%E5%B1%9E%E5%9C%B0%E7%9A%84%E5%85%AC%E5%BC%80/">
+          <span class="nav-label">下一篇 →</span>
+          <span class="nav-title">关于 IP 所属地的公开</span>
+        </a>
       </nav>
     </footer>
   </article>
-  <div style="display: flex; align-items: center; justify-content: center;">
-    <a rel="license" href="https://creativecommons.org/licenses/by-nc-sa/4.0/"><img alt="Creative Commons License" style="border-width:0" src="https://i.creativecommons.org/l/by-nc-sa/4.0/88x31.png" /></a>
-  <div style="font-size: 12px; margin-left: 10px">
-    This work is licensed under a <a rel="license" href="https://creativecommons.org/licenses/by-nc-sa/4.0/">Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International License</a>.
-  </div>
-  </div>
-        </div>
-        
-
-  
-
-  
-
-      </div>
-    </main>
-
-    <footer id="footer" class="footer">
-      <div class="social-links">
-      <a href="https://github.com/bigshans" class="iconfont icon-github" title="github"></a>
-  
 </div>
-
-<div class="copyright">
-  <span class="power-by">
-    由 <a class="hexo-link" href="https://gohugo.io">Hugo</a> 强力驱动
-  </span>
-  <span class="division">|</span>
-  <span class="theme-info">
-    主题 - 
-    <a class="theme-link" href="https://github.com/olOwOlo/hugo-theme-even">Even</a>
-  </span>
-
-  
-
-  <span class="copyright-year">
-    &copy; 
-    2020 - 
-    2026<span class="heart"><i class="iconfont icon-heart"></i></span><span>bigshans</span>
-  </span>
-</div>
-
-<script src="https://unpkg.com/mermaid@8.14.0/dist/mermaid.min.js"></script>
-<script>
-  
-  Array.from(document.getElementsByClassName("language-mermaid")).forEach(
-    (el) => {
-      el.parentElement.outerHTML = `<div class="mermaid">${el.innerText}</div>`;
-    }
-  );
-</script>
-
-
-    </footer>
-
-    <div class="back-to-top" id="back-to-top">
-      <i class="iconfont icon-up"></i>
-    </div>
+    </main><footer class="site-footer">
+  <div class="wrap footer-inner">
+    <span>
+      © 2020–2026 bigshans
+    </span>
+    <span class="footer-links">
+      <a href="/index.xml" target="_blank" rel="noopener">RSS</a>
+      <a href="https://github.com/bigshans" target="_blank" rel="noopener">GitHub</a>
+    </span>
   </div>
-  <script src="/lib/highlight/highlight.pack.js?v=20171001"></script>
-  <script src="https://cdn.jsdelivr.net/npm/jquery@3.2.1/dist/jquery.min.js" integrity="sha256-hwg4gsxgFZhOsEEamdOYGBf13FyQuiTwlAQgxVSNgt4=" crossorigin="anonymous"></script>
-  <script src="https://cdn.jsdelivr.net/npm/slideout@1.0.1/dist/slideout.min.js" integrity="sha256-t+zJ/g8/KXIJMjSVQdnibt4dlaDxc9zXr/9oNPeWqdg=" crossorigin="anonymous"></script>
-  <script src="https://cdn.jsdelivr.net/npm/@fancyapps/fancybox@3.1.20/dist/jquery.fancybox.min.js" integrity="sha256-XVLffZaxoWfGUEbdzuLi7pwaUJv1cecsQJQqGLe7axY=" crossorigin="anonymous"></script>
-
-
-
-<script type="text/javascript" src="/js/main.min.b5a8aa8f71d32d3f405f9a3a804592336bdca77c13ae1791f287c8a8e5a9faf9.js"></script>
-  <script type="text/javascript">
-    window.MathJax = {
-      tex: {
-        inlineMath: [['$','$'], ['\\(','\\)']],
-        }
-    };
-  </script>
-  <script async src="https://cdn.jsdelivr.net/npm/mathjax@3.0.5/es5/tex-mml-chtml.js" integrity="sha256-HGLuEfFcsUJGhvB8cQ8nr0gai9EucOOaIxFw7qxmd+w=" crossorigin="anonymous"></script>
-
-
-
-
-
-
-
-
-</body>
+</footer>
+<script src="/js/main.min.71433f7a9d422ccc0802c12021a1656c68ebfed2f12d43c32e1d4d1dd5734ac1.js" integrity="sha256-cUM/ep1CLMwIAsEgIaFlbGjr/tLxLUPDLh1NHdVzSsE=" defer></script>
+  </body>
 </html>

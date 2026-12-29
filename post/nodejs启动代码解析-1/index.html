@@ -1,588 +1,332 @@
-<!DOCTYPE html>
-<html lang="zh-cn">
-<head>
-  <meta charset="utf-8">
-  <meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1">
-  <title>NodeJs 启动代码解析（一） - Bigshans&#39; Blog</title>
-  <meta name="renderer" content="webkit" />
-<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1"/>
-
-<meta http-equiv="Cache-Control" content="no-transform" />
-<meta http-equiv="Cache-Control" content="no-siteapp" />
-
-<meta name="theme-color" content="#f8f5ec" />
-<meta name="msapplication-navbutton-color" content="#f8f5ec">
-<meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="#f8f5ec">
-
-
-<meta name="author" content="bigshans" />
+<!doctype html>
+<html lang="zh-CN">
+  <head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NodeJs 启动代码解析（一） · Bigshans&#39; Blog</title>
 <meta name="description" content="NodeJs 的 main 函数在 node_main.cc 文件中， NodeJs 区分了 WIN32 、 UNIX 、 LINUX 。我们主要分析 Linux 部分。
 简化一下代码，我们得到 main 函数的主要代码。
-int main(int argc, char* argv[]) { node::per_process::linux_at_secure = getauxval(AT_SECURE); // Disable stdio buffering, it interacts poorly with printf() // calls elsewhere in the program (e.g., any logging from V8.) setvbuf(stdout, nullptr, _IONBF, 0); setvbuf(stderr, nullptr, _IONBF, 0); return node::Start(argc, argv); } node 是 NodeJs 部分的 namespace ，与 V8 的相区分。
-" /><meta name="keywords" content="Hugo, theme, even" />
-
-
-
-
-
-
-
-
-<meta name="generator" content="Hugo 0.144.0-DEV with theme even" />
-
-
-<link rel="canonical" href="https://bigshans.github.io/post/nodejs%E5%90%AF%E5%8A%A8%E4%BB%A3%E7%A0%81%E8%A7%A3%E6%9E%90-1/" />
-<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
-<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
-<link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
-<link rel="manifest" href="/manifest.json">
-<link rel="mask-icon" href="/safari-pinned-tab.svg" color="#5bbad5">
-
-
-
-<link href="/sass/main.min.c6ef2387d361fb46f5dea2b762bc4248f3cc8e9c9911aa02e607139e1187f247.css" rel="stylesheet">
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fancyapps/fancybox@3.1.20/dist/jquery.fancybox.min.css" integrity="sha256-7TyXnr2YU040zfSP+rEcz29ggW4j56/ujTPwjMzyqFY=" crossorigin="anonymous">
-<link rel="stylesheet" href="/css/custom.css">
-
-
-
-
-
-<meta property="og:url" content="https://bigshans.github.io/post/nodejs%E5%90%AF%E5%8A%A8%E4%BB%A3%E7%A0%81%E8%A7%A3%E6%9E%90-1/">
-  <meta property="og:site_name" content="Bigshans&#39; Blog">
-  <meta property="og:title" content="NodeJs 启动代码解析（一）">
-  <meta property="og:description" content="NodeJs 的 main 函数在 node_main.cc 文件中， NodeJs 区分了 WIN32 、 UNIX 、 LINUX 。我们主要分析 Linux 部分。
+int main(int argc, char* …">
+<meta name="author" content="bigshans">
+<meta name="generator" content="Hugo 0.174.0-DEV">
+<link rel="canonical" href="https://bigshans.github.io/post/nodejs%E5%90%AF%E5%8A%A8%E4%BB%A3%E7%A0%81%E8%A7%A3%E6%9E%90-1/">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<link rel="sitemap" type="application/xml" href="/sitemap.xml">
+<script>
+  (function () {
+    try {
+      var t = localStorage.getItem("theme");
+      if (t === "dark" || t === "light") document.documentElement.dataset.theme = t;
+    } catch (e) {}
+  })();
+</script>
+<link rel="stylesheet" href="/css/main.min.30db214a9c1f1a1442e2d7bacaec3047d762a8b029ccc6e06ea8f027dfe291c0.css" integrity="sha256-MNshSpwfGhRC4te6yuwwR9diqLApzMbgbqjwJ9/ikcA="><meta property="og:url" content="https://bigshans.github.io/post/nodejs%E5%90%AF%E5%8A%A8%E4%BB%A3%E7%A0%81%E8%A7%A3%E6%9E%90-1/">
+	<meta property="og:site_name" content="Bigshans&#39; Blog">
+	<meta property="og:title" content="NodeJs 启动代码解析（一）">
+	<meta property="og:description" content="NodeJs 的 main 函数在 node_main.cc 文件中， NodeJs 区分了 WIN32 、 UNIX 、 LINUX 。我们主要分析 Linux 部分。
 简化一下代码，我们得到 main 函数的主要代码。
 int main(int argc, char* argv[]) { node::per_process::linux_at_secure = getauxval(AT_SECURE); // Disable stdio buffering, it interacts poorly with printf() // calls elsewhere in the program (e.g., any logging from V8.) setvbuf(stdout, nullptr, _IONBF, 0); setvbuf(stderr, nullptr, _IONBF, 0); return node::Start(argc, argv); } node 是 NodeJs 部分的 namespace ，与 V8 的相区分。">
-  <meta property="og:locale" content="en">
-  <meta property="og:type" content="article">
-    <meta property="article:section" content="post">
-    <meta property="article:published_time" content="2022-05-06T10:04:22+08:00">
-    <meta property="article:modified_time" content="2022-05-06T10:04:22+08:00">
-    <meta property="article:tag" content="Node">
+	<meta property="og:locale" content="zh_CN">
+	<meta property="og:type" content="article">
+		<meta property="article:section" content="post">
+		<meta property="article:published_time" content="2022-05-06T10:04:22+08:00">
+		<meta property="article:modified_time" content="2022-05-06T10:04:22+08:00">
+		<meta property="article:tag" content="Node">
 
-  <meta itemprop="name" content="NodeJs 启动代码解析（一）">
-  <meta itemprop="description" content="NodeJs 的 main 函数在 node_main.cc 文件中， NodeJs 区分了 WIN32 、 UNIX 、 LINUX 。我们主要分析 Linux 部分。
+	<meta name="twitter:card" content="summary">
+	<meta name="twitter:title" content="NodeJs 启动代码解析（一）">
+	<meta name="twitter:description" content="NodeJs 的 main 函数在 node_main.cc 文件中， NodeJs 区分了 WIN32 、 UNIX 、 LINUX 。我们主要分析 Linux 部分。
 简化一下代码，我们得到 main 函数的主要代码。
 int main(int argc, char* argv[]) { node::per_process::linux_at_secure = getauxval(AT_SECURE); // Disable stdio buffering, it interacts poorly with printf() // calls elsewhere in the program (e.g., any logging from V8.) setvbuf(stdout, nullptr, _IONBF, 0); setvbuf(stderr, nullptr, _IONBF, 0); return node::Start(argc, argv); } node 是 NodeJs 部分的 namespace ，与 V8 的相区分。">
-  <meta itemprop="datePublished" content="2022-05-06T10:04:22+08:00">
-  <meta itemprop="dateModified" content="2022-05-06T10:04:22+08:00">
-  <meta itemprop="wordCount" content="1100">
-  <meta itemprop="keywords" content="Node">
-  <meta name="twitter:card" content="summary">
-  <meta name="twitter:title" content="NodeJs 启动代码解析（一）">
-  <meta name="twitter:description" content="NodeJs 的 main 函数在 node_main.cc 文件中， NodeJs 区分了 WIN32 、 UNIX 、 LINUX 。我们主要分析 Linux 部分。
-简化一下代码，我们得到 main 函数的主要代码。
-int main(int argc, char* argv[]) { node::per_process::linux_at_secure = getauxval(AT_SECURE); // Disable stdio buffering, it interacts poorly with printf() // calls elsewhere in the program (e.g., any logging from V8.) setvbuf(stdout, nullptr, _IONBF, 0); setvbuf(stderr, nullptr, _IONBF, 0); return node::Start(argc, argv); } node 是 NodeJs 部分的 namespace ，与 V8 的相区分。">
-
-
-
-<!--[if lte IE 9]>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/classlist/1.1.20170427/classList.min.js"></script>
-<![endif]-->
-
-<!--[if lt IE 9]>
-  <script src="https://cdn.jsdelivr.net/npm/html5shiv@3.7.3/dist/html5shiv.min.js"></script>
-  <script src="https://cdn.jsdelivr.net/npm/respond.js@1.4.2/dest/respond.min.js"></script>
-<![endif]-->
-
-
-
-<script type="text/javascript" src="/js/filled.js"></script>
 
 </head>
-<body>
-  <div id="mobile-navbar" class="mobile-navbar">
-  <div class="mobile-header-logo">
-    <a href="/" class="logo">Bigshans</a>
+  <body>
+    <a class="skip-link" href="#main">跳到正文</a><header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="/" aria-label="Bigshans&#39; Blog">Bigshans</a>
+    <nav class="site-nav" aria-label="主导航">
+      <a href="/">首页</a>
+      <a href="/post/">归档</a>
+      <a href="/tags/">标签</a>
+    </nav>
+    <button class="theme-toggle" type="button" title="切换深浅色" aria-label="切换深浅色" hidden>
+      <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/>
+      </svg>
+      <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <circle cx="12" cy="12" r="4"/>
+        <path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>
+      </svg>
+    </button>
   </div>
-  <div class="mobile-navbar-icon">
-    <span></span>
-    <span></span>
-    <span></span>
-  </div>
-</div>
-<nav id="mobile-menu" class="mobile-menu slideout-menu">
-  <ul class="mobile-menu-list">
-    <a href="/">
-        <li class="mobile-menu-item fa">
-          
-            <i class="fa-home"></i>
-          
-
-          首页
-        </li>
-      </a><a href="/post/">
-        <li class="mobile-menu-item fa">
-          
-            <i class="fa-archives"></i>
-          
-
-          归档
-        </li>
-      </a><a href="/tags/">
-        <li class="mobile-menu-item fa">
-          
-            <i class="fa-tags"></i>
-          
-
-          标签
-        </li>
-      </a><a href="/categories/">
-        <li class="mobile-menu-item fa">
-          
-            <i class="fa-categories"></i>
-          
-
-          分类
-        </li>
-      </a>
-  </ul>
-
-  
-
-
-</nav>
-
-  <div class="container" id="mobile-panel">
-    <header id="header" class="header">
-        <div class="logo-wrapper">
-  <a href="/" class="logo">Bigshans</a>
-</div>
-
-
-
-
-
-<nav class="site-navbar">
-  <ul id="menu" class="menu">
-    <li class="menu-item">
-        <span class="fa">
-          
-            <i class="fa-home"></i>
-          
-        </span>
-        <a class="menu-item-link" href="/">首页</a>
-      </li><li class="menu-item">
-        <span class="fa">
-          
-            <i class="fa-archives"></i>
-          
-        </span>
-        <a class="menu-item-link" href="/post/">归档</a>
-      </li><li class="menu-item">
-        <span class="fa">
-          
-            <i class="fa-tags"></i>
-          
-        </span>
-        <a class="menu-item-link" href="/tags/">标签</a>
-      </li><li class="menu-item">
-        <span class="fa">
-          
-            <i class="fa-categories"></i>
-          
-        </span>
-        <a class="menu-item-link" href="/categories/">分类</a>
-      </li>
-  </ul>
-</nav>
-
-    </header>
-
-    <main id="main" class="main">
-      <div class="content-wrapper">
-        <div id="content" class="content">
-          <article class="post">
-    
+</header>
+<main id="main">
+      <div class="wrap">
+  <article class="post">
     <header class="post-header">
-      <h1 class="post-title">NodeJs 启动代码解析（一）</h1>
-
+      <div class="post-kicker">
+        <a href="/categories/node/">Node</a>
+      </div>
+      <h1>NodeJs 启动代码解析（一）</h1>
       <div class="post-meta">
-        <span class="post-time"> 2022-05-06 </span>
-        <div class="post-category">
-            <a href="/categories/node/"> Node </a>
-            </div>
-          <span class="more-meta"> 约 1100 字 </span>
-          <span class="more-meta"> 预计阅读 3 分钟 </span>
-        
+        <span>2022-05-06</span>
+        <span>1100 字</span>
+        <span>3 分钟</span>
       </div>
     </header>
 
-    <div class="post-toc" id="post-toc">
-  <h2 class="post-toc-title">文章目录</h2>
-  <div class="post-toc-content"><nav id="TableOfContents">
-  <ul>
-    <li>
-      <ul>
-        <li><a href="#nodestartargc-argv"><code>node::Start(argc, argv)</code></a></li>
-        <li><a href="#initializeonceperprocessargc-argv"><code>InitializeOncePerProcess(argc, argv)</code></a></li>
-        <li><a href="#node-实例">Node 实例</a>
-          <ul>
-            <li><a href="#初始化">初始化</a></li>
-            <li><a href="#runenv_info"><code>Run(env_info)</code></a></li>
-            <li><a href="#runexit_code-envget"><code>Run(&amp;exit_code, env.get())</code></a></li>
-          </ul>
-        </li>
-      </ul>
-    </li>
-  </ul>
-</nav></div>
-</div>
-
-    <div class="post-content">
+    <div class="prose">
       <p>NodeJs 的 main 函数在 node_main.cc 文件中， NodeJs 区分了 <code>WIN32</code> 、 <code>UNIX</code> 、 <code>LINUX</code> 。我们主要分析 Linux 部分。</p>
 <p>简化一下代码，我们得到 main 函数的主要代码。</p>
-<pre><code class="language-cpp">int main(int argc, char* argv[]) {
-  node::per_process::linux_at_secure = getauxval(AT_SECURE);
-  // Disable stdio buffering, it interacts poorly with printf()
-  // calls elsewhere in the program (e.g., any logging from V8.)
-  setvbuf(stdout, nullptr, _IONBF, 0);
-  setvbuf(stderr, nullptr, _IONBF, 0);
-  return node::Start(argc, argv);
-}
-</code></pre>
-<p><code>node</code> 是 NodeJs 部分的 namespace ，与 V8 的相区分。</p>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-cpp" data-lang="cpp"><span class="line"><span class="cl"><span class="kt">int</span> <span class="nf">main</span><span class="p">(</span><span class="kt">int</span> <span class="n">argc</span><span class="p">,</span> <span class="kt">char</span><span class="o">*</span> <span class="n">argv</span><span class="p">[])</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">  <span class="n">node</span><span class="o">::</span><span class="n">per_process</span><span class="o">::</span><span class="n">linux_at_secure</span> <span class="o">=</span> <span class="n">getauxval</span><span class="p">(</span><span class="n">AT_SECURE</span><span class="p">);</span>
+</span></span><span class="line"><span class="cl">  <span class="c1">// Disable stdio buffering, it interacts poorly with printf()
+</span></span></span><span class="line"><span class="cl">  <span class="c1">// calls elsewhere in the program (e.g., any logging from V8.)
+</span></span></span><span class="line"><span class="cl">  <span class="n">setvbuf</span><span class="p">(</span><span class="n">stdout</span><span class="p">,</span> <span class="k">nullptr</span><span class="p">,</span> <span class="n">_IONBF</span><span class="p">,</span> <span class="mi">0</span><span class="p">);</span>
+</span></span><span class="line"><span class="cl">  <span class="n">setvbuf</span><span class="p">(</span><span class="n">stderr</span><span class="p">,</span> <span class="k">nullptr</span><span class="p">,</span> <span class="n">_IONBF</span><span class="p">,</span> <span class="mi">0</span><span class="p">);</span>
+</span></span><span class="line"><span class="cl">  <span class="k">return</span> <span class="n">node</span><span class="o">::</span><span class="n">Start</span><span class="p">(</span><span class="n">argc</span><span class="p">,</span> <span class="n">argv</span><span class="p">);</span>
+</span></span><span class="line"><span class="cl"><span class="p">}</span>
+</span></span></code></pre></div><p><code>node</code> 是 NodeJs 部分的 namespace ，与 V8 的相区分。</p>
 <p><code>node::Start(argc, argv)</code> 则是整个 Node 开始的部分。</p>
 <h2 id="nodestartargc-argv"><code>node::Start(argc, argv)</code></h2>
 <p>代码在 node.cc 源文件里。</p>
-<pre><code class="language-cpp">int Start(int argc, char** argv) {
-  InitializationResult result = InitializeOncePerProcess(argc, argv);
-  if (result.early_return) {
-    return result.exit_code;
-  }
-
-  {
-    Isolate::CreateParams params;
-    const std::vector&lt;size_t&gt;* indices = nullptr;
-    const EnvSerializeInfo* env_info = nullptr;
-    bool use_node_snapshot =
-        per_process::cli_options-&gt;per_isolate-&gt;node_snapshot;
-    if (use_node_snapshot) {
-      v8::StartupData* blob = NodeMainInstance::GetEmbeddedSnapshotBlob();
-      if (blob != nullptr) {
-        params.snapshot_blob = blob;
-        indices = NodeMainInstance::GetIsolateDataIndices();
-        env_info = NodeMainInstance::GetEnvSerializeInfo();
-      }
-    }
-    uv_loop_configure(uv_default_loop(), UV_METRICS_IDLE_TIME);
-
-    NodeMainInstance main_instance(&amp;params,
-                                   uv_default_loop(),
-                                   per_process::v8_platform.Platform(),
-                                   result.args,
-                                   result.exec_args,
-                                   indices);
-    result.exit_code = main_instance.Run(env_info);
-  }
-
-  TearDownOncePerProcess();
-  return result.exit_code;
-}
-</code></pre>
-<p>首先，与以前的 Node 相比，新版的 Node 多了 snapshot 功能，因此代码在这里也多了一层 snapshot 检测。</p>
-<pre><code class="language-cpp">InitializationResult result = InitializeOncePerProcess(argc, argv);
-if (result.early_return) {
-    return result.exit_code;
-}
-</code></pre>
-<p><code>InitializeOncePerProcess</code> 函数调用了它自身的另一个多态方法。该方法初始化了一些 C++ 模块，比如说 <code>crypto</code> ，然后初始化了 V8 引擎。</p>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-cpp" data-lang="cpp"><span class="line"><span class="cl"><span class="kt">int</span> <span class="nf">Start</span><span class="p">(</span><span class="kt">int</span> <span class="n">argc</span><span class="p">,</span> <span class="kt">char</span><span class="o">**</span> <span class="n">argv</span><span class="p">)</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">  <span class="n">InitializationResult</span> <span class="n">result</span> <span class="o">=</span> <span class="n">InitializeOncePerProcess</span><span class="p">(</span><span class="n">argc</span><span class="p">,</span> <span class="n">argv</span><span class="p">);</span>
+</span></span><span class="line"><span class="cl">  <span class="k">if</span> <span class="p">(</span><span class="n">result</span><span class="p">.</span><span class="n">early_return</span><span class="p">)</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">    <span class="k">return</span> <span class="n">result</span><span class="p">.</span><span class="n">exit_code</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">  <span class="p">}</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">  <span class="p">{</span>
+</span></span><span class="line"><span class="cl">    <span class="n">Isolate</span><span class="o">::</span><span class="n">CreateParams</span> <span class="n">params</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">    <span class="k">const</span> <span class="n">std</span><span class="o">::</span><span class="n">vector</span><span class="o">&lt;</span><span class="n">size_t</span><span class="o">&gt;*</span> <span class="n">indices</span> <span class="o">=</span> <span class="k">nullptr</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">    <span class="k">const</span> <span class="n">EnvSerializeInfo</span><span class="o">*</span> <span class="n">env_info</span> <span class="o">=</span> <span class="k">nullptr</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">    <span class="kt">bool</span> <span class="n">use_node_snapshot</span> <span class="o">=</span>
+</span></span><span class="line"><span class="cl">        <span class="n">per_process</span><span class="o">::</span><span class="n">cli_options</span><span class="o">-&gt;</span><span class="n">per_isolate</span><span class="o">-&gt;</span><span class="n">node_snapshot</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">    <span class="k">if</span> <span class="p">(</span><span class="n">use_node_snapshot</span><span class="p">)</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">      <span class="n">v8</span><span class="o">::</span><span class="n">StartupData</span><span class="o">*</span> <span class="n">blob</span> <span class="o">=</span> <span class="n">NodeMainInstance</span><span class="o">::</span><span class="n">GetEmbeddedSnapshotBlob</span><span class="p">();</span>
+</span></span><span class="line"><span class="cl">      <span class="k">if</span> <span class="p">(</span><span class="n">blob</span> <span class="o">!=</span> <span class="k">nullptr</span><span class="p">)</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">        <span class="n">params</span><span class="p">.</span><span class="n">snapshot_blob</span> <span class="o">=</span> <span class="n">blob</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">        <span class="n">indices</span> <span class="o">=</span> <span class="n">NodeMainInstance</span><span class="o">::</span><span class="n">GetIsolateDataIndices</span><span class="p">();</span>
+</span></span><span class="line"><span class="cl">        <span class="n">env_info</span> <span class="o">=</span> <span class="n">NodeMainInstance</span><span class="o">::</span><span class="n">GetEnvSerializeInfo</span><span class="p">();</span>
+</span></span><span class="line"><span class="cl">      <span class="p">}</span>
+</span></span><span class="line"><span class="cl">    <span class="p">}</span>
+</span></span><span class="line"><span class="cl">    <span class="n">uv_loop_configure</span><span class="p">(</span><span class="n">uv_default_loop</span><span class="p">(),</span> <span class="n">UV_METRICS_IDLE_TIME</span><span class="p">);</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">    <span class="n">NodeMainInstance</span> <span class="n">main_instance</span><span class="p">(</span><span class="o">&amp;</span><span class="n">params</span><span class="p">,</span>
+</span></span><span class="line"><span class="cl">                                   <span class="n">uv_default_loop</span><span class="p">(),</span>
+</span></span><span class="line"><span class="cl">                                   <span class="n">per_process</span><span class="o">::</span><span class="n">v8_platform</span><span class="p">.</span><span class="n">Platform</span><span class="p">(),</span>
+</span></span><span class="line"><span class="cl">                                   <span class="n">result</span><span class="p">.</span><span class="n">args</span><span class="p">,</span>
+</span></span><span class="line"><span class="cl">                                   <span class="n">result</span><span class="p">.</span><span class="n">exec_args</span><span class="p">,</span>
+</span></span><span class="line"><span class="cl">                                   <span class="n">indices</span><span class="p">);</span>
+</span></span><span class="line"><span class="cl">    <span class="n">result</span><span class="p">.</span><span class="n">exit_code</span> <span class="o">=</span> <span class="n">main_instance</span><span class="p">.</span><span class="n">Run</span><span class="p">(</span><span class="n">env_info</span><span class="p">);</span>
+</span></span><span class="line"><span class="cl">  <span class="p">}</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">  <span class="n">TearDownOncePerProcess</span><span class="p">();</span>
+</span></span><span class="line"><span class="cl">  <span class="k">return</span> <span class="n">result</span><span class="p">.</span><span class="n">exit_code</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl"><span class="p">}</span>
+</span></span></code></pre></div><p>首先，与以前的 Node 相比，新版的 Node 多了 snapshot 功能，因此代码在这里也多了一层 snapshot 检测。</p>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-cpp" data-lang="cpp"><span class="line"><span class="cl"><span class="n">InitializationResult</span> <span class="n">result</span> <span class="o">=</span> <span class="n">InitializeOncePerProcess</span><span class="p">(</span><span class="n">argc</span><span class="p">,</span> <span class="n">argv</span><span class="p">);</span>
+</span></span><span class="line"><span class="cl"><span class="k">if</span> <span class="p">(</span><span class="n">result</span><span class="p">.</span><span class="n">early_return</span><span class="p">)</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">    <span class="k">return</span> <span class="n">result</span><span class="p">.</span><span class="n">exit_code</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl"><span class="p">}</span>
+</span></span></code></pre></div><p><code>InitializeOncePerProcess</code> 函数调用了它自身的另一个多态方法。该方法初始化了一些 C++ 模块，比如说 <code>crypto</code> ，然后初始化了 V8 引擎。</p>
 <p><code>uv_loop_configure</code> 函数对 libuv 进行了配置。</p>
 <p>之后创建了 <code>NodeMainInstance</code> 实例。</p>
 <p><code>TearDownOncePerProcess</code> 则是程序运行完成后的收尾处理。</p>
 <h2 id="initializeonceperprocessargc-argv"><code>InitializeOncePerProcess(argc, argv)</code></h2>
 <p><code>InitializeOncePerProcess(argc, arg)</code> 默认启用了一些参数。</p>
-<pre><code class="language-cpp">InitializationResult InitializeOncePerProcess(int argc, char** argv) {
-  return InitializeOncePerProcess(argc, argv, kDefaultInitialization);
-}
-</code></pre>
-<p>其中 <code>kDefaultInitialization</code> 是一个枚举值。</p>
-<pre><code class="language-cpp">enum InitializationSettingsFlags : uint64_t {
-  kDefaultInitialization = 1 &lt;&lt; 0,
-  kInitializeV8 = 1 &lt;&lt; 1,
-  kRunPlatformInit = 1 &lt;&lt; 2,
-  kInitOpenSSL = 1 &lt;&lt; 3
-};
-</code></pre>
-<p><code>InitializeOncePerProcess</code> 源码非常长，在此就不列出来了，它也在 node.cc 源文件中。</p>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-cpp" data-lang="cpp"><span class="line"><span class="cl"><span class="n">InitializationResult</span> <span class="nf">InitializeOncePerProcess</span><span class="p">(</span><span class="kt">int</span> <span class="n">argc</span><span class="p">,</span> <span class="kt">char</span><span class="o">**</span> <span class="n">argv</span><span class="p">)</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">  <span class="k">return</span> <span class="n">InitializeOncePerProcess</span><span class="p">(</span><span class="n">argc</span><span class="p">,</span> <span class="n">argv</span><span class="p">,</span> <span class="n">kDefaultInitialization</span><span class="p">);</span>
+</span></span><span class="line"><span class="cl"><span class="p">}</span>
+</span></span></code></pre></div><p>其中 <code>kDefaultInitialization</code> 是一个枚举值。</p>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-cpp" data-lang="cpp"><span class="line"><span class="cl"><span class="k">enum</span> <span class="nc">InitializationSettingsFlags</span> <span class="o">:</span> <span class="kt">uint64_t</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">  <span class="n">kDefaultInitialization</span> <span class="o">=</span> <span class="mi">1</span> <span class="o">&lt;&lt;</span> <span class="mi">0</span><span class="p">,</span>
+</span></span><span class="line"><span class="cl">  <span class="n">kInitializeV8</span> <span class="o">=</span> <span class="mi">1</span> <span class="o">&lt;&lt;</span> <span class="mi">1</span><span class="p">,</span>
+</span></span><span class="line"><span class="cl">  <span class="n">kRunPlatformInit</span> <span class="o">=</span> <span class="mi">1</span> <span class="o">&lt;&lt;</span> <span class="mi">2</span><span class="p">,</span>
+</span></span><span class="line"><span class="cl">  <span class="n">kInitOpenSSL</span> <span class="o">=</span> <span class="mi">1</span> <span class="o">&lt;&lt;</span> <span class="mi">3</span>
+</span></span><span class="line"><span class="cl"><span class="p">};</span>
+</span></span></code></pre></div><p><code>InitializeOncePerProcess</code> 源码非常长，在此就不列出来了，它也在 node.cc 源文件中。</p>
 <p>在初始化 V8 前，首先需要对传入参数进行解析。</p>
-<pre><code class="language-cpp">  InitializationResult result;
-  result.args = std::vector&lt;std::string&gt;(argv, argv + argc);
-  std::vector&lt;std::string&gt; errors;
-
-  // This needs to run *before* V8::Initialize().
-  {
-    result.exit_code = InitializeNodeWithArgs(
-        &amp;(result.args), &amp;(result.exec_args), &amp;errors, process_flags);
-    for (const std::string&amp; error : errors)
-      fprintf(stderr, &quot;%s: %s\n&quot;, result.args.at(0).c_str(), error.c_str());
-    if (result.exit_code != 0) {
-      result.early_return = true;
-      return result;
-    }
-  }
-</code></pre>
-<p><code>result</code> 就是最后要传出去的值。</p>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-cpp" data-lang="cpp"><span class="line"><span class="cl">  <span class="n">InitializationResult</span> <span class="n">result</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">  <span class="n">result</span><span class="p">.</span><span class="n">args</span> <span class="o">=</span> <span class="n">std</span><span class="o">::</span><span class="n">vector</span><span class="o">&lt;</span><span class="n">std</span><span class="o">::</span><span class="n">string</span><span class="o">&gt;</span><span class="p">(</span><span class="n">argv</span><span class="p">,</span> <span class="n">argv</span> <span class="o">+</span> <span class="n">argc</span><span class="p">);</span>
+</span></span><span class="line"><span class="cl">  <span class="n">std</span><span class="o">::</span><span class="n">vector</span><span class="o">&lt;</span><span class="n">std</span><span class="o">::</span><span class="n">string</span><span class="o">&gt;</span> <span class="n">errors</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">  <span class="c1">// This needs to run *before* V8::Initialize().
+</span></span></span><span class="line"><span class="cl">  <span class="p">{</span>
+</span></span><span class="line"><span class="cl">    <span class="n">result</span><span class="p">.</span><span class="n">exit_code</span> <span class="o">=</span> <span class="n">InitializeNodeWithArgs</span><span class="p">(</span>
+</span></span><span class="line"><span class="cl">        <span class="o">&amp;</span><span class="p">(</span><span class="n">result</span><span class="p">.</span><span class="n">args</span><span class="p">),</span> <span class="o">&amp;</span><span class="p">(</span><span class="n">result</span><span class="p">.</span><span class="n">exec_args</span><span class="p">),</span> <span class="o">&amp;</span><span class="n">errors</span><span class="p">,</span> <span class="n">process_flags</span><span class="p">);</span>
+</span></span><span class="line"><span class="cl">    <span class="k">for</span> <span class="p">(</span><span class="k">const</span> <span class="n">std</span><span class="o">::</span><span class="n">string</span><span class="o">&amp;</span> <span class="nl">error</span> <span class="p">:</span> <span class="n">errors</span><span class="p">)</span>
+</span></span><span class="line"><span class="cl">      <span class="n">fprintf</span><span class="p">(</span><span class="n">stderr</span><span class="p">,</span> <span class="s">&#34;%s: %s</span><span class="se">\n</span><span class="s">&#34;</span><span class="p">,</span> <span class="n">result</span><span class="p">.</span><span class="n">args</span><span class="p">.</span><span class="n">at</span><span class="p">(</span><span class="mi">0</span><span class="p">).</span><span class="n">c_str</span><span class="p">(),</span> <span class="n">error</span><span class="p">.</span><span class="n">c_str</span><span class="p">());</span>
+</span></span><span class="line"><span class="cl">    <span class="k">if</span> <span class="p">(</span><span class="n">result</span><span class="p">.</span><span class="n">exit_code</span> <span class="o">!=</span> <span class="mi">0</span><span class="p">)</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">      <span class="n">result</span><span class="p">.</span><span class="n">early_return</span> <span class="o">=</span> <span class="nb">true</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">      <span class="k">return</span> <span class="n">result</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">    <span class="p">}</span>
+</span></span><span class="line"><span class="cl">  <span class="p">}</span>
+</span></span></code></pre></div><p><code>result</code> 就是最后要传出去的值。</p>
 <p><code>InitializeNodeWithArgs</code> 主要对内建模块进行了初始化，同时设置了环境变量，并解析传入的参数格式，如果格式错误就会报错。</p>
 <p>后续主要是判断是否可以启用 crypto 模块，完成后便设置进 V8 里面。</p>
 <p>最后就启动 V8 。</p>
-<pre><code class="language-cpp">  per_process::v8_platform.Initialize(
-      static_cast&lt;int&gt;(per_process::cli_options-&gt;v8_thread_pool_size));
-  if (init_flags &amp; kInitializeV8) {
-    V8::Initialize();
-  }
-
-  performance::performance_v8_start = PERFORMANCE_NOW();
-  per_process::v8_initialized = true;
-</code></pre>
-<h2 id="node-实例">Node 实例</h2>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-cpp" data-lang="cpp"><span class="line"><span class="cl">  <span class="n">per_process</span><span class="o">::</span><span class="n">v8_platform</span><span class="p">.</span><span class="n">Initialize</span><span class="p">(</span>
+</span></span><span class="line"><span class="cl">      <span class="k">static_cast</span><span class="o">&lt;</span><span class="kt">int</span><span class="o">&gt;</span><span class="p">(</span><span class="n">per_process</span><span class="o">::</span><span class="n">cli_options</span><span class="o">-&gt;</span><span class="n">v8_thread_pool_size</span><span class="p">));</span>
+</span></span><span class="line"><span class="cl">  <span class="k">if</span> <span class="p">(</span><span class="n">init_flags</span> <span class="o">&amp;</span> <span class="n">kInitializeV8</span><span class="p">)</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">    <span class="n">V8</span><span class="o">::</span><span class="n">Initialize</span><span class="p">();</span>
+</span></span><span class="line"><span class="cl">  <span class="p">}</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">  <span class="n">performance</span><span class="o">::</span><span class="n">performance_v8_start</span> <span class="o">=</span> <span class="n">PERFORMANCE_NOW</span><span class="p">();</span>
+</span></span><span class="line"><span class="cl">  <span class="n">per_process</span><span class="o">::</span><span class="n">v8_initialized</span> <span class="o">=</span> <span class="nb">true</span><span class="p">;</span>
+</span></span></code></pre></div><h2 id="node-实例">Node 实例</h2>
 <p>Node 实例的源码在源文件 node_main_instance.cc 源文件中。</p>
 <h3 id="初始化">初始化</h3>
-<pre><code class="language-cpp">NodeMainInstance::NodeMainInstance(
-    Isolate::CreateParams* params,
-    uv_loop_t* event_loop,
-    MultiIsolatePlatform* platform,
-    const std::vector&lt;std::string&gt;&amp; args,
-    const std::vector&lt;std::string&gt;&amp; exec_args,
-    const std::vector&lt;size_t&gt;* per_isolate_data_indexes)
-    : args_(args),
-      exec_args_(exec_args),
-      array_buffer_allocator_(ArrayBufferAllocator::Create()),
-      isolate_(nullptr),
-      platform_(platform),
-      isolate_data_(nullptr),
-      owns_isolate_(true) {
-  // ...
-
-  isolate_ = Isolate::Allocate();
-  CHECK_NOT_NULL(isolate_);
-  // Register the isolate on the platform before the isolate gets initialized,
-  // so that the isolate can access the platform during initialization.
-  platform-&gt;RegisterIsolate(isolate_, event_loop);
-  SetIsolateCreateParamsForNode(params);
-  Isolate::Initialize(isolate_, *params);
-
-  isolate_data_ = std::make_unique&lt;IsolateData&gt;(isolate_,
-                                                event_loop,
-                                                platform,
-                                                array_buffer_allocator_.get(),
-                                                per_isolate_data_indexes);
-  // ...
-  isolate_data_-&gt;max_young_gen_size =
-      params-&gt;constraints.max_young_generation_size_in_bytes();
-}
-</code></pre>
-<p>我缩减了一些代码。由于我的代码稍微有点老，所以与当前的源码有所区别。</p>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-cpp" data-lang="cpp"><span class="line"><span class="cl"><span class="n">NodeMainInstance</span><span class="o">::</span><span class="n">NodeMainInstance</span><span class="p">(</span>
+</span></span><span class="line"><span class="cl">    <span class="n">Isolate</span><span class="o">::</span><span class="n">CreateParams</span><span class="o">*</span> <span class="n">params</span><span class="p">,</span>
+</span></span><span class="line"><span class="cl">    <span class="n">uv_loop_t</span><span class="o">*</span> <span class="n">event_loop</span><span class="p">,</span>
+</span></span><span class="line"><span class="cl">    <span class="n">MultiIsolatePlatform</span><span class="o">*</span> <span class="n">platform</span><span class="p">,</span>
+</span></span><span class="line"><span class="cl">    <span class="k">const</span> <span class="n">std</span><span class="o">::</span><span class="n">vector</span><span class="o">&lt;</span><span class="n">std</span><span class="o">::</span><span class="n">string</span><span class="o">&gt;&amp;</span> <span class="n">args</span><span class="p">,</span>
+</span></span><span class="line"><span class="cl">    <span class="k">const</span> <span class="n">std</span><span class="o">::</span><span class="n">vector</span><span class="o">&lt;</span><span class="n">std</span><span class="o">::</span><span class="n">string</span><span class="o">&gt;&amp;</span> <span class="n">exec_args</span><span class="p">,</span>
+</span></span><span class="line"><span class="cl">    <span class="k">const</span> <span class="n">std</span><span class="o">::</span><span class="n">vector</span><span class="o">&lt;</span><span class="n">size_t</span><span class="o">&gt;*</span> <span class="n">per_isolate_data_indexes</span><span class="p">)</span>
+</span></span><span class="line"><span class="cl">    <span class="o">:</span> <span class="n">args_</span><span class="p">(</span><span class="n">args</span><span class="p">),</span>
+</span></span><span class="line"><span class="cl">      <span class="n">exec_args_</span><span class="p">(</span><span class="n">exec_args</span><span class="p">),</span>
+</span></span><span class="line"><span class="cl">      <span class="n">array_buffer_allocator_</span><span class="p">(</span><span class="n">ArrayBufferAllocator</span><span class="o">::</span><span class="n">Create</span><span class="p">()),</span>
+</span></span><span class="line"><span class="cl">      <span class="n">isolate_</span><span class="p">(</span><span class="k">nullptr</span><span class="p">),</span>
+</span></span><span class="line"><span class="cl">      <span class="n">platform_</span><span class="p">(</span><span class="n">platform</span><span class="p">),</span>
+</span></span><span class="line"><span class="cl">      <span class="n">isolate_data_</span><span class="p">(</span><span class="k">nullptr</span><span class="p">),</span>
+</span></span><span class="line"><span class="cl">      <span class="n">owns_isolate_</span><span class="p">(</span><span class="nb">true</span><span class="p">)</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">  <span class="c1">// ...
+</span></span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">  <span class="n">isolate_</span> <span class="o">=</span> <span class="n">Isolate</span><span class="o">::</span><span class="n">Allocate</span><span class="p">();</span>
+</span></span><span class="line"><span class="cl">  <span class="n">CHECK_NOT_NULL</span><span class="p">(</span><span class="n">isolate_</span><span class="p">);</span>
+</span></span><span class="line"><span class="cl">  <span class="c1">// Register the isolate on the platform before the isolate gets initialized,
+</span></span></span><span class="line"><span class="cl">  <span class="c1">// so that the isolate can access the platform during initialization.
+</span></span></span><span class="line"><span class="cl">  <span class="n">platform</span><span class="o">-&gt;</span><span class="n">RegisterIsolate</span><span class="p">(</span><span class="n">isolate_</span><span class="p">,</span> <span class="n">event_loop</span><span class="p">);</span>
+</span></span><span class="line"><span class="cl">  <span class="n">SetIsolateCreateParamsForNode</span><span class="p">(</span><span class="n">params</span><span class="p">);</span>
+</span></span><span class="line"><span class="cl">  <span class="n">Isolate</span><span class="o">::</span><span class="n">Initialize</span><span class="p">(</span><span class="n">isolate_</span><span class="p">,</span> <span class="o">*</span><span class="n">params</span><span class="p">);</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">  <span class="n">isolate_data_</span> <span class="o">=</span> <span class="n">std</span><span class="o">::</span><span class="n">make_unique</span><span class="o">&lt;</span><span class="n">IsolateData</span><span class="o">&gt;</span><span class="p">(</span><span class="n">isolate_</span><span class="p">,</span>
+</span></span><span class="line"><span class="cl">                                                <span class="n">event_loop</span><span class="p">,</span>
+</span></span><span class="line"><span class="cl">                                                <span class="n">platform</span><span class="p">,</span>
+</span></span><span class="line"><span class="cl">                                                <span class="n">array_buffer_allocator_</span><span class="p">.</span><span class="n">get</span><span class="p">(),</span>
+</span></span><span class="line"><span class="cl">                                                <span class="n">per_isolate_data_indexes</span><span class="p">);</span>
+</span></span><span class="line"><span class="cl">  <span class="c1">// ...
+</span></span></span><span class="line"><span class="cl">  <span class="n">isolate_data_</span><span class="o">-&gt;</span><span class="n">max_young_gen_size</span> <span class="o">=</span>
+</span></span><span class="line"><span class="cl">      <span class="n">params</span><span class="o">-&gt;</span><span class="n">constraints</span><span class="p">.</span><span class="n">max_young_generation_size_in_bytes</span><span class="p">();</span>
+</span></span><span class="line"><span class="cl"><span class="p">}</span>
+</span></span></code></pre></div><p>我缩减了一些代码。由于我的代码稍微有点老，所以与当前的源码有所区别。</p>
 <p>Node 在此创建了一个 <code>Isolate</code> ， <code>Isolate</code> 是 V8 里面的概念，对应 JS 引擎实例。</p>
 <p>出了创建实例之外， Node 还设置了新生代最大空间。</p>
 <h3 id="runenv_info"><code>Run(env_info)</code></h3>
 <p><code>Run</code> 方法有两个重载，这是其中一个。</p>
-<pre><code class="language-cpp">int NodeMainInstance::Run(const EnvSerializeInfo* env_info) {
-  Locker locker(isolate_);
-  Isolate::Scope isolate_scope(isolate_);
-  HandleScope handle_scope(isolate_);
-
-  int exit_code = 0;
-  DeleteFnPtr&lt;Environment, FreeEnvironment&gt; env =
-      CreateMainEnvironment(&amp;exit_code, env_info);
-  CHECK_NOT_NULL(env);
-
-  Context::Scope context_scope(env-&gt;context());
-  Run(&amp;exit_code, env.get());
-  return exit_code;
-}
-</code></pre>
-<p>Node 首先对 <code>isolate_</code> 上了锁，并创建了一个作用域。 <code>env</code> 就是根据系统环境生成的环境信息。</p>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-cpp" data-lang="cpp"><span class="line"><span class="cl"><span class="kt">int</span> <span class="n">NodeMainInstance</span><span class="o">::</span><span class="n">Run</span><span class="p">(</span><span class="k">const</span> <span class="n">EnvSerializeInfo</span><span class="o">*</span> <span class="n">env_info</span><span class="p">)</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">  <span class="n">Locker</span> <span class="nf">locker</span><span class="p">(</span><span class="n">isolate_</span><span class="p">);</span>
+</span></span><span class="line"><span class="cl">  <span class="n">Isolate</span><span class="o">::</span><span class="n">Scope</span> <span class="n">isolate_scope</span><span class="p">(</span><span class="n">isolate_</span><span class="p">);</span>
+</span></span><span class="line"><span class="cl">  <span class="n">HandleScope</span> <span class="nf">handle_scope</span><span class="p">(</span><span class="n">isolate_</span><span class="p">);</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">  <span class="kt">int</span> <span class="n">exit_code</span> <span class="o">=</span> <span class="mi">0</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">  <span class="n">DeleteFnPtr</span><span class="o">&lt;</span><span class="n">Environment</span><span class="p">,</span> <span class="n">FreeEnvironment</span><span class="o">&gt;</span> <span class="n">env</span> <span class="o">=</span>
+</span></span><span class="line"><span class="cl">      <span class="n">CreateMainEnvironment</span><span class="p">(</span><span class="o">&amp;</span><span class="n">exit_code</span><span class="p">,</span> <span class="n">env_info</span><span class="p">);</span>
+</span></span><span class="line"><span class="cl">  <span class="n">CHECK_NOT_NULL</span><span class="p">(</span><span class="n">env</span><span class="p">);</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">  <span class="n">Context</span><span class="o">::</span><span class="n">Scope</span> <span class="n">context_scope</span><span class="p">(</span><span class="n">env</span><span class="o">-&gt;</span><span class="n">context</span><span class="p">());</span>
+</span></span><span class="line"><span class="cl">  <span class="n">Run</span><span class="p">(</span><span class="o">&amp;</span><span class="n">exit_code</span><span class="p">,</span> <span class="n">env</span><span class="p">.</span><span class="n">get</span><span class="p">());</span>
+</span></span><span class="line"><span class="cl">  <span class="k">return</span> <span class="n">exit_code</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl"><span class="p">}</span>
+</span></span></code></pre></div><p>Node 首先对 <code>isolate_</code> 上了锁，并创建了一个作用域。 <code>env</code> 就是根据系统环境生成的环境信息。</p>
 <h3 id="runexit_code-envget"><code>Run(&amp;exit_code, env.get())</code></h3>
-<pre><code class="language-cpp">void NodeMainInstance::Run(int* exit_code, Environment* env) {
-  if (*exit_code == 0) {
-    LoadEnvironment(env, StartExecutionCallback{});
-
-    *exit_code = SpinEventLoop(env).FromMaybe(1);
-  }
-
-  ResetStdio();
-  // ...
-}
-</code></pre>
-<p>如果能够正常运行的话，就会启动 libuv 做事件循环。<code>LoadEnvironment(env, StartExecutionCallback{});</code> 进行初始化，并加载内部库。</p>
-<pre><code class="language-cpp">MaybeLocal&lt;Value&gt; LoadEnvironment(
-    Environment* env,
-    StartExecutionCallback cb) {
-  env-&gt;InitializeLibuv();
-  env-&gt;InitializeDiagnostics();
-
-  return StartExecution(env, cb);
-}
-</code></pre>
-<p>事件循环的主体在 <code>SpinEventLoop(env)</code> 里，代码主要在一个 <code>do-while</code> 里运行。</p>
-<pre><code class="language-cpp">Maybe&lt;int&gt; SpinEventLoop(Environment* env) {
-  CHECK_NOT_NULL(env);
-  MultiIsolatePlatform* platform = GetMultiIsolatePlatform(env);
-  CHECK_NOT_NULL(platform);
-
-  Isolate* isolate = env-&gt;isolate();
-  HandleScope handle_scope(isolate);
-  Context::Scope context_scope(env-&gt;context());
-  SealHandleScope seal(isolate);
-
-  if (env-&gt;is_stopping()) return Nothing&lt;int&gt;();
-
-  env-&gt;set_trace_sync_io(env-&gt;options()-&gt;trace_sync_io);
-  {
-    bool more;
-    env-&gt;performance_state()-&gt;Mark(
-        node::performance::NODE_PERFORMANCE_MILESTONE_LOOP_START);
-    // 循环主体
-    do {
-      if (env-&gt;is_stopping()) break;
-      uv_run(env-&gt;event_loop(), UV_RUN_DEFAULT);
-      if (env-&gt;is_stopping()) break;
-
-      platform-&gt;DrainTasks(isolate);
-
-      more = uv_loop_alive(env-&gt;event_loop());
-      if (more &amp;&amp; !env-&gt;is_stopping()) continue;
-
-      if (EmitProcessBeforeExit(env).IsNothing())
-        break;
-
-      // Emit `beforeExit` if the loop became alive either after emitting
-      // event, or after running some callbacks.
-      more = uv_loop_alive(env-&gt;event_loop());
-    } while (more == true &amp;&amp; !env-&gt;is_stopping());
-    env-&gt;performance_state()-&gt;Mark(
-        node::performance::NODE_PERFORMANCE_MILESTONE_LOOP_EXIT);
-  }
-  if (env-&gt;is_stopping()) return Nothing&lt;int&gt;();
-
-  env-&gt;set_trace_sync_io(false);
-  env-&gt;PrintInfoForSnapshotIfDebug();
-  env-&gt;VerifyNoStrongBaseObjects();
-  return EmitProcessExit(env);
-}
-</code></pre>
-<p>这里的代码位于 embed_helpers.cc 源文件内。</p>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-cpp" data-lang="cpp"><span class="line"><span class="cl"><span class="kt">void</span> <span class="n">NodeMainInstance</span><span class="o">::</span><span class="n">Run</span><span class="p">(</span><span class="kt">int</span><span class="o">*</span> <span class="n">exit_code</span><span class="p">,</span> <span class="n">Environment</span><span class="o">*</span> <span class="n">env</span><span class="p">)</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">  <span class="k">if</span> <span class="p">(</span><span class="o">*</span><span class="n">exit_code</span> <span class="o">==</span> <span class="mi">0</span><span class="p">)</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">    <span class="n">LoadEnvironment</span><span class="p">(</span><span class="n">env</span><span class="p">,</span> <span class="n">StartExecutionCallback</span><span class="p">{});</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">    <span class="o">*</span><span class="n">exit_code</span> <span class="o">=</span> <span class="n">SpinEventLoop</span><span class="p">(</span><span class="n">env</span><span class="p">).</span><span class="n">FromMaybe</span><span class="p">(</span><span class="mi">1</span><span class="p">);</span>
+</span></span><span class="line"><span class="cl">  <span class="p">}</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">  <span class="n">ResetStdio</span><span class="p">();</span>
+</span></span><span class="line"><span class="cl">  <span class="c1">// ...
+</span></span></span><span class="line"><span class="cl"><span class="p">}</span>
+</span></span></code></pre></div><p>如果能够正常运行的话，就会启动 libuv 做事件循环。<code>LoadEnvironment(env, StartExecutionCallback{});</code> 进行初始化，并加载内部库。</p>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-cpp" data-lang="cpp"><span class="line"><span class="cl"><span class="n">MaybeLocal</span><span class="o">&lt;</span><span class="n">Value</span><span class="o">&gt;</span> <span class="n">LoadEnvironment</span><span class="p">(</span>
+</span></span><span class="line"><span class="cl">    <span class="n">Environment</span><span class="o">*</span> <span class="n">env</span><span class="p">,</span>
+</span></span><span class="line"><span class="cl">    <span class="n">StartExecutionCallback</span> <span class="n">cb</span><span class="p">)</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">  <span class="n">env</span><span class="o">-&gt;</span><span class="n">InitializeLibuv</span><span class="p">();</span>
+</span></span><span class="line"><span class="cl">  <span class="n">env</span><span class="o">-&gt;</span><span class="n">InitializeDiagnostics</span><span class="p">();</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">  <span class="k">return</span> <span class="nf">StartExecution</span><span class="p">(</span><span class="n">env</span><span class="p">,</span> <span class="n">cb</span><span class="p">);</span>
+</span></span><span class="line"><span class="cl"><span class="p">}</span>
+</span></span></code></pre></div><p>事件循环的主体在 <code>SpinEventLoop(env)</code> 里，代码主要在一个 <code>do-while</code> 里运行。</p>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-cpp" data-lang="cpp"><span class="line"><span class="cl"><span class="n">Maybe</span><span class="o">&lt;</span><span class="kt">int</span><span class="o">&gt;</span> <span class="n">SpinEventLoop</span><span class="p">(</span><span class="n">Environment</span><span class="o">*</span> <span class="n">env</span><span class="p">)</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">  <span class="n">CHECK_NOT_NULL</span><span class="p">(</span><span class="n">env</span><span class="p">);</span>
+</span></span><span class="line"><span class="cl">  <span class="n">MultiIsolatePlatform</span><span class="o">*</span> <span class="n">platform</span> <span class="o">=</span> <span class="n">GetMultiIsolatePlatform</span><span class="p">(</span><span class="n">env</span><span class="p">);</span>
+</span></span><span class="line"><span class="cl">  <span class="n">CHECK_NOT_NULL</span><span class="p">(</span><span class="n">platform</span><span class="p">);</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">  <span class="n">Isolate</span><span class="o">*</span> <span class="n">isolate</span> <span class="o">=</span> <span class="n">env</span><span class="o">-&gt;</span><span class="n">isolate</span><span class="p">();</span>
+</span></span><span class="line"><span class="cl">  <span class="n">HandleScope</span> <span class="nf">handle_scope</span><span class="p">(</span><span class="n">isolate</span><span class="p">);</span>
+</span></span><span class="line"><span class="cl">  <span class="n">Context</span><span class="o">::</span><span class="n">Scope</span> <span class="n">context_scope</span><span class="p">(</span><span class="n">env</span><span class="o">-&gt;</span><span class="n">context</span><span class="p">());</span>
+</span></span><span class="line"><span class="cl">  <span class="n">SealHandleScope</span> <span class="nf">seal</span><span class="p">(</span><span class="n">isolate</span><span class="p">);</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">  <span class="k">if</span> <span class="p">(</span><span class="n">env</span><span class="o">-&gt;</span><span class="n">is_stopping</span><span class="p">())</span> <span class="k">return</span> <span class="n">Nothing</span><span class="o">&lt;</span><span class="kt">int</span><span class="o">&gt;</span><span class="p">();</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">  <span class="n">env</span><span class="o">-&gt;</span><span class="n">set_trace_sync_io</span><span class="p">(</span><span class="n">env</span><span class="o">-&gt;</span><span class="n">options</span><span class="p">()</span><span class="o">-&gt;</span><span class="n">trace_sync_io</span><span class="p">);</span>
+</span></span><span class="line"><span class="cl">  <span class="p">{</span>
+</span></span><span class="line"><span class="cl">    <span class="kt">bool</span> <span class="n">more</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">    <span class="n">env</span><span class="o">-&gt;</span><span class="n">performance_state</span><span class="p">()</span><span class="o">-&gt;</span><span class="n">Mark</span><span class="p">(</span>
+</span></span><span class="line"><span class="cl">        <span class="n">node</span><span class="o">::</span><span class="n">performance</span><span class="o">::</span><span class="n">NODE_PERFORMANCE_MILESTONE_LOOP_START</span><span class="p">);</span>
+</span></span><span class="line"><span class="cl">    <span class="c1">// 循环主体
+</span></span></span><span class="line"><span class="cl">    <span class="k">do</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">      <span class="k">if</span> <span class="p">(</span><span class="n">env</span><span class="o">-&gt;</span><span class="n">is_stopping</span><span class="p">())</span> <span class="k">break</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">      <span class="n">uv_run</span><span class="p">(</span><span class="n">env</span><span class="o">-&gt;</span><span class="n">event_loop</span><span class="p">(),</span> <span class="n">UV_RUN_DEFAULT</span><span class="p">);</span>
+</span></span><span class="line"><span class="cl">      <span class="k">if</span> <span class="p">(</span><span class="n">env</span><span class="o">-&gt;</span><span class="n">is_stopping</span><span class="p">())</span> <span class="k">break</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">      <span class="n">platform</span><span class="o">-&gt;</span><span class="n">DrainTasks</span><span class="p">(</span><span class="n">isolate</span><span class="p">);</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">      <span class="n">more</span> <span class="o">=</span> <span class="n">uv_loop_alive</span><span class="p">(</span><span class="n">env</span><span class="o">-&gt;</span><span class="n">event_loop</span><span class="p">());</span>
+</span></span><span class="line"><span class="cl">      <span class="k">if</span> <span class="p">(</span><span class="n">more</span> <span class="o">&amp;&amp;</span> <span class="o">!</span><span class="n">env</span><span class="o">-&gt;</span><span class="n">is_stopping</span><span class="p">())</span> <span class="k">continue</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">      <span class="k">if</span> <span class="p">(</span><span class="n">EmitProcessBeforeExit</span><span class="p">(</span><span class="n">env</span><span class="p">).</span><span class="n">IsNothing</span><span class="p">())</span>
+</span></span><span class="line"><span class="cl">        <span class="k">break</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">      <span class="c1">// Emit `beforeExit` if the loop became alive either after emitting
+</span></span></span><span class="line"><span class="cl">      <span class="c1">// event, or after running some callbacks.
+</span></span></span><span class="line"><span class="cl">      <span class="n">more</span> <span class="o">=</span> <span class="n">uv_loop_alive</span><span class="p">(</span><span class="n">env</span><span class="o">-&gt;</span><span class="n">event_loop</span><span class="p">());</span>
+</span></span><span class="line"><span class="cl">    <span class="p">}</span> <span class="k">while</span> <span class="p">(</span><span class="n">more</span> <span class="o">==</span> <span class="nb">true</span> <span class="o">&amp;&amp;</span> <span class="o">!</span><span class="n">env</span><span class="o">-&gt;</span><span class="n">is_stopping</span><span class="p">());</span>
+</span></span><span class="line"><span class="cl">    <span class="n">env</span><span class="o">-&gt;</span><span class="n">performance_state</span><span class="p">()</span><span class="o">-&gt;</span><span class="n">Mark</span><span class="p">(</span>
+</span></span><span class="line"><span class="cl">        <span class="n">node</span><span class="o">::</span><span class="n">performance</span><span class="o">::</span><span class="n">NODE_PERFORMANCE_MILESTONE_LOOP_EXIT</span><span class="p">);</span>
+</span></span><span class="line"><span class="cl">  <span class="p">}</span>
+</span></span><span class="line"><span class="cl">  <span class="k">if</span> <span class="p">(</span><span class="n">env</span><span class="o">-&gt;</span><span class="n">is_stopping</span><span class="p">())</span> <span class="k">return</span> <span class="n">Nothing</span><span class="o">&lt;</span><span class="kt">int</span><span class="o">&gt;</span><span class="p">();</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">  <span class="n">env</span><span class="o">-&gt;</span><span class="n">set_trace_sync_io</span><span class="p">(</span><span class="nb">false</span><span class="p">);</span>
+</span></span><span class="line"><span class="cl">  <span class="n">env</span><span class="o">-&gt;</span><span class="n">PrintInfoForSnapshotIfDebug</span><span class="p">();</span>
+</span></span><span class="line"><span class="cl">  <span class="n">env</span><span class="o">-&gt;</span><span class="n">VerifyNoStrongBaseObjects</span><span class="p">();</span>
+</span></span><span class="line"><span class="cl">  <span class="k">return</span> <span class="nf">EmitProcessExit</span><span class="p">(</span><span class="n">env</span><span class="p">);</span>
+</span></span><span class="line"><span class="cl"><span class="p">}</span>
+</span></span></code></pre></div><p>这里的代码位于 embed_helpers.cc 源文件内。</p>
 <p>从这里可以看出 Node 确实是单线程的。</p>
 
     </div>
-
-    <div class="post-copyright">
-  <p class="copyright-item">
-    <span class="item-title">文章作者</span>
-    <span class="item-content">bigshans</span>
-  </p>
-  <p class="copyright-item">
-    <span class="item-title">上次更新</span>
-    <span class="item-content">
-        2022-05-06
-        
-    </span>
-  </p>
-  
-  
-</div>
-<footer class="post-footer">
-      <div class="post-tags">
-          <a href="/tags/node/">Node</a>
-          </div>
-      <nav class="post-nav">
-        <a class="prev" href="/post/%E8%B4%B9%E5%B0%94%E5%B7%B4%E5%93%88%E6%8F%90%E7%BA%B2%E7%9A%84%E7%AC%AC%E4%BA%8C%E6%9D%A1/">
-            <i class="iconfont icon-left"></i>
-            <span class="prev-text nav-default">费尔巴哈提纲的第二条</span>
-            <span class="prev-text nav-mobile">上一篇</span>
-          </a>
-        <a class="next" href="/post/%E5%85%B3%E4%BA%8Eip%E6%89%80%E5%B1%9E%E5%9C%B0%E7%9A%84%E5%85%AC%E5%BC%80/">
-            <span class="next-text nav-default">关于 IP 所属地的公开</span>
-            <span class="next-text nav-mobile">下一篇</span>
-            <i class="iconfont icon-right"></i>
-          </a>
+    <footer class="post-footer">
+      <ul class="tag-list">
+        <li><a href="/tags/node/"># Node</a></li>
+      </ul>
+      <nav class="post-nav" aria-label="相邻文章">
+        <a class="prev" href="/post/%E5%85%B3%E4%BA%8Eip%E6%89%80%E5%B1%9E%E5%9C%B0%E7%9A%84%E5%85%AC%E5%BC%80/">
+          <span class="nav-label">← 上一篇</span>
+          <span class="nav-title">关于 IP 所属地的公开</span>
+        </a>
+        <a class="next" href="/post/%E8%B4%B9%E5%B0%94%E5%B7%B4%E5%93%88%E6%8F%90%E7%BA%B2%E7%9A%84%E7%AC%AC%E4%BA%8C%E6%9D%A1/">
+          <span class="nav-label">下一篇 →</span>
+          <span class="nav-title">费尔巴哈提纲的第二条</span>
+        </a>
       </nav>
     </footer>
   </article>
-  <div style="display: flex; align-items: center; justify-content: center;">
-    <a rel="license" href="https://creativecommons.org/licenses/by-nc-sa/4.0/"><img alt="Creative Commons License" style="border-width:0" src="https://i.creativecommons.org/l/by-nc-sa/4.0/88x31.png" /></a>
-  <div style="font-size: 12px; margin-left: 10px">
-    This work is licensed under a <a rel="license" href="https://creativecommons.org/licenses/by-nc-sa/4.0/">Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International License</a>.
-  </div>
-  </div>
-        </div>
-        
-
-  
-
-  
-
-      </div>
-    </main>
-
-    <footer id="footer" class="footer">
-      <div class="social-links">
-      <a href="https://github.com/bigshans" class="iconfont icon-github" title="github"></a>
-  
 </div>
-
-<div class="copyright">
-  <span class="power-by">
-    由 <a class="hexo-link" href="https://gohugo.io">Hugo</a> 强力驱动
-  </span>
-  <span class="division">|</span>
-  <span class="theme-info">
-    主题 - 
-    <a class="theme-link" href="https://github.com/olOwOlo/hugo-theme-even">Even</a>
-  </span>
-
-  
-
-  <span class="copyright-year">
-    &copy; 
-    2020 - 
-    2026<span class="heart"><i class="iconfont icon-heart"></i></span><span>bigshans</span>
-  </span>
-</div>
-
-<script src="https://unpkg.com/mermaid@8.14.0/dist/mermaid.min.js"></script>
-<script>
-  
-  Array.from(document.getElementsByClassName("language-mermaid")).forEach(
-    (el) => {
-      el.parentElement.outerHTML = `<div class="mermaid">${el.innerText}</div>`;
-    }
-  );
-</script>
-
-
-    </footer>
-
-    <div class="back-to-top" id="back-to-top">
-      <i class="iconfont icon-up"></i>
-    </div>
+    </main><footer class="site-footer">
+  <div class="wrap footer-inner">
+    <span>
+      © 2020–2026 bigshans
+    </span>
+    <span class="footer-links">
+      <a href="/index.xml" target="_blank" rel="noopener">RSS</a>
+      <a href="https://github.com/bigshans" target="_blank" rel="noopener">GitHub</a>
+    </span>
   </div>
-  <script src="/lib/highlight/highlight.pack.js?v=20171001"></script>
-  <script src="https://cdn.jsdelivr.net/npm/jquery@3.2.1/dist/jquery.min.js" integrity="sha256-hwg4gsxgFZhOsEEamdOYGBf13FyQuiTwlAQgxVSNgt4=" crossorigin="anonymous"></script>
-  <script src="https://cdn.jsdelivr.net/npm/slideout@1.0.1/dist/slideout.min.js" integrity="sha256-t+zJ/g8/KXIJMjSVQdnibt4dlaDxc9zXr/9oNPeWqdg=" crossorigin="anonymous"></script>
-  <script src="https://cdn.jsdelivr.net/npm/@fancyapps/fancybox@3.1.20/dist/jquery.fancybox.min.js" integrity="sha256-XVLffZaxoWfGUEbdzuLi7pwaUJv1cecsQJQqGLe7axY=" crossorigin="anonymous"></script>
-
-
-
-<script type="text/javascript" src="/js/main.min.b5a8aa8f71d32d3f405f9a3a804592336bdca77c13ae1791f287c8a8e5a9faf9.js"></script>
-  <script type="text/javascript">
-    window.MathJax = {
-      tex: {
-        inlineMath: [['$','$'], ['\\(','\\)']],
-        }
-    };
-  </script>
-  <script async src="https://cdn.jsdelivr.net/npm/mathjax@3.0.5/es5/tex-mml-chtml.js" integrity="sha256-HGLuEfFcsUJGhvB8cQ8nr0gai9EucOOaIxFw7qxmd+w=" crossorigin="anonymous"></script>
-
-
-
-
-
-
-
-
-</body>
+</footer>
+<script src="/js/main.min.71433f7a9d422ccc0802c12021a1656c68ebfed2f12d43c32e1d4d1dd5734ac1.js" integrity="sha256-cUM/ep1CLMwIAsEgIaFlbGjr/tLxLUPDLh1NHdVzSsE=" defer></script>
+  </body>
 </html>
