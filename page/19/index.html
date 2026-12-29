@@ -14,20 +14,27 @@
 <link rel="sitemap" type="application/xml" href="/sitemap.xml">
 <script>
   (function () {
+    document.documentElement.classList.add("js");
     try {
       var t = localStorage.getItem("theme");
       if (t === "dark" || t === "light") document.documentElement.dataset.theme = t;
     } catch (e) {}
+    window.setTimeout(function () {
+      if (!window.__inkRevealReady) {
+        document.querySelectorAll("[data-reveal]").forEach(function (el) {
+          el.classList.add("is-visible");
+        });
+      }
+    }, 1500);
   })();
 </script>
-<link rel="stylesheet" href="/css/main.min.2c0ad16290f47d305a66411f7a881c0ef7e389993dab2c6460934f9c824aa08e.css" integrity="sha256-LArRYpD0fTBaZkEfeogcDvfjiZk9qyxkYJNPnIJKoI4=">
+<link rel="stylesheet" href="/css/main.min.519e961060df42db2447ccd35cd404a3ff14620e9b3cefb27539c759d08c8b2e.css" integrity="sha256-UZ6WEGDfQtskR8zTXNQEo/8UYg6bPO&#43;ydTnHWdCMiy4=">
 </head>
   <body>
     <a class="skip-link" href="#main">跳到正文</a><header class="site-header">
   <div class="wrap header-inner">
     <a class="brand" href="/" aria-label="Bigshans&#39; Blog">
       <span class="brand-text">Bigshans&#39; Blog</span>
-      <span class="brand-seal" aria-hidden="true">山</span>
     </a>
     <nav class="site-nav" aria-label="主导航">
       <a href="/" aria-current="page">首页</a>
@@ -48,35 +55,35 @@
 <main id="main">
       <div class="wrap">
   <div style="padding-top:2.25rem"><ul class="post-list">
-  <li>
+  <li data-reveal style="--d: 0ms">
     <time class="post-date" datetime="2019-11-17">2019-11-17</time>
     <div class="post-entry">
       <a class="post-link" href="/post/linux-backup/">在 linux 下备份系统</a>
       <p class="post-summary">新买的移动硬盘到了，着手做新的启动盘。在硬盘上分了一个 G ，然后用 Deepin 的启动盘制作工具做了一个启动盘。然后重启，启动 Deepin live cd ，然后还备份还是失败了。没办法，只能另寻他路。</p>
     </div>
   </li>
-  <li>
+  <li data-reveal style="--d: 40ms">
     <time class="post-date" datetime="2019-11-10">2019-11-10</time>
     <div class="post-entry">
       <a class="post-link" href="/post/docker-emacs/">玩玩 docker emacs</a>
       <p class="post-summary">最近倒腾公司电脑，结果装不上 emacs 26，我的很多配置无法启用，在这里我要批评一下 deepin 。我真的是很少有听过降系统升级的。 deepin 还在 Debian stretch 上，如今 Debian 都上 …</p>
     </div>
   </li>
-  <li>
+  <li data-reveal style="--d: 80ms">
     <time class="post-date" datetime="2019-11-03">2019-11-03</time>
     <div class="post-entry">
       <a class="post-link" href="/post/infinality-font/">infinality font 字体渲染安装</a>
       <p class="post-summary">最近在工作电脑上安装了 deepin ，发现字体渲染很糟糕，于是在想起了 infinality 补丁，由于我个人电脑上是 manjaro ， arch 源里就有该包，所以我查找一下，发现 Debian 系的也有打包，成功 …</p>
     </div>
   </li>
-  <li>
+  <li data-reveal style="--d: 120ms">
     <time class="post-date" datetime="2019-10-31">2019-10-31</time>
     <div class="post-entry">
       <a class="post-link" href="/post/emacs-hacking/">happy hacking emacs</a>
       <p class="post-summary">最近在折腾 emacs ，不得不说这个曲线真的是非常陡峭啊！但有些有趣的东西的确让人欲罢不能。今天就在这里跟大家分享一下折腾过程中出现的问题，希望能能给大家带来一点帮助。</p>
     </div>
   </li>
-  <li>
+  <li data-reveal style="--d: 160ms">
     <time class="post-date" datetime="2019-10-27">2019-10-27</time>
     <div class="post-entry">
       <a class="post-link" href="/post/websocket/">长连接与 Websocket</a>
@@ -84,14 +91,14 @@
 Websocket 还是值得说一说的，我们是使用 node 开发的。</p>
     </div>
   </li>
-  <li>
+  <li data-reveal style="--d: 200ms">
     <time class="post-date" datetime="2019-10-20">2019-10-20</time>
     <div class="post-entry">
       <a class="post-link" href="/post/src-node-%E7%AE%80%E5%8D%95%E7%9A%84%E9%94%81%E5%AE%9E%E7%8E%B0-js/">分布式锁的简单实现</a>
       <p class="post-summary">打算每周写一篇博客，希望每周都能有新的收获。本周写的博客是我在工作中应用写的一个有趣的东西。 我们采用 pm2 进行进程管理，我们开启了多个进程，但各个进程之间并没有交流，所以，我想要全局操作某个变量时，就会出现数据安全 …</p>
     </div>
   </li>
-  <li>
+  <li data-reveal style="--d: 0ms">
     <time class="post-date" datetime="2019-10-04">2019-10-04</time>
     <div class="post-entry">
       <a class="post-link" href="/post/src-java-hashmap/">Java 源码阅读之 HashMap</a>
@@ -99,21 +106,21 @@ Websocket 还是值得说一说的，我们是使用 node 开发的。</p>
 import java.util.HashMap; public class Collec { public static void …</p>
     </div>
   </li>
-  <li>
+  <li data-reveal style="--d: 40ms">
     <time class="post-date" datetime="2019-07-04">2019-07-04</time>
     <div class="post-entry">
       <a class="post-link" href="/post/%E9%9A%8F%E7%AC%94-readingback/">读书的退步</a>
       <p class="post-summary">我自高中以后便没有写过什么作文了，一来是没有什么闲心，二来是没有什么动力。同样的情况，我从高三开始便没有再读书了，就是那些闲书，以前我最爱看的，什么小说啊，社科啊，哲学之类的。在我高三开始，为了省下复习的时间，于是便戒了 …</p>
     </div>
   </li>
-  <li>
+  <li data-reveal style="--d: 80ms">
     <time class="post-date" datetime="2019-06-27">2019-06-27</time>
     <div class="post-entry">
       <a class="post-link" href="/post/nodejs-express-1/">Express 学习(一)</a>
       <p class="post-summary">公司后端采用了 nodejs &#43; express 环境，最近在看，现在记录一点笔记。</p>
     </div>
   </li>
-  <li>
+  <li data-reveal style="--d: 120ms">
     <time class="post-date" datetime="2019-06-26">2019-06-26</time>
     <div class="post-entry">
       <a class="post-link" href="/post/linux-ppa-add/">在 Debian 下使用 PPA</a>
@@ -141,6 +148,6 @@ import java.util.HashMap; public class Collec { public static void …</p>
     </span>
   </div>
 </footer>
-<script src="/js/main.min.4e9b5fed3727f844f32c9f27109f222f562598277c6239313f5ee9997102a1b5.js" integrity="sha256-Tptf7Tcn&#43;ETzLJ8nEJ8iL1YlmCd8YjkxP17pmXECobU=" defer></script>
+<script src="/js/main.min.5397e1a127772dd73ed13e7465419333493a937f2ef791be3bb9566c47219d39.js" integrity="sha256-U5fhoSd3Ldc&#43;0T50ZUGTM0k6k38u95G&#43;O7lWbEchnTk=" defer></script>
   </body>
 </html>

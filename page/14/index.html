@@ -14,20 +14,27 @@
 <link rel="sitemap" type="application/xml" href="/sitemap.xml">
 <script>
   (function () {
+    document.documentElement.classList.add("js");
     try {
       var t = localStorage.getItem("theme");
       if (t === "dark" || t === "light") document.documentElement.dataset.theme = t;
     } catch (e) {}
+    window.setTimeout(function () {
+      if (!window.__inkRevealReady) {
+        document.querySelectorAll("[data-reveal]").forEach(function (el) {
+          el.classList.add("is-visible");
+        });
+      }
+    }, 1500);
   })();
 </script>
-<link rel="stylesheet" href="/css/main.min.2c0ad16290f47d305a66411f7a881c0ef7e389993dab2c6460934f9c824aa08e.css" integrity="sha256-LArRYpD0fTBaZkEfeogcDvfjiZk9qyxkYJNPnIJKoI4=">
+<link rel="stylesheet" href="/css/main.min.519e961060df42db2447ccd35cd404a3ff14620e9b3cefb27539c759d08c8b2e.css" integrity="sha256-UZ6WEGDfQtskR8zTXNQEo/8UYg6bPO&#43;ydTnHWdCMiy4=">
 </head>
   <body>
     <a class="skip-link" href="#main">跳到正文</a><header class="site-header">
   <div class="wrap header-inner">
     <a class="brand" href="/" aria-label="Bigshans&#39; Blog">
       <span class="brand-text">Bigshans&#39; Blog</span>
-      <span class="brand-seal" aria-hidden="true">山</span>
     </a>
     <nav class="site-nav" aria-label="主导航">
       <a href="/" aria-current="page">首页</a>
@@ -48,7 +55,7 @@
 <main id="main">
       <div class="wrap">
   <div style="padding-top:2.25rem"><ul class="post-list">
-  <li>
+  <li data-reveal style="--d: 0ms">
     <time class="post-date" datetime="2021-09-27">2021-09-27</time>
     <div class="post-entry">
       <a class="post-link" href="/post/git-merge-unrealted-histories/">如何合并 Git 无关历史</a>
@@ -56,42 +63,42 @@
 git pull origin master --allow-unrelated-histories …</p>
     </div>
   </li>
-  <li>
+  <li data-reveal style="--d: 40ms">
     <time class="post-date" datetime="2021-09-22">2021-09-22</time>
     <div class="post-entry">
       <a class="post-link" href="/post/minikube-introduction/">Minikube 简介</a>
       <p class="post-summary">k8s 是个非常著名的容器编排框架，凡稍有涉足运维后端者，未尝有不曾听闻。但是， k8s 本身非常庞大，安装复杂，对于学习和测试 k8s 来说，空耗于安装之上，未免失于实务，逐于稍末了，故 k8s 团队开发了 …</p>
     </div>
   </li>
-  <li>
+  <li data-reveal style="--d: 80ms">
     <time class="post-date" datetime="2021-09-22">2021-09-22</time>
     <div class="post-entry">
       <a class="post-link" href="/post/why-and-how-use-zsh-this-way/">为什么使用 zsh 以及为什么这样使用</a>
       <p class="post-summary">我使用 zsh 作为我的默认 shell 已经很长时间了，大概是从我使用 Debian 就开始了。当初的原因其实很简单，因为强大的 Oh My Zsh ，如今我用了这么久，想要重新疏理一下，向你推荐这样使用 zsh 。</p>
     </div>
   </li>
-  <li>
+  <li data-reveal style="--d: 120ms">
     <time class="post-date" datetime="2021-09-20">2021-09-20</time>
     <div class="post-entry">
       <a class="post-link" href="/post/write-a-bash-complete/">写一个 Bash 补全函数</a>
       <p class="post-summary">我的配置文件里面有我以前封装的、用于管理博客文章的命令，只不过之前是用 Hexo ，而现在迁移到了 Hugo 上，已经好久没有了，现在发现，拂拂灰尘用起来还是很带感的，但是没有自动补全总是欠缺点味道，于是我自己写了一个自 …</p>
     </div>
   </li>
-  <li>
+  <li data-reveal style="--d: 160ms">
     <time class="post-date" datetime="2021-09-13">2021-09-13</time>
     <div class="post-entry">
       <a class="post-link" href="/post/kk_tianya/">关于天涯神帖的议论</a>
       <p class="post-summary">其实 kk 说的有很多问题，论证过程有很多经济学错误。房价的上涨是结果，而且也不是只有中国在涨。如果房价涨了，居民收入也跟上来了，这样良性发展也无可厚非，但现实就是热钱大量涌入，中国政府在这方面也当断不断，最终导致如今的 …</p>
     </div>
   </li>
-  <li>
+  <li data-reveal style="--d: 200ms">
     <time class="post-date" datetime="2021-09-12">2021-09-12</time>
     <div class="post-entry">
       <a class="post-link" href="/post/remote-windows/">远程连接 Windows 开发的诸多尝试</a>
       <p class="post-summary">由于最近要用到 uniapp 进行开发，但是，由于项目不是 CLI 项目，所以最终还是要用到 HBuilderX 进行开发，然而，它没有 Linux 版 Orz 。不过好在公司给了我一台 Windows 电脑，所以我就想 …</p>
     </div>
   </li>
-  <li>
+  <li data-reveal style="--d: 0ms">
     <time class="post-date" datetime="2021-09-12">2021-09-12</time>
     <div class="post-entry">
       <a class="post-link" href="/post/write-hello-world-by-objective-c/">在 Linux 下使用 Objective-C 编程</a>
@@ -99,14 +106,14 @@ git pull origin master --allow-unrelated-histories …</p>
 Linux 是没有 XCode 这样的环境的，而如果想要使用 GCC 编 …</p>
     </div>
   </li>
-  <li>
+  <li data-reveal style="--d: 40ms">
     <time class="post-date" datetime="2021-09-12">2021-09-12</time>
     <div class="post-entry">
       <a class="post-link" href="/post/yuzu-setup/">使用 yuzu 模拟器玩《月姬R》</a>
       <p class="post-summary">最近想要玩《月姬R》。目前，《月姬R》发布在了 PS4 和 Switch 上面，所以我在想能不能用模拟器去运行《月姬R》。简单查找了一下，发现了 yuzu ，嗯， Linux 下可运行的 Switch 模拟器。不错，就它 …</p>
     </div>
   </li>
-  <li>
+  <li data-reveal style="--d: 80ms">
     <time class="post-date" datetime="2021-08-26">2021-08-26</time>
     <div class="post-entry">
       <a class="post-link" href="/post/vue3_2-setup/">Vue 3.2 &lt;script setup&gt; 摘要</a>
@@ -114,7 +121,7 @@ Linux 是没有 XCode 这样的环境的，而如果想要使用 GCC 编 …</p>
 废除 …</p>
     </div>
   </li>
-  <li>
+  <li data-reveal style="--d: 120ms">
     <time class="post-date" datetime="2021-08-24">2021-08-24</time>
     <div class="post-entry">
       <a class="post-link" href="/post/sharp/">使用 Sharp 压缩图片、改变图片大小</a>
@@ -144,6 +151,6 @@ function resize(input, x, y) { return …</p>
     </span>
   </div>
 </footer>
-<script src="/js/main.min.4e9b5fed3727f844f32c9f27109f222f562598277c6239313f5ee9997102a1b5.js" integrity="sha256-Tptf7Tcn&#43;ETzLJ8nEJ8iL1YlmCd8YjkxP17pmXECobU=" defer></script>
+<script src="/js/main.min.5397e1a127772dd73ed13e7465419333493a937f2ef791be3bb9566c47219d39.js" integrity="sha256-U5fhoSd3Ldc&#43;0T50ZUGTM0k6k38u95G&#43;O7lWbEchnTk=" defer></script>
   </body>
 </html>

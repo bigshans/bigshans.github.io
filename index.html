@@ -14,20 +14,27 @@
 <link rel="sitemap" type="application/xml" href="/sitemap.xml">
 <script>
   (function () {
+    document.documentElement.classList.add("js");
     try {
       var t = localStorage.getItem("theme");
       if (t === "dark" || t === "light") document.documentElement.dataset.theme = t;
     } catch (e) {}
+    window.setTimeout(function () {
+      if (!window.__inkRevealReady) {
+        document.querySelectorAll("[data-reveal]").forEach(function (el) {
+          el.classList.add("is-visible");
+        });
+      }
+    }, 1500);
   })();
 </script>
-<link rel="stylesheet" href="/css/main.min.2c0ad16290f47d305a66411f7a881c0ef7e389993dab2c6460934f9c824aa08e.css" integrity="sha256-LArRYpD0fTBaZkEfeogcDvfjiZk9qyxkYJNPnIJKoI4=">
+<link rel="stylesheet" href="/css/main.min.519e961060df42db2447ccd35cd404a3ff14620e9b3cefb27539c759d08c8b2e.css" integrity="sha256-UZ6WEGDfQtskR8zTXNQEo/8UYg6bPO&#43;ydTnHWdCMiy4=">
 </head>
   <body>
     <a class="skip-link" href="#main">跳到正文</a><header class="site-header">
   <div class="wrap header-inner">
     <a class="brand" href="/" aria-label="Bigshans&#39; Blog">
       <span class="brand-text">Bigshans&#39; Blog</span>
-      <span class="brand-seal" aria-hidden="true">山</span>
     </a>
     <nav class="site-nav" aria-label="主导航">
       <a href="/" aria-current="page">首页</a>
@@ -52,7 +59,7 @@
     <p class="masthead-desc">记录技术、阅读与生活。</p>
   </section>
   <div><ul class="post-list">
-  <li>
+  <li data-reveal style="--d: 0ms">
     <time class="post-date" datetime="2022-02-12">2022-02-12</time>
     <div class="post-entry">
       <a class="post-link" href="/post/top-blog/">[置顶] 关于本博客</a>
@@ -60,7 +67,7 @@
 本人受安那其主义、马克思主义、施蒂纳、拉康、尼采、齐泽克等影 …</p>
     </div>
   </li>
-  <li>
+  <li data-reveal style="--d: 40ms">
     <time class="post-date" datetime="2022-05-18">2022-05-18</time>
     <div class="post-entry">
       <a class="post-link" href="/post/%E5%A4%87%E5%BF%98%E5%BD%95/">[置顶] 备忘录</a>
@@ -68,7 +75,7 @@
 Arch 打包备忘录 琐碎备录 如何合并 Git 无关历史 latex 部分常用公式代码 批判纲要 如何使用 wine-wechat-setup 诗 重装 arch </p>
     </div>
   </li>
-  <li>
+  <li data-reveal style="--d: 80ms">
     <time class="post-date" datetime="2026-03-04">2026-03-04</time>
     <div class="post-entry">
       <a class="post-link" href="/post/vue_s_reactive/">Vue 的响应式原理</a>
@@ -76,7 +83,7 @@ Arch 打包备忘录 琐碎备录 如何合并 Git 无关历史 latex 部分常�
 function reactive(target) …</p>
     </div>
   </li>
-  <li>
+  <li data-reveal style="--d: 120ms">
     <time class="post-date" datetime="2025-12-29">2025-12-29</time>
     <div class="post-entry">
       <a class="post-link" href="/post/2025%E5%B9%B4%E5%B9%B4%E7%BB%88%E6%80%BB%E7%BB%93/">2025年年终总结</a>
@@ -84,7 +91,7 @@ function reactive(target) …</p>
 今年过得不好，本以为去年是低谷了，但没想到还能更低。人一旦能够吃苦，遂有更多的苦可以吃。今年我没怎么关注技术了，这大概也是我没有写技术文章的原因。 …</p>
     </div>
   </li>
-  <li>
+  <li data-reveal style="--d: 160ms">
     <time class="post-date" datetime="2024-12-29">2024-12-29</time>
     <div class="post-entry">
       <a class="post-link" href="/post/2024%E5%B9%B4%E5%B9%B4%E7%BB%88%E6%80%BB%E7%BB%93/">2024 年年终总结</a>
@@ -92,7 +99,7 @@ function reactive(target) …</p>
 今年过得并不好，原本以为去年是最糟的，没想到今年开年还能给我惊喜。从正泰离职后，休息一段时间，找到一份新工作，原本以为可以就此安定了，结果却遇到一系列糟 …</p>
     </div>
   </li>
-  <li>
+  <li data-reveal style="--d: 200ms">
     <time class="post-date" datetime="2024-05-03">2024-05-03</time>
     <div class="post-entry">
       <a class="post-link" href="/post/pnpm-with-monorepo/">使用 pnpm 管理 monorepo</a>
@@ -100,21 +107,21 @@ function reactive(target) …</p>
 packages: - packages/** 这代表在目录 …</p>
     </div>
   </li>
-  <li>
+  <li data-reveal style="--d: 0ms">
     <time class="post-date" datetime="2024-05-03">2024-05-03</time>
     <div class="post-entry">
       <a class="post-link" href="/post/use-meta-only-for-plasma/">在 plasma 上使用 Meta 打开开始菜单</a>
       <p class="post-summary">使用 Meta 打开开始菜单是一个非常方便的功能，最早在 Plasma 上，可以使用 ksuperkey 来实现。不过 ksuperkey 仅支持 X11 ，在 Plasma on Wayland 就失去作用了。不过 …</p>
     </div>
   </li>
-  <li>
+  <li data-reveal style="--d: 40ms">
     <time class="post-date" datetime="2024-03-24">2024-03-24</time>
     <div class="post-entry">
       <a class="post-link" href="/post/fabric-on-node/">在 Node 上使用 FabricJs</a>
       <p class="post-summary">最近开发项目用到 FabricJs ，记录一下使用的坑点。FabricJs 的文档非常难用，许多关键的点都没有讲。FabricJs 的 TypeScript 类型标注也非常难用，经常货不对板，跟文档不一致，跟用例也不一致 …</p>
     </div>
   </li>
-  <li>
+  <li data-reveal style="--d: 80ms">
     <time class="post-date" datetime="2024-02-16">2024-02-16</time>
     <div class="post-entry">
       <a class="post-link" href="/post/coc-delance/">使用 coc 配置 @delance/runtime</a>
@@ -122,7 +129,7 @@ packages: - packages/** 这代表在目录 …</p>
 npm install @delance/runtime 安装完成，第一次使用时报错，通过阅读源码发现是因为第一次安装需要连接网络。由于需要翻墙，所以加个代理即可。直 …</p>
     </div>
   </li>
-  <li>
+  <li data-reveal style="--d: 120ms">
     <time class="post-date" datetime="2024-01-28">2024-01-28</time>
     <div class="post-entry">
       <a class="post-link" href="/post/dl-google-host/">修改 hosts 加速访问 dl.google.com</a>
@@ -151,6 +158,6 @@ npm install @delance/runtime 安装完成，第一次使用时报错，通过阅
     </span>
   </div>
 </footer>
-<script src="/js/main.min.4e9b5fed3727f844f32c9f27109f222f562598277c6239313f5ee9997102a1b5.js" integrity="sha256-Tptf7Tcn&#43;ETzLJ8nEJ8iL1YlmCd8YjkxP17pmXECobU=" defer></script>
+<script src="/js/main.min.5397e1a127772dd73ed13e7465419333493a937f2ef791be3bb9566c47219d39.js" integrity="sha256-U5fhoSd3Ldc&#43;0T50ZUGTM0k6k38u95G&#43;O7lWbEchnTk=" defer></script>
   </body>
 </html>

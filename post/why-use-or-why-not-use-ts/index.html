@@ -11,15 +11,25 @@
 <link rel="preload" href="/fonts/newsreader-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <link rel="sitemap" type="application/xml" href="/sitemap.xml">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/lxgw-wenkai-screen-webfont@1.7.0/lxgwwenkaiscreen.css">
 <script>
   (function () {
+    document.documentElement.classList.add("js");
     try {
       var t = localStorage.getItem("theme");
       if (t === "dark" || t === "light") document.documentElement.dataset.theme = t;
     } catch (e) {}
+    window.setTimeout(function () {
+      if (!window.__inkRevealReady) {
+        document.querySelectorAll("[data-reveal]").forEach(function (el) {
+          el.classList.add("is-visible");
+        });
+      }
+    }, 1500);
   })();
 </script>
-<link rel="stylesheet" href="/css/main.min.2c0ad16290f47d305a66411f7a881c0ef7e389993dab2c6460934f9c824aa08e.css" integrity="sha256-LArRYpD0fTBaZkEfeogcDvfjiZk9qyxkYJNPnIJKoI4="><meta property="og:url" content="https://bigshans.github.io/post/why-use-or-why-not-use-ts/">
+<link rel="stylesheet" href="/css/main.min.519e961060df42db2447ccd35cd404a3ff14620e9b3cefb27539c759d08c8b2e.css" integrity="sha256-UZ6WEGDfQtskR8zTXNQEo/8UYg6bPO&#43;ydTnHWdCMiy4="><meta property="og:url" content="https://bigshans.github.io/post/why-use-or-why-not-use-ts/">
 	<meta property="og:site_name" content="Bigshans&#39; Blog">
 	<meta property="og:title" content="为什么使用或为什么不用 TypeScript">
 	<meta property="og:description" content="最近在写 Angular ，众所周知，现在要写 Angular 基本上是除了 TypeScript 就没得跑了。不得不说， Angular 真是前端规范化的练兵场，前端三大框架中，唯 Angular 严格控制了编写的方式，从环境搭建到部署发布， Angular 很省心地处理了其中的大部分问题，使得你可以专心业务，在这一点上，学习 Angular 的 NestJS 还是差很多的。">
@@ -28,7 +38,7 @@
 		<meta property="article:section" content="post">
 		<meta property="article:published_time" content="2021-11-29T15:38:55+08:00">
 		<meta property="article:modified_time" content="2021-11-29T15:38:55+08:00">
-		<meta property="article:tag" content="TypeScript">
+		<meta property="article:tag" content="Typescript">
 
 	<meta name="twitter:card" content="summary">
 	<meta name="twitter:title" content="为什么使用或为什么不用 TypeScript">
@@ -36,11 +46,11 @@
 
 </head>
   <body>
+    <div class="reading-progress" aria-hidden="true"><span></span></div>
     <a class="skip-link" href="#main">跳到正文</a><header class="site-header">
   <div class="wrap header-inner">
     <a class="brand" href="/" aria-label="Bigshans&#39; Blog">
       <span class="brand-text">Bigshans&#39; Blog</span>
-      <span class="brand-seal" aria-hidden="true">山</span>
     </a>
     <nav class="site-nav" aria-label="主导航">
       <a href="/">首页</a>
@@ -115,7 +125,7 @@
     </div>
     <footer class="post-footer">
       <ul class="tag-list">
-        <li><a href="/tags/typescript/"># TypeScript</a></li>
+        <li><a href="/tags/typescript/"># Typescript</a></li>
       </ul>
       <nav class="post-nav" aria-label="相邻文章">
         <a class="prev" href="/post/github-action-shorthand/">
@@ -141,6 +151,6 @@
     </span>
   </div>
 </footer>
-<script src="/js/main.min.4e9b5fed3727f844f32c9f27109f222f562598277c6239313f5ee9997102a1b5.js" integrity="sha256-Tptf7Tcn&#43;ETzLJ8nEJ8iL1YlmCd8YjkxP17pmXECobU=" defer></script>
+<script src="/js/main.min.5397e1a127772dd73ed13e7465419333493a937f2ef791be3bb9566c47219d39.js" integrity="sha256-U5fhoSd3Ldc&#43;0T50ZUGTM0k6k38u95G&#43;O7lWbEchnTk=" defer></script>
   </body>
 </html>

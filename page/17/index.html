@@ -14,20 +14,27 @@
 <link rel="sitemap" type="application/xml" href="/sitemap.xml">
 <script>
   (function () {
+    document.documentElement.classList.add("js");
     try {
       var t = localStorage.getItem("theme");
       if (t === "dark" || t === "light") document.documentElement.dataset.theme = t;
     } catch (e) {}
+    window.setTimeout(function () {
+      if (!window.__inkRevealReady) {
+        document.querySelectorAll("[data-reveal]").forEach(function (el) {
+          el.classList.add("is-visible");
+        });
+      }
+    }, 1500);
   })();
 </script>
-<link rel="stylesheet" href="/css/main.min.2c0ad16290f47d305a66411f7a881c0ef7e389993dab2c6460934f9c824aa08e.css" integrity="sha256-LArRYpD0fTBaZkEfeogcDvfjiZk9qyxkYJNPnIJKoI4=">
+<link rel="stylesheet" href="/css/main.min.519e961060df42db2447ccd35cd404a3ff14620e9b3cefb27539c759d08c8b2e.css" integrity="sha256-UZ6WEGDfQtskR8zTXNQEo/8UYg6bPO&#43;ydTnHWdCMiy4=">
 </head>
   <body>
     <a class="skip-link" href="#main">跳到正文</a><header class="site-header">
   <div class="wrap header-inner">
     <a class="brand" href="/" aria-label="Bigshans&#39; Blog">
       <span class="brand-text">Bigshans&#39; Blog</span>
-      <span class="brand-seal" aria-hidden="true">山</span>
     </a>
     <nav class="site-nav" aria-label="主导航">
       <a href="/" aria-current="page">首页</a>
@@ -48,7 +55,7 @@
 <main id="main">
       <div class="wrap">
   <div style="padding-top:2.25rem"><ul class="post-list">
-  <li>
+  <li data-reveal style="--d: 0ms">
     <time class="post-date" datetime="2021-03-21">2021-03-21</time>
     <div class="post-entry">
       <a class="post-link" href="/post/npm-pack-guide/">npm 打包指南</a>
@@ -56,7 +63,7 @@
 关于如何打包一个库，其实网上已经有很多教程了，核 …</p>
     </div>
   </li>
-  <li>
+  <li data-reveal style="--d: 40ms">
     <time class="post-date" datetime="2021-02-28">2021-02-28</time>
     <div class="post-entry">
       <a class="post-link" href="/post/jest-api-test-supertest/">使用 jest 和 supertest 进行接口测试</a>
@@ -64,7 +71,7 @@
 登录测试 有些接口需要登录测试，而这些登录测试往往需要前后一致 …</p>
     </div>
   </li>
-  <li>
+  <li data-reveal style="--d: 80ms">
     <time class="post-date" datetime="2021-02-21">2021-02-21</time>
     <div class="post-entry">
       <a class="post-link" href="/post/rn-android-docker/">在 Docker 内编译 React Native</a>
@@ -72,7 +79,7 @@
 选择 …</p>
     </div>
   </li>
-  <li>
+  <li data-reveal style="--d: 120ms">
     <time class="post-date" datetime="2021-02-16">2021-02-16</time>
     <div class="post-entry">
       <a class="post-link" href="/post/svelte-todo/">用 Svelte 写个简单的 Todo</a>
@@ -80,7 +87,7 @@
 Svelte 是个新的前端框架，发展强劲。与目前主流的三大框架不同的是，Svelte 不采用 vdom ，而是借助 complier 的能力，打包出最小化的包，不附带更多 …</p>
     </div>
   </li>
-  <li>
+  <li data-reveal style="--d: 160ms">
     <time class="post-date" datetime="2021-01-24">2021-01-24</time>
     <div class="post-entry">
       <a class="post-link" href="/post/for-recent-things/">为了一些近期的新闻所写的随笔</a>
@@ -89,14 +96,14 @@ Svelte 是个新的前端框架，发展强劲。与目前主流的三大框架�
 去年，西方国家以一系列拉跨的表现，赢得我国人民的一致嘲讽。而现在，当这种无能和拉跨又放到自己身上 …</p>
     </div>
   </li>
-  <li>
+  <li data-reveal style="--d: 200ms">
     <time class="post-date" datetime="2021-01-03">2021-01-03</time>
     <div class="post-entry">
       <a class="post-link" href="/post/2020-summary/">2020 总结</a>
       <p class="post-summary">2020 年真的是多灾多难的一年。我在年初主动辞退了在墨墨的工作，然后回到温州，准备到杭州找工作，然后历经四个月的磨难，终于平安落地。现在也找到了房子也踏踏实实地干了好几个月，不禁有些感慨。</p>
     </div>
   </li>
-  <li>
+  <li data-reveal style="--d: 0ms">
     <time class="post-date" datetime="2020-12-02">2020-12-02</time>
     <div class="post-entry">
       <a class="post-link" href="/post/react-native-begin/">初识 React Native （一）</a>
@@ -104,7 +111,7 @@ Svelte 是个新的前端框架，发展强劲。与目前主流的三大框架�
 跨平台方案 手机 App 一般会有以下这两个问题：</p>
     </div>
   </li>
-  <li>
+  <li data-reveal style="--d: 40ms">
     <time class="post-date" datetime="2020-11-15">2020-11-15</time>
     <div class="post-entry">
       <a class="post-link" href="/post/how-to-use-webhook-to-deploy-project/">如何使用 Webhook 来实现自动部署项目</a>
@@ -112,7 +119,7 @@ Svelte 是个新的前端框架，发展强劲。与目前主流的三大框架�
 在上家公司我也体验过自动部署，本质上是推代码时自动触发脚本运行。他们是使用 K8S 实现的，而我现在 …</p>
     </div>
   </li>
-  <li>
+  <li data-reveal style="--d: 80ms">
     <time class="post-date" datetime="2020-11-14">2020-11-14</time>
     <div class="post-entry">
       <a class="post-link" href="/post/move-to-hugo/">迁移到 Hugo 上</a>
@@ -120,7 +127,7 @@ Svelte 是个新的前端框架，发展强劲。与目前主流的三大框架�
 这次我终于把 Hexo 换掉，换成 Hugo 了。其实 Hexo 有很多主题挺不错，相较之下，Hugo 很多主题我都不是很满意。不过我还是选择了 Hugo ，一是 Hexo 巨慢无比，二是 Hexo …</p>
     </div>
   </li>
-  <li>
+  <li data-reveal style="--d: 120ms">
     <time class="post-date" datetime="2020-04-07">2020-04-07</time>
     <div class="post-entry">
       <a class="post-link" href="/post/elasticsearch-update/">elasticsearch 频繁更新问题</a>
@@ -149,6 +156,6 @@ Svelte 是个新的前端框架，发展强劲。与目前主流的三大框架�
     </span>
   </div>
 </footer>
-<script src="/js/main.min.4e9b5fed3727f844f32c9f27109f222f562598277c6239313f5ee9997102a1b5.js" integrity="sha256-Tptf7Tcn&#43;ETzLJ8nEJ8iL1YlmCd8YjkxP17pmXECobU=" defer></script>
+<script src="/js/main.min.5397e1a127772dd73ed13e7465419333493a937f2ef791be3bb9566c47219d39.js" integrity="sha256-U5fhoSd3Ldc&#43;0T50ZUGTM0k6k38u95G&#43;O7lWbEchnTk=" defer></script>
   </body>
 </html>

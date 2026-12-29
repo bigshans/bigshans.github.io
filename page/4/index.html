@@ -14,20 +14,27 @@
 <link rel="sitemap" type="application/xml" href="/sitemap.xml">
 <script>
   (function () {
+    document.documentElement.classList.add("js");
     try {
       var t = localStorage.getItem("theme");
       if (t === "dark" || t === "light") document.documentElement.dataset.theme = t;
     } catch (e) {}
+    window.setTimeout(function () {
+      if (!window.__inkRevealReady) {
+        document.querySelectorAll("[data-reveal]").forEach(function (el) {
+          el.classList.add("is-visible");
+        });
+      }
+    }, 1500);
   })();
 </script>
-<link rel="stylesheet" href="/css/main.min.2c0ad16290f47d305a66411f7a881c0ef7e389993dab2c6460934f9c824aa08e.css" integrity="sha256-LArRYpD0fTBaZkEfeogcDvfjiZk9qyxkYJNPnIJKoI4=">
+<link rel="stylesheet" href="/css/main.min.519e961060df42db2447ccd35cd404a3ff14620e9b3cefb27539c759d08c8b2e.css" integrity="sha256-UZ6WEGDfQtskR8zTXNQEo/8UYg6bPO&#43;ydTnHWdCMiy4=">
 </head>
   <body>
     <a class="skip-link" href="#main">跳到正文</a><header class="site-header">
   <div class="wrap header-inner">
     <a class="brand" href="/" aria-label="Bigshans&#39; Blog">
       <span class="brand-text">Bigshans&#39; Blog</span>
-      <span class="brand-seal" aria-hidden="true">山</span>
     </a>
     <nav class="site-nav" aria-label="主导航">
       <a href="/" aria-current="page">首页</a>
@@ -48,21 +55,21 @@
 <main id="main">
       <div class="wrap">
   <div style="padding-top:2.25rem"><ul class="post-list">
-  <li>
+  <li data-reveal style="--d: 0ms">
     <time class="post-date" datetime="2023-02-09">2023-02-09</time>
     <div class="post-entry">
       <a class="post-link" href="/post/node%E4%BA%8B%E4%BB%B6%E5%BE%AA%E7%8E%AF/">Node 事件循环</a>
       <p class="post-summary">JavaScript 是一门和事件循环结合非常紧密的语言，它最早出现在浏览器上，因为 JavaScript 为了保持 DOM 与操作相分离，同时协调浏览器上的各种资源，因而不得不有一个总线去处理，这个总线就是事件循环。 …</p>
     </div>
   </li>
-  <li>
+  <li data-reveal style="--d: 40ms">
     <time class="post-date" datetime="2023-02-05">2023-02-05</time>
     <div class="post-entry">
       <a class="post-link" href="/post/%E5%B0%8F%E5%85%AC%E5%8F%B8%E7%9A%84%E7%8B%82%E5%A6%84%E8%87%AA%E5%A4%A7/">小公司的狂妄自大</a>
       <p class="post-summary">一些大厂出来的人会一种错觉，以为自己离开了大厂仍能干一番事业。尤其是一些领导层，以为自己有一些人脉，似乎就可以登天。殊不知自己离开了大厂什么都不是。所谓的人脉，也不过是一些能够把自己当作工具出卖的机会。</p>
     </div>
   </li>
-  <li>
+  <li data-reveal style="--d: 80ms">
     <time class="post-date" datetime="2023-02-04">2023-02-04</time>
     <div class="post-entry">
       <a class="post-link" href="/post/%E4%BF%AE%E5%A4%8Dplasma%E5%85%A8%E5%B1%80%E5%BF%AB%E6%8D%B7%E9%94%AE%E6%97%A0%E6%B3%95%E8%AE%BE%E7%BD%AE/">修复plasma全局快捷键无法设置</a>
@@ -71,7 +78,7 @@
 可以参考以下的帖子： …</p>
     </div>
   </li>
-  <li>
+  <li data-reveal style="--d: 120ms">
     <time class="post-date" datetime="2023-01-13">2023-01-13</time>
     <div class="post-entry">
       <a class="post-link" href="/post/css-box/">CSS 盒子模型</a>
@@ -79,14 +86,14 @@
 标准盒型 每一个盒子都一块内容（content）区域，围绕 …</p>
     </div>
   </li>
-  <li>
+  <li data-reveal style="--d: 160ms">
     <time class="post-date" datetime="2023-01-10">2023-01-10</time>
     <div class="post-entry">
       <a class="post-link" href="/post/css%E4%B8%89%E6%A0%8F%E5%B8%83%E5%B1%80/">CSS 三栏布局</a>
       <p class="post-summary">三栏布局是比较经典的 CSS 布局，特点就是中间内容自适应，首先渲染，其次左右内容大小保持不变分布两旁。结构上打破了一般意义上的左中右的顺序，变成了中左右的顺序，但视觉展示仍然要求是左中右的布局，于是，如何将中间内容放回 …</p>
     </div>
   </li>
-  <li>
+  <li data-reveal style="--d: 200ms">
     <time class="post-date" datetime="2023-01-08">2023-01-08</time>
     <div class="post-entry">
       <a class="post-link" href="/post/vuejs%E8%AE%BE%E8%AE%A1%E4%B8%8E%E5%AE%9E%E7%8E%B0%E8%AF%BB%E4%B9%A6%E7%AC%94%E8%AE%B0/">《Vuejs设计与实现》读书笔记</a>
@@ -94,28 +101,28 @@
 const bucket = new Set(); …</p>
     </div>
   </li>
-  <li>
+  <li data-reveal style="--d: 0ms">
     <time class="post-date" datetime="2023-01-07">2023-01-07</time>
     <div class="post-entry">
       <a class="post-link" href="/post/%E8%B0%88%E8%AE%B8%E7%AB%8B%E5%BF%97/">谈许立志</a>
       <p class="post-summary">最近在读许立志的诗，他的诗集《新的一天》。他离去的太早了，诗集还很粗糙，来不及打磨，但纵使如此，也有些诗的力量仍力透纸背，字字泣血。我最喜欢他的三首诗，《我谈到血》、《我咽下一枚铁做的月亮》和《夜班》。</p>
     </div>
   </li>
-  <li>
+  <li data-reveal style="--d: 40ms">
     <time class="post-date" datetime="2022-12-28">2022-12-28</time>
     <div class="post-entry">
       <a class="post-link" href="/post/2022%E5%B9%B4%E5%B9%B4%E7%BB%88%E6%80%BB%E7%BB%93/">2022 年年终总结</a>
       <p class="post-summary">看看去年写年终总结的时间，差不多是同一时刻。年末国内终于放开封控了，我也“有幸”感染了新冠，过去差不多一周了，咳嗽鼻塞还没好。现在感觉其实有点像咽喉炎鼻炎发作，真不知道什么时候是个头啊！</p>
     </div>
   </li>
-  <li>
+  <li data-reveal style="--d: 80ms">
     <time class="post-date" datetime="2022-12-27">2022-12-27</time>
     <div class="post-entry">
       <a class="post-link" href="/post/%E9%98%B3%E4%BA%86%E4%B9%8B%E5%90%8E/">阳了之后</a>
       <p class="post-summary">大约是在上周三晚上，感觉鼻子喉咙不大对劲儿，然后推测大抵是阳了。第二天硬着头皮去上班，上午还没结束就撑不住了，感觉回家去休息。同时给了我两粒感康，但我到最后也没有吃。</p>
     </div>
   </li>
-  <li>
+  <li data-reveal style="--d: 120ms">
     <time class="post-date" datetime="2022-12-16">2022-12-16</time>
     <div class="post-entry">
       <a class="post-link" href="/post/tagged-template-string/">JavaScript 的标签模板字符串</a>
@@ -144,6 +151,6 @@ console.log`Hello, World!`; // Output: [&#34;Hello, World!&#34;] 实际上，这
     </span>
   </div>
 </footer>
-<script src="/js/main.min.4e9b5fed3727f844f32c9f27109f222f562598277c6239313f5ee9997102a1b5.js" integrity="sha256-Tptf7Tcn&#43;ETzLJ8nEJ8iL1YlmCd8YjkxP17pmXECobU=" defer></script>
+<script src="/js/main.min.5397e1a127772dd73ed13e7465419333493a937f2ef791be3bb9566c47219d39.js" integrity="sha256-U5fhoSd3Ldc&#43;0T50ZUGTM0k6k38u95G&#43;O7lWbEchnTk=" defer></script>
   </body>
 </html>

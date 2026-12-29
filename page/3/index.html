@@ -14,20 +14,27 @@
 <link rel="sitemap" type="application/xml" href="/sitemap.xml">
 <script>
   (function () {
+    document.documentElement.classList.add("js");
     try {
       var t = localStorage.getItem("theme");
       if (t === "dark" || t === "light") document.documentElement.dataset.theme = t;
     } catch (e) {}
+    window.setTimeout(function () {
+      if (!window.__inkRevealReady) {
+        document.querySelectorAll("[data-reveal]").forEach(function (el) {
+          el.classList.add("is-visible");
+        });
+      }
+    }, 1500);
   })();
 </script>
-<link rel="stylesheet" href="/css/main.min.2c0ad16290f47d305a66411f7a881c0ef7e389993dab2c6460934f9c824aa08e.css" integrity="sha256-LArRYpD0fTBaZkEfeogcDvfjiZk9qyxkYJNPnIJKoI4=">
+<link rel="stylesheet" href="/css/main.min.519e961060df42db2447ccd35cd404a3ff14620e9b3cefb27539c759d08c8b2e.css" integrity="sha256-UZ6WEGDfQtskR8zTXNQEo/8UYg6bPO&#43;ydTnHWdCMiy4=">
 </head>
   <body>
     <a class="skip-link" href="#main">跳到正文</a><header class="site-header">
   <div class="wrap header-inner">
     <a class="brand" href="/" aria-label="Bigshans&#39; Blog">
       <span class="brand-text">Bigshans&#39; Blog</span>
-      <span class="brand-seal" aria-hidden="true">山</span>
     </a>
     <nav class="site-nav" aria-label="主导航">
       <a href="/" aria-current="page">首页</a>
@@ -48,7 +55,7 @@
 <main id="main">
       <div class="wrap">
   <div style="padding-top:2.25rem"><ul class="post-list">
-  <li>
+  <li data-reveal style="--d: 0ms">
     <time class="post-date" datetime="2023-03-13">2023-03-13</time>
     <div class="post-entry">
       <a class="post-link" href="/post/dont-optimize-requirements-too-early/">不要过早地优化需求</a>
@@ -56,42 +63,42 @@
 我们不应当认为用户的需求背后总存在一个根本性的需求，这会我把我们引入误区。比如我就要一份西红柿炒鸡蛋，你非要给我推销全自动做菜机器人，认为它符合我的需求，没 …</p>
     </div>
   </li>
-  <li>
+  <li data-reveal style="--d: 40ms">
     <time class="post-date" datetime="2023-03-12">2023-03-12</time>
     <div class="post-entry">
       <a class="post-link" href="/post/attack-lab%E4%B8%80%E4%BA%8C%E9%A2%98%E9%A2%98%E8%A7%A3/">Attack Lab 一二题题解</a>
       <p class="post-summary">最近看深入理解计算机系统的视频，对他们的 Attack Lab 非常感兴趣，于是就找到程序做了一下，感觉还是蛮有意思的。代码和程序需要在 cmu 的网站上下载。下载后解压就可以开始做题了。</p>
     </div>
   </li>
-  <li>
+  <li data-reveal style="--d: 80ms">
     <time class="post-date" datetime="2023-02-28">2023-02-28</time>
     <div class="post-entry">
       <a class="post-link" href="/post/open-link-in-lazada-app/">在 Lazada App 里面打开链接</a>
       <p class="post-summary">由于需要爬 Lazada 的销量信息，所以我不得不在手机上进行爬虫。麻烦的是，PC 的链接虽然可以在移动端打开，但不能跳转进 App ， App 分享的链接虽然可以跳转，但让业务方在手机端复制分享链接再给到我，对他们而言 …</p>
     </div>
   </li>
-  <li>
+  <li data-reveal style="--d: 120ms">
     <time class="post-date" datetime="2023-02-26">2023-02-26</time>
     <div class="post-entry">
       <a class="post-link" href="/post/%E9%87%8D%E8%A3%85arch/">重装 arch</a>
       <p class="post-summary">昨天 KDE 不知道什么原因滚挂了，于是我决定重装系统。最近 KDE 在我的机子上经常崩溃，我也不想修了，因为真的修不起来。距离上一次重装不知道什么时候了，但 Arch 的稳定程度其实是可以的，只要你不是故意去 Arch …</p>
     </div>
   </li>
-  <li>
+  <li data-reveal style="--d: 160ms">
     <time class="post-date" datetime="2023-02-25">2023-02-25</time>
     <div class="post-entry">
       <a class="post-link" href="/post/%E4%B8%80%E5%BF%83%E6%84%81%E8%B0%A2%E5%A6%82%E6%9E%AF%E5%85%B0/">一心愁谢如枯兰</a>
       <p class="post-summary">说来也不怕别人笑话，我这个就是很容易被别人好意欺骗，到头来总是被当作枪。来这家公司三年，感觉自己当初要是能再明白点，再决绝点，不至于在此痛苦三年。</p>
     </div>
   </li>
-  <li>
+  <li data-reveal style="--d: 200ms">
     <time class="post-date" datetime="2023-02-23">2023-02-23</time>
     <div class="post-entry">
       <a class="post-link" href="/post/tcp%E7%9A%84%E6%8F%A1%E6%89%8B%E5%92%8C%E6%8C%A5%E6%89%8B/">TCP 的握手和挥手</a>
       <p class="post-summary">TCP 的握手和挥手想必很多人都已经很熟悉了，“三次握手”和“四次挥手”在面试的时候几乎都是八股文了。光是背这个的话，着实了无趣味。我们可以通过 tcpdump 和 wireshark 来看整个过程。</p>
     </div>
   </li>
-  <li>
+  <li data-reveal style="--d: 0ms">
     <time class="post-date" datetime="2023-02-18">2023-02-18</time>
     <div class="post-entry">
       <a class="post-link" href="/post/sethtml/">如何正确的替换 HTML</a>
@@ -99,14 +106,14 @@
 Although this may look like …</p>
     </div>
   </li>
-  <li>
+  <li data-reveal style="--d: 40ms">
     <time class="post-date" datetime="2023-02-17">2023-02-17</time>
     <div class="post-entry">
       <a class="post-link" href="/post/private-blog-page/">如何在 Hugo 上实现私人加密页</a>
       <p class="post-summary">做了一些更新，现在把 private 单独放到一个路径下面，同时把私人也从 post 列表移除，从另一个地址进去。如此页面的观感就好多了。同时也对整个处理的过程进行了大幅修改，重写了原来的 script 脚本，并用 …</p>
     </div>
   </li>
-  <li>
+  <li data-reveal style="--d: 80ms">
     <time class="post-date" datetime="2023-02-16">2023-02-16</time>
     <div class="post-entry">
       <a class="post-link" href="/post/core-js%E7%9A%84%E5%85%AC%E5%9C%B0%E6%82%B2%E5%89%A7/">core-js 的公地悲剧</a>
@@ -114,7 +121,7 @@ Although this may look like …</p>
 core-js 面临的问题是，由大多数人共享的东西，得到越少人的照顾。我现在依旧可以看到一些言论，对于作者这样讨钱，当初就不应该开源，或者协议选得不对。在 …</p>
     </div>
   </li>
-  <li>
+  <li data-reveal style="--d: 120ms">
     <time class="post-date" datetime="2023-02-15">2023-02-15</time>
     <div class="post-entry">
       <a class="post-link" href="/post/%E8%B0%88%E8%B0%88rpa/">谈谈 RPA</a>
@@ -143,6 +150,6 @@ RPA 在办公室自动化方面应用极广，而对应的软件在 Windows 上�
     </span>
   </div>
 </footer>
-<script src="/js/main.min.4e9b5fed3727f844f32c9f27109f222f562598277c6239313f5ee9997102a1b5.js" integrity="sha256-Tptf7Tcn&#43;ETzLJ8nEJ8iL1YlmCd8YjkxP17pmXECobU=" defer></script>
+<script src="/js/main.min.5397e1a127772dd73ed13e7465419333493a937f2ef791be3bb9566c47219d39.js" integrity="sha256-U5fhoSd3Ldc&#43;0T50ZUGTM0k6k38u95G&#43;O7lWbEchnTk=" defer></script>
   </body>
 </html>

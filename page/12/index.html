@@ -14,20 +14,27 @@
 <link rel="sitemap" type="application/xml" href="/sitemap.xml">
 <script>
   (function () {
+    document.documentElement.classList.add("js");
     try {
       var t = localStorage.getItem("theme");
       if (t === "dark" || t === "light") document.documentElement.dataset.theme = t;
     } catch (e) {}
+    window.setTimeout(function () {
+      if (!window.__inkRevealReady) {
+        document.querySelectorAll("[data-reveal]").forEach(function (el) {
+          el.classList.add("is-visible");
+        });
+      }
+    }, 1500);
   })();
 </script>
-<link rel="stylesheet" href="/css/main.min.2c0ad16290f47d305a66411f7a881c0ef7e389993dab2c6460934f9c824aa08e.css" integrity="sha256-LArRYpD0fTBaZkEfeogcDvfjiZk9qyxkYJNPnIJKoI4=">
+<link rel="stylesheet" href="/css/main.min.519e961060df42db2447ccd35cd404a3ff14620e9b3cefb27539c759d08c8b2e.css" integrity="sha256-UZ6WEGDfQtskR8zTXNQEo/8UYg6bPO&#43;ydTnHWdCMiy4=">
 </head>
   <body>
     <a class="skip-link" href="#main">跳到正文</a><header class="site-header">
   <div class="wrap header-inner">
     <a class="brand" href="/" aria-label="Bigshans&#39; Blog">
       <span class="brand-text">Bigshans&#39; Blog</span>
-      <span class="brand-seal" aria-hidden="true">山</span>
     </a>
     <nav class="site-nav" aria-label="主导航">
       <a href="/" aria-current="page">首页</a>
@@ -48,7 +55,7 @@
 <main id="main">
       <div class="wrap">
   <div style="padding-top:2.25rem"><ul class="post-list">
-  <li>
+  <li data-reveal style="--d: 0ms">
     <time class="post-date" datetime="2021-12-03">2021-12-03</time>
     <div class="post-entry">
       <a class="post-link" href="/post/drop-shadow-hidden-origin-image/">drop-shadow 隐藏原始图像</a>
@@ -56,7 +63,7 @@
 张鑫大佬讲述了如何使用 filter 中的 drop-shadow 实现 png 图标改颜色的技巧，本质上是利用阴影偏移实现的。不过我有一点我一直没有搞明白就是如何将原始图像遮住。</p>
     </div>
   </li>
-  <li>
+  <li data-reveal style="--d: 40ms">
     <time class="post-date" datetime="2021-11-30">2021-11-30</time>
     <div class="post-entry">
       <a class="post-link" href="/post/nginx-route-to-different-items-by-address/">Nginx 按路由分流请求</a>
@@ -64,21 +71,21 @@
 我们目前搞了两个项目，其中一个项目是传统 Vue 项目，另一个是 Angular SSR ，刚开始的时候，我们设想两个项目会由 Nginx 根 …</p>
     </div>
   </li>
-  <li>
+  <li data-reveal style="--d: 80ms">
     <time class="post-date" datetime="2021-11-29">2021-11-29</time>
     <div class="post-entry">
       <a class="post-link" href="/post/why-use-or-why-not-use-ts/">为什么使用或为什么不用 TypeScript</a>
       <p class="post-summary">最近在写 Angular ，众所周知，现在要写 Angular 基本上是除了 TypeScript 就没得跑了。不得不说， Angular 真是前端规范化的练兵场，前端三大框架中，唯 Angular 严格控制了编写的方式 …</p>
     </div>
   </li>
-  <li>
+  <li data-reveal style="--d: 120ms">
     <time class="post-date" datetime="2021-11-23">2021-11-23</time>
     <div class="post-entry">
       <a class="post-link" href="/post/github-action-shorthand/">Github Action 使用速记</a>
       <p class="post-summary">最近尝试搞一下 Github Action ，因为看到别人搞了一下，用起来挺方便的。先说一下使用的体验，首先速度比不上用自己电脑编译，但胜在方便，比较大的编译最好还是本地来处理， Github Action 提供机器性能 …</p>
     </div>
   </li>
-  <li>
+  <li data-reveal style="--d: 160ms">
     <time class="post-date" datetime="2021-11-08">2021-11-08</time>
     <div class="post-entry">
       <a class="post-link" href="/post/numpy-knn/">纯 numpy 实现 KNN</a>
@@ -86,28 +93,28 @@
 kNN 算法算是非常简单的了，但越是简单就越是要自己实现一下子。这里 …</p>
     </div>
   </li>
-  <li>
+  <li data-reveal style="--d: 200ms">
     <time class="post-date" datetime="2021-11-07">2021-11-07</time>
     <div class="post-entry">
       <a class="post-link" href="/post/why-bfc-can-clear-flow/">为什么 overflow 能够清除 float</a>
       <p class="post-summary">有些学问还是自己研究最为靠谱，像是 overflow 为什么能清 float ，都知道是 BFC ，但是为什么呢？因为在文档流中，普通的 div 其实也是 BFC ，所以，理论上添加 overflow 为非 …</p>
     </div>
   </li>
-  <li>
+  <li data-reveal style="--d: 0ms">
     <time class="post-date" datetime="2021-11-05">2021-11-05</time>
     <div class="post-entry">
       <a class="post-link" href="/post/minimal-linear-regression-of-tensorflow/">使用 Tensorflow 极简实现线性回归</a>
       <p class="post-summary">应工作之要，最近在看机器学习。虽然机器学习挺火的，然而好的机器学习教程真的少，不少是掐住了人们急功近利的心态，提供各种“一口吃成个胖子”的“食谱”。我也是品尝了许多，现在隐隐约约看出点门道来。入门机器学习，不等于入门深度 …</p>
     </div>
   </li>
-  <li>
+  <li data-reveal style="--d: 40ms">
     <time class="post-date" datetime="2021-10-31">2021-10-31</time>
     <div class="post-entry">
       <a class="post-link" href="/post/talk-about-rust-memory/">简单谈一谈 Rust 的内存管理</a>
       <p class="post-summary">本来是准备发一篇非常长的 Rust 入门文章的，但是坚持了很多次，实在是受不了了。主要是边学边写完全是一直在打脸，非要等到全部学完了才行，那篇反反复复返工意义不大，不如当作笔记，学完了然后自己再重新写一篇。本篇文章主要就 …</p>
     </div>
   </li>
-  <li>
+  <li data-reveal style="--d: 80ms">
     <time class="post-date" datetime="2021-10-30">2021-10-30</time>
     <div class="post-entry">
       <a class="post-link" href="/post/discussion-of-death/">对死亡的讨论</a>
@@ -116,7 +123,7 @@ kNN 算法算是非常简单的了，但越是简单就越是要自己实现一�
 这个讨论十分有趣，我曾深深陷入到自杀的逻辑里面不可自拔。事实上，加缪正是要反对自杀，试图以哲学的方式赋予活著以必然性，然而他 …</p>
     </div>
   </li>
-  <li>
+  <li data-reveal style="--d: 120ms">
     <time class="post-date" datetime="2021-10-30">2021-10-30</time>
     <div class="post-entry">
       <a class="post-link" href="/post/arch-pack-memo/">Arch 打包备忘录</a>
@@ -144,6 +151,6 @@ kNN 算法算是非常简单的了，但越是简单就越是要自己实现一�
     </span>
   </div>
 </footer>
-<script src="/js/main.min.4e9b5fed3727f844f32c9f27109f222f562598277c6239313f5ee9997102a1b5.js" integrity="sha256-Tptf7Tcn&#43;ETzLJ8nEJ8iL1YlmCd8YjkxP17pmXECobU=" defer></script>
+<script src="/js/main.min.5397e1a127772dd73ed13e7465419333493a937f2ef791be3bb9566c47219d39.js" integrity="sha256-U5fhoSd3Ldc&#43;0T50ZUGTM0k6k38u95G&#43;O7lWbEchnTk=" defer></script>
   </body>
 </html>

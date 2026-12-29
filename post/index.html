@@ -14,20 +14,27 @@
 <link rel="sitemap" type="application/xml" href="/sitemap.xml">
 <script>
   (function () {
+    document.documentElement.classList.add("js");
     try {
       var t = localStorage.getItem("theme");
       if (t === "dark" || t === "light") document.documentElement.dataset.theme = t;
     } catch (e) {}
+    window.setTimeout(function () {
+      if (!window.__inkRevealReady) {
+        document.querySelectorAll("[data-reveal]").forEach(function (el) {
+          el.classList.add("is-visible");
+        });
+      }
+    }, 1500);
   })();
 </script>
-<link rel="stylesheet" href="/css/main.min.2c0ad16290f47d305a66411f7a881c0ef7e389993dab2c6460934f9c824aa08e.css" integrity="sha256-LArRYpD0fTBaZkEfeogcDvfjiZk9qyxkYJNPnIJKoI4=">
+<link rel="stylesheet" href="/css/main.min.519e961060df42db2447ccd35cd404a3ff14620e9b3cefb27539c759d08c8b2e.css" integrity="sha256-UZ6WEGDfQtskR8zTXNQEo/8UYg6bPO&#43;ydTnHWdCMiy4=">
 </head>
   <body>
     <a class="skip-link" href="#main">跳到正文</a><header class="site-header">
   <div class="wrap header-inner">
     <a class="brand" href="/" aria-label="Bigshans&#39; Blog">
       <span class="brand-text">Bigshans&#39; Blog</span>
-      <span class="brand-seal" aria-hidden="true">山</span>
     </a>
     <nav class="site-nav" aria-label="主导航">
       <a href="/">首页</a>
@@ -55,7 +62,7 @@
   <section class="archive-year">
     <h2>2026</h2>
     <ul>
-      <li>
+      <li data-reveal style="--d: 0ms">
         <time class="post-date" datetime="2026-03-04">03-04</time>
         <a class="post-link" href="/post/vue_s_reactive/">Vue 的响应式原理</a>
       </li>
@@ -64,7 +71,7 @@
   <section class="archive-year">
     <h2>2025</h2>
     <ul>
-      <li>
+      <li data-reveal style="--d: 0ms">
         <time class="post-date" datetime="2025-12-29">12-29</time>
         <a class="post-link" href="/post/2025%E5%B9%B4%E5%B9%B4%E7%BB%88%E6%80%BB%E7%BB%93/">2025年年终总结</a>
       </li>
@@ -73,27 +80,27 @@
   <section class="archive-year">
     <h2>2024</h2>
     <ul>
-      <li>
+      <li data-reveal style="--d: 0ms">
         <time class="post-date" datetime="2024-12-29">12-29</time>
         <a class="post-link" href="/post/2024%E5%B9%B4%E5%B9%B4%E7%BB%88%E6%80%BB%E7%BB%93/">2024 年年终总结</a>
       </li>
-      <li>
+      <li data-reveal style="--d: 40ms">
         <time class="post-date" datetime="2024-05-03">05-03</time>
         <a class="post-link" href="/post/pnpm-with-monorepo/">使用 pnpm 管理 monorepo</a>
       </li>
-      <li>
+      <li data-reveal style="--d: 80ms">
         <time class="post-date" datetime="2024-05-03">05-03</time>
         <a class="post-link" href="/post/use-meta-only-for-plasma/">在 plasma 上使用 Meta 打开开始菜单</a>
       </li>
-      <li>
+      <li data-reveal style="--d: 120ms">
         <time class="post-date" datetime="2024-03-24">03-24</time>
         <a class="post-link" href="/post/fabric-on-node/">在 Node 上使用 FabricJs</a>
       </li>
-      <li>
+      <li data-reveal style="--d: 160ms">
         <time class="post-date" datetime="2024-02-16">02-16</time>
         <a class="post-link" href="/post/coc-delance/">使用 coc 配置 @delance/runtime</a>
       </li>
-      <li>
+      <li data-reveal style="--d: 200ms">
         <time class="post-date" datetime="2024-01-28">01-28</time>
         <a class="post-link" href="/post/dl-google-host/">修改 hosts 加速访问 dl.google.com</a>
       </li>
@@ -102,111 +109,111 @@
   <section class="archive-year">
     <h2>2023</h2>
     <ul>
-      <li>
+      <li data-reveal style="--d: 0ms">
         <time class="post-date" datetime="2023-12-29">12-29</time>
         <a class="post-link" href="/post/how-to-install-betterfox-on-android-firefox-using-adb/">如何使用 adb 将 Betterfox 安装到 Firefox Android 上</a>
       </li>
-      <li>
+      <li data-reveal style="--d: 40ms">
         <time class="post-date" datetime="2023-12-14">12-14</time>
         <a class="post-link" href="/post/%E5%86%99%E5%9C%A8%E5%B9%B4%E7%BB%88%E4%B9%8B%E5%89%8D/">写在年终之前</a>
       </li>
-      <li>
+      <li data-reveal style="--d: 80ms">
         <time class="post-date" datetime="2023-10-14">10-14</time>
         <a class="post-link" href="/post/curry/">函数柯里化</a>
       </li>
-      <li>
+      <li data-reveal style="--d: 120ms">
         <time class="post-date" datetime="2023-08-06">08-06</time>
         <a class="post-link" href="/post/bfc/">BFC 简述</a>
       </li>
-      <li>
+      <li data-reveal style="--d: 160ms">
         <time class="post-date" datetime="2023-08-04">08-04</time>
         <a class="post-link" href="/post/d8%E7%BC%96%E8%AF%91%E8%A6%81%E7%82%B9/">d8 编译要点</a>
       </li>
-      <li>
+      <li data-reveal style="--d: 200ms">
         <time class="post-date" datetime="2023-07-23">07-23</time>
         <a class="post-link" href="/post/buucft/">BUUCFT 题解</a>
       </li>
-      <li>
+      <li data-reveal style="--d: 0ms">
         <time class="post-date" datetime="2023-07-13">07-13</time>
         <a class="post-link" href="/post/obsidian-%E4%BD%BF%E7%94%A8%E4%BD%93%E9%AA%8C/">Obsidian 使用体验</a>
       </li>
-      <li>
+      <li data-reveal style="--d: 40ms">
         <time class="post-date" datetime="2023-05-03">05-03</time>
         <a class="post-link" href="/post/%E8%B0%88%E6%95%99%E8%82%B2/">谈教育</a>
       </li>
-      <li>
+      <li data-reveal style="--d: 80ms">
         <time class="post-date" datetime="2023-05-02">05-02</time>
         <a class="post-link" href="/post/%E7%9B%AE%E5%89%8D%E4%B8%BA%E6%AD%A2%E7%9A%84%E7%94%9F%E6%B4%BB/">目前为止的生活</a>
       </li>
-      <li>
+      <li data-reveal style="--d: 120ms">
         <time class="post-date" datetime="2023-04-11">04-11</time>
         <a class="post-link" href="/post/%E7%BA%BA%E7%BB%87%E5%B7%A5%E4%BA%BA%E7%9A%84%E6%AF%94%E5%96%BB/">纺织工人的比喻</a>
       </li>
-      <li>
+      <li data-reveal style="--d: 160ms">
         <time class="post-date" datetime="2023-03-13">03-13</time>
         <a class="post-link" href="/post/dont-optimize-requirements-too-early/">不要过早地优化需求</a>
       </li>
-      <li>
+      <li data-reveal style="--d: 200ms">
         <time class="post-date" datetime="2023-03-12">03-12</time>
         <a class="post-link" href="/post/attack-lab%E4%B8%80%E4%BA%8C%E9%A2%98%E9%A2%98%E8%A7%A3/">Attack Lab 一二题题解</a>
       </li>
-      <li>
+      <li data-reveal style="--d: 0ms">
         <time class="post-date" datetime="2023-02-28">02-28</time>
         <a class="post-link" href="/post/open-link-in-lazada-app/">在 Lazada App 里面打开链接</a>
       </li>
-      <li>
+      <li data-reveal style="--d: 40ms">
         <time class="post-date" datetime="2023-02-26">02-26</time>
         <a class="post-link" href="/post/%E9%87%8D%E8%A3%85arch/">重装 arch</a>
       </li>
-      <li>
+      <li data-reveal style="--d: 80ms">
         <time class="post-date" datetime="2023-02-25">02-25</time>
         <a class="post-link" href="/post/%E4%B8%80%E5%BF%83%E6%84%81%E8%B0%A2%E5%A6%82%E6%9E%AF%E5%85%B0/">一心愁谢如枯兰</a>
       </li>
-      <li>
+      <li data-reveal style="--d: 120ms">
         <time class="post-date" datetime="2023-02-23">02-23</time>
         <a class="post-link" href="/post/tcp%E7%9A%84%E6%8F%A1%E6%89%8B%E5%92%8C%E6%8C%A5%E6%89%8B/">TCP 的握手和挥手</a>
       </li>
-      <li>
+      <li data-reveal style="--d: 160ms">
         <time class="post-date" datetime="2023-02-18">02-18</time>
         <a class="post-link" href="/post/sethtml/">如何正确的替换 HTML</a>
       </li>
-      <li>
+      <li data-reveal style="--d: 200ms">
         <time class="post-date" datetime="2023-02-17">02-17</time>
         <a class="post-link" href="/post/private-blog-page/">如何在 Hugo 上实现私人加密页</a>
       </li>
-      <li>
+      <li data-reveal style="--d: 0ms">
         <time class="post-date" datetime="2023-02-16">02-16</time>
         <a class="post-link" href="/post/core-js%E7%9A%84%E5%85%AC%E5%9C%B0%E6%82%B2%E5%89%A7/">core-js 的公地悲剧</a>
       </li>
-      <li>
+      <li data-reveal style="--d: 40ms">
         <time class="post-date" datetime="2023-02-15">02-15</time>
         <a class="post-link" href="/post/%E8%B0%88%E8%B0%88rpa/">谈谈 RPA</a>
       </li>
-      <li>
+      <li data-reveal style="--d: 80ms">
         <time class="post-date" datetime="2023-02-09">02-09</time>
         <a class="post-link" href="/post/node%E4%BA%8B%E4%BB%B6%E5%BE%AA%E7%8E%AF/">Node 事件循环</a>
       </li>
-      <li>
+      <li data-reveal style="--d: 120ms">
         <time class="post-date" datetime="2023-02-05">02-05</time>
         <a class="post-link" href="/post/%E5%B0%8F%E5%85%AC%E5%8F%B8%E7%9A%84%E7%8B%82%E5%A6%84%E8%87%AA%E5%A4%A7/">小公司的狂妄自大</a>
       </li>
-      <li>
+      <li data-reveal style="--d: 160ms">
         <time class="post-date" datetime="2023-02-04">02-04</time>
         <a class="post-link" href="/post/%E4%BF%AE%E5%A4%8Dplasma%E5%85%A8%E5%B1%80%E5%BF%AB%E6%8D%B7%E9%94%AE%E6%97%A0%E6%B3%95%E8%AE%BE%E7%BD%AE/">修复plasma全局快捷键无法设置</a>
       </li>
-      <li>
+      <li data-reveal style="--d: 200ms">
         <time class="post-date" datetime="2023-01-13">01-13</time>
         <a class="post-link" href="/post/css-box/">CSS 盒子模型</a>
       </li>
-      <li>
+      <li data-reveal style="--d: 0ms">
         <time class="post-date" datetime="2023-01-10">01-10</time>
         <a class="post-link" href="/post/css%E4%B8%89%E6%A0%8F%E5%B8%83%E5%B1%80/">CSS 三栏布局</a>
       </li>
-      <li>
+      <li data-reveal style="--d: 40ms">
         <time class="post-date" datetime="2023-01-08">01-08</time>
         <a class="post-link" href="/post/vuejs%E8%AE%BE%E8%AE%A1%E4%B8%8E%E5%AE%9E%E7%8E%B0%E8%AF%BB%E4%B9%A6%E7%AC%94%E8%AE%B0/">《Vuejs设计与实现》读书笔记</a>
       </li>
-      <li>
+      <li data-reveal style="--d: 80ms">
         <time class="post-date" datetime="2023-01-07">01-07</time>
         <a class="post-link" href="/post/%E8%B0%88%E8%AE%B8%E7%AB%8B%E5%BF%97/">谈许立志</a>
       </li>
@@ -215,259 +222,259 @@
   <section class="archive-year">
     <h2>2022</h2>
     <ul>
-      <li>
+      <li data-reveal style="--d: 0ms">
         <time class="post-date" datetime="2022-12-28">12-28</time>
         <a class="post-link" href="/post/2022%E5%B9%B4%E5%B9%B4%E7%BB%88%E6%80%BB%E7%BB%93/">2022 年年终总结</a>
       </li>
-      <li>
+      <li data-reveal style="--d: 40ms">
         <time class="post-date" datetime="2022-12-27">12-27</time>
         <a class="post-link" href="/post/%E9%98%B3%E4%BA%86%E4%B9%8B%E5%90%8E/">阳了之后</a>
       </li>
-      <li>
+      <li data-reveal style="--d: 80ms">
         <time class="post-date" datetime="2022-12-16">12-16</time>
         <a class="post-link" href="/post/tagged-template-string/">JavaScript 的标签模板字符串</a>
       </li>
-      <li>
+      <li data-reveal style="--d: 120ms">
         <time class="post-date" datetime="2022-12-15">12-15</time>
         <a class="post-link" href="/post/await%E7%9A%84%E8%83%8C%E5%90%8E/">await 的背后</a>
       </li>
-      <li>
+      <li data-reveal style="--d: 160ms">
         <time class="post-date" datetime="2022-12-12">12-12</time>
         <a class="post-link" href="/post/%E7%94%A8node%E5%AE%9E%E7%8E%B0%E4%B8%80%E4%B8%AA%E7%AE%80%E5%8D%95%E7%9A%84http%E4%BB%A3%E7%90%86/">用 node 实现一个简单的 http 代理</a>
       </li>
-      <li>
+      <li data-reveal style="--d: 200ms">
         <time class="post-date" datetime="2022-11-21">11-21</time>
         <a class="post-link" href="/post/%E8%AF%97/">诗</a>
       </li>
-      <li>
+      <li data-reveal style="--d: 0ms">
         <time class="post-date" datetime="2022-11-19">11-19</time>
         <a class="post-link" href="/post/%E4%B8%AD%E6%96%87%E7%BC%96%E7%A8%8B%E4%B8%8D%E8%BF%87%E6%98%AF%E5%8F%A6%E4%B8%80%E7%A7%8D%E7%BC%96%E7%A8%8B%E8%AF%AD%E8%A8%80%E6%96%87%E5%AD%A6%E5%8C%96/">中文编程不过是另一种编程语言文学化</a>
       </li>
-      <li>
+      <li data-reveal style="--d: 40ms">
         <time class="post-date" datetime="2022-11-13">11-13</time>
         <a class="post-link" href="/post/how-to-increase-krunner-font/">如何放大 Krunner 的字体</a>
       </li>
-      <li>
+      <li data-reveal style="--d: 80ms">
         <time class="post-date" datetime="2022-10-17">10-17</time>
         <a class="post-link" href="/post/%E5%AF%B9%E6%84%8F%E8%A7%81%E7%9A%84%E5%81%8F%E8%A7%81/">对意见的偏见</a>
       </li>
-      <li>
+      <li data-reveal style="--d: 120ms">
         <time class="post-date" datetime="2022-10-02">10-02</time>
         <a class="post-link" href="/post/a-critique-of-gnu/">对 GNU 的批判</a>
       </li>
-      <li>
+      <li data-reveal style="--d: 160ms">
         <time class="post-date" datetime="2022-09-29">09-29</time>
         <a class="post-link" href="/post/postgre-inheritance/">PostgreSQL 继承的实现</a>
       </li>
-      <li>
+      <li data-reveal style="--d: 200ms">
         <time class="post-date" datetime="2022-09-09">09-09</time>
         <a class="post-link" href="/post/konsole-emoji-show/">解决在 Konsole 下的 Emoji 展示问题</a>
       </li>
-      <li>
+      <li data-reveal style="--d: 0ms">
         <time class="post-date" datetime="2022-09-09">09-09</time>
         <a class="post-link" href="/post/package-snap-to-pkg/">将 snap 打包成 AUR</a>
       </li>
-      <li>
+      <li data-reveal style="--d: 40ms">
         <time class="post-date" datetime="2022-09-04">09-04</time>
         <a class="post-link" href="/post/firefox-pwa/">使用 Firefox PWA</a>
       </li>
-      <li>
+      <li data-reveal style="--d: 80ms">
         <time class="post-date" datetime="2022-09-03">09-03</time>
         <a class="post-link" href="/post/%E6%9C%BA%E5%99%A8%E4%B8%8E%E4%BA%BA/">机器与人</a>
       </li>
-      <li>
+      <li data-reveal style="--d: 120ms">
         <time class="post-date" datetime="2022-08-31">08-31</time>
         <a class="post-link" href="/post/top-down-acid/">自顶向下的 ACID</a>
       </li>
-      <li>
+      <li data-reveal style="--d: 160ms">
         <time class="post-date" datetime="2022-08-26">08-26</time>
         <a class="post-link" href="/post/%E7%90%A2%E8%AF%8D%E9%9B%95%E5%8F%A5/">琢词雕句</a>
       </li>
-      <li>
+      <li data-reveal style="--d: 200ms">
         <time class="post-date" datetime="2022-08-18">08-18</time>
         <a class="post-link" href="/post/%E5%AF%B9golang%E7%9A%84%E6%89%B9%E8%AF%84/">对 Golang 的批评</a>
       </li>
-      <li>
+      <li data-reveal style="--d: 0ms">
         <time class="post-date" datetime="2022-08-14">08-14</time>
         <a class="post-link" href="/post/userchrome-usage/">userChrome.js 的使用</a>
       </li>
-      <li>
+      <li data-reveal style="--d: 40ms">
         <time class="post-date" datetime="2022-08-07">08-07</time>
         <a class="post-link" href="/post/bigfile-problem-for-node/">NodeJs 上的大文件问题</a>
       </li>
-      <li>
+      <li data-reveal style="--d: 80ms">
         <time class="post-date" datetime="2022-08-05">08-05</time>
         <a class="post-link" href="/post/trivial/">琐碎备录</a>
       </li>
-      <li>
+      <li data-reveal style="--d: 120ms">
         <time class="post-date" datetime="2022-07-30">07-30</time>
         <a class="post-link" href="/post/write-a-daemon-with-c-in-linux/">在 Linux 上用 C 写一个守护进程</a>
       </li>
-      <li>
+      <li data-reveal style="--d: 160ms">
         <time class="post-date" datetime="2022-07-27">07-27</time>
         <a class="post-link" href="/post/how-to-use-wine-wechat-setup/">如何使用 wine-wechat-setup</a>
       </li>
-      <li>
+      <li data-reveal style="--d: 200ms">
         <time class="post-date" datetime="2022-07-23">07-23</time>
         <a class="post-link" href="/post/%E5%AD%98%E5%9C%A8%E8%AE%BA%E6%8F%90%E7%BA%B2/">存在论提纲</a>
       </li>
-      <li>
+      <li data-reveal style="--d: 0ms">
         <time class="post-date" datetime="2022-07-07">07-07</time>
         <a class="post-link" href="/post/%E4%BA%BA-%E7%AE%A1%E7%90%86%E4%B8%8E%E8%BD%AF%E4%BB%B6%E5%BC%80%E5%8F%91/">人、管理与软件开发——从敏捷开发谈起</a>
       </li>
-      <li>
+      <li data-reveal style="--d: 40ms">
         <time class="post-date" datetime="2022-07-07">07-07</time>
         <a class="post-link" href="/post/%E8%A7%A3%E4%B8%8D%E6%82%A3%E5%AF%A1%E8%80%8C%E6%82%A3%E4%B8%8D%E5%9D%87/">解“不患寡而患不均”</a>
       </li>
-      <li>
+      <li data-reveal style="--d: 80ms">
         <time class="post-date" datetime="2022-07-02">07-02</time>
         <a class="post-link" href="/post/notion-%E4%BD%BF%E7%94%A8%E4%BD%93%E9%AA%8C/">Notion 使用体验</a>
       </li>
-      <li>
+      <li data-reveal style="--d: 120ms">
         <time class="post-date" datetime="2022-06-24">06-24</time>
         <a class="post-link" href="/post/critical-outline/">批判纲要</a>
       </li>
-      <li>
+      <li data-reveal style="--d: 160ms">
         <time class="post-date" datetime="2022-06-23">06-23</time>
         <a class="post-link" href="/post/%E5%AE%9E%E7%94%A8%E4%B8%8E%E5%AE%9E%E8%B7%B5/">实用与实践</a>
       </li>
-      <li>
+      <li data-reveal style="--d: 200ms">
         <time class="post-date" datetime="2022-06-22">06-22</time>
         <a class="post-link" href="/post/grpc-vs-restful/">gRPC vs RESTful</a>
       </li>
-      <li>
+      <li data-reveal style="--d: 0ms">
         <time class="post-date" datetime="2022-06-11">06-11</time>
         <a class="post-link" href="/post/%E5%85%B3%E4%BA%8E%E5%94%90%E5%B1%B1%E6%89%93%E4%BA%BA%E4%BA%8B%E4%BB%B6%E7%9A%84%E4%B8%80%E7%82%B9%E8%AF%84%E8%AE%BA/">关于唐山打人事件的一点评论</a>
       </li>
-      <li>
+      <li data-reveal style="--d: 40ms">
         <time class="post-date" datetime="2022-06-02">06-02</time>
         <a class="post-link" href="/post/%E8%B0%88%E8%B0%88%E5%A2%A8%E5%AD%90/">谈谈墨子</a>
       </li>
-      <li>
+      <li data-reveal style="--d: 80ms">
         <time class="post-date" datetime="2022-05-31">05-31</time>
         <a class="post-link" href="/post/the-go-scheduler/">GO 的调度器</a>
       </li>
-      <li>
+      <li data-reveal style="--d: 120ms">
         <time class="post-date" datetime="2022-05-30">05-30</time>
         <a class="post-link" href="/post/%E8%B0%88%E8%B0%88%E7%8E%8B%E5%9E%A0/">谈谈王垠</a>
       </li>
-      <li>
+      <li data-reveal style="--d: 160ms">
         <time class="post-date" datetime="2022-05-22">05-22</time>
         <a class="post-link" href="/post/%E7%BB%8F%E6%B5%8E%E5%AD%A6%E6%89%B9%E5%88%A4/">现代经济学批判</a>
       </li>
-      <li>
+      <li data-reveal style="--d: 200ms">
         <time class="post-date" datetime="2022-05-18">05-18</time>
         <a class="post-link" href="/post/%E5%A4%87%E5%BF%98%E5%BD%95/">[置顶] 备忘录</a>
       </li>
-      <li>
+      <li data-reveal style="--d: 0ms">
         <time class="post-date" datetime="2022-05-17">05-17</time>
         <a class="post-link" href="/post/%E4%BA%8B%E4%BB%B6%E6%8D%95%E8%8E%B7%E4%B8%8E%E4%BA%8B%E4%BB%B6%E5%86%92%E6%B3%A1/">《事件捕获与事件冒泡》补遗</a>
       </li>
-      <li>
+      <li data-reveal style="--d: 40ms">
         <time class="post-date" datetime="2022-05-15">05-15</time>
         <a class="post-link" href="/post/%E7%AE%80%E8%B0%88%E5%A5%B3%E6%80%A7%E4%B8%BB%E4%B9%89%E7%9A%84%E9%97%AE%E9%A2%98/">简谈女性主义的问题</a>
       </li>
-      <li>
+      <li data-reveal style="--d: 80ms">
         <time class="post-date" datetime="2022-05-09">05-09</time>
         <a class="post-link" href="/post/%E8%B4%B9%E5%B0%94%E5%B7%B4%E5%93%88%E6%8F%90%E7%BA%B2%E7%9A%84%E7%AC%AC%E4%BA%8C%E6%9D%A1/">费尔巴哈提纲的第二条</a>
       </li>
-      <li>
+      <li data-reveal style="--d: 120ms">
         <time class="post-date" datetime="2022-05-06">05-06</time>
         <a class="post-link" href="/post/nodejs%E5%90%AF%E5%8A%A8%E4%BB%A3%E7%A0%81%E8%A7%A3%E6%9E%90-1/">NodeJs 启动代码解析（一）</a>
       </li>
-      <li>
+      <li data-reveal style="--d: 160ms">
         <time class="post-date" datetime="2022-05-04">05-04</time>
         <a class="post-link" href="/post/%E5%85%B3%E4%BA%8Eip%E6%89%80%E5%B1%9E%E5%9C%B0%E7%9A%84%E5%85%AC%E5%BC%80/">关于 IP 所属地的公开</a>
       </li>
-      <li>
+      <li data-reveal style="--d: 200ms">
         <time class="post-date" datetime="2022-04-20">04-20</time>
         <a class="post-link" href="/post/config-bufline-nvim/">配置 bufferline.nvim</a>
       </li>
-      <li>
+      <li data-reveal style="--d: 0ms">
         <time class="post-date" datetime="2022-04-14">04-14</time>
         <a class="post-link" href="/post/learn-deno-by-example/">从例子开始学习 Deno</a>
       </li>
-      <li>
+      <li data-reveal style="--d: 40ms">
         <time class="post-date" datetime="2022-04-04">04-04</time>
         <a class="post-link" href="/post/maybe-lua-is-not-the-solution/">可能 lua 不是配置 nvim 的最佳解决方案</a>
       </li>
-      <li>
+      <li data-reveal style="--d: 80ms">
         <time class="post-date" datetime="2022-03-31">03-31</time>
         <a class="post-link" href="/post/%E7%8E%B0%E5%9C%A8%E4%B8%8D%E8%80%83%E8%99%91%E6%8A%80%E6%9C%AF%E4%BB%80%E4%B9%88%E6%97%B6%E5%80%99%E8%80%83%E8%99%91/">现在不考虑技术什么时候考虑</a>
       </li>
-      <li>
+      <li data-reveal style="--d: 120ms">
         <time class="post-date" datetime="2022-03-31">03-31</time>
         <a class="post-link" href="/post/different-sort-between-firefox-and-chrome/">sort 在 Chrome 和 Firefox 表现不同</a>
       </li>
-      <li>
+      <li data-reveal style="--d: 160ms">
         <time class="post-date" datetime="2022-03-29">03-29</time>
         <a class="post-link" href="/post/god-is-dead/">已死的上帝</a>
       </li>
-      <li>
+      <li data-reveal style="--d: 200ms">
         <time class="post-date" datetime="2022-03-29">03-29</time>
         <a class="post-link" href="/post/onset-diary/">随记</a>
       </li>
-      <li>
+      <li data-reveal style="--d: 0ms">
         <time class="post-date" datetime="2022-03-19">03-19</time>
         <a class="post-link" href="/post/modern-creator/">现代创作者的异化</a>
       </li>
-      <li>
+      <li data-reveal style="--d: 40ms">
         <time class="post-date" datetime="2022-03-19">03-19</time>
         <a class="post-link" href="/post/gitea-config/">搞定了几个 Gitea 相关的问题</a>
       </li>
-      <li>
+      <li data-reveal style="--d: 80ms">
         <time class="post-date" datetime="2022-03-06">03-06</time>
         <a class="post-link" href="/post/keychron-k2-fn-fixed/">修复 Keychron K2 的 Fn 键在 Arch 上不好使的问题</a>
       </li>
-      <li>
+      <li data-reveal style="--d: 120ms">
         <time class="post-date" datetime="2022-03-05">03-05</time>
         <a class="post-link" href="/post/bluetooth-erabuds-on-linux/">在 Arch 上启用 QCY-T8 蓝牙耳机</a>
       </li>
-      <li>
+      <li data-reveal style="--d: 160ms">
         <time class="post-date" datetime="2022-03-02">03-02</time>
         <a class="post-link" href="/post/how-to-use-ja-netfilter/">如何使用 ja-netfilter</a>
       </li>
-      <li>
+      <li data-reveal style="--d: 200ms">
         <time class="post-date" datetime="2022-02-23">02-23</time>
         <a class="post-link" href="/post/fixed-conflicts-between-coc-and-indentline/">修复 coc.nvim 和 indentLines 的冲突</a>
       </li>
-      <li>
+      <li data-reveal style="--d: 0ms">
         <time class="post-date" datetime="2022-02-16">02-16</time>
         <a class="post-link" href="/post/sed-quickly-note/">sed 速记</a>
       </li>
-      <li>
+      <li data-reveal style="--d: 40ms">
         <time class="post-date" datetime="2022-02-13">02-13</time>
         <a class="post-link" href="/post/keyboard-experience-keychron-k2/">Keychron K2 使用体验</a>
       </li>
-      <li>
+      <li data-reveal style="--d: 80ms">
         <time class="post-date" datetime="2022-02-12">02-12</time>
         <a class="post-link" href="/post/top-blog/">[置顶] 关于本博客</a>
       </li>
-      <li>
+      <li data-reveal style="--d: 120ms">
         <time class="post-date" datetime="2022-02-03">02-03</time>
         <a class="post-link" href="/post/%E8%AF%BB%E4%B8%8A%E6%B5%B7%E6%88%BF%E5%9C%B0%E4%BA%A7%E7%A0%94%E7%A9%B6%E6%81%B6%E6%96%87%E6%9C%89%E6%84%9F/">读上海房地产研究恶文有感</a>
       </li>
-      <li>
+      <li data-reveal style="--d: 160ms">
         <time class="post-date" datetime="2022-01-23">01-23</time>
         <a class="post-link" href="/post/coc-kite-cmp-publish/">coc-kite-cmp 发布</a>
       </li>
-      <li>
+      <li data-reveal style="--d: 200ms">
         <time class="post-date" datetime="2022-01-20">01-20</time>
         <a class="post-link" href="/post/does-open-sources-need-bdfl/">开源社区需要终身仁慈的独裁者吗？</a>
       </li>
-      <li>
+      <li data-reveal style="--d: 0ms">
         <time class="post-date" datetime="2022-01-12">01-12</time>
         <a class="post-link" href="/post/php-study-1/">PHP学习（一）—— 面向过程的 PHP</a>
       </li>
-      <li>
+      <li data-reveal style="--d: 40ms">
         <time class="post-date" datetime="2022-01-11">01-11</time>
         <a class="post-link" href="/post/open-source-is-dying/">开源正在死亡</a>
       </li>
-      <li>
+      <li data-reveal style="--d: 80ms">
         <time class="post-date" datetime="2022-01-09">01-09</time>
         <a class="post-link" href="/post/lua-quickly-begin/">lua 快速入门</a>
       </li>
-      <li>
+      <li data-reveal style="--d: 120ms">
         <time class="post-date" datetime="2022-01-06">01-06</time>
         <a class="post-link" href="/post/%E5%AF%B9%E8%AE%A4%E8%AF%86%E8%AE%BA%E7%9A%84%E7%BA%AF%E7%B2%B9%E6%89%B9%E5%88%A4/">对认识论的纯粹批判</a>
       </li>
@@ -476,271 +483,271 @@
   <section class="archive-year">
     <h2>2021</h2>
     <ul>
-      <li>
+      <li data-reveal style="--d: 0ms">
         <time class="post-date" datetime="2021-12-30">12-30</time>
         <a class="post-link" href="/post/%E4%B8%BA%E4%BB%80%E4%B9%88%E8%BF%98%E6%98%AF%E7%BA%B8%E8%B4%A8%E4%B9%A6/">为什么还是纸质书？</a>
       </li>
-      <li>
+      <li data-reveal style="--d: 40ms">
         <time class="post-date" datetime="2021-12-28">12-28</time>
         <a class="post-link" href="/post/2021%E5%B9%B4%E5%B9%B4%E7%BB%88%E6%80%BB%E7%BB%93/">2021 年年终总结</a>
       </li>
-      <li>
+      <li data-reveal style="--d: 80ms">
         <time class="post-date" datetime="2021-12-28">12-28</time>
         <a class="post-link" href="/post/cc/">圈复杂度</a>
       </li>
-      <li>
+      <li data-reveal style="--d: 120ms">
         <time class="post-date" datetime="2021-12-28">12-28</time>
         <a class="post-link" href="/post/programer-quotes/">广为流传的程序员语录摘抄</a>
       </li>
-      <li>
+      <li data-reveal style="--d: 160ms">
         <time class="post-date" datetime="2021-12-26">12-26</time>
         <a class="post-link" href="/post/%E6%8B%9F%E5%90%88%E8%AE%BA%E4%B8%8E%E8%83%BD%E5%8A%A8%E6%80%A7/">拟合论与能动性</a>
       </li>
-      <li>
+      <li data-reveal style="--d: 200ms">
         <time class="post-date" datetime="2021-12-19">12-19</time>
         <a class="post-link" href="/post/%E4%BC%A4%E5%8F%98/">伤变</a>
       </li>
-      <li>
+      <li data-reveal style="--d: 0ms">
         <time class="post-date" datetime="2021-12-17">12-17</time>
         <a class="post-link" href="/post/type-gymnastics-for-typescript/">TypeScript 类型体操之斐波那契</a>
       </li>
-      <li>
+      <li data-reveal style="--d: 40ms">
         <time class="post-date" datetime="2021-12-16">12-16</time>
         <a class="post-link" href="/post/pain-of-breathing/">呼吸之痛</a>
       </li>
-      <li>
+      <li data-reveal style="--d: 80ms">
         <time class="post-date" datetime="2021-12-10">12-10</time>
         <a class="post-link" href="/post/past-memory-for-high-school/">旧事记——高中</a>
       </li>
-      <li>
+      <li data-reveal style="--d: 120ms">
         <time class="post-date" datetime="2021-12-06">12-06</time>
         <a class="post-link" href="/post/getting-started-with-angular/">Angular 简易入门</a>
       </li>
-      <li>
+      <li data-reveal style="--d: 160ms">
         <time class="post-date" datetime="2021-12-04">12-04</time>
         <a class="post-link" href="/post/chun-qiu-zuozhuan-zhu-1/">抄书——春秋左传注（一）</a>
       </li>
-      <li>
+      <li data-reveal style="--d: 200ms">
         <time class="post-date" datetime="2021-12-03">12-03</time>
         <a class="post-link" href="/post/drop-shadow-hidden-origin-image/">drop-shadow 隐藏原始图像</a>
       </li>
-      <li>
+      <li data-reveal style="--d: 0ms">
         <time class="post-date" datetime="2021-11-30">11-30</time>
         <a class="post-link" href="/post/nginx-route-to-different-items-by-address/">Nginx 按路由分流请求</a>
       </li>
-      <li>
+      <li data-reveal style="--d: 40ms">
         <time class="post-date" datetime="2021-11-29">11-29</time>
         <a class="post-link" href="/post/why-use-or-why-not-use-ts/">为什么使用或为什么不用 TypeScript</a>
       </li>
-      <li>
+      <li data-reveal style="--d: 80ms">
         <time class="post-date" datetime="2021-11-23">11-23</time>
         <a class="post-link" href="/post/github-action-shorthand/">Github Action 使用速记</a>
       </li>
-      <li>
+      <li data-reveal style="--d: 120ms">
         <time class="post-date" datetime="2021-11-08">11-08</time>
         <a class="post-link" href="/post/numpy-knn/">纯 numpy 实现 KNN</a>
       </li>
-      <li>
+      <li data-reveal style="--d: 160ms">
         <time class="post-date" datetime="2021-11-07">11-07</time>
         <a class="post-link" href="/post/why-bfc-can-clear-flow/">为什么 overflow 能够清除 float</a>
       </li>
-      <li>
+      <li data-reveal style="--d: 200ms">
         <time class="post-date" datetime="2021-11-05">11-05</time>
         <a class="post-link" href="/post/minimal-linear-regression-of-tensorflow/">使用 Tensorflow 极简实现线性回归</a>
       </li>
-      <li>
+      <li data-reveal style="--d: 0ms">
         <time class="post-date" datetime="2021-10-31">10-31</time>
         <a class="post-link" href="/post/talk-about-rust-memory/">简单谈一谈 Rust 的内存管理</a>
       </li>
-      <li>
+      <li data-reveal style="--d: 40ms">
         <time class="post-date" datetime="2021-10-30">10-30</time>
         <a class="post-link" href="/post/discussion-of-death/">对死亡的讨论</a>
       </li>
-      <li>
+      <li data-reveal style="--d: 80ms">
         <time class="post-date" datetime="2021-10-30">10-30</time>
         <a class="post-link" href="/post/arch-pack-memo/">Arch 打包备忘录</a>
       </li>
-      <li>
+      <li data-reveal style="--d: 120ms">
         <time class="post-date" datetime="2021-10-22">10-22</time>
         <a class="post-link" href="/post/numpy-basic/">numpy 基础</a>
       </li>
-      <li>
+      <li data-reveal style="--d: 160ms">
         <time class="post-date" datetime="2021-10-22">10-22</time>
         <a class="post-link" href="/post/different-command-read-between-zsh-and-bash/">read 在 zsh 和 bash 下的不同</a>
       </li>
-      <li>
+      <li data-reveal style="--d: 200ms">
         <time class="post-date" datetime="2021-10-22">10-22</time>
         <a class="post-link" href="/post/hugo-patch-with-pandoc/">给 Hugo 增加一些 Pandoc 支持增强</a>
       </li>
-      <li>
+      <li data-reveal style="--d: 0ms">
         <time class="post-date" datetime="2021-10-18">10-18</time>
         <a class="post-link" href="/post/tensorflow-tutorial-math-basis/">Tensorflow 入门之数学基础</a>
       </li>
-      <li>
+      <li data-reveal style="--d: 40ms">
         <time class="post-date" datetime="2021-10-14">10-14</time>
         <a class="post-link" href="/post/collabora-install/">安装 Collabora Office</a>
       </li>
-      <li>
+      <li data-reveal style="--d: 80ms">
         <time class="post-date" datetime="2021-10-08">10-08</time>
         <a class="post-link" href="/post/win-numb/">赢麻了</a>
       </li>
-      <li>
+      <li data-reveal style="--d: 120ms">
         <time class="post-date" datetime="2021-10-02">10-02</time>
         <a class="post-link" href="/post/rxjs-exploration/">RxJs 初探 —— 基于事件为中心的编程</a>
       </li>
-      <li>
+      <li data-reveal style="--d: 160ms">
         <time class="post-date" datetime="2021-10-01">10-01</time>
         <a class="post-link" href="/post/on-concrete-people-and-abstract-people/">论具体的人与抽象的人</a>
       </li>
-      <li>
+      <li data-reveal style="--d: 200ms">
         <time class="post-date" datetime="2021-09-27">09-27</time>
         <a class="post-link" href="/post/sku-algorithm/">Sku 算法浅讲</a>
       </li>
-      <li>
+      <li data-reveal style="--d: 0ms">
         <time class="post-date" datetime="2021-09-27">09-27</time>
         <a class="post-link" href="/post/essay-1/">随笔之一</a>
       </li>
-      <li>
+      <li data-reveal style="--d: 40ms">
         <time class="post-date" datetime="2021-09-27">09-27</time>
         <a class="post-link" href="/post/git-merge-unrealted-histories/">如何合并 Git 无关历史</a>
       </li>
-      <li>
+      <li data-reveal style="--d: 80ms">
         <time class="post-date" datetime="2021-09-22">09-22</time>
         <a class="post-link" href="/post/minikube-introduction/">Minikube 简介</a>
       </li>
-      <li>
+      <li data-reveal style="--d: 120ms">
         <time class="post-date" datetime="2021-09-22">09-22</time>
         <a class="post-link" href="/post/why-and-how-use-zsh-this-way/">为什么使用 zsh 以及为什么这样使用</a>
       </li>
-      <li>
+      <li data-reveal style="--d: 160ms">
         <time class="post-date" datetime="2021-09-20">09-20</time>
         <a class="post-link" href="/post/write-a-bash-complete/">写一个 Bash 补全函数</a>
       </li>
-      <li>
+      <li data-reveal style="--d: 200ms">
         <time class="post-date" datetime="2021-09-13">09-13</time>
         <a class="post-link" href="/post/kk_tianya/">关于天涯神帖的议论</a>
       </li>
-      <li>
+      <li data-reveal style="--d: 0ms">
         <time class="post-date" datetime="2021-09-12">09-12</time>
         <a class="post-link" href="/post/remote-windows/">远程连接 Windows 开发的诸多尝试</a>
       </li>
-      <li>
+      <li data-reveal style="--d: 40ms">
         <time class="post-date" datetime="2021-09-12">09-12</time>
         <a class="post-link" href="/post/write-hello-world-by-objective-c/">在 Linux 下使用 Objective-C 编程</a>
       </li>
-      <li>
+      <li data-reveal style="--d: 80ms">
         <time class="post-date" datetime="2021-09-12">09-12</time>
         <a class="post-link" href="/post/yuzu-setup/">使用 yuzu 模拟器玩《月姬R》</a>
       </li>
-      <li>
+      <li data-reveal style="--d: 120ms">
         <time class="post-date" datetime="2021-08-26">08-26</time>
         <a class="post-link" href="/post/vue3_2-setup/">Vue 3.2 &lt;script setup&gt; 摘要</a>
       </li>
-      <li>
+      <li data-reveal style="--d: 160ms">
         <time class="post-date" datetime="2021-08-24">08-24</time>
         <a class="post-link" href="/post/sharp/">使用 Sharp 压缩图片、改变图片大小</a>
       </li>
-      <li>
+      <li data-reveal style="--d: 200ms">
         <time class="post-date" datetime="2021-08-24">08-24</time>
         <a class="post-link" href="/post/function-comment/">函数式的骨感</a>
       </li>
-      <li>
+      <li data-reveal style="--d: 0ms">
         <time class="post-date" datetime="2021-08-22">08-22</time>
         <a class="post-link" href="/post/how-to-write-a-deep-copy-function/">如何写一个深拷贝函数</a>
       </li>
-      <li>
+      <li data-reveal style="--d: 40ms">
         <time class="post-date" datetime="2021-08-15">08-15</time>
         <a class="post-link" href="/post/chrome-extensions/">如何编写一个 Chrome 扩展</a>
       </li>
-      <li>
+      <li data-reveal style="--d: 80ms">
         <time class="post-date" datetime="2021-07-24">07-24</time>
         <a class="post-link" href="/post/anbox-install-guide/">安装 Anbox for Arch</a>
       </li>
-      <li>
+      <li data-reveal style="--d: 120ms">
         <time class="post-date" datetime="2021-07-11">07-11</time>
         <a class="post-link" href="/post/v8-study-1/">v8 学习（一）——编译个v8 好麻烦啊！</a>
       </li>
-      <li>
+      <li data-reveal style="--d: 160ms">
         <time class="post-date" datetime="2021-07-10">07-10</time>
         <a class="post-link" href="/post/flex/">flex 布局简说</a>
       </li>
-      <li>
+      <li data-reveal style="--d: 200ms">
         <time class="post-date" datetime="2021-06-08">06-08</time>
         <a class="post-link" href="/post/postgresql-tricks-1/">Postgresql 创建用户和数据库并赋权</a>
       </li>
-      <li>
+      <li data-reveal style="--d: 0ms">
         <time class="post-date" datetime="2021-05-30">05-30</time>
         <a class="post-link" href="/post/whoogle-self-host/">使用 Whoogle 自建搜索网站</a>
       </li>
-      <li>
+      <li data-reveal style="--d: 40ms">
         <time class="post-date" datetime="2021-05-24">05-24</time>
         <a class="post-link" href="/post/art-html/">写了一个基于 art 的静态网页模块化项目</a>
       </li>
-      <li>
+      <li data-reveal style="--d: 80ms">
         <time class="post-date" datetime="2021-05-21">05-21</time>
         <a class="post-link" href="/post/troubleshoot-pleroma/">Pleroma 安装排雷</a>
       </li>
-      <li>
+      <li data-reveal style="--d: 120ms">
         <time class="post-date" datetime="2021-05-06">05-06</time>
         <a class="post-link" href="/post/cognitive-complexity/">认知复杂度——代码质量初探</a>
       </li>
-      <li>
+      <li data-reveal style="--d: 160ms">
         <time class="post-date" datetime="2021-05-05">05-05</time>
         <a class="post-link" href="/post/%E6%94%BF%E6%B2%BB%E8%A1%8C%E5%8A%A8%E8%AE%BA%E8%AE%A2%E6%AD%A3/">关于政治行动论的修正</a>
       </li>
-      <li>
+      <li data-reveal style="--d: 200ms">
         <time class="post-date" datetime="2021-05-04">05-04</time>
         <a class="post-link" href="/post/%E6%94%BF%E6%B2%BB%E8%A1%8C%E5%8A%A8%E8%AE%BA/">政治行动论——反政治光谱的新政治光谱</a>
       </li>
-      <li>
+      <li data-reveal style="--d: 0ms">
         <time class="post-date" datetime="2021-04-27">04-27</time>
         <a class="post-link" href="/post/unlock-screen-sercet/">在 root 下去除 MIUI 锁屏密码</a>
       </li>
-      <li>
+      <li data-reveal style="--d: 40ms">
         <time class="post-date" datetime="2021-04-26">04-26</time>
         <a class="post-link" href="/post/fix-locale/">修复 Broken 了的 locale</a>
       </li>
-      <li>
+      <li data-reveal style="--d: 80ms">
         <time class="post-date" datetime="2021-04-11">04-11</time>
         <a class="post-link" href="/post/why-choose-linux-desktop/">为什么选择 Linux 桌面</a>
       </li>
-      <li>
+      <li data-reveal style="--d: 120ms">
         <time class="post-date" datetime="2021-04-11">04-11</time>
         <a class="post-link" href="/post/study-front-end-way/">前端学习之路</a>
       </li>
-      <li>
+      <li data-reveal style="--d: 160ms">
         <time class="post-date" datetime="2021-04-11">04-11</time>
         <a class="post-link" href="/post/essay-%E7%A7%91%E5%B9%BB%E5%B0%8F%E8%AF%B4%E4%B8%AD%E7%9A%84%E6%9C%BA%E5%99%A8%E4%BA%BA/">关于科幻小说中的机器人，或者是人工智能的讨论</a>
       </li>
-      <li>
+      <li data-reveal style="--d: 200ms">
         <time class="post-date" datetime="2021-04-10">04-10</time>
         <a class="post-link" href="/post/philosophy-weimingzi/">对未明子视频的评价</a>
       </li>
-      <li>
+      <li data-reveal style="--d: 0ms">
         <time class="post-date" datetime="2021-04-05">04-05</time>
         <a class="post-link" href="/post/philosophy-miletos/">哲学原著选读笔记——米利都学派</a>
       </li>
-      <li>
+      <li data-reveal style="--d: 40ms">
         <time class="post-date" datetime="2021-03-21">03-21</time>
         <a class="post-link" href="/post/npm-pack-guide/">npm 打包指南</a>
       </li>
-      <li>
+      <li data-reveal style="--d: 80ms">
         <time class="post-date" datetime="2021-02-28">02-28</time>
         <a class="post-link" href="/post/jest-api-test-supertest/">使用 jest 和 supertest 进行接口测试</a>
       </li>
-      <li>
+      <li data-reveal style="--d: 120ms">
         <time class="post-date" datetime="2021-02-21">02-21</time>
         <a class="post-link" href="/post/rn-android-docker/">在 Docker 内编译 React Native</a>
       </li>
-      <li>
+      <li data-reveal style="--d: 160ms">
         <time class="post-date" datetime="2021-02-16">02-16</time>
         <a class="post-link" href="/post/svelte-todo/">用 Svelte 写个简单的 Todo</a>
       </li>
-      <li>
+      <li data-reveal style="--d: 200ms">
         <time class="post-date" datetime="2021-01-24">01-24</time>
         <a class="post-link" href="/post/for-recent-things/">为了一些近期的新闻所写的随笔</a>
       </li>
-      <li>
+      <li data-reveal style="--d: 0ms">
         <time class="post-date" datetime="2021-01-03">01-03</time>
         <a class="post-link" href="/post/2020-summary/">2020 总结</a>
       </li>
@@ -749,35 +756,35 @@
   <section class="archive-year">
     <h2>2020</h2>
     <ul>
-      <li>
+      <li data-reveal style="--d: 0ms">
         <time class="post-date" datetime="2020-12-02">12-02</time>
         <a class="post-link" href="/post/react-native-begin/">初识 React Native （一）</a>
       </li>
-      <li>
+      <li data-reveal style="--d: 40ms">
         <time class="post-date" datetime="2020-11-15">11-15</time>
         <a class="post-link" href="/post/how-to-use-webhook-to-deploy-project/">如何使用 Webhook 来实现自动部署项目</a>
       </li>
-      <li>
+      <li data-reveal style="--d: 80ms">
         <time class="post-date" datetime="2020-11-14">11-14</time>
         <a class="post-link" href="/post/move-to-hugo/">迁移到 Hugo 上</a>
       </li>
-      <li>
+      <li data-reveal style="--d: 120ms">
         <time class="post-date" datetime="2020-04-07">04-07</time>
         <a class="post-link" href="/post/elasticsearch-update/">elasticsearch 频繁更新问题</a>
       </li>
-      <li>
+      <li data-reveal style="--d: 160ms">
         <time class="post-date" datetime="2020-03-30">03-30</time>
         <a class="post-link" href="/post/elasticsearch/">elasticsearch 的简单使用</a>
       </li>
-      <li>
+      <li data-reveal style="--d: 200ms">
         <time class="post-date" datetime="2020-02-15">02-15</time>
         <a class="post-link" href="/post/rinted/">rinted 做端口转发</a>
       </li>
-      <li>
+      <li data-reveal style="--d: 0ms">
         <time class="post-date" datetime="2020-01-27">01-27</time>
         <a class="post-link" href="/post/qosnodejs/">写个简单的 QOS</a>
       </li>
-      <li>
+      <li data-reveal style="--d: 40ms">
         <time class="post-date" datetime="2020-01-18">01-18</time>
         <a class="post-link" href="/post/mysqlfix/">解决 mysql 进程无法启动的问题</a>
       </li>
@@ -786,87 +793,87 @@
   <section class="archive-year">
     <h2>2019</h2>
     <ul>
-      <li>
+      <li data-reveal style="--d: 0ms">
         <time class="post-date" datetime="2019-12-31">12-31</time>
         <a class="post-link" href="/post/2019%E6%80%BB%E7%BB%93/">2019总结</a>
       </li>
-      <li>
+      <li data-reveal style="--d: 40ms">
         <time class="post-date" datetime="2019-12-22">12-22</time>
         <a class="post-link" href="/post/css%E7%BB%98%E5%88%B6%E4%B8%89%E8%A7%92%E5%BD%A2/">css绘制三角形</a>
       </li>
-      <li>
+      <li data-reveal style="--d: 80ms">
         <time class="post-date" datetime="2019-12-15">12-15</time>
         <a class="post-link" href="/post/%E6%9C%8D%E5%8A%A1%E5%99%A8%E6%95%85%E9%9A%9C%E6%97%A5%E5%BF%97/">服务器故障日志</a>
       </li>
-      <li>
+      <li data-reveal style="--d: 120ms">
         <time class="post-date" datetime="2019-12-08">12-08</time>
         <a class="post-link" href="/post/angular-virtual-scroll/">angular 虚拟滚动的一些坑</a>
       </li>
-      <li>
+      <li data-reveal style="--d: 160ms">
         <time class="post-date" datetime="2019-12-01">12-01</time>
         <a class="post-link" href="/post/node-express-source-read/">Express 源码阅读（一）</a>
       </li>
-      <li>
+      <li data-reveal style="--d: 200ms">
         <time class="post-date" datetime="2019-11-24">11-24</time>
         <a class="post-link" href="/post/linux-systemdnspawn/">systemd-nspawn 的简单使用</a>
       </li>
-      <li>
+      <li data-reveal style="--d: 0ms">
         <time class="post-date" datetime="2019-11-17">11-17</time>
         <a class="post-link" href="/post/linux-backup/">在 linux 下备份系统</a>
       </li>
-      <li>
+      <li data-reveal style="--d: 40ms">
         <time class="post-date" datetime="2019-11-10">11-10</time>
         <a class="post-link" href="/post/docker-emacs/">玩玩 docker emacs</a>
       </li>
-      <li>
+      <li data-reveal style="--d: 80ms">
         <time class="post-date" datetime="2019-11-03">11-03</time>
         <a class="post-link" href="/post/infinality-font/">infinality font 字体渲染安装</a>
       </li>
-      <li>
+      <li data-reveal style="--d: 120ms">
         <time class="post-date" datetime="2019-10-31">10-31</time>
         <a class="post-link" href="/post/emacs-hacking/">happy hacking emacs</a>
       </li>
-      <li>
+      <li data-reveal style="--d: 160ms">
         <time class="post-date" datetime="2019-10-27">10-27</time>
         <a class="post-link" href="/post/websocket/">长连接与 Websocket</a>
       </li>
-      <li>
+      <li data-reveal style="--d: 200ms">
         <time class="post-date" datetime="2019-10-20">10-20</time>
         <a class="post-link" href="/post/src-node-%E7%AE%80%E5%8D%95%E7%9A%84%E9%94%81%E5%AE%9E%E7%8E%B0-js/">分布式锁的简单实现</a>
       </li>
-      <li>
+      <li data-reveal style="--d: 0ms">
         <time class="post-date" datetime="2019-10-04">10-04</time>
         <a class="post-link" href="/post/src-java-hashmap/">Java 源码阅读之 HashMap</a>
       </li>
-      <li>
+      <li data-reveal style="--d: 40ms">
         <time class="post-date" datetime="2019-07-04">07-04</time>
         <a class="post-link" href="/post/%E9%9A%8F%E7%AC%94-readingback/">读书的退步</a>
       </li>
-      <li>
+      <li data-reveal style="--d: 80ms">
         <time class="post-date" datetime="2019-06-27">06-27</time>
         <a class="post-link" href="/post/nodejs-express-1/">Express 学习(一)</a>
       </li>
-      <li>
+      <li data-reveal style="--d: 120ms">
         <time class="post-date" datetime="2019-06-26">06-26</time>
         <a class="post-link" href="/post/linux-ppa-add/">在 Debian 下使用 PPA</a>
       </li>
-      <li>
+      <li data-reveal style="--d: 160ms">
         <time class="post-date" datetime="2019-03-22">03-22</time>
         <a class="post-link" href="/post/algorithm-lic/">最长上升子序列模板</a>
       </li>
-      <li>
+      <li data-reveal style="--d: 200ms">
         <time class="post-date" datetime="2019-03-22">03-22</time>
         <a class="post-link" href="/post/algorithm-rmq-segdp/">动态规划求解 RMQ 问题</a>
       </li>
-      <li>
+      <li data-reveal style="--d: 0ms">
         <time class="post-date" datetime="2019-03-08">03-08</time>
         <a class="post-link" href="/post/algorithm-segtree/">线段树算法</a>
       </li>
-      <li>
+      <li data-reveal style="--d: 40ms">
         <time class="post-date" datetime="2019-01-31">01-31</time>
         <a class="post-link" href="/post/vim-rime/">在 vim 下修改自然码码表</a>
       </li>
-      <li>
+      <li data-reveal style="--d: 80ms">
         <time class="post-date" datetime="2019-01-17">01-17</time>
         <a class="post-link" href="/post/vimscript-windowscmd/">写一个 vim 窗口跳转</a>
       </li>
@@ -875,135 +882,135 @@
   <section class="archive-year">
     <h2>2018</h2>
     <ul>
-      <li>
+      <li data-reveal style="--d: 0ms">
         <time class="post-date" datetime="2018-12-27">12-27</time>
         <a class="post-link" href="/post/spring-tutorial/">spring 初步（一）</a>
       </li>
-      <li>
+      <li data-reveal style="--d: 40ms">
         <time class="post-date" datetime="2018-12-26">12-26</time>
         <a class="post-link" href="/post/latex/">latex 部分常用公式代码</a>
       </li>
-      <li>
+      <li data-reveal style="--d: 80ms">
         <time class="post-date" datetime="2018-12-26">12-26</time>
         <a class="post-link" href="/post/emacs-org-mode/">org-mode 个人常用快捷键</a>
       </li>
-      <li>
+      <li data-reveal style="--d: 120ms">
         <time class="post-date" datetime="2018-12-07">12-07</time>
         <a class="post-link" href="/post/python-flask-flaskr-2/">Flask 入门项目 Flaskr（二）</a>
       </li>
-      <li>
+      <li data-reveal style="--d: 160ms">
         <time class="post-date" datetime="2018-12-06">12-06</time>
         <a class="post-link" href="/post/python-flask-flaskr/">Flask 入门项目 Flaskr（一）</a>
       </li>
-      <li>
+      <li data-reveal style="--d: 200ms">
         <time class="post-date" datetime="2018-12-02">12-02</time>
         <a class="post-link" href="/post/java-hibernate-struts/">openjdk 11 配置 struts 2.5 &#43; hibernate 5.3 环境</a>
       </li>
-      <li>
+      <li data-reveal style="--d: 0ms">
         <time class="post-date" datetime="2018-11-28">11-28</time>
         <a class="post-link" href="/post/ssr-install/">在linux 上安装 ssr</a>
       </li>
-      <li>
+      <li data-reveal style="--d: 40ms">
         <time class="post-date" datetime="2018-10-28">10-28</time>
         <a class="post-link" href="/post/java-idea-maven/">idea 一直加载 maven</a>
       </li>
-      <li>
+      <li data-reveal style="--d: 80ms">
         <time class="post-date" datetime="2018-10-26">10-26</time>
         <a class="post-link" href="/post/python-import/">python3 在不同目录下 import 其他py 文件</a>
       </li>
-      <li>
+      <li data-reveal style="--d: 120ms">
         <time class="post-date" datetime="2018-10-17">10-17</time>
         <a class="post-link" href="/post/python-base64/">python3 下使用 base64</a>
       </li>
-      <li>
+      <li data-reveal style="--d: 160ms">
         <time class="post-date" datetime="2018-10-13">10-13</time>
         <a class="post-link" href="/post/nginx-openssl/">使用 OpenSSL 自建 CA</a>
       </li>
-      <li>
+      <li data-reveal style="--d: 200ms">
         <time class="post-date" datetime="2018-10-12">10-12</time>
         <a class="post-link" href="/post/nginx-pixiv-2/">nginx 反向代理上 Pixiv（二）</a>
       </li>
-      <li>
+      <li data-reveal style="--d: 0ms">
         <time class="post-date" datetime="2018-10-07">10-07</time>
         <a class="post-link" href="/post/js-dom-watch/">js 实现 DOM 监视</a>
       </li>
-      <li>
+      <li data-reveal style="--d: 40ms">
         <time class="post-date" datetime="2018-10-05">10-05</time>
         <a class="post-link" href="/post/js-tampermonkey-user-script/">新写了两个油猴脚本</a>
       </li>
-      <li>
+      <li data-reveal style="--d: 80ms">
         <time class="post-date" datetime="2018-09-24">09-24</time>
         <a class="post-link" href="/post/nginx-pixiv/">nginx 反向代理上 Pixiv</a>
       </li>
-      <li>
+      <li data-reveal style="--d: 120ms">
         <time class="post-date" datetime="2018-09-09">09-09</time>
         <a class="post-link" href="/post/linux-deb-package/">deb 打包指北</a>
       </li>
-      <li>
+      <li data-reveal style="--d: 160ms">
         <time class="post-date" datetime="2018-09-08">09-08</time>
         <a class="post-link" href="/post/linux-nvidia-bumblebee/">在 linux 下搞定 nvidia 双显卡</a>
       </li>
-      <li>
+      <li data-reveal style="--d: 200ms">
         <time class="post-date" datetime="2018-09-06">09-06</time>
         <a class="post-link" href="/post/java-struts-idea/">在 idea 中布置 struts 2.5</a>
       </li>
-      <li>
+      <li data-reveal style="--d: 0ms">
         <time class="post-date" datetime="2018-09-05">09-05</time>
         <a class="post-link" href="/post/linux-hostname/">hostname 也不要随便取</a>
       </li>
-      <li>
+      <li data-reveal style="--d: 40ms">
         <time class="post-date" datetime="2018-09-03">09-03</time>
         <a class="post-link" href="/post/software-graph-easy/">安装 graph-easy</a>
       </li>
-      <li>
+      <li data-reveal style="--d: 80ms">
         <time class="post-date" datetime="2018-09-02">09-02</time>
         <a class="post-link" href="/post/software-deepin-wine/">安装 deepin-wine 到 debian 上</a>
       </li>
-      <li>
+      <li data-reveal style="--d: 120ms">
         <time class="post-date" datetime="2018-08-30">08-30</time>
         <a class="post-link" href="/post/vim-learn-textobject/">vim 学习笔记（一）</a>
       </li>
-      <li>
+      <li data-reveal style="--d: 160ms">
         <time class="post-date" datetime="2018-08-29">08-29</time>
         <a class="post-link" href="/post/python-bilibili-cover/">python 爬虫获取 bilibili 封面</a>
       </li>
-      <li>
+      <li data-reveal style="--d: 200ms">
         <time class="post-date" datetime="2018-08-29">08-29</time>
         <a class="post-link" href="/post/software-netease-linux/">网易云音乐 for linux 不用 root 打开</a>
       </li>
-      <li>
+      <li data-reveal style="--d: 0ms">
         <time class="post-date" datetime="2018-08-28">08-28</time>
         <a class="post-link" href="/post/python-learn/">python 实现尾递归斐波那契数列</a>
       </li>
-      <li>
+      <li data-reveal style="--d: 40ms">
         <time class="post-date" datetime="2018-08-27">08-27</time>
         <a class="post-link" href="/post/python-bak-1/">python 备忘录（一）</a>
       </li>
-      <li>
+      <li data-reveal style="--d: 80ms">
         <time class="post-date" datetime="2018-08-27">08-27</time>
         <a class="post-link" href="/post/net-musicvue-problem-set2/">将 router 的 js 混成一个</a>
       </li>
-      <li>
+      <li data-reveal style="--d: 120ms">
         <time class="post-date" datetime="2018-08-26">08-26</time>
         <a class="post-link" href="/post/nodejs-es6-import/">nodejs 的 import</a>
       </li>
-      <li>
+      <li data-reveal style="--d: 160ms">
         <time class="post-date" datetime="2018-08-26">08-26</time>
         <a class="post-link" href="/post/linux-desktop/">linux 桌面简单体验（一） ———— 关于 linux desktop 使用的总结</a>
       </li>
-      <li>
+      <li data-reveal style="--d: 200ms">
         <time class="post-date" datetime="2018-08-26">08-26</time>
         <a class="post-link" href="/post/net-musicvue-problem-set1/">webpack 的 require 和 import 相关的一点问题</a>
       </li>
-      <li>
+      <li data-reveal style="--d: 0ms">
         <time class="post-date" datetime="2018-08-25">08-25</time>
         <a class="post-link" href="/post/%E5%85%B3%E4%BA%8E%E6%9A%91%E5%81%87%E7%9A%84%E6%80%BB%E7%BB%93/">关于暑假的总结</a>
       </li>
-      <li>
+      <li data-reveal style="--d: 40ms">
         <time class="post-date" datetime="2018-08-25">08-25</time>
         <a class="post-link" href="/post/firstblog/">FirstBlog</a>
       </li>
-      <li>
+      <li data-reveal style="--d: 80ms">
         <time class="post-date" datetime="2018-08-25">08-25</time>
         <a class="post-link" href="/post/hello-world/">Hello World</a>
       </li>
@@ -1021,6 +1028,6 @@
     </span>
   </div>
 </footer>
-<script src="/js/main.min.4e9b5fed3727f844f32c9f27109f222f562598277c6239313f5ee9997102a1b5.js" integrity="sha256-Tptf7Tcn&#43;ETzLJ8nEJ8iL1YlmCd8YjkxP17pmXECobU=" defer></script>
+<script src="/js/main.min.5397e1a127772dd73ed13e7465419333493a937f2ef791be3bb9566c47219d39.js" integrity="sha256-U5fhoSd3Ldc&#43;0T50ZUGTM0k6k38u95G&#43;O7lWbEchnTk=" defer></script>
   </body>
 </html>

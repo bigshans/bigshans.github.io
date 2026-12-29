@@ -14,20 +14,27 @@
 <link rel="sitemap" type="application/xml" href="/sitemap.xml">
 <script>
   (function () {
+    document.documentElement.classList.add("js");
     try {
       var t = localStorage.getItem("theme");
       if (t === "dark" || t === "light") document.documentElement.dataset.theme = t;
     } catch (e) {}
+    window.setTimeout(function () {
+      if (!window.__inkRevealReady) {
+        document.querySelectorAll("[data-reveal]").forEach(function (el) {
+          el.classList.add("is-visible");
+        });
+      }
+    }, 1500);
   })();
 </script>
-<link rel="stylesheet" href="/css/main.min.2c0ad16290f47d305a66411f7a881c0ef7e389993dab2c6460934f9c824aa08e.css" integrity="sha256-LArRYpD0fTBaZkEfeogcDvfjiZk9qyxkYJNPnIJKoI4=">
+<link rel="stylesheet" href="/css/main.min.519e961060df42db2447ccd35cd404a3ff14620e9b3cefb27539c759d08c8b2e.css" integrity="sha256-UZ6WEGDfQtskR8zTXNQEo/8UYg6bPO&#43;ydTnHWdCMiy4=">
 </head>
   <body>
     <a class="skip-link" href="#main">跳到正文</a><header class="site-header">
   <div class="wrap header-inner">
     <a class="brand" href="/" aria-label="Bigshans&#39; Blog">
       <span class="brand-text">Bigshans&#39; Blog</span>
-      <span class="brand-seal" aria-hidden="true">山</span>
     </a>
     <nav class="site-nav" aria-label="主导航">
       <a href="/" aria-current="page">首页</a>
@@ -48,14 +55,14 @@
 <main id="main">
       <div class="wrap">
   <div style="padding-top:2.25rem"><ul class="post-list">
-  <li>
+  <li data-reveal style="--d: 0ms">
     <time class="post-date" datetime="2022-12-15">2022-12-15</time>
     <div class="post-entry">
       <a class="post-link" href="/post/await%E7%9A%84%E8%83%8C%E5%90%8E/">await 的背后</a>
       <p class="post-summary">我们一般会认为 async/await 是 Promise 的语法糖，实际上也没有错。但在 Node 10 的时候，一个 await 会产生三个微任务，导致单个 await 的性能远不如 Promise ，但在 Node …</p>
     </div>
   </li>
-  <li>
+  <li data-reveal style="--d: 40ms">
     <time class="post-date" datetime="2022-12-12">2022-12-12</time>
     <div class="post-entry">
       <a class="post-link" href="/post/%E7%94%A8node%E5%AE%9E%E7%8E%B0%E4%B8%80%E4%B8%AA%E7%AE%80%E5%8D%95%E7%9A%84http%E4%BB%A3%E7%90%86/">用 node 实现一个简单的 http 代理</a>
@@ -63,7 +70,7 @@
 普通代理 const http = require(&#39;http&#39;); const url = require(&#39;url&#39;); …</p>
     </div>
   </li>
-  <li>
+  <li data-reveal style="--d: 80ms">
     <time class="post-date" datetime="2022-11-21">2022-11-21</time>
     <div class="post-entry">
       <a class="post-link" href="/post/%E8%AF%97/">诗</a>
@@ -71,7 +78,7 @@
 一 | 世界，把我杀了吧！ | 把我的血 | 我的内脏，还有骨骼 | 哦，我的心，我的心哟！ | 喂给尚还在腐烂的泥土 | 喂给尚还在饥饿的蛆虫 | 喂给尚已死去，已干净的生灵 | 钟声已到，不要留恋 | …</p>
     </div>
   </li>
-  <li>
+  <li data-reveal style="--d: 120ms">
     <time class="post-date" datetime="2022-11-19">2022-11-19</time>
     <div class="post-entry">
       <a class="post-link" href="/post/%E4%B8%AD%E6%96%87%E7%BC%96%E7%A8%8B%E4%B8%8D%E8%BF%87%E6%98%AF%E5%8F%A6%E4%B8%80%E7%A7%8D%E7%BC%96%E7%A8%8B%E8%AF%AD%E8%A8%80%E6%96%87%E5%AD%A6%E5%8C%96/">中文编程不过是另一种编程语言文学化</a>
@@ -80,7 +87,7 @@
 英语母语者在用英语编程时，可能并不像某些中文编程爱好者所想的那么容易。首先，所谓的英文编程，也 …</p>
     </div>
   </li>
-  <li>
+  <li data-reveal style="--d: 160ms">
     <time class="post-date" datetime="2022-11-13">2022-11-13</time>
     <div class="post-entry">
       <a class="post-link" href="/post/how-to-increase-krunner-font/">如何放大 Krunner 的字体</a>
@@ -88,21 +95,21 @@
 Krunner 的字体在 Plasma 下表现不 …</p>
     </div>
   </li>
-  <li>
+  <li data-reveal style="--d: 200ms">
     <time class="post-date" datetime="2022-10-17">2022-10-17</time>
     <div class="post-entry">
       <a class="post-link" href="/post/%E5%AF%B9%E6%84%8F%E8%A7%81%E7%9A%84%E5%81%8F%E8%A7%81/">对意见的偏见</a>
       <p class="post-summary">鄙夷意见的传统从巴门尼德就开始了，认为“存在者存在，不存在者不存在”。但这里显然有一个元认识问题，为什么存在者可以被意识，而不存在者也被意识了呢？显然，这个问题很少有哲学家触及，因为这几乎是一个悖伦。如果说意识的认识并不 …</p>
     </div>
   </li>
-  <li>
+  <li data-reveal style="--d: 0ms">
     <time class="post-date" datetime="2022-10-02">2022-10-02</time>
     <div class="post-entry">
       <a class="post-link" href="/post/a-critique-of-gnu/">对 GNU 的批判</a>
       <p class="post-summary">谈及 GNU ，我们总是称赞他们在过去，铸就了现代互联网的基础，但至于现在，则成了一种小众的趣味。这个问题比较复杂，简单来说，就是个人自由主义在面对资本主义的妥协性。虽然，我们不能整体说，是因为 GNU 的问题，但这并不 …</p>
     </div>
   </li>
-  <li>
+  <li data-reveal style="--d: 40ms">
     <time class="post-date" datetime="2022-09-29">2022-09-29</time>
     <div class="post-entry">
       <a class="post-link" href="/post/postgre-inheritance/">PostgreSQL 继承的实现</a>
@@ -110,7 +117,7 @@ Krunner 的字体在 Plasma 下表现不 …</p>
 PostgreSQL 继承之后，子表和父表是两张表，仅仅具有一部分相同的 …</p>
     </div>
   </li>
-  <li>
+  <li data-reveal style="--d: 80ms">
     <time class="post-date" datetime="2022-09-09">2022-09-09</time>
     <div class="post-entry">
       <a class="post-link" href="/post/konsole-emoji-show/">解决在 Konsole 下的 Emoji 展示问题</a>
@@ -118,7 +125,7 @@ PostgreSQL 继承之后，子表和父表是两张表，仅仅具有一部分相
 这里借助 Noto Emoji 来处理。 Arch 下安装 …</p>
     </div>
   </li>
-  <li>
+  <li data-reveal style="--d: 120ms">
     <time class="post-date" datetime="2022-09-09">2022-09-09</time>
     <div class="post-entry">
       <a class="post-link" href="/post/package-snap-to-pkg/">将 snap 打包成 AUR</a>
@@ -146,6 +153,6 @@ PostgreSQL 继承之后，子表和父表是两张表，仅仅具有一部分相
     </span>
   </div>
 </footer>
-<script src="/js/main.min.4e9b5fed3727f844f32c9f27109f222f562598277c6239313f5ee9997102a1b5.js" integrity="sha256-Tptf7Tcn&#43;ETzLJ8nEJ8iL1YlmCd8YjkxP17pmXECobU=" defer></script>
+<script src="/js/main.min.5397e1a127772dd73ed13e7465419333493a937f2ef791be3bb9566c47219d39.js" integrity="sha256-U5fhoSd3Ldc&#43;0T50ZUGTM0k6k38u95G&#43;O7lWbEchnTk=" defer></script>
   </body>
 </html>

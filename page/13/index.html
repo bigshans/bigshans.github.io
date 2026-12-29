@@ -14,20 +14,27 @@
 <link rel="sitemap" type="application/xml" href="/sitemap.xml">
 <script>
   (function () {
+    document.documentElement.classList.add("js");
     try {
       var t = localStorage.getItem("theme");
       if (t === "dark" || t === "light") document.documentElement.dataset.theme = t;
     } catch (e) {}
+    window.setTimeout(function () {
+      if (!window.__inkRevealReady) {
+        document.querySelectorAll("[data-reveal]").forEach(function (el) {
+          el.classList.add("is-visible");
+        });
+      }
+    }, 1500);
   })();
 </script>
-<link rel="stylesheet" href="/css/main.min.2c0ad16290f47d305a66411f7a881c0ef7e389993dab2c6460934f9c824aa08e.css" integrity="sha256-LArRYpD0fTBaZkEfeogcDvfjiZk9qyxkYJNPnIJKoI4=">
+<link rel="stylesheet" href="/css/main.min.519e961060df42db2447ccd35cd404a3ff14620e9b3cefb27539c759d08c8b2e.css" integrity="sha256-UZ6WEGDfQtskR8zTXNQEo/8UYg6bPO&#43;ydTnHWdCMiy4=">
 </head>
   <body>
     <a class="skip-link" href="#main">跳到正文</a><header class="site-header">
   <div class="wrap header-inner">
     <a class="brand" href="/" aria-label="Bigshans&#39; Blog">
       <span class="brand-text">Bigshans&#39; Blog</span>
-      <span class="brand-seal" aria-hidden="true">山</span>
     </a>
     <nav class="site-nav" aria-label="主导航">
       <a href="/" aria-current="page">首页</a>
@@ -48,7 +55,7 @@
 <main id="main">
       <div class="wrap">
   <div style="padding-top:2.25rem"><ul class="post-list">
-  <li>
+  <li data-reveal style="--d: 0ms">
     <time class="post-date" datetime="2021-10-22">2021-10-22</time>
     <div class="post-entry">
       <a class="post-link" href="/post/numpy-basic/">numpy 基础</a>
@@ -56,7 +63,7 @@
 预备前提 如果你想要学习 numpy ，你至少需要具备以下基础：</p>
     </div>
   </li>
-  <li>
+  <li data-reveal style="--d: 40ms">
     <time class="post-date" datetime="2021-10-22">2021-10-22</time>
     <div class="post-entry">
       <a class="post-link" href="/post/different-command-read-between-zsh-and-bash/">read 在 zsh 和 bash 下的不同</a>
@@ -64,7 +71,7 @@
 缘起 起因是我在脚本里写的两个命令同时都用了 read ，区别在于一个是封装在 bash 脚本里的，另一个是封装成 …</p>
     </div>
   </li>
-  <li>
+  <li data-reveal style="--d: 80ms">
     <time class="post-date" datetime="2021-10-22">2021-10-22</time>
     <div class="post-entry">
       <a class="post-link" href="/post/hugo-patch-with-pandoc/">给 Hugo 增加一些 Pandoc 支持增强</a>
@@ -72,14 +79,14 @@
 缘起 我个人使用 pandoc 主 …</p>
     </div>
   </li>
-  <li>
+  <li data-reveal style="--d: 120ms">
     <time class="post-date" datetime="2021-10-18">2021-10-18</time>
     <div class="post-entry">
       <a class="post-link" href="/post/tensorflow-tutorial-math-basis/">Tensorflow 入门之数学基础</a>
       <p class="post-summary">数学是通往机器学习不可避免的路径，它即是阶梯也是拦路虎。本篇以 d2l 第二版所提供的数学知识作为阅读内容进行学习。换而言之，本篇是 d2l 的读书笔记。我尽量把我能弄懂弄清楚，所以，开始吧！</p>
     </div>
   </li>
-  <li>
+  <li data-reveal style="--d: 160ms">
     <time class="post-date" datetime="2021-10-14">2021-10-14</time>
     <div class="post-entry">
       <a class="post-link" href="/post/collabora-install/">安装 Collabora Office</a>
@@ -87,7 +94,7 @@
 首先，极其不推荐使用 Docker 部署，因为 …</p>
     </div>
   </li>
-  <li>
+  <li data-reveal style="--d: 200ms">
     <time class="post-date" datetime="2021-10-08">2021-10-08</time>
     <div class="post-entry">
       <a class="post-link" href="/post/win-numb/">赢麻了</a>
@@ -96,14 +103,14 @@
 首先，政府对于未来的预测总是盲目乐观，总是低估风险。政府总是说，我们要对未来充满信心，但未来也会有 …</p>
     </div>
   </li>
-  <li>
+  <li data-reveal style="--d: 0ms">
     <time class="post-date" datetime="2021-10-02">2021-10-02</time>
     <div class="post-entry">
       <a class="post-link" href="/post/rxjs-exploration/">RxJs 初探 —— 基于事件为中心的编程</a>
       <p class="post-summary">这是我学习 RxJs 的一些整理 ，其实 RxJs 是个 FRP 库，理解它应该从 FRP 来落脚，但一开始就讲函数式就太难了，而且放在初学者面前未免喧宾夺主了，所以我从事件开始讲，把函数式放到一边，然而这个其实也是 …</p>
     </div>
   </li>
-  <li>
+  <li data-reveal style="--d: 40ms">
     <time class="post-date" datetime="2021-10-01">2021-10-01</time>
     <div class="post-entry">
       <a class="post-link" href="/post/on-concrete-people-and-abstract-people/">论具体的人与抽象的人</a>
@@ -111,7 +118,7 @@
 具体的人与抽象的人，分别指的是什么？简单来说就是符号与实在的差别。具体的人就是先于抽象的实在，它是人抽象前提，是人 …</p>
     </div>
   </li>
-  <li>
+  <li data-reveal style="--d: 80ms">
     <time class="post-date" datetime="2021-09-27">2021-09-27</time>
     <div class="post-entry">
       <a class="post-link" href="/post/sku-algorithm/">Sku 算法浅讲</a>
@@ -119,7 +126,7 @@
 这个算法的写法非常只多，往往需要根据你自己的数据结构，还有业务的各种奇怪的需求。</p>
     </div>
   </li>
-  <li>
+  <li data-reveal style="--d: 120ms">
     <time class="post-date" datetime="2021-09-27">2021-09-27</time>
     <div class="post-entry">
       <a class="post-link" href="/post/essay-1/">随笔之一</a>
@@ -148,6 +155,6 @@
     </span>
   </div>
 </footer>
-<script src="/js/main.min.4e9b5fed3727f844f32c9f27109f222f562598277c6239313f5ee9997102a1b5.js" integrity="sha256-Tptf7Tcn&#43;ETzLJ8nEJ8iL1YlmCd8YjkxP17pmXECobU=" defer></script>
+<script src="/js/main.min.5397e1a127772dd73ed13e7465419333493a937f2ef791be3bb9566c47219d39.js" integrity="sha256-U5fhoSd3Ldc&#43;0T50ZUGTM0k6k38u95G&#43;O7lWbEchnTk=" defer></script>
   </body>
 </html>

@@ -14,20 +14,27 @@
 <link rel="sitemap" type="application/xml" href="/sitemap.xml">
 <script>
   (function () {
+    document.documentElement.classList.add("js");
     try {
       var t = localStorage.getItem("theme");
       if (t === "dark" || t === "light") document.documentElement.dataset.theme = t;
     } catch (e) {}
+    window.setTimeout(function () {
+      if (!window.__inkRevealReady) {
+        document.querySelectorAll("[data-reveal]").forEach(function (el) {
+          el.classList.add("is-visible");
+        });
+      }
+    }, 1500);
   })();
 </script>
-<link rel="stylesheet" href="/css/main.min.2c0ad16290f47d305a66411f7a881c0ef7e389993dab2c6460934f9c824aa08e.css" integrity="sha256-LArRYpD0fTBaZkEfeogcDvfjiZk9qyxkYJNPnIJKoI4=">
+<link rel="stylesheet" href="/css/main.min.519e961060df42db2447ccd35cd404a3ff14620e9b3cefb27539c759d08c8b2e.css" integrity="sha256-UZ6WEGDfQtskR8zTXNQEo/8UYg6bPO&#43;ydTnHWdCMiy4=">
 </head>
   <body>
     <a class="skip-link" href="#main">跳到正文</a><header class="site-header">
   <div class="wrap header-inner">
     <a class="brand" href="/" aria-label="Bigshans&#39; Blog">
       <span class="brand-text">Bigshans&#39; Blog</span>
-      <span class="brand-seal" aria-hidden="true">山</span>
     </a>
     <nav class="site-nav" aria-label="主导航">
       <a href="/">首页</a>
@@ -53,157 +60,157 @@
     <p class="count">共 26 篇</p>
   </header>
   <div style="margin-top:.5rem"><ul class="post-list">
-  <li>
+  <li data-reveal style="--d: 0ms">
     <time class="post-date" datetime="2024-05-03">2024-05-03</time>
     <div class="post-entry">
       <a class="post-link" href="/post/use-meta-only-for-plasma/">在 plasma 上使用 Meta 打开开始菜单</a>
     </div>
   </li>
-  <li>
+  <li data-reveal style="--d: 40ms">
     <time class="post-date" datetime="2023-02-26">2023-02-26</time>
     <div class="post-entry">
       <a class="post-link" href="/post/%E9%87%8D%E8%A3%85arch/">重装 arch</a>
     </div>
   </li>
-  <li>
+  <li data-reveal style="--d: 80ms">
     <time class="post-date" datetime="2023-02-04">2023-02-04</time>
     <div class="post-entry">
       <a class="post-link" href="/post/%E4%BF%AE%E5%A4%8Dplasma%E5%85%A8%E5%B1%80%E5%BF%AB%E6%8D%B7%E9%94%AE%E6%97%A0%E6%B3%95%E8%AE%BE%E7%BD%AE/">修复plasma全局快捷键无法设置</a>
     </div>
   </li>
-  <li>
+  <li data-reveal style="--d: 120ms">
     <time class="post-date" datetime="2022-09-09">2022-09-09</time>
     <div class="post-entry">
       <a class="post-link" href="/post/package-snap-to-pkg/">将 snap 打包成 AUR</a>
     </div>
   </li>
-  <li>
+  <li data-reveal style="--d: 160ms">
     <time class="post-date" datetime="2022-08-05">2022-08-05</time>
     <div class="post-entry">
       <a class="post-link" href="/post/trivial/">琐碎备录</a>
     </div>
   </li>
-  <li>
+  <li data-reveal style="--d: 200ms">
     <time class="post-date" datetime="2022-07-30">2022-07-30</time>
     <div class="post-entry">
       <a class="post-link" href="/post/write-a-daemon-with-c-in-linux/">在 Linux 上用 C 写一个守护进程</a>
     </div>
   </li>
-  <li>
+  <li data-reveal style="--d: 0ms">
     <time class="post-date" datetime="2022-03-06">2022-03-06</time>
     <div class="post-entry">
       <a class="post-link" href="/post/keychron-k2-fn-fixed/">修复 Keychron K2 的 Fn 键在 Arch 上不好使的问题</a>
     </div>
   </li>
-  <li>
+  <li data-reveal style="--d: 40ms">
     <time class="post-date" datetime="2022-03-05">2022-03-05</time>
     <div class="post-entry">
       <a class="post-link" href="/post/bluetooth-erabuds-on-linux/">在 Arch 上启用 QCY-T8 蓝牙耳机</a>
     </div>
   </li>
-  <li>
+  <li data-reveal style="--d: 80ms">
     <time class="post-date" datetime="2022-02-16">2022-02-16</time>
     <div class="post-entry">
       <a class="post-link" href="/post/sed-quickly-note/">sed 速记</a>
     </div>
   </li>
-  <li>
+  <li data-reveal style="--d: 120ms">
     <time class="post-date" datetime="2021-10-30">2021-10-30</time>
     <div class="post-entry">
       <a class="post-link" href="/post/arch-pack-memo/">Arch 打包备忘录</a>
     </div>
   </li>
-  <li>
+  <li data-reveal style="--d: 160ms">
     <time class="post-date" datetime="2021-10-22">2021-10-22</time>
     <div class="post-entry">
       <a class="post-link" href="/post/different-command-read-between-zsh-and-bash/">read 在 zsh 和 bash 下的不同</a>
     </div>
   </li>
-  <li>
+  <li data-reveal style="--d: 200ms">
     <time class="post-date" datetime="2021-09-22">2021-09-22</time>
     <div class="post-entry">
       <a class="post-link" href="/post/why-and-how-use-zsh-this-way/">为什么使用 zsh 以及为什么这样使用</a>
     </div>
   </li>
-  <li>
+  <li data-reveal style="--d: 0ms">
     <time class="post-date" datetime="2021-09-20">2021-09-20</time>
     <div class="post-entry">
       <a class="post-link" href="/post/write-a-bash-complete/">写一个 Bash 补全函数</a>
     </div>
   </li>
-  <li>
+  <li data-reveal style="--d: 40ms">
     <time class="post-date" datetime="2021-07-24">2021-07-24</time>
     <div class="post-entry">
       <a class="post-link" href="/post/anbox-install-guide/">安装 Anbox for Arch</a>
     </div>
   </li>
-  <li>
+  <li data-reveal style="--d: 80ms">
     <time class="post-date" datetime="2021-04-11">2021-04-11</time>
     <div class="post-entry">
       <a class="post-link" href="/post/why-choose-linux-desktop/">为什么选择 Linux 桌面</a>
     </div>
   </li>
-  <li>
+  <li data-reveal style="--d: 120ms">
     <time class="post-date" datetime="2020-02-15">2020-02-15</time>
     <div class="post-entry">
       <a class="post-link" href="/post/rinted/">rinted 做端口转发</a>
     </div>
   </li>
-  <li>
+  <li data-reveal style="--d: 160ms">
     <time class="post-date" datetime="2019-11-24">2019-11-24</time>
     <div class="post-entry">
       <a class="post-link" href="/post/linux-systemdnspawn/">systemd-nspawn 的简单使用</a>
     </div>
   </li>
-  <li>
+  <li data-reveal style="--d: 200ms">
     <time class="post-date" datetime="2019-11-17">2019-11-17</time>
     <div class="post-entry">
       <a class="post-link" href="/post/linux-backup/">在 linux 下备份系统</a>
     </div>
   </li>
-  <li>
+  <li data-reveal style="--d: 0ms">
     <time class="post-date" datetime="2019-11-03">2019-11-03</time>
     <div class="post-entry">
       <a class="post-link" href="/post/infinality-font/">infinality font 字体渲染安装</a>
     </div>
   </li>
-  <li>
+  <li data-reveal style="--d: 40ms">
     <time class="post-date" datetime="2019-06-26">2019-06-26</time>
     <div class="post-entry">
       <a class="post-link" href="/post/linux-ppa-add/">在 Debian 下使用 PPA</a>
     </div>
   </li>
-  <li>
+  <li data-reveal style="--d: 80ms">
     <time class="post-date" datetime="2018-11-28">2018-11-28</time>
     <div class="post-entry">
       <a class="post-link" href="/post/ssr-install/">在linux 上安装 ssr</a>
     </div>
   </li>
-  <li>
+  <li data-reveal style="--d: 120ms">
     <time class="post-date" datetime="2018-09-09">2018-09-09</time>
     <div class="post-entry">
       <a class="post-link" href="/post/linux-deb-package/">deb 打包指北</a>
     </div>
   </li>
-  <li>
+  <li data-reveal style="--d: 160ms">
     <time class="post-date" datetime="2018-09-08">2018-09-08</time>
     <div class="post-entry">
       <a class="post-link" href="/post/linux-nvidia-bumblebee/">在 linux 下搞定 nvidia 双显卡</a>
     </div>
   </li>
-  <li>
+  <li data-reveal style="--d: 200ms">
     <time class="post-date" datetime="2018-09-05">2018-09-05</time>
     <div class="post-entry">
       <a class="post-link" href="/post/linux-hostname/">hostname 也不要随便取</a>
     </div>
   </li>
-  <li>
+  <li data-reveal style="--d: 0ms">
     <time class="post-date" datetime="2018-09-02">2018-09-02</time>
     <div class="post-entry">
       <a class="post-link" href="/post/software-deepin-wine/">安装 deepin-wine 到 debian 上</a>
     </div>
   </li>
-  <li>
+  <li data-reveal style="--d: 40ms">
     <time class="post-date" datetime="2018-08-26">2018-08-26</time>
     <div class="post-entry">
       <a class="post-link" href="/post/linux-desktop/">linux 桌面简单体验（一） ———— 关于 linux desktop 使用的总结</a>
@@ -224,6 +231,6 @@
     </span>
   </div>
 </footer>
-<script src="/js/main.min.4e9b5fed3727f844f32c9f27109f222f562598277c6239313f5ee9997102a1b5.js" integrity="sha256-Tptf7Tcn&#43;ETzLJ8nEJ8iL1YlmCd8YjkxP17pmXECobU=" defer></script>
+<script src="/js/main.min.5397e1a127772dd73ed13e7465419333493a937f2ef791be3bb9566c47219d39.js" integrity="sha256-U5fhoSd3Ldc&#43;0T50ZUGTM0k6k38u95G&#43;O7lWbEchnTk=" defer></script>
   </body>
 </html>

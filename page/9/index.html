@@ -14,20 +14,27 @@
 <link rel="sitemap" type="application/xml" href="/sitemap.xml">
 <script>
   (function () {
+    document.documentElement.classList.add("js");
     try {
       var t = localStorage.getItem("theme");
       if (t === "dark" || t === "light") document.documentElement.dataset.theme = t;
     } catch (e) {}
+    window.setTimeout(function () {
+      if (!window.__inkRevealReady) {
+        document.querySelectorAll("[data-reveal]").forEach(function (el) {
+          el.classList.add("is-visible");
+        });
+      }
+    }, 1500);
   })();
 </script>
-<link rel="stylesheet" href="/css/main.min.2c0ad16290f47d305a66411f7a881c0ef7e389993dab2c6460934f9c824aa08e.css" integrity="sha256-LArRYpD0fTBaZkEfeogcDvfjiZk9qyxkYJNPnIJKoI4=">
+<link rel="stylesheet" href="/css/main.min.519e961060df42db2447ccd35cd404a3ff14620e9b3cefb27539c759d08c8b2e.css" integrity="sha256-UZ6WEGDfQtskR8zTXNQEo/8UYg6bPO&#43;ydTnHWdCMiy4=">
 </head>
   <body>
     <a class="skip-link" href="#main">跳到正文</a><header class="site-header">
   <div class="wrap header-inner">
     <a class="brand" href="/" aria-label="Bigshans&#39; Blog">
       <span class="brand-text">Bigshans&#39; Blog</span>
-      <span class="brand-seal" aria-hidden="true">山</span>
     </a>
     <nav class="site-nav" aria-label="主导航">
       <a href="/" aria-current="page">首页</a>
@@ -48,14 +55,14 @@
 <main id="main">
       <div class="wrap">
   <div style="padding-top:2.25rem"><ul class="post-list">
-  <li>
+  <li data-reveal style="--d: 0ms">
     <time class="post-date" datetime="2022-03-31">2022-03-31</time>
     <div class="post-entry">
       <a class="post-link" href="/post/%E7%8E%B0%E5%9C%A8%E4%B8%8D%E8%80%83%E8%99%91%E6%8A%80%E6%9C%AF%E4%BB%80%E4%B9%88%E6%97%B6%E5%80%99%E8%80%83%E8%99%91/">现在不考虑技术什么时候考虑</a>
       <p class="post-summary">技术情结总是一个可以批判的东西，可以被用来批判任何不合时宜的技术优化思想，然而，此种批判也存在着滥用。对于小公司来说，还没有达到可以随意不谈技术，只谈业务的地步。事实上，很多公司的业务短板就是技术短板，然而这些公司的领导 …</p>
     </div>
   </li>
-  <li>
+  <li data-reveal style="--d: 40ms">
     <time class="post-date" datetime="2022-03-31">2022-03-31</time>
     <div class="post-entry">
       <a class="post-link" href="/post/different-sort-between-firefox-and-chrome/">sort 在 Chrome 和 Firefox 表现不同</a>
@@ -64,14 +71,14 @@
 var a = [1, 1, 1, 1, 1]; a = a.map((k, i) =&gt; …</p>
     </div>
   </li>
-  <li>
+  <li data-reveal style="--d: 80ms">
     <time class="post-date" datetime="2022-03-29">2022-03-29</time>
     <div class="post-entry">
       <a class="post-link" href="/post/god-is-dead/">已死的上帝</a>
       <p class="post-summary">上帝已死，具有两个意思。一个表面的基督是虚无的，人心中的上帝轰然倒坍。另一个是一切规律、信仰，或死或活的，仿上帝的，这些主宰着人们思想的大他者，都将在根源上被摧毁。</p>
     </div>
   </li>
-  <li>
+  <li data-reveal style="--d: 120ms">
     <time class="post-date" datetime="2022-03-29">2022-03-29</time>
     <div class="post-entry">
       <a class="post-link" href="/post/onset-diary/">随记</a>
@@ -79,14 +86,14 @@ var a = [1, 1, 1, 1, 1]; a = a.map((k, i) =&gt; …</p>
 我很喜欢这首歌，她总是带着我触发一些内心深处的情感，让 …</p>
     </div>
   </li>
-  <li>
+  <li data-reveal style="--d: 160ms">
     <time class="post-date" datetime="2022-03-19">2022-03-19</time>
     <div class="post-entry">
       <a class="post-link" href="/post/modern-creator/">现代创作者的异化</a>
       <p class="post-summary">现代创作者们面对关于自己接广告的行为，有一套统一的辩解，即是他们的创作本身并不赚钱，而创作却过多的影响了他们的谋生，如果创作本身不能盈利，那么过多的创作是不可持续的，所以为了能够进行更多高质量的创作，所以与接广告是必须的 …</p>
     </div>
   </li>
-  <li>
+  <li data-reveal style="--d: 200ms">
     <time class="post-date" datetime="2022-03-19">2022-03-19</time>
     <div class="post-entry">
       <a class="post-link" href="/post/gitea-config/">搞定了几个 Gitea 相关的问题</a>
@@ -94,7 +101,7 @@ var a = [1, 1, 1, 1, 1]; a = a.map((k, i) =&gt; …</p>
 但是有几个我还是不太爽的地方，主要是之前没有配 …</p>
     </div>
   </li>
-  <li>
+  <li data-reveal style="--d: 0ms">
     <time class="post-date" datetime="2022-03-06">2022-03-06</time>
     <div class="post-entry">
       <a class="post-link" href="/post/keychron-k2-fn-fixed/">修复 Keychron K2 的 Fn 键在 Arch 上不好使的问题</a>
@@ -102,7 +109,7 @@ var a = [1, 1, 1, 1, 1]; a = a.map((k, i) =&gt; …</p>
 虽然我已经将键盘布局改为 Windows 布局，但 Fn &#43; F1~F12 仍然处于完全不能用的状态。 Windows 用户也不能幸免 …</p>
     </div>
   </li>
-  <li>
+  <li data-reveal style="--d: 40ms">
     <time class="post-date" datetime="2022-03-05">2022-03-05</time>
     <div class="post-entry">
       <a class="post-link" href="/post/bluetooth-erabuds-on-linux/">在 Arch 上启用 QCY-T8 蓝牙耳机</a>
@@ -110,14 +117,14 @@ var a = [1, 1, 1, 1, 1]; a = a.map((k, i) =&gt; …</p>
 经过查找我发现了 pipeware ，一个 pulseaudio 的替代方案 …</p>
     </div>
   </li>
-  <li>
+  <li data-reveal style="--d: 80ms">
     <time class="post-date" datetime="2022-03-02">2022-03-02</time>
     <div class="post-entry">
       <a class="post-link" href="/post/how-to-use-ja-netfilter/">如何使用 ja-netfilter</a>
       <p class="post-summary">之前淘宝卖的 JB 帐号又失效了，连带着服务器也失效了，感觉店家是跑路了。 JB 家的东西是不错的，不过就是一个客户端套多个皮，当成多个 IDE ，让我觉得有点蠢。而且 JB 的价格并不便宜，因为公司并没有替我买，我自己 …</p>
     </div>
   </li>
-  <li>
+  <li data-reveal style="--d: 120ms">
     <time class="post-date" datetime="2022-02-23">2022-02-23</time>
     <div class="post-entry">
       <a class="post-link" href="/post/fixed-conflicts-between-coc-and-indentline/">修复 coc.nvim 和 indentLines 的冲突</a>
@@ -145,6 +152,6 @@ var a = [1, 1, 1, 1, 1]; a = a.map((k, i) =&gt; …</p>
     </span>
   </div>
 </footer>
-<script src="/js/main.min.4e9b5fed3727f844f32c9f27109f222f562598277c6239313f5ee9997102a1b5.js" integrity="sha256-Tptf7Tcn&#43;ETzLJ8nEJ8iL1YlmCd8YjkxP17pmXECobU=" defer></script>
+<script src="/js/main.min.5397e1a127772dd73ed13e7465419333493a937f2ef791be3bb9566c47219d39.js" integrity="sha256-U5fhoSd3Ldc&#43;0T50ZUGTM0k6k38u95G&#43;O7lWbEchnTk=" defer></script>
   </body>
 </html>
