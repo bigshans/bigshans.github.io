@@ -17,7 +17,7 @@
     } catch (e) {}
   })();
 </script>
-<link rel="stylesheet" href="/css/main.min.30db214a9c1f1a1442e2d7bacaec3047d762a8b029ccc6e06ea8f027dfe291c0.css" integrity="sha256-MNshSpwfGhRC4te6yuwwR9diqLApzMbgbqjwJ9/ikcA="><meta property="og:url" content="https://bigshans.github.io/post/grpc-vs-restful/">
+<link rel="stylesheet" href="/css/main.min.a01cb2cc1462594f9c45910798241076c23a188ff2be5302ae3dca4aaf17392c.css" integrity="sha256-oByyzBRiWU&#43;cRZEHmCQQdsI6GI/yvlMCrj3KSq8XOSw="><meta property="og:url" content="https://bigshans.github.io/post/grpc-vs-restful/">
 	<meta property="og:site_name" content="Bigshans&#39; Blog">
 	<meta property="og:title" content="gRPC vs RESTful">
 	<meta property="og:description" content="gRPC 和 RESTful 的比较是两套 API 风格的比较。虽然 gRPC 采取了 HTTP2 ，但这并不代表 RESTful 不能基于 HTTP2 ，但 RESTful 也可以采用 HTTP1 ，这是因为二者的着眼点有所不同。 gRPC 采用了二进制的方式进行传输，目的是为了更快、更多样化的传输数据，而 RESTful 采用 JSON 作为传输数据的格式，相应的也就牺牲了速度与传输数据的多样化，但同时收获了数据的可读性。我们深入进去就会发现，为了数据的可读性， RESTful 必须对数据进行冗余，以此来保证传输数据的可读性，而 gRPC 则对数据进行压缩，以保证大数据能够被更快的传输过去，但同时加深了调试的难度。因此，当我们传输的数据越大的时候， gRPC 就越具有优势，因为当数据量过大是，可读性反而成了拖累，速度会反向影响调试和可读性。且二进制对于计算机来说是比 JSON 结构好读的， JSON 解析必然是一大负担，当 JSON 足够大时，解析也会变得十分困难，而栈帧的结构对于计算机来说更好。">
@@ -38,7 +38,7 @@
   <body>
     <a class="skip-link" href="#main">跳到正文</a><header class="site-header">
   <div class="wrap header-inner">
-    <a class="brand" href="/" aria-label="Bigshans&#39; Blog">Bigshans</a>
+    <a class="brand" href="/" aria-label="Bigshans&#39; Blog">Bigshans&#39; Blog</a>
     <nav class="site-nav" aria-label="主导航">
       <a href="/">首页</a>
       <a href="/post/">归档</a>
@@ -116,6 +116,6 @@
     </span>
   </div>
 </footer>
-<script src="/js/main.min.71433f7a9d422ccc0802c12021a1656c68ebfed2f12d43c32e1d4d1dd5734ac1.js" integrity="sha256-cUM/ep1CLMwIAsEgIaFlbGjr/tLxLUPDLh1NHdVzSsE=" defer></script>
+<script src="/js/main.min.4e9b5fed3727f844f32c9f27109f222f562598277c6239313f5ee9997102a1b5.js" integrity="sha256-Tptf7Tcn&#43;ETzLJ8nEJ8iL1YlmCd8YjkxP17pmXECobU=" defer></script>
   </body>
 </html>

@@ -19,7 +19,7 @@ int main(int argc, char* …">
     } catch (e) {}
   })();
 </script>
-<link rel="stylesheet" href="/css/main.min.30db214a9c1f1a1442e2d7bacaec3047d762a8b029ccc6e06ea8f027dfe291c0.css" integrity="sha256-MNshSpwfGhRC4te6yuwwR9diqLApzMbgbqjwJ9/ikcA="><meta property="og:url" content="https://bigshans.github.io/post/nodejs%E5%90%AF%E5%8A%A8%E4%BB%A3%E7%A0%81%E8%A7%A3%E6%9E%90-1/">
+<link rel="stylesheet" href="/css/main.min.a01cb2cc1462594f9c45910798241076c23a188ff2be5302ae3dca4aaf17392c.css" integrity="sha256-oByyzBRiWU&#43;cRZEHmCQQdsI6GI/yvlMCrj3KSq8XOSw="><meta property="og:url" content="https://bigshans.github.io/post/nodejs%E5%90%AF%E5%8A%A8%E4%BB%A3%E7%A0%81%E8%A7%A3%E6%9E%90-1/">
 	<meta property="og:site_name" content="Bigshans&#39; Blog">
 	<meta property="og:title" content="NodeJs 启动代码解析（一）">
 	<meta property="og:description" content="NodeJs 的 main 函数在 node_main.cc 文件中， NodeJs 区分了 WIN32 、 UNIX 、 LINUX 。我们主要分析 Linux 部分。
@@ -42,7 +42,7 @@ int main(int argc, char* argv[]) { node::per_process::linux_at_secure = getauxva
   <body>
     <a class="skip-link" href="#main">跳到正文</a><header class="site-header">
   <div class="wrap header-inner">
-    <a class="brand" href="/" aria-label="Bigshans&#39; Blog">Bigshans</a>
+    <a class="brand" href="/" aria-label="Bigshans&#39; Blog">Bigshans&#39; Blog</a>
     <nav class="site-nav" aria-label="主导航">
       <a href="/">首页</a>
       <a href="/post/">归档</a>
@@ -73,6 +73,22 @@ int main(int argc, char* argv[]) { node::per_process::linux_at_secure = getauxva
         <span>3 分钟</span>
       </div>
     </header>
+    <details class="toc" open>
+      <summary>目录</summary>
+      <nav id="TableOfContents">
+  <ul>
+    <li><a href="#nodestartargc-argv"><code>node::Start(argc, argv)</code></a></li>
+    <li><a href="#initializeonceperprocessargc-argv"><code>InitializeOncePerProcess(argc, argv)</code></a></li>
+    <li><a href="#node-实例">Node 实例</a>
+      <ul>
+        <li><a href="#初始化">初始化</a></li>
+        <li><a href="#runenv_info"><code>Run(env_info)</code></a></li>
+        <li><a href="#runexit_code-envget"><code>Run(&amp;exit_code, env.get())</code></a></li>
+      </ul>
+    </li>
+  </ul>
+</nav>
+    </details>
 
     <div class="prose">
       <p>NodeJs 的 main 函数在 node_main.cc 文件中， NodeJs 区分了 <code>WIN32</code> 、 <code>UNIX</code> 、 <code>LINUX</code> 。我们主要分析 Linux 部分。</p>
@@ -327,6 +343,6 @@ int main(int argc, char* argv[]) { node::per_process::linux_at_secure = getauxva
     </span>
   </div>
 </footer>
-<script src="/js/main.min.71433f7a9d422ccc0802c12021a1656c68ebfed2f12d43c32e1d4d1dd5734ac1.js" integrity="sha256-cUM/ep1CLMwIAsEgIaFlbGjr/tLxLUPDLh1NHdVzSsE=" defer></script>
+<script src="/js/main.min.4e9b5fed3727f844f32c9f27109f222f562598277c6239313f5ee9997102a1b5.js" integrity="sha256-Tptf7Tcn&#43;ETzLJ8nEJ8iL1YlmCd8YjkxP17pmXECobU=" defer></script>
   </body>
 </html>
