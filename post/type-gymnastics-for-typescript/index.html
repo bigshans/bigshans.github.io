@@ -41,7 +41,7 @@
     }, 1500);
   })();
 </script>
-<link rel="stylesheet" href="/css/main.min.82fab8e90b60340916cd1747614d17a7612f4baf653357233294c09602eb41cb.css" integrity="sha256-gvq46QtgNAkWzRdHYU0Xp2EvS69lM1cjMpTAlgLrQcs="><meta property="og:url" content="https://bigshans.github.io/post/type-gymnastics-for-typescript/">
+<link rel="stylesheet" href="/css/main.min.513cc6857ed3eab4f283ef20911a4ec37bcac150990b75f3f357de957536695f.css" integrity="sha256-UTzGhX7T6rTyg&#43;8gkRpOw3vKwVCZC3Xz81felXU2aV8="><meta property="og:url" content="https://bigshans.github.io/post/type-gymnastics-for-typescript/">
 	<meta property="og:site_name" content="Bigshans&#39; Blog">
 	<meta property="og:title" content="TypeScript 类型体操之斐波那契">
 	<meta property="og:description" content="类型体操如果不是写库的话，基本上是屠龙技。 TypeScript 的类型系统本质上是一个小函数式语言，通过类型体操能够更清晰的感受到这一点。不过 TypeScript 类型系统有限制，并不能跟真正的函数式相媲美。但我们仍然可以写一个斐波那契数列小试牛刀。">
@@ -102,21 +102,21 @@
     </button>
   </div>
 </header>
-<main id="main">
-      <div class="wrap">
-  <article class="post">
-    <header class="post-header">
-      <h1>TypeScript 类型体操之斐波那契</h1>
-      <div class="post-meta">
-        <span class="post-meta-cats"><a href="/categories/typescript/">Typescript</a></span>
-        <span>2021-12-17</span>
-        <span>801 字</span>
-        <span>2 分钟</span>
-      </div>
-    </header>
-    <details class="toc" open>
-      <summary>目录</summary>
-      <nav id="TableOfContents">
+<main id="main" class="post-main">
+      <div class="wrap"><div class="post-layout has-toc">
+    <article class="post">
+      <header class="post-header">
+        <h1>TypeScript 类型体操之斐波那契</h1>
+        <div class="post-meta">
+          <span class="post-meta-cats"><a href="/categories/typescript/">TypeScript</a></span>
+          <span>2021-12-17</span>
+          <span>801 字</span>
+          <span>2 分钟</span>
+        </div>
+      </header>
+      <details class="toc">
+        <summary>目录</summary>
+        <nav id="TableOfContents">
   <ul>
     <li><a href="#数字表示">数字表示</a></li>
     <li><a href="#两数相加">两数相加</a></li>
@@ -124,10 +124,10 @@
     <li><a href="#斐波那契">斐波那契</a></li>
   </ul>
 </nav>
-    </details>
+      </details>
 
-    <div class="prose">
-      <p>类型体操如果不是写库的话，基本上是屠龙技。 TypeScript 的类型系统本质上是一个小函数式语言，通过类型体操能够更清晰的感受到这一点。不过 TypeScript 类型系统有限制，并不能跟真正的函数式相媲美。但我们仍然可以写一个斐波那契数列小试牛刀。</p>
+      <div class="prose">
+        <p>类型体操如果不是写库的话，基本上是屠龙技。 TypeScript 的类型系统本质上是一个小函数式语言，通过类型体操能够更清晰的感受到这一点。不过 TypeScript 类型系统有限制，并不能跟真正的函数式相媲美。但我们仍然可以写一个斐波那契数列小试牛刀。</p>
 <h2 id="数字表示">数字表示</h2>
 <p>数字我们用数组的长度表示。</p>
 <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-typescript" data-lang="typescript"><span class="line"><span class="cl"><span class="kr">type</span> <span class="nx">Length</span><span class="o">&lt;</span><span class="nx">A</span> <span class="kr">extends</span> <span class="kt">any</span><span class="p">[]</span><span class="o">&gt;</span> <span class="o">=</span> <span class="nx">A</span><span class="p">[</span><span class="s1">&#39;length&#39;</span><span class="p">];</span>
@@ -194,24 +194,37 @@ fib=1,1,2,3,5,\ldots,a,b,a&#43;b
 </span></span><span class="line"><span class="cl"><span class="o">:</span> <span class="kc">false</span><span class="p">;</span>
 </span></span><span class="line"><span class="cl"><span class="kr">type</span> <span class="nx">T</span> <span class="o">=</span> <span class="nx">Gt</span><span class="o">&lt;</span><span class="nx">ToNum</span><span class="o">&lt;</span><span class="mi">0</span><span class="o">&gt;</span><span class="p">,</span> <span class="nx">ToNum</span><span class="o">&lt;</span><span class="mi">3</span><span class="o">&gt;&gt;</span><span class="p">;</span>
 </span></span></code></pre></div>
-    </div>
-    <footer class="post-footer">
-      <ul class="tag-list">
-        <li><a href="/tags/typescript/"># TypeScript</a></li>
-        <li><a href="/tags/%E5%85%83%E7%BC%96%E7%A8%8B/"># 元编程</a></li>
-      </ul>
-      <nav class="post-nav" aria-label="相邻文章">
-        <a class="prev" href="/post/pain-of-breathing/">
-          <span class="nav-label">← 上一篇</span>
-          <span class="nav-title">呼吸之痛</span>
-        </a>
-        <a class="next" href="/post/%E4%BC%A4%E5%8F%98/">
-          <span class="nav-label">下一篇 →</span>
-          <span class="nav-title">伤变</span>
-        </a>
-      </nav>
-    </footer>
-  </article>
+      </div>
+
+      <div class="post-finial" aria-hidden="true"></div>
+      <footer class="post-footer">
+        <ul class="tag-list">
+          <li><a href="/tags/typescript/"># TypeScript</a></li>
+          <li><a href="/tags/%E5%85%83%E7%BC%96%E7%A8%8B/"># 元编程</a></li>
+        </ul>
+        <nav class="post-nav" aria-label="相邻文章">
+          <a class="prev" href="/post/pain-of-breathing/">
+            <span class="nav-label">← 上一篇</span>
+            <span class="nav-title">呼吸之痛</span>
+          </a>
+          <a class="next" href="/post/%E4%BC%A4%E5%8F%98/">
+            <span class="nav-label">下一篇 →</span>
+            <span class="nav-title">伤变</span>
+          </a>
+        </nav>
+      </footer>
+    </article>
+    <aside class="post-toc" aria-label="文章目录">
+      <nav id="TableOfContentsSide">
+  <ul>
+    <li><a href="#数字表示">数字表示</a></li>
+    <li><a href="#两数相加">两数相加</a></li>
+    <li><a href="#减一">减一</a></li>
+    <li><a href="#斐波那契">斐波那契</a></li>
+  </ul>
+</nav>
+    </aside>
+  </div>
 </div>
     </main><footer class="site-footer">
   <div class="wrap footer-inner">
@@ -257,6 +270,6 @@ fib=1,1,2,3,5,\ldots,a,b,a&#43;b
     start();
   }
 </script>
-<script src="/js/main.min.5397e1a127772dd73ed13e7465419333493a937f2ef791be3bb9566c47219d39.js" integrity="sha256-U5fhoSd3Ldc&#43;0T50ZUGTM0k6k38u95G&#43;O7lWbEchnTk=" defer></script>
+<script src="/js/main.min.0409c3d2a41c0b1ff7f7389e5db4929f931096d9815274c22a66ef449dff30fd.js" integrity="sha256-BAnD0qQcCx/39zieXbSSn5MQltmBUnTCKmbvRJ3/MP0=" defer></script>
   </body>
 </html>

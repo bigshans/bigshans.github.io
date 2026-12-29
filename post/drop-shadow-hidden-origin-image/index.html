@@ -32,7 +32,7 @@
     }, 1500);
   })();
 </script>
-<link rel="stylesheet" href="/css/main.min.82fab8e90b60340916cd1747614d17a7612f4baf653357233294c09602eb41cb.css" integrity="sha256-gvq46QtgNAkWzRdHYU0Xp2EvS69lM1cjMpTAlgLrQcs="><meta property="og:url" content="https://bigshans.github.io/post/drop-shadow-hidden-origin-image/">
+<link rel="stylesheet" href="/css/main.min.513cc6857ed3eab4f283ef20911a4ec37bcac150990b75f3f357de957536695f.css" integrity="sha256-UTzGhX7T6rTyg&#43;8gkRpOw3vKwVCZC3Xz81felXU2aV8="><meta property="og:url" content="https://bigshans.github.io/post/drop-shadow-hidden-origin-image/">
 	<meta property="og:site_name" content="Bigshans&#39; Blog">
 	<meta property="og:title" content="drop-shadow 隐藏原始图像">
 	<meta property="og:description" content="看到张鑫大佬的这篇文章很有意思。
@@ -95,21 +95,21 @@
     </button>
   </div>
 </header>
-<main id="main">
-      <div class="wrap">
-  <article class="post">
-    <header class="post-header">
-      <h1>drop-shadow 隐藏原始图像</h1>
-      <div class="post-meta">
-        <span class="post-meta-cats"><a href="/categories/%E5%89%8D%E7%AB%AF/">前端</a></span>
-        <span>2021-12-03</span>
-        <span>276 字</span>
-        <span>1 分钟</span>
-      </div>
-    </header>
+<main id="main" class="post-main">
+      <div class="wrap"><div class="post-layout">
+    <article class="post">
+      <header class="post-header">
+        <h1>drop-shadow 隐藏原始图像</h1>
+        <div class="post-meta">
+          <span class="post-meta-cats"><a href="/categories/%E5%89%8D%E7%AB%AF/">前端</a></span>
+          <span>2021-12-03</span>
+          <span>276 字</span>
+          <span>1 分钟</span>
+        </div>
+      </header>
 
-    <div class="prose">
-      <p>看到张鑫大佬的<a href="https://www.zhangxinxu.com/wordpress/2016/06/png-icon-change-color-by-css/">这篇文章</a>很有意思。</p>
+      <div class="prose">
+        <p>看到张鑫大佬的<a href="https://www.zhangxinxu.com/wordpress/2016/06/png-icon-change-color-by-css/">这篇文章</a>很有意思。</p>
 <p>张鑫大佬讲述了如何使用 <code>filter</code> 中的 <code>drop-shadow</code> 实现 png 图标改颜色的技巧，本质上是利用阴影偏移实现的。不过我有一点我一直没有搞明白就是如何将原始图像遮住。</p>
 <p>文章中说使用透明边框，我试了试，不知道是不是姿势不对，并没有达到我想要的效果，于是我尝试了别的方法。</p>
 <p><code>margin</code> 、 <code>padding</code> 、 <code>left</code> 都没有效果，如果原图被完全覆盖，则阴影就会完全不显示。最后我试了试遮罩，成功了。</p>
@@ -125,24 +125,27 @@
 </span></span><span class="line"><span class="cl"><span class="p">}</span>
 </span></span></code></pre></div><p>需要注意的是，由于阴影并不是在原图的位置，你需要做一个位置上的偏移，同时，需要注意实际占据位置的是原图而不是阴影，以及遮罩的层级，还有偏移后会遮罩住其他颜色。</p>
 
-    </div>
-    <footer class="post-footer">
-      <ul class="tag-list">
-        <li><a href="/tags/css/"># CSS</a></li>
-        <li><a href="/tags/%E5%89%8D%E7%AB%AF/"># 前端</a></li>
-      </ul>
-      <nav class="post-nav" aria-label="相邻文章">
-        <a class="prev" href="/post/nginx-route-to-different-items-by-address/">
-          <span class="nav-label">← 上一篇</span>
-          <span class="nav-title">Nginx 按路由分流请求</span>
-        </a>
-        <a class="next" href="/post/chun-qiu-zuozhuan-zhu-1/">
-          <span class="nav-label">下一篇 →</span>
-          <span class="nav-title">抄书——春秋左传注（一）</span>
-        </a>
-      </nav>
-    </footer>
-  </article>
+      </div>
+
+      <div class="post-finial" aria-hidden="true"></div>
+      <footer class="post-footer">
+        <ul class="tag-list">
+          <li><a href="/tags/css/"># CSS</a></li>
+          <li><a href="/tags/%E5%89%8D%E7%AB%AF/"># 前端</a></li>
+        </ul>
+        <nav class="post-nav" aria-label="相邻文章">
+          <a class="prev" href="/post/nginx-route-to-different-items-by-address/">
+            <span class="nav-label">← 上一篇</span>
+            <span class="nav-title">Nginx 按路由分流请求</span>
+          </a>
+          <a class="next" href="/post/chun-qiu-zuozhuan-zhu-1/">
+            <span class="nav-label">下一篇 →</span>
+            <span class="nav-title">抄书——春秋左传注（一）</span>
+          </a>
+        </nav>
+      </footer>
+    </article>
+  </div>
 </div>
     </main><footer class="site-footer">
   <div class="wrap footer-inner">
@@ -188,6 +191,6 @@
     start();
   }
 </script>
-<script src="/js/main.min.5397e1a127772dd73ed13e7465419333493a937f2ef791be3bb9566c47219d39.js" integrity="sha256-U5fhoSd3Ldc&#43;0T50ZUGTM0k6k38u95G&#43;O7lWbEchnTk=" defer></script>
+<script src="/js/main.min.0409c3d2a41c0b1ff7f7389e5db4929f931096d9815274c22a66ef449dff30fd.js" integrity="sha256-BAnD0qQcCx/39zieXbSSn5MQltmBUnTCKmbvRJ3/MP0=" defer></script>
   </body>
 </html>

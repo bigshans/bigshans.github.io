@@ -30,7 +30,7 @@
     }, 1500);
   })();
 </script>
-<link rel="stylesheet" href="/css/main.min.82fab8e90b60340916cd1747614d17a7612f4baf653357233294c09602eb41cb.css" integrity="sha256-gvq46QtgNAkWzRdHYU0Xp2EvS69lM1cjMpTAlgLrQcs="><meta property="og:url" content="https://bigshans.github.io/post/coc-kite-cmp-publish/">
+<link rel="stylesheet" href="/css/main.min.513cc6857ed3eab4f283ef20911a4ec37bcac150990b75f3f357de957536695f.css" integrity="sha256-UTzGhX7T6rTyg&#43;8gkRpOw3vKwVCZC3Xz81felXU2aV8="><meta property="og:url" content="https://bigshans.github.io/post/coc-kite-cmp-publish/">
 	<meta property="og:site_name" content="Bigshans&#39; Blog">
 	<meta property="og:title" content="coc-kite-cmp 发布">
 	<meta property="og:description" content="最近在尝试 AI complete ，主要是 TabNine 和 Kite ，两者可以基于本地代码作出较好的智能推测。在 VSCode 上，两者都有对应的插件，但在 Vim 上时，情况就不同了。我使用的是 coc.nvim ，作为我的补全框架， TabNine 有 coc-tabnine ，但 Kite 的 coc-kite 与 VSCode 上的不一致。于是我决定手动解决这个问题。">
@@ -93,30 +93,30 @@
     </button>
   </div>
 </header>
-<main id="main">
-      <div class="wrap">
-  <article class="post">
-    <header class="post-header">
-      <h1>coc-kite-cmp 发布</h1>
-      <div class="post-meta">
-        <span class="post-meta-cats"><a href="/categories/vim/">Vim</a></span>
-        <span>2022-01-23</span>
-        <span>519 字</span>
-        <span>2 分钟</span>
-      </div>
-    </header>
-    <details class="toc" open>
-      <summary>目录</summary>
-      <nav id="TableOfContents">
+<main id="main" class="post-main">
+      <div class="wrap"><div class="post-layout has-toc">
+    <article class="post">
+      <header class="post-header">
+        <h1>coc-kite-cmp 发布</h1>
+        <div class="post-meta">
+          <span class="post-meta-cats"><a href="/categories/vim/">Vim</a></span>
+          <span>2022-01-23</span>
+          <span>519 字</span>
+          <span>2 分钟</span>
+        </div>
+      </header>
+      <details class="toc">
+        <summary>目录</summary>
+        <nav id="TableOfContents">
   <ul>
     <li><a href="#编写-coc-kite-cmp-插件">编写 coc-kite-cmp 插件</a></li>
     <li><a href="#感想">感想</a></li>
   </ul>
 </nav>
-    </details>
+      </details>
 
-    <div class="prose">
-      <p>最近在尝试 AI complete ，主要是 TabNine 和 Kite ，两者可以基于本地代码作出较好的智能推测。在 VSCode 上，两者都有对应的插件，但在 Vim 上时，情况就不同了。我使用的是 coc.nvim ，作为我的补全框架， TabNine 有 coc-tabnine ，但 Kite 的 coc-kite 与 VSCode 上的不一致。于是我决定手动解决这个问题。</p>
+      <div class="prose">
+        <p>最近在尝试 AI complete ，主要是 TabNine 和 Kite ，两者可以基于本地代码作出较好的智能推测。在 VSCode 上，两者都有对应的插件，但在 Vim 上时，情况就不同了。我使用的是 coc.nvim ，作为我的补全框架， TabNine 有 coc-tabnine ，但 Kite 的 coc-kite 与 VSCode 上的不一致。于是我决定手动解决这个问题。</p>
 <h2 id="编写-coc-kite-cmp-插件">编写 coc-kite-cmp 插件</h2>
 <p>coc 插件编写其实并不是一件难事，我准备依照 coc-tabnine 和 VSCode 上的 Kite 插件自己写一个 Kite 的支持。</p>
 <p>首先， coc 本身的框架与 VSCode 的插件框架是极其相似的。然后我又对比了 coc-kite 的源码——实际上并没有源码，只有打包好之后的 npm 包——发现原 coc-kite 仅仅支持了 Python ，而 Kite 本身对 Python 是全支持，除此之外的其他语言，是部分支持的。由于我要的仅仅是补全，所以其他的功能我也不需要，接下来的工作就很清晰了。</p>
@@ -126,26 +126,37 @@
 <p>最后仓库： <a href="https://github.com/bigshans/coc-kite-cmp">coc-kite-cmp</a> 。</p>
 <p>已经上传 npm 需要安装直接运行 <code>:CocInstall coc-kite-cmp</code> 即可。</p>
 
-    </div>
-    <footer class="post-footer">
-      <ul class="tag-list">
-        <li><a href="/tags/vim/"># Vim</a></li>
-        <li><a href="/tags/coc.nvim/"># Coc.nvim</a></li>
-        <li><a href="/tags/kite/"># Kite</a></li>
-        <li><a href="/tags/typescript/"># TypeScript</a></li>
-      </ul>
-      <nav class="post-nav" aria-label="相邻文章">
-        <a class="prev" href="/post/does-open-sources-need-bdfl/">
-          <span class="nav-label">← 上一篇</span>
-          <span class="nav-title">开源社区需要终身仁慈的独裁者吗？</span>
-        </a>
-        <a class="next" href="/post/%E8%AF%BB%E4%B8%8A%E6%B5%B7%E6%88%BF%E5%9C%B0%E4%BA%A7%E7%A0%94%E7%A9%B6%E6%81%B6%E6%96%87%E6%9C%89%E6%84%9F/">
-          <span class="nav-label">下一篇 →</span>
-          <span class="nav-title">读上海房地产研究恶文有感</span>
-        </a>
-      </nav>
-    </footer>
-  </article>
+      </div>
+
+      <div class="post-finial" aria-hidden="true"></div>
+      <footer class="post-footer">
+        <ul class="tag-list">
+          <li><a href="/tags/vim/"># Vim</a></li>
+          <li><a href="/tags/coc.nvim/"># Coc.nvim</a></li>
+          <li><a href="/tags/kite/"># Kite</a></li>
+          <li><a href="/tags/typescript/"># TypeScript</a></li>
+        </ul>
+        <nav class="post-nav" aria-label="相邻文章">
+          <a class="prev" href="/post/does-open-sources-need-bdfl/">
+            <span class="nav-label">← 上一篇</span>
+            <span class="nav-title">开源社区需要终身仁慈的独裁者吗？</span>
+          </a>
+          <a class="next" href="/post/%E8%AF%BB%E4%B8%8A%E6%B5%B7%E6%88%BF%E5%9C%B0%E4%BA%A7%E7%A0%94%E7%A9%B6%E6%81%B6%E6%96%87%E6%9C%89%E6%84%9F/">
+            <span class="nav-label">下一篇 →</span>
+            <span class="nav-title">读上海房地产研究恶文有感</span>
+          </a>
+        </nav>
+      </footer>
+    </article>
+    <aside class="post-toc" aria-label="文章目录">
+      <nav id="TableOfContentsSide">
+  <ul>
+    <li><a href="#编写-coc-kite-cmp-插件">编写 coc-kite-cmp 插件</a></li>
+    <li><a href="#感想">感想</a></li>
+  </ul>
+</nav>
+    </aside>
+  </div>
 </div>
     </main><footer class="site-footer">
   <div class="wrap footer-inner">
@@ -191,6 +202,6 @@
     start();
   }
 </script>
-<script src="/js/main.min.5397e1a127772dd73ed13e7465419333493a937f2ef791be3bb9566c47219d39.js" integrity="sha256-U5fhoSd3Ldc&#43;0T50ZUGTM0k6k38u95G&#43;O7lWbEchnTk=" defer></script>
+<script src="/js/main.min.0409c3d2a41c0b1ff7f7389e5db4929f931096d9815274c22a66ef449dff30fd.js" integrity="sha256-BAnD0qQcCx/39zieXbSSn5MQltmBUnTCKmbvRJ3/MP0=" defer></script>
   </body>
 </html>

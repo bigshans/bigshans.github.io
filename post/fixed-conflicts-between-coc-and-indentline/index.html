@@ -30,7 +30,7 @@
     }, 1500);
   })();
 </script>
-<link rel="stylesheet" href="/css/main.min.82fab8e90b60340916cd1747614d17a7612f4baf653357233294c09602eb41cb.css" integrity="sha256-gvq46QtgNAkWzRdHYU0Xp2EvS69lM1cjMpTAlgLrQcs="><meta property="og:url" content="https://bigshans.github.io/post/fixed-conflicts-between-coc-and-indentline/">
+<link rel="stylesheet" href="/css/main.min.513cc6857ed3eab4f283ef20911a4ec37bcac150990b75f3f357de957536695f.css" integrity="sha256-UTzGhX7T6rTyg&#43;8gkRpOw3vKwVCZC3Xz81felXU2aV8="><meta property="og:url" content="https://bigshans.github.io/post/fixed-conflicts-between-coc-and-indentline/">
 	<meta property="og:site_name" content="Bigshans&#39; Blog">
 	<meta property="og:title" content="修复 coc.nvim 和 indentLines 的冲突">
 	<meta property="og:description" content="我用的是 indentLines 是 Yggdrot/indentLine ，与 coc.nvim 存在冲突，主要是诊断的高亮覆盖了 indentLine 的高亮导致 indentLine 无法显示。当然，并不是所有的 buffer 里都会这样，但是需要诊断的 FileType 都是这样。
@@ -92,21 +92,21 @@
     </button>
   </div>
 </header>
-<main id="main">
-      <div class="wrap">
-  <article class="post">
-    <header class="post-header">
-      <h1>修复 coc.nvim 和 indentLines 的冲突</h1>
-      <div class="post-meta">
-        <span class="post-meta-cats"><a href="/categories/software/">Software</a></span>
-        <span>2022-02-23</span>
-        <span>294 字</span>
-        <span>1 分钟</span>
-      </div>
-    </header>
+<main id="main" class="post-main">
+      <div class="wrap"><div class="post-layout">
+    <article class="post">
+      <header class="post-header">
+        <h1>修复 coc.nvim 和 indentLines 的冲突</h1>
+        <div class="post-meta">
+          <span class="post-meta-cats"><a href="/categories/software/">Software</a></span>
+          <span>2022-02-23</span>
+          <span>294 字</span>
+          <span>1 分钟</span>
+        </div>
+      </header>
 
-    <div class="prose">
-      <p>我用的是 indentLines 是 <a href="https://github.com/Yggdroot/indentLine">Yggdrot/indentLine</a> ，与 <a href="https://github.com/Yggdroot/neoclide/coc.nvim">coc.nvim</a> 存在冲突，主要是诊断的高亮覆盖了 indentLine 的高亮导致 indentLine 无法显示。当然，并不是所有的 buffer 里都会这样，但是需要诊断的 FileType 都是这样。</p>
+      <div class="prose">
+        <p>我用的是 indentLines 是 <a href="https://github.com/Yggdroot/indentLine">Yggdrot/indentLine</a> ，与 <a href="https://github.com/Yggdroot/neoclide/coc.nvim">coc.nvim</a> 存在冲突，主要是诊断的高亮覆盖了 indentLine 的高亮导致 indentLine 无法显示。当然，并不是所有的 buffer 里都会这样，但是需要诊断的 FileType 都是这样。</p>
 <p>使用的时候我发现在启动后再运行 <code>IndentLinesEnable</code> 代码仍然生效，说明是可以再覆盖的。于是我就想到了一个 workaround ，只要在所有文件打开后再运行 <code>IndentLinesEnable</code> 就没有问题。经过几次修改，代码如下：</p>
 <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-viml" data-lang="viml"><span class="line"><span class="cl"><span class="k">let</span> <span class="nx">g</span>:<span class="nx">indentLine_fileTypeExclude</span> <span class="p">=</span> [ <span class="s1">&#39;startify&#39;</span><span class="p">,</span> <span class="s1">&#39;coc-explorer&#39;</span><span class="p">,</span> <span class="s1">&#39;which_key&#39;</span><span class="p">,</span> <span class="s1">&#39;markdown&#39;</span> ]
 </span></span><span class="line"><span class="cl"><span class="k">fun</span><span class="p">!</span> <span class="nx">IndentLineStart</span><span class="p">()</span>
@@ -120,23 +120,26 @@
 </span></span></code></pre></div><p>这里我用了 <code>BufEnter</code> 来处理而不是 <code>FileType</code> ，原因主要是 <code>FileType</code> 只会运行一次，但 <code>BufEnter</code> 则是每次进入的时候都检测，而 coc 则会在每次进入 bufer 时重新覆盖一遍高亮，因此不得不用 <code>BufEnter</code> 来触发。</p>
 <p>另外这个方法明显的缺点就是 <code>IndentLinesToggle</code> 还有 <code>IndentLinesDisable</code> 不是很好用了，如果需要的话，还是建议重写个方法做成命令更实在点。</p>
 
-    </div>
-    <footer class="post-footer">
-      <ul class="tag-list">
-        <li><a href="/tags/vim/"># Vim</a></li>
-      </ul>
-      <nav class="post-nav" aria-label="相邻文章">
-        <a class="prev" href="/post/sed-quickly-note/">
-          <span class="nav-label">← 上一篇</span>
-          <span class="nav-title">sed 速记</span>
-        </a>
-        <a class="next" href="/post/how-to-use-ja-netfilter/">
-          <span class="nav-label">下一篇 →</span>
-          <span class="nav-title">如何使用 ja-netfilter</span>
-        </a>
-      </nav>
-    </footer>
-  </article>
+      </div>
+
+      <div class="post-finial" aria-hidden="true"></div>
+      <footer class="post-footer">
+        <ul class="tag-list">
+          <li><a href="/tags/vim/"># Vim</a></li>
+        </ul>
+        <nav class="post-nav" aria-label="相邻文章">
+          <a class="prev" href="/post/sed-quickly-note/">
+            <span class="nav-label">← 上一篇</span>
+            <span class="nav-title">sed 速记</span>
+          </a>
+          <a class="next" href="/post/how-to-use-ja-netfilter/">
+            <span class="nav-label">下一篇 →</span>
+            <span class="nav-title">如何使用 ja-netfilter</span>
+          </a>
+        </nav>
+      </footer>
+    </article>
+  </div>
 </div>
     </main><footer class="site-footer">
   <div class="wrap footer-inner">
@@ -182,6 +185,6 @@
     start();
   }
 </script>
-<script src="/js/main.min.5397e1a127772dd73ed13e7465419333493a937f2ef791be3bb9566c47219d39.js" integrity="sha256-U5fhoSd3Ldc&#43;0T50ZUGTM0k6k38u95G&#43;O7lWbEchnTk=" defer></script>
+<script src="/js/main.min.0409c3d2a41c0b1ff7f7389e5db4929f931096d9815274c22a66ef449dff30fd.js" integrity="sha256-BAnD0qQcCx/39zieXbSSn5MQltmBUnTCKmbvRJ3/MP0=" defer></script>
   </body>
 </html>

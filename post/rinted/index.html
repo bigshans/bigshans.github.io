@@ -31,7 +31,7 @@
     }, 1500);
   })();
 </script>
-<link rel="stylesheet" href="/css/main.min.82fab8e90b60340916cd1747614d17a7612f4baf653357233294c09602eb41cb.css" integrity="sha256-gvq46QtgNAkWzRdHYU0Xp2EvS69lM1cjMpTAlgLrQcs="><meta property="og:url" content="https://bigshans.github.io/post/rinted/">
+<link rel="stylesheet" href="/css/main.min.513cc6857ed3eab4f283ef20911a4ec37bcac150990b75f3f357de957536695f.css" integrity="sha256-UTzGhX7T6rTyg&#43;8gkRpOw3vKwVCZC3Xz81felXU2aV8="><meta property="og:url" content="https://bigshans.github.io/post/rinted/">
 	<meta property="og:site_name" content="Bigshans&#39; Blog">
 	<meta property="og:title" content="rinted 做端口转发">
 	<meta property="og:description" content="因为腾讯云的 Mongo 和 Redis 都是内网的地址，不能访问，官方说内网进行内网转发就行，于是就用 rinted 做了一个内网转发。">
@@ -93,30 +93,30 @@
     </button>
   </div>
 </header>
-<main id="main">
-      <div class="wrap">
-  <article class="post">
-    <header class="post-header">
-      <h1>rinted 做端口转发</h1>
-      <div class="post-meta">
-        <span class="post-meta-cats"><a href="/categories/linux/">Linux</a></span>
-        <span>2020-02-15</span>
-        <span>118 字</span>
-        <span>1 分钟</span>
-      </div>
-    </header>
-    <details class="toc" open>
-      <summary>目录</summary>
-      <nav id="TableOfContents">
+<main id="main" class="post-main">
+      <div class="wrap"><div class="post-layout has-toc">
+    <article class="post">
+      <header class="post-header">
+        <h1>rinted 做端口转发</h1>
+        <div class="post-meta">
+          <span class="post-meta-cats"><a href="/categories/linux/">Linux</a></span>
+          <span>2020-02-15</span>
+          <span>118 字</span>
+          <span>1 分钟</span>
+        </div>
+      </header>
+      <details class="toc">
+        <summary>目录</summary>
+        <nav id="TableOfContents">
   <ul>
     <li><a href="#安装-rinted">安装 rinted</a></li>
     <li><a href="#配置">配置</a></li>
   </ul>
 </nav>
-    </details>
+      </details>
 
-    <div class="prose">
-      <p>因为腾讯云的 Mongo 和 Redis 都是内网的地址，不能访问，官方说内网进行内网转发就行，于是就用 rinted 做了一个内网转发。</p>
+      <div class="prose">
+        <p>因为腾讯云的 Mongo 和 Redis 都是内网的地址，不能访问，官方说内网进行内网转发就行，于是就用 rinted 做了一个内网转发。</p>
 <h2 id="安装-rinted">安装 rinted</h2>
 <p>由于是 Debian 系统，源里有就可以直接安装。</p>
 <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-sh" data-lang="sh"><span class="line"><span class="cl">apt install rinted
@@ -124,25 +124,36 @@
 <p>配置文件也很简单，按照如下个格式配置就好了。</p>
 <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-fallback" data-lang="fallback"><span class="line"><span class="cl"># bindadress    bindport  connectaddress  connectport
 </span></span></code></pre></div><p>成功之后用 Mongo 连一下，畅通无阻。</p>
-    </div>
-    <footer class="post-footer">
-      <ul class="tag-list">
-        <li><a href="/tags/linux/"># Linux</a></li>
-        <li><a href="/tags/rinted/"># Rinted</a></li>
-        <li><a href="/tags/%E5%86%85%E7%BD%91%E8%BD%AC%E5%8F%91/"># 内网转发</a></li>
-      </ul>
-      <nav class="post-nav" aria-label="相邻文章">
-        <a class="prev" href="/post/qosnodejs/">
-          <span class="nav-label">← 上一篇</span>
-          <span class="nav-title">写个简单的 QOS</span>
-        </a>
-        <a class="next" href="/post/elasticsearch/">
-          <span class="nav-label">下一篇 →</span>
-          <span class="nav-title">elasticsearch 的简单使用</span>
-        </a>
-      </nav>
-    </footer>
-  </article>
+      </div>
+
+      <div class="post-finial" aria-hidden="true"></div>
+      <footer class="post-footer">
+        <ul class="tag-list">
+          <li><a href="/tags/linux/"># Linux</a></li>
+          <li><a href="/tags/rinted/"># Rinted</a></li>
+          <li><a href="/tags/%E5%86%85%E7%BD%91%E8%BD%AC%E5%8F%91/"># 内网转发</a></li>
+        </ul>
+        <nav class="post-nav" aria-label="相邻文章">
+          <a class="prev" href="/post/qosnodejs/">
+            <span class="nav-label">← 上一篇</span>
+            <span class="nav-title">写个简单的 QOS</span>
+          </a>
+          <a class="next" href="/post/elasticsearch/">
+            <span class="nav-label">下一篇 →</span>
+            <span class="nav-title">elasticsearch 的简单使用</span>
+          </a>
+        </nav>
+      </footer>
+    </article>
+    <aside class="post-toc" aria-label="文章目录">
+      <nav id="TableOfContentsSide">
+  <ul>
+    <li><a href="#安装-rinted">安装 rinted</a></li>
+    <li><a href="#配置">配置</a></li>
+  </ul>
+</nav>
+    </aside>
+  </div>
 </div>
     </main><footer class="site-footer">
   <div class="wrap footer-inner">
@@ -188,6 +199,6 @@
     start();
   }
 </script>
-<script src="/js/main.min.5397e1a127772dd73ed13e7465419333493a937f2ef791be3bb9566c47219d39.js" integrity="sha256-U5fhoSd3Ldc&#43;0T50ZUGTM0k6k38u95G&#43;O7lWbEchnTk=" defer></script>
+<script src="/js/main.min.0409c3d2a41c0b1ff7f7389e5db4929f931096d9815274c22a66ef449dff30fd.js" integrity="sha256-BAnD0qQcCx/39zieXbSSn5MQltmBUnTCKmbvRJ3/MP0=" defer></script>
   </body>
 </html>

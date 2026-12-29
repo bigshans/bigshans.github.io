@@ -31,7 +31,7 @@
     }, 1500);
   })();
 </script>
-<link rel="stylesheet" href="/css/main.min.82fab8e90b60340916cd1747614d17a7612f4baf653357233294c09602eb41cb.css" integrity="sha256-gvq46QtgNAkWzRdHYU0Xp2EvS69lM1cjMpTAlgLrQcs="><meta property="og:url" content="https://bigshans.github.io/post/nodejs-express-1/">
+<link rel="stylesheet" href="/css/main.min.513cc6857ed3eab4f283ef20911a4ec37bcac150990b75f3f357de957536695f.css" integrity="sha256-UTzGhX7T6rTyg&#43;8gkRpOw3vKwVCZC3Xz81felXU2aV8="><meta property="og:url" content="https://bigshans.github.io/post/nodejs-express-1/">
 	<meta property="og:site_name" content="Bigshans&#39; Blog">
 	<meta property="og:title" content="Express 学习(一)">
 	<meta property="og:description" content="公司后端采用了 nodejs &#43; express 环境，最近在看，现在记录一点笔记。">
@@ -92,21 +92,21 @@
     </button>
   </div>
 </header>
-<main id="main">
-      <div class="wrap">
-  <article class="post">
-    <header class="post-header">
-      <h1>Express 学习(一)</h1>
-      <div class="post-meta">
-        <span class="post-meta-cats"><a href="/categories/%E5%90%8E%E7%AB%AF/">后端</a></span>
-        <span>2019-06-27</span>
-        <span>225 字</span>
-        <span>1 分钟</span>
-      </div>
-    </header>
-    <details class="toc" open>
-      <summary>目录</summary>
-      <nav id="TableOfContents">
+<main id="main" class="post-main">
+      <div class="wrap"><div class="post-layout has-toc">
+    <article class="post">
+      <header class="post-header">
+        <h1>Express 学习(一)</h1>
+        <div class="post-meta">
+          <span class="post-meta-cats"><a href="/categories/%E5%90%8E%E7%AB%AF/">后端</a></span>
+          <span>2019-06-27</span>
+          <span>225 字</span>
+          <span>1 分钟</span>
+        </div>
+      </header>
+      <details class="toc">
+        <summary>目录</summary>
+        <nav id="TableOfContents">
   <ul>
     <li><a href="#hello-world-example">Hello World Example</a></li>
     <li><a href="#routing">Routing</a>
@@ -116,10 +116,10 @@
     </li>
   </ul>
 </nav>
-    </details>
+      </details>
 
-    <div class="prose">
-      <p>公司后端采用了 nodejs + express 环境，最近在看，现在记录一点笔记。</p>
+      <div class="prose">
+        <p>公司后端采用了 nodejs + express 环境，最近在看，现在记录一点笔记。</p>
 <h2 id="hello-world-example">Hello World Example</h2>
 <p>新建项目，将项目入口设置为 app.js 。然后安装 expressjs ：</p>
 <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-sh" data-lang="sh"><span class="line"><span class="cl">npm install --save express
@@ -145,24 +145,39 @@
 </ul>
 <h3 id="routing-paths">Routing paths</h3>
 <p>路由路径我们可以使用 <code>?</code>、 <code>+</code>、 <code>*</code>、 <code>()</code> 等正则来对路由进行灵活的匹配，也可以直接使用正则对象进行匹配。</p>
-    </div>
-    <footer class="post-footer">
-      <ul class="tag-list">
-        <li><a href="/tags/node/"># Node</a></li>
-        <li><a href="/tags/express/"># Express</a></li>
+      </div>
+
+      <div class="post-finial" aria-hidden="true"></div>
+      <footer class="post-footer">
+        <ul class="tag-list">
+          <li><a href="/tags/node/"># Node</a></li>
+          <li><a href="/tags/express/"># Express</a></li>
+        </ul>
+        <nav class="post-nav" aria-label="相邻文章">
+          <a class="prev" href="/post/linux-ppa-add/">
+            <span class="nav-label">← 上一篇</span>
+            <span class="nav-title">在 Debian 下使用 PPA</span>
+          </a>
+          <a class="next" href="/post/%E9%9A%8F%E7%AC%94-readingback/">
+            <span class="nav-label">下一篇 →</span>
+            <span class="nav-title">读书的退步</span>
+          </a>
+        </nav>
+      </footer>
+    </article>
+    <aside class="post-toc" aria-label="文章目录">
+      <nav id="TableOfContentsSide">
+  <ul>
+    <li><a href="#hello-world-example">Hello World Example</a></li>
+    <li><a href="#routing">Routing</a>
+      <ul>
+        <li><a href="#routing-paths">Routing paths</a></li>
       </ul>
-      <nav class="post-nav" aria-label="相邻文章">
-        <a class="prev" href="/post/linux-ppa-add/">
-          <span class="nav-label">← 上一篇</span>
-          <span class="nav-title">在 Debian 下使用 PPA</span>
-        </a>
-        <a class="next" href="/post/%E9%9A%8F%E7%AC%94-readingback/">
-          <span class="nav-label">下一篇 →</span>
-          <span class="nav-title">读书的退步</span>
-        </a>
-      </nav>
-    </footer>
-  </article>
+    </li>
+  </ul>
+</nav>
+    </aside>
+  </div>
 </div>
     </main><footer class="site-footer">
   <div class="wrap footer-inner">
@@ -208,6 +223,6 @@
     start();
   }
 </script>
-<script src="/js/main.min.5397e1a127772dd73ed13e7465419333493a937f2ef791be3bb9566c47219d39.js" integrity="sha256-U5fhoSd3Ldc&#43;0T50ZUGTM0k6k38u95G&#43;O7lWbEchnTk=" defer></script>
+<script src="/js/main.min.0409c3d2a41c0b1ff7f7389e5db4929f931096d9815274c22a66ef449dff30fd.js" integrity="sha256-BAnD0qQcCx/39zieXbSSn5MQltmBUnTCKmbvRJ3/MP0=" defer></script>
   </body>
 </html>

@@ -30,7 +30,7 @@
     }, 1500);
   })();
 </script>
-<link rel="stylesheet" href="/css/main.min.82fab8e90b60340916cd1747614d17a7612f4baf653357233294c09602eb41cb.css" integrity="sha256-gvq46QtgNAkWzRdHYU0Xp2EvS69lM1cjMpTAlgLrQcs="><meta property="og:url" content="https://bigshans.github.io/post/php-study-1/">
+<link rel="stylesheet" href="/css/main.min.513cc6857ed3eab4f283ef20911a4ec37bcac150990b75f3f357de957536695f.css" integrity="sha256-UTzGhX7T6rTyg&#43;8gkRpOw3vKwVCZC3Xz81felXU2aV8="><meta property="og:url" content="https://bigshans.github.io/post/php-study-1/">
 	<meta property="og:site_name" content="Bigshans&#39; Blog">
 	<meta property="og:title" content="PHP学习（一）—— 面向过程的 PHP">
 	<meta property="og:description" content="PHP 其实很早之前就学过，但时间一长没有用，基本上是忘了。所以最近是重新捡起来。 PHP 很语法还是很缝合的，光看它面向过程的语法像 C ，但面向对象像 C&#43;&#43; 和 Java 的杂交，而且 PHP 虽然兼容，但如果尽量用上新特性的话，都觉得是两门语言。我并不打算学过去 PHP 5 那种语法，当初学得恶心，最新的 PHP 语法其实好很多。">
@@ -90,21 +90,21 @@
     </button>
   </div>
 </header>
-<main id="main">
-      <div class="wrap">
-  <article class="post">
-    <header class="post-header">
-      <h1>PHP学习（一）—— 面向过程的 PHP</h1>
-      <div class="post-meta">
-        <span class="post-meta-cats"><a href="/categories/php/">PHP</a></span>
-        <span>2022-01-12</span>
-        <span>2852 字</span>
-        <span>6 分钟</span>
-      </div>
-    </header>
-    <details class="toc" open>
-      <summary>目录</summary>
-      <nav id="TableOfContents">
+<main id="main" class="post-main">
+      <div class="wrap"><div class="post-layout has-toc">
+    <article class="post">
+      <header class="post-header">
+        <h1>PHP学习（一）—— 面向过程的 PHP</h1>
+        <div class="post-meta">
+          <span class="post-meta-cats"><a href="/categories/php/">PHP</a></span>
+          <span>2022-01-12</span>
+          <span>2852 字</span>
+          <span>6 分钟</span>
+        </div>
+      </header>
+      <details class="toc">
+        <summary>目录</summary>
+        <nav id="TableOfContents">
   <ul>
     <li><a href="#变量与常量定义">变量与常量定义</a>
       <ul>
@@ -123,15 +123,7 @@
     <li><a href="#数组">数组</a></li>
     <li><a href="#php-控制结构">PHP 控制结构</a>
       <ul>
-        <li><a href="#分支结构">分支结构</a>
-          <ul>
-            <li><a href="#if"><code>if</code></a></li>
-            <li><a href="#switch"><code>switch</code></a></li>
-            <li><a href="#while"><code>while</code></a></li>
-            <li><a href="#foreach"><code>foreach</code></a></li>
-            <li><a href="#for"><code>for</code></a></li>
-          </ul>
-        </li>
+        <li><a href="#分支结构">分支结构</a></li>
       </ul>
     </li>
     <li><a href="#运算符">运算符</a></li>
@@ -147,10 +139,10 @@
     <li><a href="#小结">小结</a></li>
   </ul>
 </nav>
-    </details>
+      </details>
 
-    <div class="prose">
-      <p>PHP 其实很早之前就学过，但时间一长没有用，基本上是忘了。所以最近是重新捡起来。 PHP 很语法还是很缝合的，光看它面向过程的语法像 C ，但面向对象像 C++ 和 Java 的杂交，而且 PHP 虽然兼容，但如果尽量用上新特性的话，都觉得是两门语言。我并不打算学过去 PHP 5 那种语法，当初学得恶心，最新的 PHP 语法其实好很多。</p>
+      <div class="prose">
+        <p>PHP 其实很早之前就学过，但时间一长没有用，基本上是忘了。所以最近是重新捡起来。 PHP 很语法还是很缝合的，光看它面向过程的语法像 C ，但面向对象像 C++ 和 Java 的杂交，而且 PHP 虽然兼容，但如果尽量用上新特性的话，都觉得是两门语言。我并不打算学过去 PHP 5 那种语法，当初学得恶心，最新的 PHP 语法其实好很多。</p>
 <h2 id="变量与常量定义">变量与常量定义</h2>
 <h3 id="变量">变量</h3>
 <p>PHP 的变量名都以 <code>$</code> 开头，槽点挺多的， PHP 程序员是多想要钱啊……咳咳，除开 <code>$</code> ，变量名其实与一般语言命名一样。</p>
@@ -569,23 +561,63 @@
 <h2 id="小结">小结</h2>
 <p>PHP 是个多范式编程语言，面向过程编程只是其最基本的编程形式。相对其他语言来说， PHP 是个自由度非常大的语言，同时也对代码质量管理提出了挑战。关于 PHP 的 OOP ，以后有时间再谈吧！</p>
 
-    </div>
-    <footer class="post-footer">
-      <ul class="tag-list">
-        <li><a href="/tags/php/"># PHP</a></li>
+      </div>
+
+      <div class="post-finial" aria-hidden="true"></div>
+      <footer class="post-footer">
+        <ul class="tag-list">
+          <li><a href="/tags/php/"># PHP</a></li>
+        </ul>
+        <nav class="post-nav" aria-label="相邻文章">
+          <a class="prev" href="/post/open-source-is-dying/">
+            <span class="nav-label">← 上一篇</span>
+            <span class="nav-title">开源正在死亡</span>
+          </a>
+          <a class="next" href="/post/does-open-sources-need-bdfl/">
+            <span class="nav-label">下一篇 →</span>
+            <span class="nav-title">开源社区需要终身仁慈的独裁者吗？</span>
+          </a>
+        </nav>
+      </footer>
+    </article>
+    <aside class="post-toc" aria-label="文章目录">
+      <nav id="TableOfContentsSide">
+  <ul>
+    <li><a href="#变量与常量定义">变量与常量定义</a>
+      <ul>
+        <li><a href="#变量">变量</a></li>
+        <li><a href="#常量">常量</a></li>
       </ul>
-      <nav class="post-nav" aria-label="相邻文章">
-        <a class="prev" href="/post/open-source-is-dying/">
-          <span class="nav-label">← 上一篇</span>
-          <span class="nav-title">开源正在死亡</span>
-        </a>
-        <a class="next" href="/post/does-open-sources-need-bdfl/">
-          <span class="nav-label">下一篇 →</span>
-          <span class="nav-title">开源社区需要终身仁慈的独裁者吗？</span>
-        </a>
-      </nav>
-    </footer>
-  </article>
+    </li>
+    <li><a href="#基本数据类型">基本数据类型</a>
+      <ul>
+        <li><a href="#数字">数字</a></li>
+        <li><a href="#字符串">字符串</a></li>
+        <li><a href="#布尔">布尔</a></li>
+        <li><a href="#类型判断与类型转换">类型判断与类型转换</a></li>
+      </ul>
+    </li>
+    <li><a href="#数组">数组</a></li>
+    <li><a href="#php-控制结构">PHP 控制结构</a>
+      <ul>
+        <li><a href="#分支结构">分支结构</a></li>
+      </ul>
+    </li>
+    <li><a href="#运算符">运算符</a></li>
+    <li><a href="#函数">函数</a>
+      <ul>
+        <li><a href="#自定义函数">自定义函数</a></li>
+        <li><a href="#匿名函数">匿名函数</a></li>
+        <li><a href="#可变参数与默认参数">可变参数与默认参数</a></li>
+        <li><a href="#可变函数">可变函数</a></li>
+      </ul>
+    </li>
+    <li><a href="#函数作用域">函数作用域</a></li>
+    <li><a href="#小结">小结</a></li>
+  </ul>
+</nav>
+    </aside>
+  </div>
 </div>
     </main><footer class="site-footer">
   <div class="wrap footer-inner">
@@ -631,6 +663,6 @@
     start();
   }
 </script>
-<script src="/js/main.min.5397e1a127772dd73ed13e7465419333493a937f2ef791be3bb9566c47219d39.js" integrity="sha256-U5fhoSd3Ldc&#43;0T50ZUGTM0k6k38u95G&#43;O7lWbEchnTk=" defer></script>
+<script src="/js/main.min.0409c3d2a41c0b1ff7f7389e5db4929f931096d9815274c22a66ef449dff30fd.js" integrity="sha256-BAnD0qQcCx/39zieXbSSn5MQltmBUnTCKmbvRJ3/MP0=" defer></script>
   </body>
 </html>

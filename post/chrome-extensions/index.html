@@ -31,7 +31,7 @@
     }, 1500);
   })();
 </script>
-<link rel="stylesheet" href="/css/main.min.82fab8e90b60340916cd1747614d17a7612f4baf653357233294c09602eb41cb.css" integrity="sha256-gvq46QtgNAkWzRdHYU0Xp2EvS69lM1cjMpTAlgLrQcs="><meta property="og:url" content="https://bigshans.github.io/post/chrome-extensions/">
+<link rel="stylesheet" href="/css/main.min.513cc6857ed3eab4f283ef20911a4ec37bcac150990b75f3f357de957536695f.css" integrity="sha256-UTzGhX7T6rTyg&#43;8gkRpOw3vKwVCZC3Xz81felXU2aV8="><meta property="og:url" content="https://bigshans.github.io/post/chrome-extensions/">
 	<meta property="og:site_name" content="Bigshans&#39; Blog">
 	<meta property="og:title" content="如何编写一个 Chrome 扩展">
 	<meta property="og:description" content="最近工作需要用到 Chrome 扩展，于是就特意学习了一下。起初，我以为 Chrome 扩展权限挺大，操作起来应该挺方便的，但是，实际情况各种权限需要申请，而且有些操作还要不停的绕过，写起来也是挺烦的。">
@@ -40,7 +40,7 @@
 		<meta property="article:section" content="post">
 		<meta property="article:published_time" content="2021-08-15T14:48:54+08:00">
 		<meta property="article:modified_time" content="2021-08-15T14:48:54+08:00">
-		<meta property="article:tag" content="JavaScript">
+		<meta property="article:tag" content="Javascript">
 		<meta property="article:tag" content="Chrome 插件">
 		<meta property="article:tag" content="前端">
 
@@ -93,21 +93,21 @@
     </button>
   </div>
 </header>
-<main id="main">
-      <div class="wrap">
-  <article class="post">
-    <header class="post-header">
-      <h1>如何编写一个 Chrome 扩展</h1>
-      <div class="post-meta">
-        <span class="post-meta-cats"><a href="/categories/%E5%89%8D%E7%AB%AF/">前端</a></span>
-        <span>2021-08-15</span>
-        <span>1065 字</span>
-        <span>3 分钟</span>
-      </div>
-    </header>
-    <details class="toc" open>
-      <summary>目录</summary>
-      <nav id="TableOfContents">
+<main id="main" class="post-main">
+      <div class="wrap"><div class="post-layout has-toc">
+    <article class="post">
+      <header class="post-header">
+        <h1>如何编写一个 Chrome 扩展</h1>
+        <div class="post-meta">
+          <span class="post-meta-cats"><a href="/categories/%E5%89%8D%E7%AB%AF/">前端</a></span>
+          <span>2021-08-15</span>
+          <span>1065 字</span>
+          <span>3 分钟</span>
+        </div>
+      </header>
+      <details class="toc">
+        <summary>目录</summary>
+        <nav id="TableOfContents">
   <ul>
     <li><a href="#编写-mainfestjson">编写 mainfest.json</a></li>
     <li><a href="#编写-backgroundjs">编写 background.js</a></li>
@@ -116,10 +116,10 @@
     <li><a href="#结语">结语</a></li>
   </ul>
 </nav>
-    </details>
+      </details>
 
-    <div class="prose">
-      <p>最近工作需要用到 Chrome 扩展，于是就特意学习了一下。起初，我以为 Chrome 扩展权限挺大，操作起来应该挺方便的，但是，实际情况各种权限需要申请，而且有些操作还要不停的绕过，写起来也是挺烦的。</p>
+      <div class="prose">
+        <p>最近工作需要用到 Chrome 扩展，于是就特意学习了一下。起初，我以为 Chrome 扩展权限挺大，操作起来应该挺方便的，但是，实际情况各种权限需要申请，而且有些操作还要不停的绕过，写起来也是挺烦的。</p>
 <p>不过我还是决定记录一下，毕竟是个挺有用的开发能力。</p>
 <p>以 Chrome 官方的教程为例。</p>
 <h2 id="编写-mainfestjson">编写 mainfest.json</h2>
@@ -271,25 +271,39 @@
 </span></span></code></pre></div><h2 id="结语">结语</h2>
 <p>我个人仅仅用了一部分进行开发，由于页面编写需要一些逻辑和效果，我直接使用 svelte 框架融合进项目里进行开发， build 后的产物还是十分轻量的。如果页面和逻辑比较复杂的，我推荐还是使用一些库为好。</p>
 
-    </div>
-    <footer class="post-footer">
-      <ul class="tag-list">
-        <li><a href="/tags/javascript/"># JavaScript</a></li>
-        <li><a href="/tags/chrome-%E6%8F%92%E4%BB%B6/"># Chrome 插件</a></li>
-        <li><a href="/tags/%E5%89%8D%E7%AB%AF/"># 前端</a></li>
-      </ul>
-      <nav class="post-nav" aria-label="相邻文章">
-        <a class="prev" href="/post/anbox-install-guide/">
-          <span class="nav-label">← 上一篇</span>
-          <span class="nav-title">安装 Anbox for Arch</span>
-        </a>
-        <a class="next" href="/post/how-to-write-a-deep-copy-function/">
-          <span class="nav-label">下一篇 →</span>
-          <span class="nav-title">如何写一个深拷贝函数</span>
-        </a>
-      </nav>
-    </footer>
-  </article>
+      </div>
+
+      <div class="post-finial" aria-hidden="true"></div>
+      <footer class="post-footer">
+        <ul class="tag-list">
+          <li><a href="/tags/javascript/"># Javascript</a></li>
+          <li><a href="/tags/chrome-%E6%8F%92%E4%BB%B6/"># Chrome 插件</a></li>
+          <li><a href="/tags/%E5%89%8D%E7%AB%AF/"># 前端</a></li>
+        </ul>
+        <nav class="post-nav" aria-label="相邻文章">
+          <a class="prev" href="/post/anbox-install-guide/">
+            <span class="nav-label">← 上一篇</span>
+            <span class="nav-title">安装 Anbox for Arch</span>
+          </a>
+          <a class="next" href="/post/how-to-write-a-deep-copy-function/">
+            <span class="nav-label">下一篇 →</span>
+            <span class="nav-title">如何写一个深拷贝函数</span>
+          </a>
+        </nav>
+      </footer>
+    </article>
+    <aside class="post-toc" aria-label="文章目录">
+      <nav id="TableOfContentsSide">
+  <ul>
+    <li><a href="#编写-mainfestjson">编写 mainfest.json</a></li>
+    <li><a href="#编写-backgroundjs">编写 background.js</a></li>
+    <li><a href="#编写-popuphtml-和-popupjs">编写 popup.html 和 popup.js</a></li>
+    <li><a href="#编写-optionshtml-与-optionsjs">编写 options.html 与 options.js</a></li>
+    <li><a href="#结语">结语</a></li>
+  </ul>
+</nav>
+    </aside>
+  </div>
 </div>
     </main><footer class="site-footer">
   <div class="wrap footer-inner">
@@ -335,6 +349,6 @@
     start();
   }
 </script>
-<script src="/js/main.min.5397e1a127772dd73ed13e7465419333493a937f2ef791be3bb9566c47219d39.js" integrity="sha256-U5fhoSd3Ldc&#43;0T50ZUGTM0k6k38u95G&#43;O7lWbEchnTk=" defer></script>
+<script src="/js/main.min.0409c3d2a41c0b1ff7f7389e5db4929f931096d9815274c22a66ef449dff30fd.js" integrity="sha256-BAnD0qQcCx/39zieXbSSn5MQltmBUnTCKmbvRJ3/MP0=" defer></script>
   </body>
 </html>

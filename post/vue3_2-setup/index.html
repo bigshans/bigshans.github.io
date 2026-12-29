@@ -31,7 +31,7 @@
     }, 1500);
   })();
 </script>
-<link rel="stylesheet" href="/css/main.min.82fab8e90b60340916cd1747614d17a7612f4baf653357233294c09602eb41cb.css" integrity="sha256-gvq46QtgNAkWzRdHYU0Xp2EvS69lM1cjMpTAlgLrQcs="><meta property="og:url" content="https://bigshans.github.io/post/vue3_2-setup/">
+<link rel="stylesheet" href="/css/main.min.513cc6857ed3eab4f283ef20911a4ec37bcac150990b75f3f357de957536695f.css" integrity="sha256-UTzGhX7T6rTyg&#43;8gkRpOw3vKwVCZC3Xz81felXU2aV8="><meta property="og:url" content="https://bigshans.github.io/post/vue3_2-setup/">
 	<meta property="og:site_name" content="Bigshans&#39; Blog">
 	<meta property="og:title" content="Vue 3.2 ">
 	<meta property="og:description" content="在 Vue 3.2 发布的内容中，最主要内容就是 &lt;script setup&gt; 。 &lt;script setup&gt; 想必大家都有使用过，跟当初作为实验特性不同，这次正式发布还是有很多的修改的。
@@ -94,21 +94,21 @@
     </button>
   </div>
 </header>
-<main id="main">
-      <div class="wrap">
-  <article class="post">
-    <header class="post-header">
-      <h1>Vue 3.2 &lt;script setup&gt; 摘要</h1>
-      <div class="post-meta">
-        <span class="post-meta-cats"><a href="/categories/vue/">Vue</a></span>
-        <span>2021-08-26</span>
-        <span>407 字</span>
-        <span>1 分钟</span>
-      </div>
-    </header>
-    <details class="toc" open>
-      <summary>目录</summary>
-      <nav id="TableOfContents">
+<main id="main" class="post-main">
+      <div class="wrap"><div class="post-layout has-toc">
+    <article class="post">
+      <header class="post-header">
+        <h1>Vue 3.2 &lt;script setup&gt; 摘要</h1>
+        <div class="post-meta">
+          <span class="post-meta-cats"><a href="/categories/vue/">Vue</a></span>
+          <span>2021-08-26</span>
+          <span>407 字</span>
+          <span>1 分钟</span>
+        </div>
+      </header>
+      <details class="toc">
+        <summary>目录</summary>
+        <nav id="TableOfContents">
   <ul>
     <li><a href="#废除-usecontext">废除 <code>useContext()</code></a></li>
     <li><a href="#变量导出">变量导出</a></li>
@@ -119,10 +119,10 @@
     <li><a href="#总结">总结</a></li>
   </ul>
 </nav>
-    </details>
+      </details>
 
-    <div class="prose">
-      <p>在 Vue 3.2 发布的内容中，最主要内容就是 <code>&lt;script setup&gt;</code> 。 <code>&lt;script setup&gt;</code> 想必大家都有使用过，跟当初作为实验特性不同，这次正式发布还是有很多的修改的。</p>
+      <div class="prose">
+        <p>在 Vue 3.2 发布的内容中，最主要内容就是 <code>&lt;script setup&gt;</code> 。 <code>&lt;script setup&gt;</code> 想必大家都有使用过，跟当初作为实验特性不同，这次正式发布还是有很多的修改的。</p>
 <h2 id="废除-usecontext">废除 <code>useContext()</code></h2>
 <p>原先获取全局 <code>ctx</code> 的方法就是 <code>useContext()</code> ，现在不行了。 Vue 还是希望用户摆脱全局变量的使用，进而使用 <code>useXXX</code> 代替。利弊各有吧，总体来说利大于弊。</p>
 <h2 id="变量导出">变量导出</h2>
@@ -138,24 +138,40 @@
 <h2 id="总结">总结</h2>
 <p>总体看下来，这次正式版主要强推 <code>&lt;script setup&gt;</code> ，它真正意义上推进了组合式 API ，代码组织也能够更简洁，应该是大方向所在。不过确实挺像 React 的，只能说好的设计总是趋同的，嗯！</p>
 
-    </div>
-    <footer class="post-footer">
-      <ul class="tag-list">
-        <li><a href="/tags/%E5%89%8D%E7%AB%AF/"># 前端</a></li>
-        <li><a href="/tags/vue/"># Vue</a></li>
-      </ul>
-      <nav class="post-nav" aria-label="相邻文章">
-        <a class="prev" href="/post/sharp/">
-          <span class="nav-label">← 上一篇</span>
-          <span class="nav-title">使用 Sharp 压缩图片、改变图片大小</span>
-        </a>
-        <a class="next" href="/post/yuzu-setup/">
-          <span class="nav-label">下一篇 →</span>
-          <span class="nav-title">使用 yuzu 模拟器玩《月姬R》</span>
-        </a>
-      </nav>
-    </footer>
-  </article>
+      </div>
+
+      <div class="post-finial" aria-hidden="true"></div>
+      <footer class="post-footer">
+        <ul class="tag-list">
+          <li><a href="/tags/%E5%89%8D%E7%AB%AF/"># 前端</a></li>
+          <li><a href="/tags/vue/"># Vue</a></li>
+        </ul>
+        <nav class="post-nav" aria-label="相邻文章">
+          <a class="prev" href="/post/sharp/">
+            <span class="nav-label">← 上一篇</span>
+            <span class="nav-title">使用 Sharp 压缩图片、改变图片大小</span>
+          </a>
+          <a class="next" href="/post/yuzu-setup/">
+            <span class="nav-label">下一篇 →</span>
+            <span class="nav-title">使用 yuzu 模拟器玩《月姬R》</span>
+          </a>
+        </nav>
+      </footer>
+    </article>
+    <aside class="post-toc" aria-label="文章目录">
+      <nav id="TableOfContentsSide">
+  <ul>
+    <li><a href="#废除-usecontext">废除 <code>useContext()</code></a></li>
+    <li><a href="#变量导出">变量导出</a></li>
+    <li><a href="#top-level-await">Top-level <code>await</code></a></li>
+    <li><a href="#命名空间组件">命名空间组件</a></li>
+    <li><a href="#defineprops-和-defineemits"><code>defineProps</code> 和 <code>defineEmits</code></a></li>
+    <li><a href="#与普通-script-一起使用">与普通 <code>&lt;script&gt;</code> 一起使用</a></li>
+    <li><a href="#总结">总结</a></li>
+  </ul>
+</nav>
+    </aside>
+  </div>
 </div>
     </main><footer class="site-footer">
   <div class="wrap footer-inner">
@@ -201,6 +217,6 @@
     start();
   }
 </script>
-<script src="/js/main.min.5397e1a127772dd73ed13e7465419333493a937f2ef791be3bb9566c47219d39.js" integrity="sha256-U5fhoSd3Ldc&#43;0T50ZUGTM0k6k38u95G&#43;O7lWbEchnTk=" defer></script>
+<script src="/js/main.min.0409c3d2a41c0b1ff7f7389e5db4929f931096d9815274c22a66ef449dff30fd.js" integrity="sha256-BAnD0qQcCx/39zieXbSSn5MQltmBUnTCKmbvRJ3/MP0=" defer></script>
   </body>
 </html>

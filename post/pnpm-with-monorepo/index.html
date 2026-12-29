@@ -31,7 +31,7 @@ packages: - packages/** 这代表在目录 packages 下寻找子仓库，且深�
     }, 1500);
   })();
 </script>
-<link rel="stylesheet" href="/css/main.min.82fab8e90b60340916cd1747614d17a7612f4baf653357233294c09602eb41cb.css" integrity="sha256-gvq46QtgNAkWzRdHYU0Xp2EvS69lM1cjMpTAlgLrQcs="><meta property="og:url" content="https://bigshans.github.io/post/pnpm-with-monorepo/">
+<link rel="stylesheet" href="/css/main.min.513cc6857ed3eab4f283ef20911a4ec37bcac150990b75f3f357de957536695f.css" integrity="sha256-UTzGhX7T6rTyg&#43;8gkRpOw3vKwVCZC3Xz81felXU2aV8="><meta property="og:url" content="https://bigshans.github.io/post/pnpm-with-monorepo/">
 	<meta property="og:site_name" content="Bigshans&#39; Blog">
 	<meta property="og:title" content="使用 pnpm 管理 monorepo">
 	<meta property="og:description" content="心血来潮使用 pnpm 将项目改为了 monorepo 的结构。最重要的是 pnpm-workspace.yaml 文件，我们可以简单写一个放到根目录下面：
@@ -93,30 +93,30 @@ packages: - packages/** 这代表在目录 packages 下寻找子仓库，且深�
     </button>
   </div>
 </header>
-<main id="main">
-      <div class="wrap">
-  <article class="post">
-    <header class="post-header">
-      <h1>使用 pnpm 管理 monorepo</h1>
-      <div class="post-meta">
-        <span class="post-meta-cats"><a href="/categories/%E5%8C%85%E7%AE%A1%E7%90%86%E5%99%A8/">包管理器</a></span>
-        <span>2024-05-03</span>
-        <span>522 字</span>
-        <span>2 分钟</span>
-      </div>
-    </header>
-    <details class="toc" open>
-      <summary>目录</summary>
-      <nav id="TableOfContents">
+<main id="main" class="post-main">
+      <div class="wrap"><div class="post-layout has-toc">
+    <article class="post">
+      <header class="post-header">
+        <h1>使用 pnpm 管理 monorepo</h1>
+        <div class="post-meta">
+          <span class="post-meta-cats"><a href="/categories/%E5%8C%85%E7%AE%A1%E7%90%86%E5%99%A8/">包管理器</a></span>
+          <span>2024-05-03</span>
+          <span>522 字</span>
+          <span>2 分钟</span>
+        </div>
+      </header>
+      <details class="toc">
+        <summary>目录</summary>
+        <nav id="TableOfContents">
   <ul>
     <li><a href="#依赖安装">依赖安装</a></li>
     <li><a href="#多包构建">多包构建</a></li>
   </ul>
 </nav>
-    </details>
+      </details>
 
-    <div class="prose">
-      <p>心血来潮使用 <code>pnpm</code> 将项目改为了 monorepo 的结构。最重要的是 <code>pnpm-workspace.yaml</code> 文件，我们可以简单写一个放到根目录下面：</p>
+      <div class="prose">
+        <p>心血来潮使用 <code>pnpm</code> 将项目改为了 monorepo 的结构。最重要的是 <code>pnpm-workspace.yaml</code> 文件，我们可以简单写一个放到根目录下面：</p>
 <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-yaml" data-lang="yaml"><span class="line"><span class="cl"><span class="nt">packages</span><span class="p">:</span><span class="w">
 </span></span></span><span class="line"><span class="cl"><span class="w">  </span>- <span class="l">packages/**</span><span class="w">
 </span></span></span></code></pre></div><p>这代表在目录 <code>packages</code> 下寻找子仓库，且深度只有一层。如果你的包结构是多层嵌套的，那你需要将每个嵌套的父层级也写进去。比如说我的：</p>
@@ -147,23 +147,34 @@ packages: - packages/** 这代表在目录 packages 下寻找子仓库，且深�
 <p>多包构建需要自己手动处理，我个人的方法是写一个脚本进行编译。如果你的包之间的编译顺序并不直接影响你的编译结果，可直接递归运行各个子包的编译脚本。</p>
 <p><code>-r</code> 选项将会递归运行脚本到各个子包内，比如说 <code>pnpm -r run ts:check</code> 就会依次在各个子包内运行 <code>pnpm run ts:check</code> 。我们也可以通过 <code>--filter</code> 参数来对我们作用的子包进行筛选，比如说 <code>pnpm -r --filter @shared/toolkit run build</code> 就是对包名为 <code>@shared/toolkit</code> 的包执行 <code>pnpm run build</code> ，<code>--filter</code> 接受模糊匹配。</p>
 
-    </div>
-    <footer class="post-footer">
-      <ul class="tag-list">
-        <li><a href="/tags/pnpm/"># Pnpm</a></li>
-      </ul>
-      <nav class="post-nav" aria-label="相邻文章">
-        <a class="prev" href="/post/use-meta-only-for-plasma/">
-          <span class="nav-label">← 上一篇</span>
-          <span class="nav-title">在 plasma 上使用 Meta 打开开始菜单</span>
-        </a>
-        <a class="next" href="/post/2024%E5%B9%B4%E5%B9%B4%E7%BB%88%E6%80%BB%E7%BB%93/">
-          <span class="nav-label">下一篇 →</span>
-          <span class="nav-title">2024 年年终总结</span>
-        </a>
-      </nav>
-    </footer>
-  </article>
+      </div>
+
+      <div class="post-finial" aria-hidden="true"></div>
+      <footer class="post-footer">
+        <ul class="tag-list">
+          <li><a href="/tags/pnpm/"># Pnpm</a></li>
+        </ul>
+        <nav class="post-nav" aria-label="相邻文章">
+          <a class="prev" href="/post/use-meta-only-for-plasma/">
+            <span class="nav-label">← 上一篇</span>
+            <span class="nav-title">在 plasma 上使用 Meta 打开开始菜单</span>
+          </a>
+          <a class="next" href="/post/2024%E5%B9%B4%E5%B9%B4%E7%BB%88%E6%80%BB%E7%BB%93/">
+            <span class="nav-label">下一篇 →</span>
+            <span class="nav-title">2024 年年终总结</span>
+          </a>
+        </nav>
+      </footer>
+    </article>
+    <aside class="post-toc" aria-label="文章目录">
+      <nav id="TableOfContentsSide">
+  <ul>
+    <li><a href="#依赖安装">依赖安装</a></li>
+    <li><a href="#多包构建">多包构建</a></li>
+  </ul>
+</nav>
+    </aside>
+  </div>
 </div>
     </main><footer class="site-footer">
   <div class="wrap footer-inner">
@@ -209,6 +220,6 @@ packages: - packages/** 这代表在目录 packages 下寻找子仓库，且深�
     start();
   }
 </script>
-<script src="/js/main.min.5397e1a127772dd73ed13e7465419333493a937f2ef791be3bb9566c47219d39.js" integrity="sha256-U5fhoSd3Ldc&#43;0T50ZUGTM0k6k38u95G&#43;O7lWbEchnTk=" defer></script>
+<script src="/js/main.min.0409c3d2a41c0b1ff7f7389e5db4929f931096d9815274c22a66ef449dff30fd.js" integrity="sha256-BAnD0qQcCx/39zieXbSSn5MQltmBUnTCKmbvRJ3/MP0=" defer></script>
   </body>
 </html>

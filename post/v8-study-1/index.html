@@ -31,7 +31,7 @@
     }, 1500);
   })();
 </script>
-<link rel="stylesheet" href="/css/main.min.82fab8e90b60340916cd1747614d17a7612f4baf653357233294c09602eb41cb.css" integrity="sha256-gvq46QtgNAkWzRdHYU0Xp2EvS69lM1cjMpTAlgLrQcs="><meta property="og:url" content="https://bigshans.github.io/post/v8-study-1/">
+<link rel="stylesheet" href="/css/main.min.513cc6857ed3eab4f283ef20911a4ec37bcac150990b75f3f357de957536695f.css" integrity="sha256-UTzGhX7T6rTyg&#43;8gkRpOw3vKwVCZC3Xz81felXU2aV8="><meta property="og:url" content="https://bigshans.github.io/post/v8-study-1/">
 	<meta property="og:site_name" content="Bigshans&#39; Blog">
 	<meta property="og:title" content="v8 学习（一）——编译个v8 好麻烦啊！">
 	<meta property="og:description" content="想要学习一下 v8 ，于是就尝试了一下编译 v8 源码，说实话，以国内的网络去做这件事超级麻烦。在折腾一番后，最后决定直接在我的海外服务器上进行编译。
@@ -93,21 +93,21 @@
     </button>
   </div>
 </header>
-<main id="main">
-      <div class="wrap">
-  <article class="post">
-    <header class="post-header">
-      <h1>v8 学习（一）——编译个v8 好麻烦啊！</h1>
-      <div class="post-meta">
-        <span class="post-meta-cats"><a href="/categories/v8/">V8</a></span>
-        <span>2021-07-11</span>
-        <span>386 字</span>
-        <span>1 分钟</span>
-      </div>
-    </header>
-    <details class="toc" open>
-      <summary>目录</summary>
-      <nav id="TableOfContents">
+<main id="main" class="post-main">
+      <div class="wrap"><div class="post-layout has-toc">
+    <article class="post">
+      <header class="post-header">
+        <h1>v8 学习（一）——编译个v8 好麻烦啊！</h1>
+        <div class="post-meta">
+          <span class="post-meta-cats"><a href="/categories/v8/">V8</a></span>
+          <span>2021-07-11</span>
+          <span>386 字</span>
+          <span>1 分钟</span>
+        </div>
+      </header>
+      <details class="toc">
+        <summary>目录</summary>
+        <nav id="TableOfContents">
   <ul>
     <li><a href="#安装-depot_tools">安装 <code>depot_tools</code></a></li>
     <li><a href="#获取代码">获取代码</a></li>
@@ -115,10 +115,10 @@
     <li><a href="#编译-v8">编译 v8</a></li>
   </ul>
 </nav>
-    </details>
+      </details>
 
-    <div class="prose">
-      <p>想要学习一下 v8 ，于是就尝试了一下编译 v8 源码，说实话，以国内的网络去做这件事超级麻烦。在折腾一番后，最后决定直接在我的海外服务器上进行编译。</p>
+      <div class="prose">
+        <p>想要学习一下 v8 ，于是就尝试了一下编译 v8 源码，说实话，以国内的网络去做这件事超级麻烦。在折腾一番后，最后决定直接在我的海外服务器上进行编译。</p>
 <h2 id="安装-depot_tools">安装 <code>depot_tools</code></h2>
 <p>你不能直接拉 v8 源码编译，你得用 <code>depot_tools</code> 下来拉取代码，安装依赖。建议不要用 root 安装，切到有 sudo 权限的用户为好。</p>
 <p>第一步是 clone ：</p>
@@ -147,23 +147,36 @@
 <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-sh" data-lang="sh"><span class="line"><span class="cl">./tools/dev/gm.py x64.release
 </span></span></code></pre></div><p>运行 <code>./out/x64.release/d8</code> ，能够成功运行 <code>d8</code> 代表编译成功，然后我们可以从服务器上把我们编译好的结果拿下来了。</p>
 
-    </div>
-    <footer class="post-footer">
-      <ul class="tag-list">
-        <li><a href="/tags/v8/"># V8</a></li>
-      </ul>
-      <nav class="post-nav" aria-label="相邻文章">
-        <a class="prev" href="/post/flex/">
-          <span class="nav-label">← 上一篇</span>
-          <span class="nav-title">flex 布局简说</span>
-        </a>
-        <a class="next" href="/post/anbox-install-guide/">
-          <span class="nav-label">下一篇 →</span>
-          <span class="nav-title">安装 Anbox for Arch</span>
-        </a>
-      </nav>
-    </footer>
-  </article>
+      </div>
+
+      <div class="post-finial" aria-hidden="true"></div>
+      <footer class="post-footer">
+        <ul class="tag-list">
+          <li><a href="/tags/v8/"># V8</a></li>
+        </ul>
+        <nav class="post-nav" aria-label="相邻文章">
+          <a class="prev" href="/post/flex/">
+            <span class="nav-label">← 上一篇</span>
+            <span class="nav-title">flex 布局简说</span>
+          </a>
+          <a class="next" href="/post/anbox-install-guide/">
+            <span class="nav-label">下一篇 →</span>
+            <span class="nav-title">安装 Anbox for Arch</span>
+          </a>
+        </nav>
+      </footer>
+    </article>
+    <aside class="post-toc" aria-label="文章目录">
+      <nav id="TableOfContentsSide">
+  <ul>
+    <li><a href="#安装-depot_tools">安装 <code>depot_tools</code></a></li>
+    <li><a href="#获取代码">获取代码</a></li>
+    <li><a href="#编译和安装依赖">编译和安装依赖</a></li>
+    <li><a href="#编译-v8">编译 v8</a></li>
+  </ul>
+</nav>
+    </aside>
+  </div>
 </div>
     </main><footer class="site-footer">
   <div class="wrap footer-inner">
@@ -209,6 +222,6 @@
     start();
   }
 </script>
-<script src="/js/main.min.5397e1a127772dd73ed13e7465419333493a937f2ef791be3bb9566c47219d39.js" integrity="sha256-U5fhoSd3Ldc&#43;0T50ZUGTM0k6k38u95G&#43;O7lWbEchnTk=" defer></script>
+<script src="/js/main.min.0409c3d2a41c0b1ff7f7389e5db4929f931096d9815274c22a66ef449dff30fd.js" integrity="sha256-BAnD0qQcCx/39zieXbSSn5MQltmBUnTCKmbvRJ3/MP0=" defer></script>
   </body>
 </html>

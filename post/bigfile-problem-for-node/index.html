@@ -31,7 +31,7 @@
     }, 1500);
   })();
 </script>
-<link rel="stylesheet" href="/css/main.min.82fab8e90b60340916cd1747614d17a7612f4baf653357233294c09602eb41cb.css" integrity="sha256-gvq46QtgNAkWzRdHYU0Xp2EvS69lM1cjMpTAlgLrQcs="><meta property="og:url" content="https://bigshans.github.io/post/bigfile-problem-for-node/">
+<link rel="stylesheet" href="/css/main.min.513cc6857ed3eab4f283ef20911a4ec37bcac150990b75f3f357de957536695f.css" integrity="sha256-UTzGhX7T6rTyg&#43;8gkRpOw3vKwVCZC3Xz81felXU2aV8="><meta property="og:url" content="https://bigshans.github.io/post/bigfile-problem-for-node/">
 	<meta property="og:site_name" content="Bigshans&#39; Blog">
 	<meta property="og:title" content="NodeJs 上的大文件问题">
 	<meta property="og:description" content="大文件的读取与写入问题，一般使用流（stream）就可以很好的处理了。但大文件的问题并不单单是这样，如果仅仅是单纯的读取或写入，那么解决方案到此为止确实也就可以了。一旦涉及到读写组合，大文件问题并不是一个简单的读取与写入的问题，其问题的更广泛形式，是生产者和消费者问题。">
@@ -91,21 +91,21 @@
     </button>
   </div>
 </header>
-<main id="main">
-      <div class="wrap">
-  <article class="post">
-    <header class="post-header">
-      <h1>NodeJs 上的大文件问题</h1>
-      <div class="post-meta">
-        <span class="post-meta-cats"><a href="/categories/node/">Node</a></span>
-        <span>2022-08-07</span>
-        <span>1453 字</span>
-        <span>3 分钟</span>
-      </div>
-    </header>
+<main id="main" class="post-main">
+      <div class="wrap"><div class="post-layout">
+    <article class="post">
+      <header class="post-header">
+        <h1>NodeJs 上的大文件问题</h1>
+        <div class="post-meta">
+          <span class="post-meta-cats"><a href="/categories/node/">Node</a></span>
+          <span>2022-08-07</span>
+          <span>1453 字</span>
+          <span>3 分钟</span>
+        </div>
+      </header>
 
-    <div class="prose">
-      <p>大文件的读取与写入问题，一般使用流（stream）就可以很好的处理了。但大文件的问题并不单单是这样，如果仅仅是单纯的读取或写入，那么解决方案到此为止确实也就可以了。一旦涉及到读写组合，大文件问题并不是一个简单的读取与写入的问题，其问题的更广泛形式，是生产者和消费者问题。</p>
+      <div class="prose">
+        <p>大文件的读取与写入问题，一般使用流（stream）就可以很好的处理了。但大文件的问题并不单单是这样，如果仅仅是单纯的读取或写入，那么解决方案到此为止确实也就可以了。一旦涉及到读写组合，大文件问题并不是一个简单的读取与写入的问题，其问题的更广泛形式，是生产者和消费者问题。</p>
 <p>我们处理大文件并不是为了将整个大文件放入内存之中，而是将大文件切分成若干个可以处理的小块，然后对这些小块做批处理，按其特征，大如一行，小如一字，因它们出现的顺序流式处理。因此，流之所以能使大文件处理成为可以，就是因为我们对这些大文件的处理具有特殊性。</p>
 <p>在 NodeJs 当中，文件的读取与写入都是异步处理，这与 NodeJs 的生命周期密不可分。 NodeJs 对所有 IO 操作都进行了统一的管理，并进行多路复用从而提高 IO 效率，但响应的，程序编写就不得不采取异步的方式完成。使用流进行读取的时候，你可能常常会遇到这个问题，就是 OOM 。虽然使用了，但内存仍然溢出了，不过这并不是流的问题。</p>
 <p>NodeJs 的流操作可分为主动操作和被动操作，一般来说，被动操作易于理解，我们一般都用被动操作。所谓被动操作，就是由 NodeJs 主动向发出 <code>data</code> 事件，即使你没有完成，事件也仍然在发送，显而易见的，当你的处理速度比不上读取速度，换句话说，就是消费速度比不过生产速度的话，大量事件与数据就会堆积在事件循环中，最终导致 OOM 。同样的道理，在写入的时候也是，如果磁盘写入的速度比不上生产数据的速度， OOM 也会出现。因此，解决流在大文件读取与写入方面的问题，就是要将写入与读取的速度同步，进行降级处理。</p>
@@ -301,23 +301,26 @@
 </span></span><span class="line"><span class="cl"><span class="p">})();</span>
 </span></span></code></pre></div><p>其他的一些内容，可以参考<a href="https://juejin.cn/post/6928955027952238599">这篇文章</a>。</p>
 
-    </div>
-    <footer class="post-footer">
-      <ul class="tag-list">
-        <li><a href="/tags/node/"># Node</a></li>
-      </ul>
-      <nav class="post-nav" aria-label="相邻文章">
-        <a class="prev" href="/post/trivial/">
-          <span class="nav-label">← 上一篇</span>
-          <span class="nav-title">琐碎备录</span>
-        </a>
-        <a class="next" href="/post/userchrome-usage/">
-          <span class="nav-label">下一篇 →</span>
-          <span class="nav-title">userChrome.js 的使用</span>
-        </a>
-      </nav>
-    </footer>
-  </article>
+      </div>
+
+      <div class="post-finial" aria-hidden="true"></div>
+      <footer class="post-footer">
+        <ul class="tag-list">
+          <li><a href="/tags/node/"># Node</a></li>
+        </ul>
+        <nav class="post-nav" aria-label="相邻文章">
+          <a class="prev" href="/post/trivial/">
+            <span class="nav-label">← 上一篇</span>
+            <span class="nav-title">琐碎备录</span>
+          </a>
+          <a class="next" href="/post/userchrome-usage/">
+            <span class="nav-label">下一篇 →</span>
+            <span class="nav-title">userChrome.js 的使用</span>
+          </a>
+        </nav>
+      </footer>
+    </article>
+  </div>
 </div>
     </main><footer class="site-footer">
   <div class="wrap footer-inner">
@@ -363,6 +366,6 @@
     start();
   }
 </script>
-<script src="/js/main.min.5397e1a127772dd73ed13e7465419333493a937f2ef791be3bb9566c47219d39.js" integrity="sha256-U5fhoSd3Ldc&#43;0T50ZUGTM0k6k38u95G&#43;O7lWbEchnTk=" defer></script>
+<script src="/js/main.min.0409c3d2a41c0b1ff7f7389e5db4929f931096d9815274c22a66ef449dff30fd.js" integrity="sha256-BAnD0qQcCx/39zieXbSSn5MQltmBUnTCKmbvRJ3/MP0=" defer></script>
   </body>
 </html>

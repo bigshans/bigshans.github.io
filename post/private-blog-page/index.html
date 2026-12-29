@@ -30,7 +30,7 @@
     }, 1500);
   })();
 </script>
-<link rel="stylesheet" href="/css/main.min.82fab8e90b60340916cd1747614d17a7612f4baf653357233294c09602eb41cb.css" integrity="sha256-gvq46QtgNAkWzRdHYU0Xp2EvS69lM1cjMpTAlgLrQcs="><meta property="og:url" content="https://bigshans.github.io/post/private-blog-page/">
+<link rel="stylesheet" href="/css/main.min.513cc6857ed3eab4f283ef20911a4ec37bcac150990b75f3f357de957536695f.css" integrity="sha256-UTzGhX7T6rTyg&#43;8gkRpOw3vKwVCZC3Xz81felXU2aV8="><meta property="og:url" content="https://bigshans.github.io/post/private-blog-page/">
 	<meta property="og:site_name" content="Bigshans&#39; Blog">
 	<meta property="og:title" content="如何在 Hugo 上实现私人加密页">
 	<meta property="og:description" content="做了一些更新，现在把 private 单独放到一个路径下面，同时把私人也从 post 列表移除，从另一个地址进去。如此页面的观感就好多了。同时也对整个处理的过程进行了大幅修改，重写了原来的 script 脚本，并用 Deno 实现了主要逻辑。Shell 脚本主要是用来协调 Deno 脚本的运行的。">
@@ -92,22 +92,22 @@
     </button>
   </div>
 </header>
-<main id="main">
-      <div class="wrap">
-  <article class="post">
-    <header class="post-header">
-      <h1>如何在 Hugo 上实现私人加密页</h1>
-      <div class="post-meta">
-        <span class="post-meta-cats"><a href="/categories/hugo/">Hugo</a></span>
-        <span>2023-02-17</span>
-        <span>1646 字</span>
-        <span>4 分钟</span>
-        <span>更新于 2023-07-21</span>
-      </div>
-    </header>
-    <details class="toc" open>
-      <summary>目录</summary>
-      <nav id="TableOfContents">
+<main id="main" class="post-main">
+      <div class="wrap"><div class="post-layout has-toc">
+    <article class="post">
+      <header class="post-header">
+        <h1>如何在 Hugo 上实现私人加密页</h1>
+        <div class="post-meta">
+          <span class="post-meta-cats"><a href="/categories/hugo/">Hugo</a></span>
+          <span>2023-02-17</span>
+          <span>1646 字</span>
+          <span>4 分钟</span>
+          <span>更新于 2023-07-21</span>
+        </div>
+      </header>
+      <details class="toc">
+        <summary>目录</summary>
+        <nav id="TableOfContents">
   <ul>
     <li><a href="#对-markdown-和主题的处理">对 Markdown 和主题的处理</a></li>
     <li><a href="#加密脚本">加密脚本</a>
@@ -120,10 +120,10 @@
     <li><a href="#结语">结语</a></li>
   </ul>
 </nav>
-    </details>
+      </details>
 
-    <div class="prose">
-      <p>做了一些更新，现在把 private 单独放到一个路径下面，同时把私人也从 post 列表移除，从另一个地址进去。如此页面的观感就好多了。同时也对整个处理的过程进行了大幅修改，重写了原来的 script 脚本，并用 Deno 实现了主要逻辑。Shell 脚本主要是用来协调 Deno 脚本的运行的。</p>
+      <div class="prose">
+        <p>做了一些更新，现在把 private 单独放到一个路径下面，同时把私人也从 post 列表移除，从另一个地址进去。如此页面的观感就好多了。同时也对整个处理的过程进行了大幅修改，重写了原来的 script 脚本，并用 Deno 实现了主要逻辑。Shell 脚本主要是用来协调 Deno 脚本的运行的。</p>
 <p>因为 AES 生成的结果不固定，导致 git 固定上传上去时，总会对这些文件进行修改，非常麻烦，于是我决定做了一个分离。将加密后的 md 文件上传，同时 ignore 未加密的文件。每次会生成一个 hash 值用来校验变动，如果变动，则进行文件同步。至于生成后的页面，简单加密一下就不管了，因为这里的变动本来就很杂。</p>
 <p>这里就是一个缓存的思路，如果不做缓存的话，逻辑是根本做不出来的。同时，用 Shell 脚本写主逻辑实在是太累人了，用 Python ，用 Deno ，哪个都好，就是不要用 Shell 写。</p>
 <hr>
@@ -159,25 +159,43 @@
 <h2 id="结语">结语</h2>
 <p>目前，这一顿操作下来，最大的快乐是顺带学习了一些加密算法。我昨天试了很久，由于 Python 和 crypto-js 在对字节的认识上不同，导致我踩了很多坑。同时我也试过了 Web Crypto ，这玩意儿还是有待成熟。不过，我最大的惊喜是 Deno ，它比以前成熟许多了，个人感觉 Deno 比 Node 适合 SSR 。 Node 现在也在逐渐与浏览器兼容，大前端是 Node 未来的方向。 winter 协议还在孵化，但我估计是未来的趋势了。</p>
 
-    </div>
-    <footer class="post-footer">
-      <ul class="tag-list">
-        <li><a href="/tags/%E5%BC%80%E5%8F%91%E6%80%BB%E7%BB%93/"># 开发总结</a></li>
-        <li><a href="/tags/hugo/"># Hugo</a></li>
-        <li><a href="/tags/%E5%8A%A0%E5%AF%86/"># 加密</a></li>
+      </div>
+
+      <div class="post-finial" aria-hidden="true"></div>
+      <footer class="post-footer">
+        <ul class="tag-list">
+          <li><a href="/tags/%E5%BC%80%E5%8F%91%E6%80%BB%E7%BB%93/"># 开发总结</a></li>
+          <li><a href="/tags/hugo/"># Hugo</a></li>
+          <li><a href="/tags/%E5%8A%A0%E5%AF%86/"># 加密</a></li>
+        </ul>
+        <nav class="post-nav" aria-label="相邻文章">
+          <a class="prev" href="/post/core-js%E7%9A%84%E5%85%AC%E5%9C%B0%E6%82%B2%E5%89%A7/">
+            <span class="nav-label">← 上一篇</span>
+            <span class="nav-title">core-js 的公地悲剧</span>
+          </a>
+          <a class="next" href="/post/sethtml/">
+            <span class="nav-label">下一篇 →</span>
+            <span class="nav-title">如何正确的替换 HTML</span>
+          </a>
+        </nav>
+      </footer>
+    </article>
+    <aside class="post-toc" aria-label="文章目录">
+      <nav id="TableOfContentsSide">
+  <ul>
+    <li><a href="#对-markdown-和主题的处理">对 Markdown 和主题的处理</a></li>
+    <li><a href="#加密脚本">加密脚本</a>
+      <ul>
+        <li><a href="#加密-markdown">加密 Markdown</a></li>
+        <li><a href="#加密-html">加密 HTML</a></li>
       </ul>
-      <nav class="post-nav" aria-label="相邻文章">
-        <a class="prev" href="/post/core-js%E7%9A%84%E5%85%AC%E5%9C%B0%E6%82%B2%E5%89%A7/">
-          <span class="nav-label">← 上一篇</span>
-          <span class="nav-title">core-js 的公地悲剧</span>
-        </a>
-        <a class="next" href="/post/sethtml/">
-          <span class="nav-label">下一篇 →</span>
-          <span class="nav-title">如何正确的替换 HTML</span>
-        </a>
-      </nav>
-    </footer>
-  </article>
+    </li>
+    <li><a href="#部署">部署</a></li>
+    <li><a href="#结语">结语</a></li>
+  </ul>
+</nav>
+    </aside>
+  </div>
 </div>
     </main><footer class="site-footer">
   <div class="wrap footer-inner">
@@ -223,6 +241,6 @@
     start();
   }
 </script>
-<script src="/js/main.min.5397e1a127772dd73ed13e7465419333493a937f2ef791be3bb9566c47219d39.js" integrity="sha256-U5fhoSd3Ldc&#43;0T50ZUGTM0k6k38u95G&#43;O7lWbEchnTk=" defer></script>
+<script src="/js/main.min.0409c3d2a41c0b1ff7f7389e5db4929f931096d9815274c22a66ef449dff30fd.js" integrity="sha256-BAnD0qQcCx/39zieXbSSn5MQltmBUnTCKmbvRJ3/MP0=" defer></script>
   </body>
 </html>

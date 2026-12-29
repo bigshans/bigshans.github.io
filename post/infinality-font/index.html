@@ -31,7 +31,7 @@
     }, 1500);
   })();
 </script>
-<link rel="stylesheet" href="/css/main.min.82fab8e90b60340916cd1747614d17a7612f4baf653357233294c09602eb41cb.css" integrity="sha256-gvq46QtgNAkWzRdHYU0Xp2EvS69lM1cjMpTAlgLrQcs="><meta property="og:url" content="https://bigshans.github.io/post/infinality-font/">
+<link rel="stylesheet" href="/css/main.min.513cc6857ed3eab4f283ef20911a4ec37bcac150990b75f3f357de957536695f.css" integrity="sha256-UTzGhX7T6rTyg&#43;8gkRpOw3vKwVCZC3Xz81felXU2aV8="><meta property="og:url" content="https://bigshans.github.io/post/infinality-font/">
 	<meta property="og:site_name" content="Bigshans&#39; Blog">
 	<meta property="og:title" content="infinality font 字体渲染安装">
 	<meta property="og:description" content="最近在工作电脑上安装了 deepin ，发现字体渲染很糟糕，于是在想起了 infinality 补丁，由于我个人电脑上是 manjaro ， arch 源里就有该包，所以我查找一下，发现 Debian 系的也有打包，成功安装之后，特此记录一下。
@@ -94,44 +94,47 @@
     </button>
   </div>
 </header>
-<main id="main">
-      <div class="wrap">
-  <article class="post">
-    <header class="post-header">
-      <h1>infinality font 字体渲染安装</h1>
-      <div class="post-meta">
-        <span class="post-meta-cats"><a href="/categories/linux/">Linux</a></span>
-        <span>2019-11-03</span>
-        <span>250 字</span>
-        <span>1 分钟</span>
-      </div>
-    </header>
+<main id="main" class="post-main">
+      <div class="wrap"><div class="post-layout">
+    <article class="post">
+      <header class="post-header">
+        <h1>infinality font 字体渲染安装</h1>
+        <div class="post-meta">
+          <span class="post-meta-cats"><a href="/categories/linux/">Linux</a></span>
+          <span>2019-11-03</span>
+          <span>250 字</span>
+          <span>1 分钟</span>
+        </div>
+      </header>
 
-    <div class="prose">
-      <p>最近在工作电脑上安装了 deepin ，发现字体渲染很糟糕，于是在想起了 infinality 补丁，由于我个人电脑上是 manjaro ， arch 源里就有该包，所以我查找一下，发现 Debian 系的也有打包，成功安装之后，特此记录一下。</p>
+      <div class="prose">
+        <p>最近在工作电脑上安装了 deepin ，发现字体渲染很糟糕，于是在想起了 infinality 补丁，由于我个人电脑上是 manjaro ， arch 源里就有该包，所以我查找一下，发现 Debian 系的也有打包，成功安装之后，特此记录一下。</p>
 <p>原文链接：<a href="https://www.linuxdashen.com/debian8%E5%AE%89%E8%A3%85infinality%E6%94%B9%E5%96%84%E5%AD%97%E4%BD%93%E6%B8%B2%E6%9F%93%EF%BC%8C%E5%AE%89%E8%A3%85ubuntu%E5%AD%97%E4%BD%93">https://www.linuxdashen.com/debian8安装infinality改善字体渲染，安装ubuntu字体</a></p>
 <p>我是选择直接下载对应的 fontconfig-infinality 包进行安装，由于并没有别的什么依赖，安装很顺利。之后输入命令：</p>
 <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-shell" data-lang="shell"><span class="line"><span class="cl">sudo bash /etc/fonts/infinality/infctl.sh setstyle
 </span></span></code></pre></div><p>我选择的是 osx，我比较喜欢 mac 风。
 之后编辑 /etc/profile.d/infinality-setting.sh ，找到 USE_STYLE ，修改成我们刚刚选的。然后重启一下电脑就可以了。</p>
-    </div>
-    <footer class="post-footer">
-      <ul class="tag-list">
-        <li><a href="/tags/%E5%AD%97%E4%BD%93/"># 字体</a></li>
-        <li><a href="/tags/linux/"># Linux</a></li>
-      </ul>
-      <nav class="post-nav" aria-label="相邻文章">
-        <a class="prev" href="/post/emacs-hacking/">
-          <span class="nav-label">← 上一篇</span>
-          <span class="nav-title">happy hacking emacs</span>
-        </a>
-        <a class="next" href="/post/docker-emacs/">
-          <span class="nav-label">下一篇 →</span>
-          <span class="nav-title">玩玩 docker emacs</span>
-        </a>
-      </nav>
-    </footer>
-  </article>
+      </div>
+
+      <div class="post-finial" aria-hidden="true"></div>
+      <footer class="post-footer">
+        <ul class="tag-list">
+          <li><a href="/tags/%E5%AD%97%E4%BD%93/"># 字体</a></li>
+          <li><a href="/tags/linux/"># Linux</a></li>
+        </ul>
+        <nav class="post-nav" aria-label="相邻文章">
+          <a class="prev" href="/post/emacs-hacking/">
+            <span class="nav-label">← 上一篇</span>
+            <span class="nav-title">happy hacking emacs</span>
+          </a>
+          <a class="next" href="/post/docker-emacs/">
+            <span class="nav-label">下一篇 →</span>
+            <span class="nav-title">玩玩 docker emacs</span>
+          </a>
+        </nav>
+      </footer>
+    </article>
+  </div>
 </div>
     </main><footer class="site-footer">
   <div class="wrap footer-inner">
@@ -177,6 +180,6 @@
     start();
   }
 </script>
-<script src="/js/main.min.5397e1a127772dd73ed13e7465419333493a937f2ef791be3bb9566c47219d39.js" integrity="sha256-U5fhoSd3Ldc&#43;0T50ZUGTM0k6k38u95G&#43;O7lWbEchnTk=" defer></script>
+<script src="/js/main.min.0409c3d2a41c0b1ff7f7389e5db4929f931096d9815274c22a66ef449dff30fd.js" integrity="sha256-BAnD0qQcCx/39zieXbSSn5MQltmBUnTCKmbvRJ3/MP0=" defer></script>
   </body>
 </html>

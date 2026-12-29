@@ -32,7 +32,7 @@
     }, 1500);
   })();
 </script>
-<link rel="stylesheet" href="/css/main.min.82fab8e90b60340916cd1747614d17a7612f4baf653357233294c09602eb41cb.css" integrity="sha256-gvq46QtgNAkWzRdHYU0Xp2EvS69lM1cjMpTAlgLrQcs="><meta property="og:url" content="https://bigshans.github.io/post/elasticsearch-update/">
+<link rel="stylesheet" href="/css/main.min.513cc6857ed3eab4f283ef20911a4ec37bcac150990b75f3f357de957536695f.css" integrity="sha256-UTzGhX7T6rTyg&#43;8gkRpOw3vKwVCZC3Xz81felXU2aV8="><meta property="og:url" content="https://bigshans.github.io/post/elasticsearch-update/">
 	<meta property="og:site_name" content="Bigshans&#39; Blog">
 	<meta property="og:title" content="elasticsearch 频繁更新问题">
 	<meta property="og:description" content="我一开始并没有发现这个问题，到后面 Debug 的时候猜想并与社区的小伙伴得到验证。
@@ -94,21 +94,21 @@
     </button>
   </div>
 </header>
-<main id="main">
-      <div class="wrap">
-  <article class="post">
-    <header class="post-header">
-      <h1>elasticsearch 频繁更新问题</h1>
-      <div class="post-meta">
-        <span class="post-meta-cats"><a href="/categories/elasticsearch/">Elasticsearch</a></span>
-        <span>2020-04-07</span>
-        <span>361 字</span>
-        <span>1 分钟</span>
-      </div>
-    </header>
+<main id="main" class="post-main">
+      <div class="wrap"><div class="post-layout">
+    <article class="post">
+      <header class="post-header">
+        <h1>elasticsearch 频繁更新问题</h1>
+        <div class="post-meta">
+          <span class="post-meta-cats"><a href="/categories/elasticsearch/">Elasticsearch</a></span>
+          <span>2020-04-07</span>
+          <span>361 字</span>
+          <span>1 分钟</span>
+        </div>
+      </header>
 
-    <div class="prose">
-      <p>我一开始并没有发现这个问题，到后面 Debug 的时候猜想并与社区的小伙伴得到验证。</p>
+      <div class="prose">
+        <p>我一开始并没有发现这个问题，到后面 Debug 的时候猜想并与社区的小伙伴得到验证。</p>
 <p>我们的问题是 elasticsearch 返回成功但是却并没有发生更新。</p>
 <p>我们的策略是，每发生一次变化就更新一次 elasticsearch ，但更新频达到了批量对一系列文档达到了 5、6 次的更新，我们忽略了虽然每次更新成功，但 update 字段为 0 ，只有前面几个更新成功了。于是我们合并了多余的请求，减少更新次数，成功使得每次更新成功。</p>
 <p>根据文档：</p>
@@ -119,23 +119,26 @@
 <p>Elasticsearch 中使用的这种方法假定冲突是不可能发生的，并且不会阻塞正在尝试的操作。 然而，如果源数据在读写当中被修改，更新将会失败。应用程序接下来将决定该如何解决冲突。 例如，可以重试更新、使用新的数据、或者将相关情况报告给用户。</p>
 </blockquote>
 <p>频繁的更新会导致后续更新的丢失，使得更新虽然返回成功，但实际上还是失败的，通过 update 字段可以判断更新数。</p>
-    </div>
-    <footer class="post-footer">
-      <ul class="tag-list">
-        <li><a href="/tags/elasticsearch/"># Elasticsearch</a></li>
-      </ul>
-      <nav class="post-nav" aria-label="相邻文章">
-        <a class="prev" href="/post/elasticsearch/">
-          <span class="nav-label">← 上一篇</span>
-          <span class="nav-title">elasticsearch 的简单使用</span>
-        </a>
-        <a class="next" href="/post/move-to-hugo/">
-          <span class="nav-label">下一篇 →</span>
-          <span class="nav-title">迁移到 Hugo 上</span>
-        </a>
-      </nav>
-    </footer>
-  </article>
+      </div>
+
+      <div class="post-finial" aria-hidden="true"></div>
+      <footer class="post-footer">
+        <ul class="tag-list">
+          <li><a href="/tags/elasticsearch/"># Elasticsearch</a></li>
+        </ul>
+        <nav class="post-nav" aria-label="相邻文章">
+          <a class="prev" href="/post/elasticsearch/">
+            <span class="nav-label">← 上一篇</span>
+            <span class="nav-title">elasticsearch 的简单使用</span>
+          </a>
+          <a class="next" href="/post/move-to-hugo/">
+            <span class="nav-label">下一篇 →</span>
+            <span class="nav-title">迁移到 Hugo 上</span>
+          </a>
+        </nav>
+      </footer>
+    </article>
+  </div>
 </div>
     </main><footer class="site-footer">
   <div class="wrap footer-inner">
@@ -181,6 +184,6 @@
     start();
   }
 </script>
-<script src="/js/main.min.5397e1a127772dd73ed13e7465419333493a937f2ef791be3bb9566c47219d39.js" integrity="sha256-U5fhoSd3Ldc&#43;0T50ZUGTM0k6k38u95G&#43;O7lWbEchnTk=" defer></script>
+<script src="/js/main.min.0409c3d2a41c0b1ff7f7389e5db4929f931096d9815274c22a66ef449dff30fd.js" integrity="sha256-BAnD0qQcCx/39zieXbSSn5MQltmBUnTCKmbvRJ3/MP0=" defer></script>
   </body>
 </html>

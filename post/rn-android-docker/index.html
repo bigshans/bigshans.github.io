@@ -31,7 +31,7 @@
     }, 1500);
   })();
 </script>
-<link rel="stylesheet" href="/css/main.min.82fab8e90b60340916cd1747614d17a7612f4baf653357233294c09602eb41cb.css" integrity="sha256-gvq46QtgNAkWzRdHYU0Xp2EvS69lM1cjMpTAlgLrQcs="><meta property="og:url" content="https://bigshans.github.io/post/rn-android-docker/">
+<link rel="stylesheet" href="/css/main.min.513cc6857ed3eab4f283ef20911a4ec37bcac150990b75f3f357de957536695f.css" integrity="sha256-UTzGhX7T6rTyg&#43;8gkRpOw3vKwVCZC3Xz81felXU2aV8="><meta property="og:url" content="https://bigshans.github.io/post/rn-android-docker/">
 	<meta property="og:site_name" content="Bigshans&#39; Blog">
 	<meta property="og:title" content="在 Docker 内编译 React Native">
 	<meta property="og:description" content="每次 Android Studio 升级，打开后总会带着 Android SDK 升级，还有我的 Gradle 、 Java ，然后就不能正常编译了，很烦。于是我决定搞一个 Docker 来让编译环境保持一致。
@@ -92,30 +92,30 @@
     </button>
   </div>
 </header>
-<main id="main">
-      <div class="wrap">
-  <article class="post">
-    <header class="post-header">
-      <h1>在 Docker 内编译 React Native</h1>
-      <div class="post-meta">
-        <span class="post-meta-cats"><a href="/categories/react-native/">React Native</a></span>
-        <span>2021-02-21</span>
-        <span>373 字</span>
-        <span>1 分钟</span>
-      </div>
-    </header>
-    <details class="toc" open>
-      <summary>目录</summary>
-      <nav id="TableOfContents">
+<main id="main" class="post-main">
+      <div class="wrap"><div class="post-layout has-toc">
+    <article class="post">
+      <header class="post-header">
+        <h1>在 Docker 内编译 React Native</h1>
+        <div class="post-meta">
+          <span class="post-meta-cats"><a href="/categories/react-native/">React Native</a></span>
+          <span>2021-02-21</span>
+          <span>373 字</span>
+          <span>1 分钟</span>
+        </div>
+      </header>
+      <details class="toc">
+        <summary>目录</summary>
+        <nav id="TableOfContents">
   <ul>
     <li><a href="#选择-docker-镜像">选择 Docker 镜像</a></li>
     <li><a href="#目录权限问题">目录权限问题</a></li>
   </ul>
 </nav>
-    </details>
+      </details>
 
-    <div class="prose">
-      <p>每次 Android Studio 升级，打开后总会带着 Android SDK 升级，还有我的 Gradle 、 Java ，然后就不能正常编译了，很烦。于是我决定搞一个 Docker 来让编译环境保持一致。</p>
+      <div class="prose">
+        <p>每次 Android Studio 升级，打开后总会带着 Android SDK 升级，还有我的 Gradle 、 Java ，然后就不能正常编译了，很烦。于是我决定搞一个 Docker 来让编译环境保持一致。</p>
 <h2 id="选择-docker-镜像">选择 Docker 镜像</h2>
 <p>其实 React Native 的镜像已经有人搭建好了，并上传到 Docker Hub 上了。我看了看目前热度比较高的几个镜像，并尝试了一下，最终在 reactnativecommunity 和 theanam 中进行抉择。其实前者更新更频繁一些，但 pull 下来镜像有 5G 多，所以最后选择了 theanam 的镜像。</p>
 <p>把镜像拉下来后，尝试了一下编译，发现了一些问题，调整了一下代码，最终成功编译起来了。</p>
@@ -127,20 +127,31 @@
 <p>下面是我的地址：<a href="https://github.com/bigshans/rn-android">rn-android</a></p>
 <p>欢迎大家 Star ！</p>
 
-    </div>
-    <footer class="post-footer">
-      <nav class="post-nav" aria-label="相邻文章">
-        <a class="prev" href="/post/svelte-todo/">
-          <span class="nav-label">← 上一篇</span>
-          <span class="nav-title">用 Svelte 写个简单的 Todo</span>
-        </a>
-        <a class="next" href="/post/jest-api-test-supertest/">
-          <span class="nav-label">下一篇 →</span>
-          <span class="nav-title">使用 jest 和 supertest 进行接口测试</span>
-        </a>
-      </nav>
-    </footer>
-  </article>
+      </div>
+
+      <div class="post-finial" aria-hidden="true"></div>
+      <footer class="post-footer">
+        <nav class="post-nav" aria-label="相邻文章">
+          <a class="prev" href="/post/svelte-todo/">
+            <span class="nav-label">← 上一篇</span>
+            <span class="nav-title">用 Svelte 写个简单的 Todo</span>
+          </a>
+          <a class="next" href="/post/jest-api-test-supertest/">
+            <span class="nav-label">下一篇 →</span>
+            <span class="nav-title">使用 jest 和 supertest 进行接口测试</span>
+          </a>
+        </nav>
+      </footer>
+    </article>
+    <aside class="post-toc" aria-label="文章目录">
+      <nav id="TableOfContentsSide">
+  <ul>
+    <li><a href="#选择-docker-镜像">选择 Docker 镜像</a></li>
+    <li><a href="#目录权限问题">目录权限问题</a></li>
+  </ul>
+</nav>
+    </aside>
+  </div>
 </div>
     </main><footer class="site-footer">
   <div class="wrap footer-inner">
@@ -186,6 +197,6 @@
     start();
   }
 </script>
-<script src="/js/main.min.5397e1a127772dd73ed13e7465419333493a937f2ef791be3bb9566c47219d39.js" integrity="sha256-U5fhoSd3Ldc&#43;0T50ZUGTM0k6k38u95G&#43;O7lWbEchnTk=" defer></script>
+<script src="/js/main.min.0409c3d2a41c0b1ff7f7389e5db4929f931096d9815274c22a66ef449dff30fd.js" integrity="sha256-BAnD0qQcCx/39zieXbSSn5MQltmBUnTCKmbvRJ3/MP0=" defer></script>
   </body>
 </html>

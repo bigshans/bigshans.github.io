@@ -31,7 +31,7 @@
     }, 1500);
   })();
 </script>
-<link rel="stylesheet" href="/css/main.min.82fab8e90b60340916cd1747614d17a7612f4baf653357233294c09602eb41cb.css" integrity="sha256-gvq46QtgNAkWzRdHYU0Xp2EvS69lM1cjMpTAlgLrQcs="><meta property="og:url" content="https://bigshans.github.io/post/emacs-hacking/">
+<link rel="stylesheet" href="/css/main.min.513cc6857ed3eab4f283ef20911a4ec37bcac150990b75f3f357de957536695f.css" integrity="sha256-UTzGhX7T6rTyg&#43;8gkRpOw3vKwVCZC3Xz81felXU2aV8="><meta property="og:url" content="https://bigshans.github.io/post/emacs-hacking/">
 	<meta property="og:site_name" content="Bigshans&#39; Blog">
 	<meta property="og:title" content="happy hacking emacs">
 	<meta property="og:description" content="最近在折腾 emacs ，不得不说这个曲线真的是非常陡峭啊！但有些有趣的东西的确让人欲罢不能。今天就在这里跟大家分享一下折腾过程中出现的问题，希望能能给大家带来一点帮助。">
@@ -91,21 +91,21 @@
     </button>
   </div>
 </header>
-<main id="main">
-      <div class="wrap">
-  <article class="post">
-    <header class="post-header">
-      <h1>happy hacking emacs</h1>
-      <div class="post-meta">
-        <span class="post-meta-cats"><a href="/categories/emacs/">Emacs</a></span>
-        <span>2019-10-31</span>
-        <span>703 字</span>
-        <span>2 分钟</span>
-      </div>
-    </header>
-    <details class="toc" open>
-      <summary>目录</summary>
-      <nav id="TableOfContents">
+<main id="main" class="post-main">
+      <div class="wrap"><div class="post-layout has-toc">
+    <article class="post">
+      <header class="post-header">
+        <h1>happy hacking emacs</h1>
+        <div class="post-meta">
+          <span class="post-meta-cats"><a href="/categories/emacs/">Emacs</a></span>
+          <span>2019-10-31</span>
+          <span>703 字</span>
+          <span>2 分钟</span>
+        </div>
+      </header>
+      <details class="toc">
+        <summary>目录</summary>
+        <nav id="TableOfContents">
   <ul>
     <li><a href="#中文输入问题">中文输入问题</a></li>
     <li><a href="#lsp-mode-定义-language-id-configuration">lsp-mode 定义 language-id-configuration</a></li>
@@ -113,10 +113,10 @@
     <li><a href="#总结">总结</a></li>
   </ul>
 </nav>
-    </details>
+      </details>
 
-    <div class="prose">
-      <p>最近在折腾 emacs ，不得不说这个曲线真的是非常陡峭啊！但有些有趣的东西的确让人欲罢不能。今天就在这里跟大家分享一下折腾过程中出现的问题，希望能能给大家带来一点帮助。</p>
+      <div class="prose">
+        <p>最近在折腾 emacs ，不得不说这个曲线真的是非常陡峭啊！但有些有趣的东西的确让人欲罢不能。今天就在这里跟大家分享一下折腾过程中出现的问题，希望能能给大家带来一点帮助。</p>
 <h2 id="中文输入问题">中文输入问题</h2>
 <p>这个坑是最大的，最后是使用内置输入法来解决。换句话说，其实无解。</p>
 <p>emacs 内置输入法是 <a href="https://github.com/tumashu/pyim">pyim</a> 。用起来还可以，抄作者自己的配置就很好用了。这里我没做什么改动，就是官网上的例子。</p>
@@ -213,23 +213,36 @@ language-id-configuration 是要在外部定义的，而不应该在 use-package
 <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-lisp" data-lang="lisp"><span class="line"><span class="cl"><span class="p">(</span><span class="nf">use-package</span> <span class="nv">org-tempo</span><span class="p">)</span>
 </span></span></code></pre></div><h2 id="总结">总结</h2>
 <p>由于我是从头开始搭建自己的配置，所以有很多坑很正常。比起用别人的配置，还是自己手搭的更加舒服，这里也感谢 emacs telegram 群友给予的帮助。</p>
-    </div>
-    <footer class="post-footer">
-      <ul class="tag-list">
-        <li><a href="/tags/emacs/"># Emacs</a></li>
-      </ul>
-      <nav class="post-nav" aria-label="相邻文章">
-        <a class="prev" href="/post/websocket/">
-          <span class="nav-label">← 上一篇</span>
-          <span class="nav-title">长连接与 Websocket</span>
-        </a>
-        <a class="next" href="/post/infinality-font/">
-          <span class="nav-label">下一篇 →</span>
-          <span class="nav-title">infinality font 字体渲染安装</span>
-        </a>
-      </nav>
-    </footer>
-  </article>
+      </div>
+
+      <div class="post-finial" aria-hidden="true"></div>
+      <footer class="post-footer">
+        <ul class="tag-list">
+          <li><a href="/tags/emacs/"># Emacs</a></li>
+        </ul>
+        <nav class="post-nav" aria-label="相邻文章">
+          <a class="prev" href="/post/websocket/">
+            <span class="nav-label">← 上一篇</span>
+            <span class="nav-title">长连接与 Websocket</span>
+          </a>
+          <a class="next" href="/post/infinality-font/">
+            <span class="nav-label">下一篇 →</span>
+            <span class="nav-title">infinality font 字体渲染安装</span>
+          </a>
+        </nav>
+      </footer>
+    </article>
+    <aside class="post-toc" aria-label="文章目录">
+      <nav id="TableOfContentsSide">
+  <ul>
+    <li><a href="#中文输入问题">中文输入问题</a></li>
+    <li><a href="#lsp-mode-定义-language-id-configuration">lsp-mode 定义 language-id-configuration</a></li>
+    <li><a href="#org-tab-键失效">Org Tab 键失效</a></li>
+    <li><a href="#总结">总结</a></li>
+  </ul>
+</nav>
+    </aside>
+  </div>
 </div>
     </main><footer class="site-footer">
   <div class="wrap footer-inner">
@@ -275,6 +288,6 @@ language-id-configuration 是要在外部定义的，而不应该在 use-package
     start();
   }
 </script>
-<script src="/js/main.min.5397e1a127772dd73ed13e7465419333493a937f2ef791be3bb9566c47219d39.js" integrity="sha256-U5fhoSd3Ldc&#43;0T50ZUGTM0k6k38u95G&#43;O7lWbEchnTk=" defer></script>
+<script src="/js/main.min.0409c3d2a41c0b1ff7f7389e5db4929f931096d9815274c22a66ef449dff30fd.js" integrity="sha256-BAnD0qQcCx/39zieXbSSn5MQltmBUnTCKmbvRJ3/MP0=" defer></script>
   </body>
 </html>

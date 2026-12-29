@@ -31,7 +31,7 @@
     }, 1500);
   })();
 </script>
-<link rel="stylesheet" href="/css/main.min.82fab8e90b60340916cd1747614d17a7612f4baf653357233294c09602eb41cb.css" integrity="sha256-gvq46QtgNAkWzRdHYU0Xp2EvS69lM1cjMpTAlgLrQcs="><meta property="og:url" content="https://bigshans.github.io/post/write-a-daemon-with-c-in-linux/">
+<link rel="stylesheet" href="/css/main.min.513cc6857ed3eab4f283ef20911a4ec37bcac150990b75f3f357de957536695f.css" integrity="sha256-UTzGhX7T6rTyg&#43;8gkRpOw3vKwVCZC3Xz81felXU2aV8="><meta property="og:url" content="https://bigshans.github.io/post/write-a-daemon-with-c-in-linux/">
 	<meta property="og:site_name" content="Bigshans&#39; Blog">
 	<meta property="og:title" content="在 Linux 上用 C 写一个守护进程">
 	<meta property="og:description" content="因为打算写点东西，所以就看了看如何实现一个守护进程。在 Linux 实现守护进程的步骤都是类似的，即使使用不同的语言，其骨架都是类似的。因为都要用到 fork() 方法。">
@@ -92,21 +92,21 @@
     </button>
   </div>
 </header>
-<main id="main">
-      <div class="wrap">
-  <article class="post">
-    <header class="post-header">
-      <h1>在 Linux 上用 C 写一个守护进程</h1>
-      <div class="post-meta">
-        <span class="post-meta-cats"><a href="/categories/linux/">Linux</a></span>
-        <span>2022-07-30</span>
-        <span>401 字</span>
-        <span>1 分钟</span>
-      </div>
-    </header>
+<main id="main" class="post-main">
+      <div class="wrap"><div class="post-layout">
+    <article class="post">
+      <header class="post-header">
+        <h1>在 Linux 上用 C 写一个守护进程</h1>
+        <div class="post-meta">
+          <span class="post-meta-cats"><a href="/categories/linux/">Linux</a></span>
+          <span>2022-07-30</span>
+          <span>401 字</span>
+          <span>1 分钟</span>
+        </div>
+      </header>
 
-    <div class="prose">
-      <p>因为打算写点东西，所以就看了看如何实现一个守护进程。在 Linux 实现守护进程的步骤都是类似的，即使使用不同的语言，其骨架都是类似的。因为都要用到 <code>fork()</code> 方法。</p>
+      <div class="prose">
+        <p>因为打算写点东西，所以就看了看如何实现一个守护进程。在 Linux 实现守护进程的步骤都是类似的，即使使用不同的语言，其骨架都是类似的。因为都要用到 <code>fork()</code> 方法。</p>
 <p><code>fork()</code> 是由系统提供的方法，该方法会复制一份父进程作为子进程，同时并返回 pid 。 <code>pid &gt; 0</code> 代表本进程是父进程， <code>pid == 0</code> 代表本进程是子进程，而 <code>pid &lt; 0</code> 则代表分配失败。</p>
 <p>成为守护进程的基本步骤主要有四步：</p>
 <ol>
@@ -157,24 +157,27 @@
 </span></span><span class="line"><span class="cl">    <span class="k">return</span> <span class="mi">0</span><span class="p">;</span>
 </span></span><span class="line"><span class="cl"><span class="p">}</span>
 </span></span></code></pre></div>
-    </div>
-    <footer class="post-footer">
-      <ul class="tag-list">
-        <li><a href="/tags/c/"># C</a></li>
-        <li><a href="/tags/linux/"># Linux</a></li>
-      </ul>
-      <nav class="post-nav" aria-label="相邻文章">
-        <a class="prev" href="/post/how-to-use-wine-wechat-setup/">
-          <span class="nav-label">← 上一篇</span>
-          <span class="nav-title">如何使用 wine-wechat-setup</span>
-        </a>
-        <a class="next" href="/post/trivial/">
-          <span class="nav-label">下一篇 →</span>
-          <span class="nav-title">琐碎备录</span>
-        </a>
-      </nav>
-    </footer>
-  </article>
+      </div>
+
+      <div class="post-finial" aria-hidden="true"></div>
+      <footer class="post-footer">
+        <ul class="tag-list">
+          <li><a href="/tags/c/"># C</a></li>
+          <li><a href="/tags/linux/"># Linux</a></li>
+        </ul>
+        <nav class="post-nav" aria-label="相邻文章">
+          <a class="prev" href="/post/how-to-use-wine-wechat-setup/">
+            <span class="nav-label">← 上一篇</span>
+            <span class="nav-title">如何使用 wine-wechat-setup</span>
+          </a>
+          <a class="next" href="/post/trivial/">
+            <span class="nav-label">下一篇 →</span>
+            <span class="nav-title">琐碎备录</span>
+          </a>
+        </nav>
+      </footer>
+    </article>
+  </div>
 </div>
     </main><footer class="site-footer">
   <div class="wrap footer-inner">
@@ -220,6 +223,6 @@
     start();
   }
 </script>
-<script src="/js/main.min.5397e1a127772dd73ed13e7465419333493a937f2ef791be3bb9566c47219d39.js" integrity="sha256-U5fhoSd3Ldc&#43;0T50ZUGTM0k6k38u95G&#43;O7lWbEchnTk=" defer></script>
+<script src="/js/main.min.0409c3d2a41c0b1ff7f7389e5db4929f931096d9815274c22a66ef449dff30fd.js" integrity="sha256-BAnD0qQcCx/39zieXbSSn5MQltmBUnTCKmbvRJ3/MP0=" defer></script>
   </body>
 </html>

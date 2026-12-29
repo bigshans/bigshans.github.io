@@ -31,7 +31,7 @@ Linux 是没有 XCode 这样的环境的，而如果想要使用 GCC 编译 Obje
     }, 1500);
   })();
 </script>
-<link rel="stylesheet" href="/css/main.min.82fab8e90b60340916cd1747614d17a7612f4baf653357233294c09602eb41cb.css" integrity="sha256-gvq46QtgNAkWzRdHYU0Xp2EvS69lM1cjMpTAlgLrQcs="><meta property="og:url" content="https://bigshans.github.io/post/write-hello-world-by-objective-c/">
+<link rel="stylesheet" href="/css/main.min.513cc6857ed3eab4f283ef20911a4ec37bcac150990b75f3f357de957536695f.css" integrity="sha256-UTzGhX7T6rTyg&#43;8gkRpOw3vKwVCZC3Xz81felXU2aV8="><meta property="og:url" content="https://bigshans.github.io/post/write-hello-world-by-objective-c/">
 	<meta property="og:site_name" content="Bigshans&#39; Blog">
 	<meta property="og:title" content="在 Linux 下使用 Objective-C 编程">
 	<meta property="og:description" content="GCC 本来就可以编译 Objective-C ，以前我虽然尝试过，但是并没有成功。不过最近又想要弄着玩一下，学习一下 Objective-C 。
@@ -94,21 +94,21 @@ Linux 是没有 XCode 这样的环境的，而如果想要使用 GCC 编译 Obje
     </button>
   </div>
 </header>
-<main id="main">
-      <div class="wrap">
-  <article class="post">
-    <header class="post-header">
-      <h1>在 Linux 下使用 Objective-C 编程</h1>
-      <div class="post-meta">
-        <span class="post-meta-cats"><a href="/categories/objective-c/">Objective-C</a></span>
-        <span>2021-09-12</span>
-        <span>430 字</span>
-        <span>1 分钟</span>
-      </div>
-    </header>
+<main id="main" class="post-main">
+      <div class="wrap"><div class="post-layout">
+    <article class="post">
+      <header class="post-header">
+        <h1>在 Linux 下使用 Objective-C 编程</h1>
+        <div class="post-meta">
+          <span class="post-meta-cats"><a href="/categories/objective-c/">Objective-C</a></span>
+          <span>2021-09-12</span>
+          <span>430 字</span>
+          <span>1 分钟</span>
+        </div>
+      </header>
 
-    <div class="prose">
-      <p>GCC 本来就可以编译 Objective-C ，以前我虽然尝试过，但是并没有成功。不过最近又想要弄着玩一下，学习一下 Objective-C 。</p>
+      <div class="prose">
+        <p>GCC 本来就可以编译 Objective-C ，以前我虽然尝试过，但是并没有成功。不过最近又想要弄着玩一下，学习一下 Objective-C 。</p>
 <p>Linux 是没有 XCode 这样的环境的，而如果想要使用 GCC 编译 Objective-C 需要 Objective-C front-end for GCC ，Arch 下面直接安装 gcc-objc 这个包就可以了。</p>
 <p>但是呢，这个只是装了个编译器前端，重要的一些库都没有，在这里我们使用 GNUStep 模拟苹果的环境。实际上 GNUStep 与真实的苹果环境是有差异的，如果要进行 GUI 编程的话还要装 GUI 的库，但这些其实跟苹果已经毫无关系了。如果你只是为了学习 Objective-C ，或者使用 Objective-C 在 Linux 上编程，这些已经完全够了。</p>
 <p>Arch 安装 GNUStep ，会有两个包让你选，两个都要就可以了。安装完成我们写个 Demo 。</p>
@@ -128,24 +128,27 @@ Linux 是没有 XCode 这样的环境的，而如果想要使用 GCC 编译 Obje
 <p>补充：</p>
 <p>现在需要安装 gnustep-base 、gnustep-make 和 gcc-objc 。</p>
 
-    </div>
-    <footer class="post-footer">
-      <ul class="tag-list">
-        <li><a href="/tags/linux/"># Linux</a></li>
-        <li><a href="/tags/objective-c/"># Objective-C</a></li>
-      </ul>
-      <nav class="post-nav" aria-label="相邻文章">
-        <a class="prev" href="/post/yuzu-setup/">
-          <span class="nav-label">← 上一篇</span>
-          <span class="nav-title">使用 yuzu 模拟器玩《月姬R》</span>
-        </a>
-        <a class="next" href="/post/remote-windows/">
-          <span class="nav-label">下一篇 →</span>
-          <span class="nav-title">远程连接 Windows 开发的诸多尝试</span>
-        </a>
-      </nav>
-    </footer>
-  </article>
+      </div>
+
+      <div class="post-finial" aria-hidden="true"></div>
+      <footer class="post-footer">
+        <ul class="tag-list">
+          <li><a href="/tags/linux/"># Linux</a></li>
+          <li><a href="/tags/objective-c/"># Objective-C</a></li>
+        </ul>
+        <nav class="post-nav" aria-label="相邻文章">
+          <a class="prev" href="/post/yuzu-setup/">
+            <span class="nav-label">← 上一篇</span>
+            <span class="nav-title">使用 yuzu 模拟器玩《月姬R》</span>
+          </a>
+          <a class="next" href="/post/remote-windows/">
+            <span class="nav-label">下一篇 →</span>
+            <span class="nav-title">远程连接 Windows 开发的诸多尝试</span>
+          </a>
+        </nav>
+      </footer>
+    </article>
+  </div>
 </div>
     </main><footer class="site-footer">
   <div class="wrap footer-inner">
@@ -191,6 +194,6 @@ Linux 是没有 XCode 这样的环境的，而如果想要使用 GCC 编译 Obje
     start();
   }
 </script>
-<script src="/js/main.min.5397e1a127772dd73ed13e7465419333493a937f2ef791be3bb9566c47219d39.js" integrity="sha256-U5fhoSd3Ldc&#43;0T50ZUGTM0k6k38u95G&#43;O7lWbEchnTk=" defer></script>
+<script src="/js/main.min.0409c3d2a41c0b1ff7f7389e5db4929f931096d9815274c22a66ef449dff30fd.js" integrity="sha256-BAnD0qQcCx/39zieXbSSn5MQltmBUnTCKmbvRJ3/MP0=" defer></script>
   </body>
 </html>

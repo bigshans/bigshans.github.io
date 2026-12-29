@@ -31,7 +31,7 @@
     }, 1500);
   })();
 </script>
-<link rel="stylesheet" href="/css/main.min.82fab8e90b60340916cd1747614d17a7612f4baf653357233294c09602eb41cb.css" integrity="sha256-gvq46QtgNAkWzRdHYU0Xp2EvS69lM1cjMpTAlgLrQcs="><meta property="og:url" content="https://bigshans.github.io/post/css-box/">
+<link rel="stylesheet" href="/css/main.min.513cc6857ed3eab4f283ef20911a4ec37bcac150990b75f3f357de957536695f.css" integrity="sha256-UTzGhX7T6rTyg&#43;8gkRpOw3vKwVCZC3Xz81felXU2aV8="><meta property="og:url" content="https://bigshans.github.io/post/css-box/">
 	<meta property="og:site_name" content="Bigshans&#39; Blog">
 	<meta property="og:title" content="CSS 盒子模型">
 	<meta property="og:description" content="一个 HTML 文档在浏览器内将会被解析为一棵文档树，这是众所周知的。 CSS 的盒子模型则描述了文档上的每一个节点所生成的模型，这是 CSS 布局排版的基础。
@@ -94,31 +94,31 @@
     </button>
   </div>
 </header>
-<main id="main">
-      <div class="wrap">
-  <article class="post">
-    <header class="post-header">
-      <h1>CSS 盒子模型</h1>
-      <div class="post-meta">
-        <span class="post-meta-cats"><a href="/categories/%E5%89%8D%E7%AB%AF/">前端</a></span>
-        <span>2023-01-13</span>
-        <span>965 字</span>
-        <span>2 分钟</span>
-      </div>
-    </header>
-    <details class="toc" open>
-      <summary>目录</summary>
-      <nav id="TableOfContents">
+<main id="main" class="post-main">
+      <div class="wrap"><div class="post-layout has-toc">
+    <article class="post">
+      <header class="post-header">
+        <h1>CSS 盒子模型</h1>
+        <div class="post-meta">
+          <span class="post-meta-cats"><a href="/categories/%E5%89%8D%E7%AB%AF/">前端</a></span>
+          <span>2023-01-13</span>
+          <span>965 字</span>
+          <span>2 分钟</span>
+        </div>
+      </header>
+      <details class="toc">
+        <summary>目录</summary>
+        <nav id="TableOfContents">
   <ul>
     <li><a href="#标准盒型">标准盒型</a></li>
     <li><a href="#box-sizing"><code>box-sizing</code></a></li>
     <li><a href="#direction-属性对行内元素的影响"><code>direction</code> 属性对行内元素的影响</a></li>
   </ul>
 </nav>
-    </details>
+      </details>
 
-    <div class="prose">
-      <p>一个 HTML 文档在浏览器内将会被解析为一棵文档树，这是众所周知的。 CSS 的盒子模型则描述了文档上的每一个节点所生成的模型，这是 CSS 布局排版的基础。</p>
+      <div class="prose">
+        <p>一个 HTML 文档在浏览器内将会被解析为一棵文档树，这是众所周知的。 CSS 的盒子模型则描述了文档上的每一个节点所生成的模型，这是 CSS 布局排版的基础。</p>
 <h2 id="标准盒型">标准盒型</h2>
 <p><img src="https://www.w3.org/TR/2016/WD-CSS22-20160412/images/boxdim.png" alt="盒子模型示意图"></p>
 <p>每一个盒子都一块内容（content）区域，围绕内容从内向外分别是内边距、边框和外边距（padding 、 border 、 margin）。</p>
@@ -156,24 +156,36 @@
 <p>当 <code>direction</code> 为 <code>ltr</code> 时，即从左到右阅读文本，元素将从左到右生成内容。</p>
 <p>当 <code>direction</code> 为 <code>rtl</code> 时，即从右到左阅读文本，元素将从右到左生成内容。</p>
 
-    </div>
-    <footer class="post-footer">
-      <ul class="tag-list">
-        <li><a href="/tags/css/"># CSS</a></li>
-        <li><a href="/tags/%E5%89%8D%E7%AB%AF/"># 前端</a></li>
-      </ul>
-      <nav class="post-nav" aria-label="相邻文章">
-        <a class="prev" href="/post/css%E4%B8%89%E6%A0%8F%E5%B8%83%E5%B1%80/">
-          <span class="nav-label">← 上一篇</span>
-          <span class="nav-title">CSS 三栏布局</span>
-        </a>
-        <a class="next" href="/post/%E4%BF%AE%E5%A4%8Dplasma%E5%85%A8%E5%B1%80%E5%BF%AB%E6%8D%B7%E9%94%AE%E6%97%A0%E6%B3%95%E8%AE%BE%E7%BD%AE/">
-          <span class="nav-label">下一篇 →</span>
-          <span class="nav-title">修复plasma全局快捷键无法设置</span>
-        </a>
-      </nav>
-    </footer>
-  </article>
+      </div>
+
+      <div class="post-finial" aria-hidden="true"></div>
+      <footer class="post-footer">
+        <ul class="tag-list">
+          <li><a href="/tags/css/"># CSS</a></li>
+          <li><a href="/tags/%E5%89%8D%E7%AB%AF/"># 前端</a></li>
+        </ul>
+        <nav class="post-nav" aria-label="相邻文章">
+          <a class="prev" href="/post/css%E4%B8%89%E6%A0%8F%E5%B8%83%E5%B1%80/">
+            <span class="nav-label">← 上一篇</span>
+            <span class="nav-title">CSS 三栏布局</span>
+          </a>
+          <a class="next" href="/post/%E4%BF%AE%E5%A4%8Dplasma%E5%85%A8%E5%B1%80%E5%BF%AB%E6%8D%B7%E9%94%AE%E6%97%A0%E6%B3%95%E8%AE%BE%E7%BD%AE/">
+            <span class="nav-label">下一篇 →</span>
+            <span class="nav-title">修复plasma全局快捷键无法设置</span>
+          </a>
+        </nav>
+      </footer>
+    </article>
+    <aside class="post-toc" aria-label="文章目录">
+      <nav id="TableOfContentsSide">
+  <ul>
+    <li><a href="#标准盒型">标准盒型</a></li>
+    <li><a href="#box-sizing"><code>box-sizing</code></a></li>
+    <li><a href="#direction-属性对行内元素的影响"><code>direction</code> 属性对行内元素的影响</a></li>
+  </ul>
+</nav>
+    </aside>
+  </div>
 </div>
     </main><footer class="site-footer">
   <div class="wrap footer-inner">
@@ -219,6 +231,6 @@
     start();
   }
 </script>
-<script src="/js/main.min.5397e1a127772dd73ed13e7465419333493a937f2ef791be3bb9566c47219d39.js" integrity="sha256-U5fhoSd3Ldc&#43;0T50ZUGTM0k6k38u95G&#43;O7lWbEchnTk=" defer></script>
+<script src="/js/main.min.0409c3d2a41c0b1ff7f7389e5db4929f931096d9815274c22a66ef449dff30fd.js" integrity="sha256-BAnD0qQcCx/39zieXbSSn5MQltmBUnTCKmbvRJ3/MP0=" defer></script>
   </body>
 </html>

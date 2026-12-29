@@ -31,7 +31,7 @@
     }, 1500);
   })();
 </script>
-<link rel="stylesheet" href="/css/main.min.82fab8e90b60340916cd1747614d17a7612f4baf653357233294c09602eb41cb.css" integrity="sha256-gvq46QtgNAkWzRdHYU0Xp2EvS69lM1cjMpTAlgLrQcs="><meta property="og:url" content="https://bigshans.github.io/post/net-musicvue-problem-set1/">
+<link rel="stylesheet" href="/css/main.min.513cc6857ed3eab4f283ef20911a4ec37bcac150990b75f3f357de957536695f.css" integrity="sha256-UTzGhX7T6rTyg&#43;8gkRpOw3vKwVCZC3Xz81felXU2aV8="><meta property="og:url" content="https://bigshans.github.io/post/net-musicvue-problem-set1/">
 	<meta property="og:site_name" content="Bigshans&#39; Blog">
 	<meta property="og:title" content="webpack 的 require 和 import 相关的一点问题">
 	<meta property="og:description" content="今天继续用 electron-vue 写 NeteaseCloudMusic 的第三方 app， 用的 NeteaseCloudMusicApi 使用起来却很麻烦。不知道为什么之前可以正常使用，现在却不行了，摸索了好久，还是没能解决。不过还是有点收获的，接下来讲一讲。">
@@ -40,7 +40,7 @@
 		<meta property="article:section" content="post">
 		<meta property="article:published_time" content="2018-08-26T12:41:45+00:00">
 		<meta property="article:modified_time" content="2018-08-26T12:41:45+00:00">
-		<meta property="article:tag" content="JavaScript">
+		<meta property="article:tag" content="Javascript">
 		<meta property="article:tag" content="Electron">
 		<meta property="article:tag" content="Vue">
 
@@ -93,31 +93,31 @@
     </button>
   </div>
 </header>
-<main id="main">
-      <div class="wrap">
-  <article class="post">
-    <header class="post-header">
-      <h1>webpack 的 require 和 import 相关的一点问题</h1>
-      <div class="post-meta">
-        <span class="post-meta-cats"><a href="/categories/javascript/">Javascript</a></span>
-        <span>2018-08-26</span>
-        <span>600 字</span>
-        <span>2 分钟</span>
-      </div>
-    </header>
-    <details class="toc" open>
-      <summary>目录</summary>
-      <nav id="TableOfContents">
+<main id="main" class="post-main">
+      <div class="wrap"><div class="post-layout has-toc">
+    <article class="post">
+      <header class="post-header">
+        <h1>webpack 的 require 和 import 相关的一点问题</h1>
+        <div class="post-meta">
+          <span class="post-meta-cats"><a href="/categories/javascript/">Javascript</a></span>
+          <span>2018-08-26</span>
+          <span>600 字</span>
+          <span>2 分钟</span>
+        </div>
+      </header>
+      <details class="toc">
+        <summary>目录</summary>
+        <nav id="TableOfContents">
   <ul>
     <li><a href="#import-和-require-混用问题">import 和 require 混用问题</a></li>
     <li><a href="#require-内使用-path-的问题">require 内使用 path 的问题</a></li>
     <li><a href="#动态-require">动态 require</a></li>
   </ul>
 </nav>
-    </details>
+      </details>
 
-    <div class="prose">
-      <p>今天继续用 electron-vue 写 NeteaseCloudMusic 的第三方 app， 用的 NeteaseCloudMusicApi 使用起来却很麻烦。不知道为什么之前可以正常使用，现在却不行了，摸索了好久，还是没能解决。不过还是有点收获的，接下来讲一讲。</p>
+      <div class="prose">
+        <p>今天继续用 electron-vue 写 NeteaseCloudMusic 的第三方 app， 用的 NeteaseCloudMusicApi 使用起来却很麻烦。不知道为什么之前可以正常使用，现在却不行了，摸索了好久，还是没能解决。不过还是有点收获的，接下来讲一讲。</p>
 <h2 id="import-和-require-混用问题">import 和 require 混用问题</h2>
 <p>很麻烦的问题，不过很好解决。一般会报错显示 <code>Cannot assign to read only property 'exports' of object '</code> 。</p>
 <p>首先 webpack 不支持两者混用，分开用还是没有问题的，你可以选择将两者同意改为 require 或 import ，但我这里有问题，express 不支持用 import 但 electron-vue 使用 es6 的语法，改两个都不可能，所以只能寻求他法。</p>
@@ -152,25 +152,37 @@
 <p>这个问题会显示 cannot find module 。我没有什么好的解决方法，主要原因是 webpack 不支持动态 require ，如果你在运行时构造字符串用 require ，就会报错，建议提前 require，一次性 require 完就好了。webpack 打包完后就已经读完了 require ，所以动态读取的没有 require 的，就不会在 modules 里，自然会报 cannot find module （吐血）。</p>
 <p>只能是把 NeteaseCloudMusicApi 稍（大）微（幅）重构一下（我算是知道了 ieaseMusic 那个 server 模块为什么疯狂 use 。）。</p>
 <p>我用 electron-vue 各种吐血，凡是涉及到一些 nodejs 层面的东西总是很无力， webpack 打包是不是对 nodejs 很不友好？不过即使如此依旧得继续写，越折腾得到的越多~~，也越想摔电脑~~。</p>
-    </div>
-    <footer class="post-footer">
-      <ul class="tag-list">
-        <li><a href="/tags/javascript/"># JavaScript</a></li>
-        <li><a href="/tags/electron/"># Electron</a></li>
-        <li><a href="/tags/vue/"># Vue</a></li>
-      </ul>
-      <nav class="post-nav" aria-label="相邻文章">
-        <a class="prev" href="/post/%E5%85%B3%E4%BA%8E%E6%9A%91%E5%81%87%E7%9A%84%E6%80%BB%E7%BB%93/">
-          <span class="nav-label">← 上一篇</span>
-          <span class="nav-title">关于暑假的总结</span>
-        </a>
-        <a class="next" href="/post/linux-desktop/">
-          <span class="nav-label">下一篇 →</span>
-          <span class="nav-title">linux 桌面简单体验（一） ———— 关于 linux desktop 使用的总结</span>
-        </a>
-      </nav>
-    </footer>
-  </article>
+      </div>
+
+      <div class="post-finial" aria-hidden="true"></div>
+      <footer class="post-footer">
+        <ul class="tag-list">
+          <li><a href="/tags/javascript/"># Javascript</a></li>
+          <li><a href="/tags/electron/"># Electron</a></li>
+          <li><a href="/tags/vue/"># Vue</a></li>
+        </ul>
+        <nav class="post-nav" aria-label="相邻文章">
+          <a class="prev" href="/post/%E5%85%B3%E4%BA%8E%E6%9A%91%E5%81%87%E7%9A%84%E6%80%BB%E7%BB%93/">
+            <span class="nav-label">← 上一篇</span>
+            <span class="nav-title">关于暑假的总结</span>
+          </a>
+          <a class="next" href="/post/linux-desktop/">
+            <span class="nav-label">下一篇 →</span>
+            <span class="nav-title">linux 桌面简单体验（一） ———— 关于 linux desktop 使用的总结</span>
+          </a>
+        </nav>
+      </footer>
+    </article>
+    <aside class="post-toc" aria-label="文章目录">
+      <nav id="TableOfContentsSide">
+  <ul>
+    <li><a href="#import-和-require-混用问题">import 和 require 混用问题</a></li>
+    <li><a href="#require-内使用-path-的问题">require 内使用 path 的问题</a></li>
+    <li><a href="#动态-require">动态 require</a></li>
+  </ul>
+</nav>
+    </aside>
+  </div>
 </div>
     </main><footer class="site-footer">
   <div class="wrap footer-inner">
@@ -216,6 +228,6 @@
     start();
   }
 </script>
-<script src="/js/main.min.5397e1a127772dd73ed13e7465419333493a937f2ef791be3bb9566c47219d39.js" integrity="sha256-U5fhoSd3Ldc&#43;0T50ZUGTM0k6k38u95G&#43;O7lWbEchnTk=" defer></script>
+<script src="/js/main.min.0409c3d2a41c0b1ff7f7389e5db4929f931096d9815274c22a66ef449dff30fd.js" integrity="sha256-BAnD0qQcCx/39zieXbSSn5MQltmBUnTCKmbvRJ3/MP0=" defer></script>
   </body>
 </html>

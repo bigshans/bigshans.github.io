@@ -31,7 +31,7 @@ kNN 算法算是非常简单的了，但越是简单就越是要自己实现一�
     }, 1500);
   })();
 </script>
-<link rel="stylesheet" href="/css/main.min.82fab8e90b60340916cd1747614d17a7612f4baf653357233294c09602eb41cb.css" integrity="sha256-gvq46QtgNAkWzRdHYU0Xp2EvS69lM1cjMpTAlgLrQcs="><meta property="og:url" content="https://bigshans.github.io/post/numpy-knn/">
+<link rel="stylesheet" href="/css/main.min.513cc6857ed3eab4f283ef20911a4ec37bcac150990b75f3f357de957536695f.css" integrity="sha256-UTzGhX7T6rTyg&#43;8gkRpOw3vKwVCZC3Xz81felXU2aV8="><meta property="og:url" content="https://bigshans.github.io/post/numpy-knn/">
 	<meta property="og:site_name" content="Bigshans&#39; Blog">
 	<meta property="og:title" content="纯 numpy 实现 KNN">
 	<meta property="og:description" content="首先，感谢知乎文章 https://zhuanlan.zhihu.com/p/59755939 提供了纯 numpy 的写法，我这个也基本上是抄他的。
@@ -96,31 +96,31 @@ kNN 算法算是非常简单的了，但越是简单就越是要自己实现一�
     </button>
   </div>
 </header>
-<main id="main">
-      <div class="wrap">
-  <article class="post">
-    <header class="post-header">
-      <h1>纯 numpy 实现 KNN</h1>
-      <div class="post-meta">
-        <span class="post-meta-cats"><a href="/categories/%E6%9C%BA%E5%99%A8%E5%AD%A6%E4%B9%A0/">机器学习</a></span>
-        <span>2021-11-08</span>
-        <span>451 字</span>
-        <span>1 分钟</span>
-      </div>
-    </header>
-    <details class="toc" open>
-      <summary>目录</summary>
-      <nav id="TableOfContents">
+<main id="main" class="post-main">
+      <div class="wrap"><div class="post-layout has-toc">
+    <article class="post">
+      <header class="post-header">
+        <h1>纯 numpy 实现 KNN</h1>
+        <div class="post-meta">
+          <span class="post-meta-cats"><a href="/categories/%E6%9C%BA%E5%99%A8%E5%AD%A6%E4%B9%A0/">机器学习</a></span>
+          <span>2021-11-08</span>
+          <span>451 字</span>
+          <span>1 分钟</span>
+        </div>
+      </header>
+      <details class="toc">
+        <summary>目录</summary>
+        <nav id="TableOfContents">
   <ul>
     <li><a href="#导入库">导入库</a></li>
     <li><a href="#predict">predict</a></li>
     <li><a href="#完整代码">完整代码</a></li>
   </ul>
 </nav>
-    </details>
+      </details>
 
-    <div class="prose">
-      <p>首先，感谢知乎文章 <a href="https://zhuanlan.zhihu.com/p/59755939">https://zhuanlan.zhihu.com/p/59755939</a> 提供了<strong>纯 numpy</strong> 的写法，我这个也基本上是抄他的。</p>
+      <div class="prose">
+        <p>首先，感谢知乎文章 <a href="https://zhuanlan.zhihu.com/p/59755939">https://zhuanlan.zhihu.com/p/59755939</a> 提供了<strong>纯 numpy</strong> 的写法，我这个也基本上是抄他的。</p>
 <p>kNN 算法算是非常简单的了，但越是简单就越是要自己实现一下子。这里实现的是最基础的 kNN ， kNN 的缺点还是比较大的，在有更好算法的前提下我们并不用它。</p>
 <h2 id="导入库">导入库</h2>
 <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-python" data-lang="python"><span class="line"><span class="cl"><span class="kn">from</span> <span class="nn">sklearn</span> <span class="kn">import</span> <span class="n">datasets</span><span class="p">,</span> <span class="n">model_selection</span>
@@ -175,26 +175,38 @@ kNN 算法算是非常简单的了，但越是简单就越是要自己实现一�
 </span></span><span class="line"><span class="cl"><span class="nb">print</span><span class="p">(</span><span class="n">knn</span><span class="o">.</span><span class="n">predict</span><span class="p">(</span><span class="n">Xte</span><span class="p">)</span> <span class="o">==</span> <span class="n">Yte</span><span class="p">)</span>
 </span></span></code></pre></div><p>我写得比较简单。有兴趣看看连接里的大佬，写得比较规范。</p>
 
-    </div>
-    <footer class="post-footer">
-      <ul class="tag-list">
-        <li><a href="/tags/python/"># Python</a></li>
-        <li><a href="/tags/numpy/"># Numpy</a></li>
-        <li><a href="/tags/%E6%9C%BA%E5%99%A8%E5%AD%A6%E4%B9%A0/"># 机器学习</a></li>
-        <li><a href="/tags/knn/"># KNN</a></li>
-      </ul>
-      <nav class="post-nav" aria-label="相邻文章">
-        <a class="prev" href="/post/why-bfc-can-clear-flow/">
-          <span class="nav-label">← 上一篇</span>
-          <span class="nav-title">为什么 overflow 能够清除 float</span>
-        </a>
-        <a class="next" href="/post/github-action-shorthand/">
-          <span class="nav-label">下一篇 →</span>
-          <span class="nav-title">Github Action 使用速记</span>
-        </a>
-      </nav>
-    </footer>
-  </article>
+      </div>
+
+      <div class="post-finial" aria-hidden="true"></div>
+      <footer class="post-footer">
+        <ul class="tag-list">
+          <li><a href="/tags/python/"># Python</a></li>
+          <li><a href="/tags/numpy/"># Numpy</a></li>
+          <li><a href="/tags/%E6%9C%BA%E5%99%A8%E5%AD%A6%E4%B9%A0/"># 机器学习</a></li>
+          <li><a href="/tags/knn/"># KNN</a></li>
+        </ul>
+        <nav class="post-nav" aria-label="相邻文章">
+          <a class="prev" href="/post/why-bfc-can-clear-flow/">
+            <span class="nav-label">← 上一篇</span>
+            <span class="nav-title">为什么 overflow 能够清除 float</span>
+          </a>
+          <a class="next" href="/post/github-action-shorthand/">
+            <span class="nav-label">下一篇 →</span>
+            <span class="nav-title">Github Action 使用速记</span>
+          </a>
+        </nav>
+      </footer>
+    </article>
+    <aside class="post-toc" aria-label="文章目录">
+      <nav id="TableOfContentsSide">
+  <ul>
+    <li><a href="#导入库">导入库</a></li>
+    <li><a href="#predict">predict</a></li>
+    <li><a href="#完整代码">完整代码</a></li>
+  </ul>
+</nav>
+    </aside>
+  </div>
 </div>
     </main><footer class="site-footer">
   <div class="wrap footer-inner">
@@ -240,6 +252,6 @@ kNN 算法算是非常简单的了，但越是简单就越是要自己实现一�
     start();
   }
 </script>
-<script src="/js/main.min.5397e1a127772dd73ed13e7465419333493a937f2ef791be3bb9566c47219d39.js" integrity="sha256-U5fhoSd3Ldc&#43;0T50ZUGTM0k6k38u95G&#43;O7lWbEchnTk=" defer></script>
+<script src="/js/main.min.0409c3d2a41c0b1ff7f7389e5db4929f931096d9815274c22a66ef449dff30fd.js" integrity="sha256-BAnD0qQcCx/39zieXbSSn5MQltmBUnTCKmbvRJ3/MP0=" defer></script>
   </body>
 </html>

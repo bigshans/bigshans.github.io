@@ -32,7 +32,7 @@
     }, 1500);
   })();
 </script>
-<link rel="stylesheet" href="/css/main.min.82fab8e90b60340916cd1747614d17a7612f4baf653357233294c09602eb41cb.css" integrity="sha256-gvq46QtgNAkWzRdHYU0Xp2EvS69lM1cjMpTAlgLrQcs="><meta property="og:url" content="https://bigshans.github.io/post/python-learn/">
+<link rel="stylesheet" href="/css/main.min.513cc6857ed3eab4f283ef20911a4ec37bcac150990b75f3f357de957536695f.css" integrity="sha256-UTzGhX7T6rTyg&#43;8gkRpOw3vKwVCZC3Xz81felXU2aV8="><meta property="og:url" content="https://bigshans.github.io/post/python-learn/">
 	<meta property="og:site_name" content="Bigshans&#39; Blog">
 	<meta property="og:title" content="python 实现尾递归斐波那契数列">
 	<meta property="og:description" content="看了一下 《 Python 简明教程》，发现了一个很有意思的项目，它推荐了这个项目来练手。这个项目是一份列表，关于用任何语言都可以实现的程序的项目。有兴趣可以实现一下。
@@ -95,21 +95,21 @@
     </button>
   </div>
 </header>
-<main id="main">
-      <div class="wrap">
-  <article class="post">
-    <header class="post-header">
-      <h1>python 实现尾递归斐波那契数列</h1>
-      <div class="post-meta">
-        <span class="post-meta-cats"><a href="/categories/python/">Python</a></span>
-        <span>2018-08-28</span>
-        <span>164 字</span>
-        <span>1 分钟</span>
-      </div>
-    </header>
+<main id="main" class="post-main">
+      <div class="wrap"><div class="post-layout">
+    <article class="post">
+      <header class="post-header">
+        <h1>python 实现尾递归斐波那契数列</h1>
+        <div class="post-meta">
+          <span class="post-meta-cats"><a href="/categories/python/">Python</a></span>
+          <span>2018-08-28</span>
+          <span>164 字</span>
+          <span>1 分钟</span>
+        </div>
+      </header>
 
-    <div class="prose">
-      <p>看了一下 <a href="https://pythoncaff.com/docs/byte-of-python/2018">《 Python 简明教程》</a>，发现了一个很有意思的项目，它推荐了这个<a href="https://github.com/karan/Projects">项目</a>来练手。这个项目是一份列表，关于用任何语言都可以实现的程序的项目。有兴趣可以实现一下。</p>
+      <div class="prose">
+        <p>看了一下 <a href="https://pythoncaff.com/docs/byte-of-python/2018">《 Python 简明教程》</a>，发现了一个很有意思的项目，它推荐了这个<a href="https://github.com/karan/Projects">项目</a>来练手。这个项目是一份列表，关于用任何语言都可以实现的程序的项目。有兴趣可以实现一下。</p>
 <p>我在这里写一下简单的斐波那契数列。</p>
 <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-python" data-lang="python"><span class="line"><span class="cl"><span class="k">def</span> <span class="nf">fibonacci</span><span class="p">(</span><span class="n">a</span><span class="p">,</span> <span class="n">b</span><span class="p">,</span> <span class="n">n</span><span class="p">):</span>
 </span></span><span class="line"><span class="cl">    <span class="k">if</span> <span class="n">n</span> <span class="o">==</span> <span class="mi">0</span><span class="p">:</span>
@@ -128,24 +128,27 @@
 <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-python" data-lang="python"><span class="line"><span class="cl"><span class="n">fib</span> <span class="o">=</span> <span class="k">lambda</span> <span class="n">n</span><span class="p">,</span> <span class="n">x</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span> <span class="n">y</span><span class="o">=</span><span class="mi">1</span><span class="p">:</span> <span class="n">x</span> <span class="k">if</span> <span class="ow">not</span> <span class="n">n</span> <span class="k">else</span> <span class="n">fib</span><span class="p">(</span><span class="n">n</span><span class="o">-</span><span class="mi">1</span><span class="p">,</span> <span class="n">y</span><span class="p">,</span> <span class="n">x</span><span class="o">+</span><span class="n">y</span><span class="p">)</span>
 </span></span><span class="line"><span class="cl"><span class="nb">print</span><span class="p">(</span><span class="s2">&#34;lambda:&#34;</span> <span class="o">+</span> <span class="nb">str</span><span class="p">(</span><span class="n">fib</span><span class="p">(</span><span class="nb">int</span><span class="p">(</span><span class="n">n</span><span class="p">))))</span>
 </span></span></code></pre></div>
-    </div>
-    <footer class="post-footer">
-      <ul class="tag-list">
-        <li><a href="/tags/python/"># Python</a></li>
-        <li><a href="/tags/lambda/"># Lambda</a></li>
-      </ul>
-      <nav class="post-nav" aria-label="相邻文章">
-        <a class="prev" href="/post/python-bak-1/">
-          <span class="nav-label">← 上一篇</span>
-          <span class="nav-title">python 备忘录（一）</span>
-        </a>
-        <a class="next" href="/post/software-netease-linux/">
-          <span class="nav-label">下一篇 →</span>
-          <span class="nav-title">网易云音乐 for linux 不用 root 打开</span>
-        </a>
-      </nav>
-    </footer>
-  </article>
+      </div>
+
+      <div class="post-finial" aria-hidden="true"></div>
+      <footer class="post-footer">
+        <ul class="tag-list">
+          <li><a href="/tags/python/"># Python</a></li>
+          <li><a href="/tags/lambda/"># Lambda</a></li>
+        </ul>
+        <nav class="post-nav" aria-label="相邻文章">
+          <a class="prev" href="/post/python-bak-1/">
+            <span class="nav-label">← 上一篇</span>
+            <span class="nav-title">python 备忘录（一）</span>
+          </a>
+          <a class="next" href="/post/software-netease-linux/">
+            <span class="nav-label">下一篇 →</span>
+            <span class="nav-title">网易云音乐 for linux 不用 root 打开</span>
+          </a>
+        </nav>
+      </footer>
+    </article>
+  </div>
 </div>
     </main><footer class="site-footer">
   <div class="wrap footer-inner">
@@ -191,6 +194,6 @@
     start();
   }
 </script>
-<script src="/js/main.min.5397e1a127772dd73ed13e7465419333493a937f2ef791be3bb9566c47219d39.js" integrity="sha256-U5fhoSd3Ldc&#43;0T50ZUGTM0k6k38u95G&#43;O7lWbEchnTk=" defer></script>
+<script src="/js/main.min.0409c3d2a41c0b1ff7f7389e5db4929f931096d9815274c22a66ef449dff30fd.js" integrity="sha256-BAnD0qQcCx/39zieXbSSn5MQltmBUnTCKmbvRJ3/MP0=" defer></script>
   </body>
 </html>

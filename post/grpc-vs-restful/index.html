@@ -30,7 +30,7 @@
     }, 1500);
   })();
 </script>
-<link rel="stylesheet" href="/css/main.min.82fab8e90b60340916cd1747614d17a7612f4baf653357233294c09602eb41cb.css" integrity="sha256-gvq46QtgNAkWzRdHYU0Xp2EvS69lM1cjMpTAlgLrQcs="><meta property="og:url" content="https://bigshans.github.io/post/grpc-vs-restful/">
+<link rel="stylesheet" href="/css/main.min.513cc6857ed3eab4f283ef20911a4ec37bcac150990b75f3f357de957536695f.css" integrity="sha256-UTzGhX7T6rTyg&#43;8gkRpOw3vKwVCZC3Xz81felXU2aV8="><meta property="og:url" content="https://bigshans.github.io/post/grpc-vs-restful/">
 	<meta property="og:site_name" content="Bigshans&#39; Blog">
 	<meta property="og:title" content="gRPC vs RESTful">
 	<meta property="og:description" content="gRPC 和 RESTful 的比较是两套 API 风格的比较。虽然 gRPC 采取了 HTTP2 ，但这并不代表 RESTful 不能基于 HTTP2 ，但 RESTful 也可以采用 HTTP1 ，这是因为二者的着眼点有所不同。 gRPC 采用了二进制的方式进行传输，目的是为了更快、更多样化的传输数据，而 RESTful 采用 JSON 作为传输数据的格式，相应的也就牺牲了速度与传输数据的多样化，但同时收获了数据的可读性。我们深入进去就会发现，为了数据的可读性， RESTful 必须对数据进行冗余，以此来保证传输数据的可读性，而 gRPC 则对数据进行压缩，以保证大数据能够被更快的传输过去，但同时加深了调试的难度。因此，当我们传输的数据越大的时候， gRPC 就越具有优势，因为当数据量过大是，可读性反而成了拖累，速度会反向影响调试和可读性。且二进制对于计算机来说是比 JSON 结构好读的， JSON 解析必然是一大负担，当 JSON 足够大时，解析也会变得十分困难，而栈帧的结构对于计算机来说更好。">
@@ -92,21 +92,21 @@
     </button>
   </div>
 </header>
-<main id="main">
-      <div class="wrap">
-  <article class="post">
-    <header class="post-header">
-      <h1>gRPC vs RESTful</h1>
-      <div class="post-meta">
-        <span class="post-meta-cats"><a href="/categories/%E7%BC%96%E7%A8%8B%E9%9A%8F%E7%AC%94/">编程随笔</a></span>
-        <span>2022-06-22</span>
-        <span>952 字</span>
-        <span>2 分钟</span>
-      </div>
-    </header>
+<main id="main" class="post-main">
+      <div class="wrap"><div class="post-layout">
+    <article class="post">
+      <header class="post-header">
+        <h1>gRPC vs RESTful</h1>
+        <div class="post-meta">
+          <span class="post-meta-cats"><a href="/categories/%E7%BC%96%E7%A8%8B%E9%9A%8F%E7%AC%94/">编程随笔</a></span>
+          <span>2022-06-22</span>
+          <span>952 字</span>
+          <span>2 分钟</span>
+        </div>
+      </header>
 
-    <div class="prose">
-      <p>gRPC 和 RESTful 的比较是两套 API 风格的比较。虽然 gRPC 采取了 HTTP2 ，但这并不代表 RESTful 不能基于 HTTP2 ，但 RESTful 也可以采用 HTTP1 ，这是因为二者的着眼点有所不同。 gRPC 采用了二进制的方式进行传输，目的是为了更快、更多样化的传输数据，而 RESTful 采用 JSON 作为传输数据的格式，相应的也就牺牲了速度与传输数据的多样化，但同时收获了数据的可读性。我们深入进去就会发现，为了数据的可读性， RESTful 必须对数据进行冗余，以此来保证传输数据的可读性，而 gRPC 则对数据进行压缩，以保证大数据能够被更快的传输过去，但同时加深了调试的难度。因此，当我们传输的数据越大的时候， gRPC 就越具有优势，因为当数据量过大是，可读性反而成了拖累，速度会反向影响调试和可读性。且二进制对于计算机来说是比 JSON 结构好读的， JSON 解析必然是一大负担，当 JSON 足够大时，解析也会变得十分困难，而栈帧的结构对于计算机来说更好。</p>
+      <div class="prose">
+        <p>gRPC 和 RESTful 的比较是两套 API 风格的比较。虽然 gRPC 采取了 HTTP2 ，但这并不代表 RESTful 不能基于 HTTP2 ，但 RESTful 也可以采用 HTTP1 ，这是因为二者的着眼点有所不同。 gRPC 采用了二进制的方式进行传输，目的是为了更快、更多样化的传输数据，而 RESTful 采用 JSON 作为传输数据的格式，相应的也就牺牲了速度与传输数据的多样化，但同时收获了数据的可读性。我们深入进去就会发现，为了数据的可读性， RESTful 必须对数据进行冗余，以此来保证传输数据的可读性，而 gRPC 则对数据进行压缩，以保证大数据能够被更快的传输过去，但同时加深了调试的难度。因此，当我们传输的数据越大的时候， gRPC 就越具有优势，因为当数据量过大是，可读性反而成了拖累，速度会反向影响调试和可读性。且二进制对于计算机来说是比 JSON 结构好读的， JSON 解析必然是一大负担，当 JSON 足够大时，解析也会变得十分困难，而栈帧的结构对于计算机来说更好。</p>
 <p>虽然如此，但当你用 Python 或者 NodeJS 写一个 RESTful 的服务，总比写一个 gRPC 服务要容易得多。的确，你要完成一个 gRPC ，你必须书写 proto ，还要生成代码，显得十分累赘。但各个 RPC 之间通过 proto 可以确认彼此间的接口调用，同时，不同语言的项目可以通过 proto 统一类型，而不必理解各个语言间的差异，这是十分好的。而且，对于静态语言来说，类型是必须书写的，使用 gRPC 提供的工具自动生成代码也节省了好多功夫。毕竟，像 Java 之类的语言做客户端处理 JSON ，比起 NodeJS 来说实在差太多。</p>
 <p>但对于 gRPC 来说，还有一点十分重要，就是负载均衡。负载均衡的问题其实是 HTTP2 带来的， HTTP2 的多路复用、 Server Push 为 gRPC 所用，并在服务间创建一条长连接。显然，负载失衡是必然的问题，为了处理负载失衡的问题，一般会创建 Load Balancer 来处理。但 RESTful 由于并没有长连接需要保持，且不复用，所以反而没有这个问题。使用 RESTful ，我们可以直接使用 NGINX 之类的代理服务进行负载均衡。在 gRPC ，但如果我们仍然想要 gRPC 给我们带来优点的话，我们必须考虑自己写一个 Load Balancer 。</p>
 <p>综上所述， gRPC 对比 RESTful 是有诸多优点的：</p>
@@ -120,25 +120,28 @@
 </ol>
 <p>对于技术力不足的团队来说，用 RESTful 构建 RPC 不失为一种良好的选择。</p>
 
-    </div>
-    <footer class="post-footer">
-      <ul class="tag-list">
-        <li><a href="/tags/rpc/"># RPC</a></li>
-        <li><a href="/tags/grpc/"># GRPC</a></li>
-        <li><a href="/tags/%E7%BC%96%E7%A8%8B%E9%9A%8F%E7%AC%94/"># 编程随笔</a></li>
-      </ul>
-      <nav class="post-nav" aria-label="相邻文章">
-        <a class="prev" href="/post/%E5%85%B3%E4%BA%8E%E5%94%90%E5%B1%B1%E6%89%93%E4%BA%BA%E4%BA%8B%E4%BB%B6%E7%9A%84%E4%B8%80%E7%82%B9%E8%AF%84%E8%AE%BA/">
-          <span class="nav-label">← 上一篇</span>
-          <span class="nav-title">关于唐山打人事件的一点评论</span>
-        </a>
-        <a class="next" href="/post/%E5%AE%9E%E7%94%A8%E4%B8%8E%E5%AE%9E%E8%B7%B5/">
-          <span class="nav-label">下一篇 →</span>
-          <span class="nav-title">实用与实践</span>
-        </a>
-      </nav>
-    </footer>
-  </article>
+      </div>
+
+      <div class="post-finial" aria-hidden="true"></div>
+      <footer class="post-footer">
+        <ul class="tag-list">
+          <li><a href="/tags/rpc/"># RPC</a></li>
+          <li><a href="/tags/grpc/"># GRPC</a></li>
+          <li><a href="/tags/%E7%BC%96%E7%A8%8B%E9%9A%8F%E7%AC%94/"># 编程随笔</a></li>
+        </ul>
+        <nav class="post-nav" aria-label="相邻文章">
+          <a class="prev" href="/post/%E5%85%B3%E4%BA%8E%E5%94%90%E5%B1%B1%E6%89%93%E4%BA%BA%E4%BA%8B%E4%BB%B6%E7%9A%84%E4%B8%80%E7%82%B9%E8%AF%84%E8%AE%BA/">
+            <span class="nav-label">← 上一篇</span>
+            <span class="nav-title">关于唐山打人事件的一点评论</span>
+          </a>
+          <a class="next" href="/post/%E5%AE%9E%E7%94%A8%E4%B8%8E%E5%AE%9E%E8%B7%B5/">
+            <span class="nav-label">下一篇 →</span>
+            <span class="nav-title">实用与实践</span>
+          </a>
+        </nav>
+      </footer>
+    </article>
+  </div>
 </div>
     </main><footer class="site-footer">
   <div class="wrap footer-inner">
@@ -184,6 +187,6 @@
     start();
   }
 </script>
-<script src="/js/main.min.5397e1a127772dd73ed13e7465419333493a937f2ef791be3bb9566c47219d39.js" integrity="sha256-U5fhoSd3Ldc&#43;0T50ZUGTM0k6k38u95G&#43;O7lWbEchnTk=" defer></script>
+<script src="/js/main.min.0409c3d2a41c0b1ff7f7389e5db4929f931096d9815274c22a66ef449dff30fd.js" integrity="sha256-BAnD0qQcCx/39zieXbSSn5MQltmBUnTCKmbvRJ3/MP0=" defer></script>
   </body>
 </html>

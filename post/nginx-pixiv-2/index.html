@@ -31,7 +31,7 @@
     }, 1500);
   })();
 </script>
-<link rel="stylesheet" href="/css/main.min.82fab8e90b60340916cd1747614d17a7612f4baf653357233294c09602eb41cb.css" integrity="sha256-gvq46QtgNAkWzRdHYU0Xp2EvS69lM1cjMpTAlgLrQcs="><meta property="og:url" content="https://bigshans.github.io/post/nginx-pixiv-2/">
+<link rel="stylesheet" href="/css/main.min.513cc6857ed3eab4f283ef20911a4ec37bcac150990b75f3f357de957536695f.css" integrity="sha256-UTzGhX7T6rTyg&#43;8gkRpOw3vKwVCZC3Xz81felXU2aV8="><meta property="og:url" content="https://bigshans.github.io/post/nginx-pixiv-2/">
 	<meta property="og:site_name" content="Bigshans&#39; Blog">
 	<meta property="og:title" content="nginx 反向代理上 Pixiv（二）">
 	<meta property="og:description" content="这篇文章我发在 B 站了，地址是 https://www.bilibili.com/read/cv1317348 。当然，这里我要讲细一点。">
@@ -92,21 +92,21 @@
     </button>
   </div>
 </header>
-<main id="main">
-      <div class="wrap">
-  <article class="post">
-    <header class="post-header">
-      <h1>nginx 反向代理上 Pixiv（二）</h1>
-      <div class="post-meta">
-        <span class="post-meta-cats"><a href="/categories/%E5%90%8E%E7%AB%AF/">后端</a></span>
-        <span>2018-10-12</span>
-        <span>1231 字</span>
-        <span>3 分钟</span>
-      </div>
-    </header>
+<main id="main" class="post-main">
+      <div class="wrap"><div class="post-layout">
+    <article class="post">
+      <header class="post-header">
+        <h1>nginx 反向代理上 Pixiv（二）</h1>
+        <div class="post-meta">
+          <span class="post-meta-cats"><a href="/categories/%E5%90%8E%E7%AB%AF/">后端</a></span>
+          <span>2018-10-12</span>
+          <span>1231 字</span>
+          <span>3 分钟</span>
+        </div>
+      </header>
 
-    <div class="prose">
-      <p>这篇文章我发在 B 站了，地址是 <a href="https://www.bilibili.com/read/cv1317348">https://www.bilibili.com/read/cv1317348</a> 。当然，这里我要讲细一点。</p>
+      <div class="prose">
+        <p>这篇文章我发在 B 站了，地址是 <a href="https://www.bilibili.com/read/cv1317348">https://www.bilibili.com/read/cv1317348</a> 。当然，这里我要讲细一点。</p>
 <p>由于众所周知的原因， pixiv 不能正常上去，不过 IP 可以 ping 通，那么用 hosts 应用该可以。但最近 hosts 似乎也不行（由于 SNI 检测，导致 hosts 失效，但用反向代理可以解决这个问题），但仍然能够 ping 通，应该还有办法。我首先在贴吧里找到了一个解决方法（地址文末），我之前文章也提到过，但由于只针对 windows 系统，想要移到 Linux 上需要修改。</p>
 <p>我个人日常用 Debian Testing，首先先把 Nginx 装上， Debian 仓库下的 deb 包由于设置的问题，直接安装容易于 Apache 起冲入，可以选择卸载 Apache，也可以选择修改 Nginx 的配置文件，方法是先安装 nginx-common 包，然后修改相应 confg 文件，将 server 文件的里端口修改为未经使用的端口，然后安装 nginx-full 包。</p>
 <p>贴吧的这个方法就是使用反向代理，将 hosts 的地址改为自己的本地，然后用 nginx 代理，使得自己的电脑成为 pixiv 的服务器。简单理解一下反向代理，就像一个服务员，将客户需要什么菜报给厨师，把菜再端给客户。nginx 就是那个服务员。然后研究一波反向代理如何配置，括号里面重要的就是 server 和 location 那个，提出来其他可以去掉放在 conf 文件夹下。找到对应 windows 的配置文件做移植，就是在 conf 下， windows 和 linux 的位置完全不一样，找到 conf 下 nginx.conf 文件修改移植即可。但是效果不是很好，首先登录是有问题的，其次直播功能不能正常用。还好我有之前 cookie ，移植一下貌似还可以用。不过这样终究不完美。</p>
@@ -151,24 +151,27 @@
 </span></span><span class="line"><span class="cl">   server 210.140.92.143:443;
 </span></span><span class="line"><span class="cl">}
 </span></span></code></pre></div><p>就是原来的 IP 不能用了。</p>
-    </div>
-    <footer class="post-footer">
-      <ul class="tag-list">
-        <li><a href="/tags/nginx/"># Nginx</a></li>
-        <li><a href="/tags/linux/"># Linux</a></li>
-      </ul>
-      <nav class="post-nav" aria-label="相邻文章">
-        <a class="prev" href="/post/js-dom-watch/">
-          <span class="nav-label">← 上一篇</span>
-          <span class="nav-title">js 实现 DOM 监视</span>
-        </a>
-        <a class="next" href="/post/nginx-openssl/">
-          <span class="nav-label">下一篇 →</span>
-          <span class="nav-title">使用 OpenSSL 自建 CA</span>
-        </a>
-      </nav>
-    </footer>
-  </article>
+      </div>
+
+      <div class="post-finial" aria-hidden="true"></div>
+      <footer class="post-footer">
+        <ul class="tag-list">
+          <li><a href="/tags/nginx/"># Nginx</a></li>
+          <li><a href="/tags/linux/"># Linux</a></li>
+        </ul>
+        <nav class="post-nav" aria-label="相邻文章">
+          <a class="prev" href="/post/js-dom-watch/">
+            <span class="nav-label">← 上一篇</span>
+            <span class="nav-title">js 实现 DOM 监视</span>
+          </a>
+          <a class="next" href="/post/nginx-openssl/">
+            <span class="nav-label">下一篇 →</span>
+            <span class="nav-title">使用 OpenSSL 自建 CA</span>
+          </a>
+        </nav>
+      </footer>
+    </article>
+  </div>
 </div>
     </main><footer class="site-footer">
   <div class="wrap footer-inner">
@@ -214,6 +217,6 @@
     start();
   }
 </script>
-<script src="/js/main.min.5397e1a127772dd73ed13e7465419333493a937f2ef791be3bb9566c47219d39.js" integrity="sha256-U5fhoSd3Ldc&#43;0T50ZUGTM0k6k38u95G&#43;O7lWbEchnTk=" defer></script>
+<script src="/js/main.min.0409c3d2a41c0b1ff7f7389e5db4929f931096d9815274c22a66ef449dff30fd.js" integrity="sha256-BAnD0qQcCx/39zieXbSSn5MQltmBUnTCKmbvRJ3/MP0=" defer></script>
   </body>
 </html>

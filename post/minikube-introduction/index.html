@@ -31,7 +31,7 @@
     }, 1500);
   })();
 </script>
-<link rel="stylesheet" href="/css/main.min.82fab8e90b60340916cd1747614d17a7612f4baf653357233294c09602eb41cb.css" integrity="sha256-gvq46QtgNAkWzRdHYU0Xp2EvS69lM1cjMpTAlgLrQcs="><meta property="og:url" content="https://bigshans.github.io/post/minikube-introduction/">
+<link rel="stylesheet" href="/css/main.min.513cc6857ed3eab4f283ef20911a4ec37bcac150990b75f3f357de957536695f.css" integrity="sha256-UTzGhX7T6rTyg&#43;8gkRpOw3vKwVCZC3Xz81felXU2aV8="><meta property="og:url" content="https://bigshans.github.io/post/minikube-introduction/">
 	<meta property="og:site_name" content="Bigshans&#39; Blog">
 	<meta property="og:title" content="Minikube 简介">
 	<meta property="og:description" content="k8s 是个非常著名的容器编排框架，凡稍有涉足运维后端者，未尝有不曾听闻。但是， k8s 本身非常庞大，安装复杂，对于学习和测试 k8s 来说，空耗于安装之上，未免失于实务，逐于稍末了，故 k8s 团队开发了 minikube 以方便用户学习和开发。">
@@ -92,21 +92,21 @@
     </button>
   </div>
 </header>
-<main id="main">
-      <div class="wrap">
-  <article class="post">
-    <header class="post-header">
-      <h1>Minikube 简介</h1>
-      <div class="post-meta">
-        <span class="post-meta-cats"><a href="/categories/%E5%90%8E%E7%AB%AF/">后端</a></span>
-        <span>2021-09-22</span>
-        <span>1684 字</span>
-        <span>4 分钟</span>
-      </div>
-    </header>
-    <details class="toc" open>
-      <summary>目录</summary>
-      <nav id="TableOfContents">
+<main id="main" class="post-main">
+      <div class="wrap"><div class="post-layout has-toc">
+    <article class="post">
+      <header class="post-header">
+        <h1>Minikube 简介</h1>
+        <div class="post-meta">
+          <span class="post-meta-cats"><a href="/categories/%E5%90%8E%E7%AB%AF/">后端</a></span>
+          <span>2021-09-22</span>
+          <span>1684 字</span>
+          <span>4 分钟</span>
+        </div>
+      </header>
+      <details class="toc">
+        <summary>目录</summary>
+        <nav id="TableOfContents">
   <ul>
     <li><a href="#安装">安装</a>
       <ul>
@@ -126,10 +126,10 @@
     <li><a href="#删除-deployment">删除 deployment</a></li>
   </ul>
 </nav>
-    </details>
+      </details>
 
-    <div class="prose">
-      <p>k8s 是个非常著名的容器编排框架，凡稍有涉足运维后端者，未尝有不曾听闻。但是， k8s 本身非常庞大，安装复杂，对于学习和测试 k8s 来说，空耗于安装之上，未免失于实务，逐于稍末了，故 k8s 团队开发了 minikube 以方便用户学习和开发。</p>
+      <div class="prose">
+        <p>k8s 是个非常著名的容器编排框架，凡稍有涉足运维后端者，未尝有不曾听闻。但是， k8s 本身非常庞大，安装复杂，对于学习和测试 k8s 来说，空耗于安装之上，未免失于实务，逐于稍末了，故 k8s 团队开发了 minikube 以方便用户学习和开发。</p>
 <p>minikube 是个轻量版的 k8s ，它相比 k8s 更易于安装，命令与 k8s 基本保持一致，所以能够很好的用来学习 k8s 的各种指令。但同时， minikube 也舍弃了 k8s 的集群能力，只能单体运行。但这并无大碍，因为在 minikube 上的配置完全可以迁移到 k8s 上去。</p>
 <p>不过， minikube 不是唯一的轻量、可单体 k8s ，除此之外还有 mircoK8s 、k3s 等等，有兴趣的同学可以自己去阅览。</p>
 <h2 id="安装">安装</h2>
@@ -340,24 +340,49 @@
 <p>此时我们 <code>get</code> 应该是拿不到数据的。</p>
 <p>以上就是 minikube 相关的一点介绍。</p>
 
-    </div>
-    <footer class="post-footer">
-      <ul class="tag-list">
-        <li><a href="/tags/minikube/"># Minikube</a></li>
-        <li><a href="/tags/%E8%BF%90%E7%BB%B4/"># 运维</a></li>
+      </div>
+
+      <div class="post-finial" aria-hidden="true"></div>
+      <footer class="post-footer">
+        <ul class="tag-list">
+          <li><a href="/tags/minikube/"># Minikube</a></li>
+          <li><a href="/tags/%E8%BF%90%E7%BB%B4/"># 运维</a></li>
+        </ul>
+        <nav class="post-nav" aria-label="相邻文章">
+          <a class="prev" href="/post/why-and-how-use-zsh-this-way/">
+            <span class="nav-label">← 上一篇</span>
+            <span class="nav-title">为什么使用 zsh 以及为什么这样使用</span>
+          </a>
+          <a class="next" href="/post/git-merge-unrealted-histories/">
+            <span class="nav-label">下一篇 →</span>
+            <span class="nav-title">如何合并 Git 无关历史</span>
+          </a>
+        </nav>
+      </footer>
+    </article>
+    <aside class="post-toc" aria-label="文章目录">
+      <nav id="TableOfContentsSide">
+  <ul>
+    <li><a href="#安装">安装</a>
+      <ul>
+        <li><a href="#linux-安装">Linux 安装</a></li>
+        <li><a href="#mac-安装">Mac 安装</a></li>
+        <li><a href="#windows-安装">Windows 安装</a></li>
       </ul>
-      <nav class="post-nav" aria-label="相邻文章">
-        <a class="prev" href="/post/why-and-how-use-zsh-this-way/">
-          <span class="nav-label">← 上一篇</span>
-          <span class="nav-title">为什么使用 zsh 以及为什么这样使用</span>
-        </a>
-        <a class="next" href="/post/git-merge-unrealted-histories/">
-          <span class="nav-label">下一篇 →</span>
-          <span class="nav-title">如何合并 Git 无关历史</span>
-        </a>
-      </nav>
-    </footer>
-  </article>
+    </li>
+    <li><a href="#启动-minikube">启动 minikube</a></li>
+    <li><a href="#查看-pods">查看 pods</a></li>
+    <li><a href="#部署应用">部署应用</a></li>
+    <li><a href="#集群管理">集群管理</a></li>
+    <li><a href="#编写-deploymentyaml-配置">编写 <code>deployment.yaml</code> 配置</a></li>
+    <li><a href="#更新-deployment">更新 Deployment</a></li>
+    <li><a href="#伸缩-deployment">伸缩 deployment</a></li>
+    <li><a href="#开启-service">开启 service</a></li>
+    <li><a href="#删除-deployment">删除 deployment</a></li>
+  </ul>
+</nav>
+    </aside>
+  </div>
 </div>
     </main><footer class="site-footer">
   <div class="wrap footer-inner">
@@ -403,6 +428,6 @@
     start();
   }
 </script>
-<script src="/js/main.min.5397e1a127772dd73ed13e7465419333493a937f2ef791be3bb9566c47219d39.js" integrity="sha256-U5fhoSd3Ldc&#43;0T50ZUGTM0k6k38u95G&#43;O7lWbEchnTk=" defer></script>
+<script src="/js/main.min.0409c3d2a41c0b1ff7f7389e5db4929f931096d9815274c22a66ef449dff30fd.js" integrity="sha256-BAnD0qQcCx/39zieXbSSn5MQltmBUnTCKmbvRJ3/MP0=" defer></script>
   </body>
 </html>

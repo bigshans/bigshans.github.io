@@ -31,7 +31,7 @@
     }, 1500);
   })();
 </script>
-<link rel="stylesheet" href="/css/main.min.82fab8e90b60340916cd1747614d17a7612f4baf653357233294c09602eb41cb.css" integrity="sha256-gvq46QtgNAkWzRdHYU0Xp2EvS69lM1cjMpTAlgLrQcs="><meta property="og:url" content="https://bigshans.github.io/post/attack-lab%E4%B8%80%E4%BA%8C%E9%A2%98%E9%A2%98%E8%A7%A3/">
+<link rel="stylesheet" href="/css/main.min.513cc6857ed3eab4f283ef20911a4ec37bcac150990b75f3f357de957536695f.css" integrity="sha256-UTzGhX7T6rTyg&#43;8gkRpOw3vKwVCZC3Xz81felXU2aV8="><meta property="og:url" content="https://bigshans.github.io/post/attack-lab%E4%B8%80%E4%BA%8C%E9%A2%98%E9%A2%98%E8%A7%A3/">
 	<meta property="og:site_name" content="Bigshans&#39; Blog">
 	<meta property="og:title" content="Attack Lab 一二题题解">
 	<meta property="og:description" content="最近看深入理解计算机系统的视频，对他们的 Attack Lab 非常感兴趣，于是就找到程序做了一下，感觉还是蛮有意思的。代码和程序需要在 cmu 的网站上下载。下载后解压就可以开始做题了。">
@@ -92,30 +92,30 @@
     </button>
   </div>
 </header>
-<main id="main">
-      <div class="wrap">
-  <article class="post">
-    <header class="post-header">
-      <h1>Attack Lab 一二题题解</h1>
-      <div class="post-meta">
-        <span class="post-meta-cats"><a href="/categories/%E7%BC%96%E7%A8%8B%E9%9A%8F%E7%AC%94/">编程随笔</a></span>
-        <span>2023-03-12</span>
-        <span>1001 字</span>
-        <span>3 分钟</span>
-      </div>
-    </header>
-    <details class="toc" open>
-      <summary>目录</summary>
-      <nav id="TableOfContents">
+<main id="main" class="post-main">
+      <div class="wrap"><div class="post-layout has-toc">
+    <article class="post">
+      <header class="post-header">
+        <h1>Attack Lab 一二题题解</h1>
+        <div class="post-meta">
+          <span class="post-meta-cats"><a href="/categories/%E7%BC%96%E7%A8%8B%E9%9A%8F%E7%AC%94/">编程随笔</a></span>
+          <span>2023-03-12</span>
+          <span>1001 字</span>
+          <span>3 分钟</span>
+        </div>
+      </header>
+      <details class="toc">
+        <summary>目录</summary>
+        <nav id="TableOfContents">
   <ul>
     <li><a href="#第一题">第一题</a></li>
     <li><a href="#第二题">第二题</a></li>
   </ul>
 </nav>
-    </details>
+      </details>
 
-    <div class="prose">
-      <p>最近看深入理解计算机系统的视频，对他们的 Attack Lab 非常感兴趣，于是就找到程序做了一下，感觉还是蛮有意思的。代码和程序需要在 <a href="http://csapp.cs.cmu.edu/3e/target1.tar">cmu</a> 的网站上下载。下载后解压就可以开始做题了。</p>
+      <div class="prose">
+        <p>最近看深入理解计算机系统的视频，对他们的 Attack Lab 非常感兴趣，于是就找到程序做了一下，感觉还是蛮有意思的。代码和程序需要在 <a href="http://csapp.cs.cmu.edu/3e/target1.tar">cmu</a> 的网站上下载。下载后解压就可以开始做题了。</p>
 <h2 id="第一题">第一题</h2>
 <p>第一题说明了程序里有个存在堆栈溢出的程序 <code>getbuf</code> ，我们的目的就是利用 <code>getbuf</code> 溢出代码并跳转到函数 <code>touch1()</code> 上。</p>
 <p>本题基本展示了堆栈溢出攻击最基本的形式。</p>
@@ -168,24 +168,35 @@
 </span></span></code></pre></div><p>需要注意的是，栈空间是从高到低增长的，但代码空间是低到高增长的。因此，之前将 <code>rsp</code> 减去 <code>0x28</code> ，就是为了获取最低处的地址，由于代码段和栈空间增长方式不一样，所以我们的攻击代码也要对着写。</p>
 <p>后面的题目有机会再写。</p>
 
-    </div>
-    <footer class="post-footer">
-      <ul class="tag-list">
-        <li><a href="/tags/%E6%B7%B1%E5%85%A5%E7%90%86%E8%A7%A3%E8%AE%A1%E7%AE%97%E6%9C%BA%E7%B3%BB%E7%BB%9F/"># 深入理解计算机系统</a></li>
-        <li><a href="/tags/%E5%A0%86%E6%A0%88%E6%BA%A2%E5%87%BA/"># 堆栈溢出</a></li>
-      </ul>
-      <nav class="post-nav" aria-label="相邻文章">
-        <a class="prev" href="/post/open-link-in-lazada-app/">
-          <span class="nav-label">← 上一篇</span>
-          <span class="nav-title">在 Lazada App 里面打开链接</span>
-        </a>
-        <a class="next" href="/post/dont-optimize-requirements-too-early/">
-          <span class="nav-label">下一篇 →</span>
-          <span class="nav-title">不要过早地优化需求</span>
-        </a>
-      </nav>
-    </footer>
-  </article>
+      </div>
+
+      <div class="post-finial" aria-hidden="true"></div>
+      <footer class="post-footer">
+        <ul class="tag-list">
+          <li><a href="/tags/%E6%B7%B1%E5%85%A5%E7%90%86%E8%A7%A3%E8%AE%A1%E7%AE%97%E6%9C%BA%E7%B3%BB%E7%BB%9F/"># 深入理解计算机系统</a></li>
+          <li><a href="/tags/%E5%A0%86%E6%A0%88%E6%BA%A2%E5%87%BA/"># 堆栈溢出</a></li>
+        </ul>
+        <nav class="post-nav" aria-label="相邻文章">
+          <a class="prev" href="/post/open-link-in-lazada-app/">
+            <span class="nav-label">← 上一篇</span>
+            <span class="nav-title">在 Lazada App 里面打开链接</span>
+          </a>
+          <a class="next" href="/post/dont-optimize-requirements-too-early/">
+            <span class="nav-label">下一篇 →</span>
+            <span class="nav-title">不要过早地优化需求</span>
+          </a>
+        </nav>
+      </footer>
+    </article>
+    <aside class="post-toc" aria-label="文章目录">
+      <nav id="TableOfContentsSide">
+  <ul>
+    <li><a href="#第一题">第一题</a></li>
+    <li><a href="#第二题">第二题</a></li>
+  </ul>
+</nav>
+    </aside>
+  </div>
 </div>
     </main><footer class="site-footer">
   <div class="wrap footer-inner">
@@ -231,6 +242,6 @@
     start();
   }
 </script>
-<script src="/js/main.min.5397e1a127772dd73ed13e7465419333493a937f2ef791be3bb9566c47219d39.js" integrity="sha256-U5fhoSd3Ldc&#43;0T50ZUGTM0k6k38u95G&#43;O7lWbEchnTk=" defer></script>
+<script src="/js/main.min.0409c3d2a41c0b1ff7f7389e5db4929f931096d9815274c22a66ef449dff30fd.js" integrity="sha256-BAnD0qQcCx/39zieXbSSn5MQltmBUnTCKmbvRJ3/MP0=" defer></script>
   </body>
 </html>

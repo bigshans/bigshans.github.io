@@ -31,7 +31,7 @@
     }, 1500);
   })();
 </script>
-<link rel="stylesheet" href="/css/main.min.82fab8e90b60340916cd1747614d17a7612f4baf653357233294c09602eb41cb.css" integrity="sha256-gvq46QtgNAkWzRdHYU0Xp2EvS69lM1cjMpTAlgLrQcs="><meta property="og:url" content="https://bigshans.github.io/post/cognitive-complexity/">
+<link rel="stylesheet" href="/css/main.min.513cc6857ed3eab4f283ef20911a4ec37bcac150990b75f3f357de957536695f.css" integrity="sha256-UTzGhX7T6rTyg&#43;8gkRpOw3vKwVCZC3Xz81felXU2aV8="><meta property="og:url" content="https://bigshans.github.io/post/cognitive-complexity/">
 	<meta property="og:site_name" content="Bigshans&#39; Blog">
 	<meta property="og:title" content="认知复杂度——代码质量初探">
 	<meta property="og:description" content="Cognitive Complexity ，即认知复杂度，是来自于 Sonar 官方的一个概念。认知复杂度主要是以可测量的方式，将代码估算成一个数字，用以衡量代码的理解难度的。它基于一下三条准则：">
@@ -93,35 +93,27 @@
     </button>
   </div>
 </header>
-<main id="main">
-      <div class="wrap">
-  <article class="post">
-    <header class="post-header">
-      <h1>认知复杂度——代码质量初探</h1>
-      <div class="post-meta">
-        <span class="post-meta-cats"><a href="/categories/%E7%BC%96%E7%A8%8B%E9%9A%8F%E7%AC%94/">编程随笔</a></span>
-        <span>2021-05-06</span>
-        <span>2681 字</span>
-        <span>6 分钟</span>
-      </div>
-    </header>
-    <details class="toc" open>
-      <summary>目录</summary>
-      <nav id="TableOfContents">
+<main id="main" class="post-main">
+      <div class="wrap"><div class="post-layout has-toc">
+    <article class="post">
+      <header class="post-header">
+        <h1>认知复杂度——代码质量初探</h1>
+        <div class="post-meta">
+          <span class="post-meta-cats"><a href="/categories/%E7%BC%96%E7%A8%8B%E9%9A%8F%E7%AC%94/">编程随笔</a></span>
+          <span>2021-05-06</span>
+          <span>2681 字</span>
+          <span>6 分钟</span>
+        </div>
+      </header>
+      <details class="toc">
+        <summary>目录</summary>
+        <nav id="TableOfContents">
   <ul>
     <li><a href="#复杂度得分的来源">复杂度得分的来源</a></li>
     <li><a href="#复杂度的具体评估">复杂度的具体评估</a>
       <ul>
         <li><a href="#忽略语法糖带来的简写">忽略语法糖带来的简写</a></li>
-        <li><a href="#打断线性代码流程导致复杂度增加">打断线性代码流程导致复杂度增加</a>
-          <ul>
-            <li><a href="#catches">Catches</a></li>
-            <li><a href="#switches">Switches</a></li>
-            <li><a href="#一系列的逻辑操作">一系列的逻辑操作</a></li>
-            <li><a href="#递归">递归</a></li>
-            <li><a href="#jumps-to-labels">Jumps to labels</a></li>
-          </ul>
-        </li>
+        <li><a href="#打断线性代码流程导致复杂度增加">打断线性代码流程导致复杂度增加</a></li>
         <li><a href="#嵌套打断思路造成的复杂度增加">嵌套打断思路造成的复杂度增加</a></li>
       </ul>
     </li>
@@ -131,10 +123,10 @@
     <li><a href="#附">附</a></li>
   </ul>
 </nav>
-    </details>
+      </details>
 
-    <div class="prose">
-      <p>Cognitive Complexity ，即认知复杂度，是来自于 Sonar 官方的一个概念。认知复杂度主要是以可测量的方式，将代码估算成一个数字，用以衡量代码的理解难度的。它基于一下三条准则：</p>
+      <div class="prose">
+        <p>Cognitive Complexity ，即认知复杂度，是来自于 Sonar 官方的一个概念。认知复杂度主要是以可测量的方式，将代码估算成一个数字，用以衡量代码的理解难度的。它基于一下三条准则：</p>
 <ul>
 <li>鼓励在代码中使用一些语法糖，将多句代码合并成一句。</li>
 <li>各种控制语句、操作符、递归、jump to label 等会增加代码的阅读成本。</li>
@@ -251,25 +243,46 @@ D. Hybrid：一些控制流结构，但不包含在嵌套中；</p>
 <p>大部分抄了这里的东西，附了一些自己的理解，这篇基本上是对 Sonar 论文的简单翻译： <a href="https://www.jianshu.com/p/cd6da0a2fbcf">https://www.jianshu.com/p/cd6da0a2fbcf</a> 。</p>
 <p>论文原文，我的一些内容从里面翻译： <a href="https://www.sonarsource.com/docs/CognitiveComplexity.pdf">https://www.sonarsource.com/docs/CognitiveComplexity.pdf</a> 。</p>
 
-    </div>
-    <footer class="post-footer">
-      <ul class="tag-list">
-        <li><a href="/tags/%E8%AE%A4%E7%9F%A5%E5%A4%8D%E6%9D%82%E5%BA%A6/"># 认知复杂度</a></li>
-        <li><a href="/tags/%E4%BB%A3%E7%A0%81%E8%B4%A8%E9%87%8F/"># 代码质量</a></li>
-        <li><a href="/tags/sonar/"># Sonar</a></li>
+      </div>
+
+      <div class="post-finial" aria-hidden="true"></div>
+      <footer class="post-footer">
+        <ul class="tag-list">
+          <li><a href="/tags/%E8%AE%A4%E7%9F%A5%E5%A4%8D%E6%9D%82%E5%BA%A6/"># 认知复杂度</a></li>
+          <li><a href="/tags/%E4%BB%A3%E7%A0%81%E8%B4%A8%E9%87%8F/"># 代码质量</a></li>
+          <li><a href="/tags/sonar/"># Sonar</a></li>
+        </ul>
+        <nav class="post-nav" aria-label="相邻文章">
+          <a class="prev" href="/post/%E6%94%BF%E6%B2%BB%E8%A1%8C%E5%8A%A8%E8%AE%BA%E8%AE%A2%E6%AD%A3/">
+            <span class="nav-label">← 上一篇</span>
+            <span class="nav-title">关于政治行动论的修正</span>
+          </a>
+          <a class="next" href="/post/troubleshoot-pleroma/">
+            <span class="nav-label">下一篇 →</span>
+            <span class="nav-title">Pleroma 安装排雷</span>
+          </a>
+        </nav>
+      </footer>
+    </article>
+    <aside class="post-toc" aria-label="文章目录">
+      <nav id="TableOfContentsSide">
+  <ul>
+    <li><a href="#复杂度得分的来源">复杂度得分的来源</a></li>
+    <li><a href="#复杂度的具体评估">复杂度的具体评估</a>
+      <ul>
+        <li><a href="#忽略语法糖带来的简写">忽略语法糖带来的简写</a></li>
+        <li><a href="#打断线性代码流程导致复杂度增加">打断线性代码流程导致复杂度增加</a></li>
+        <li><a href="#嵌套打断思路造成的复杂度增加">嵌套打断思路造成的复杂度增加</a></li>
       </ul>
-      <nav class="post-nav" aria-label="相邻文章">
-        <a class="prev" href="/post/%E6%94%BF%E6%B2%BB%E8%A1%8C%E5%8A%A8%E8%AE%BA%E8%AE%A2%E6%AD%A3/">
-          <span class="nav-label">← 上一篇</span>
-          <span class="nav-title">关于政治行动论的修正</span>
-        </a>
-        <a class="next" href="/post/troubleshoot-pleroma/">
-          <span class="nav-label">下一篇 →</span>
-          <span class="nav-title">Pleroma 安装排雷</span>
-        </a>
-      </nav>
-    </footer>
-  </article>
+    </li>
+    <li><a href="#认知复杂度的意义">认知复杂度的意义</a></li>
+    <li><a href="#表驱动编程法">表驱动编程法</a></li>
+    <li><a href="#总结">总结</a></li>
+    <li><a href="#附">附</a></li>
+  </ul>
+</nav>
+    </aside>
+  </div>
 </div>
     </main><footer class="site-footer">
   <div class="wrap footer-inner">
@@ -315,6 +328,6 @@ D. Hybrid：一些控制流结构，但不包含在嵌套中；</p>
     start();
   }
 </script>
-<script src="/js/main.min.5397e1a127772dd73ed13e7465419333493a937f2ef791be3bb9566c47219d39.js" integrity="sha256-U5fhoSd3Ldc&#43;0T50ZUGTM0k6k38u95G&#43;O7lWbEchnTk=" defer></script>
+<script src="/js/main.min.0409c3d2a41c0b1ff7f7389e5db4929f931096d9815274c22a66ef449dff30fd.js" integrity="sha256-BAnD0qQcCx/39zieXbSSn5MQltmBUnTCKmbvRJ3/MP0=" defer></script>
   </body>
 </html>

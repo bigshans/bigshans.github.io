@@ -31,7 +31,7 @@
     }, 1500);
   })();
 </script>
-<link rel="stylesheet" href="/css/main.min.82fab8e90b60340916cd1747614d17a7612f4baf653357233294c09602eb41cb.css" integrity="sha256-gvq46QtgNAkWzRdHYU0Xp2EvS69lM1cjMpTAlgLrQcs="><meta property="og:url" content="https://bigshans.github.io/post/function-comment/">
+<link rel="stylesheet" href="/css/main.min.513cc6857ed3eab4f283ef20911a4ec37bcac150990b75f3f357de957536695f.css" integrity="sha256-UTzGhX7T6rTyg&#43;8gkRpOw3vKwVCZC3Xz81felXU2aV8="><meta property="og:url" content="https://bigshans.github.io/post/function-comment/">
 	<meta property="og:site_name" content="Bigshans&#39; Blog">
 	<meta property="og:title" content="函数式的骨感">
 	<meta property="og:description" content="最近读了点 rambda 的源码。函数式是个很诱人的概念，借助函数式，你可以以十分数学的方式解决一些问题。虽然如此，函数式对于现实来说仍然过于抽象，如果我们不去关注底层，那他确实是好的，然而一旦我们逼视其实现，我们就会发现它的窘迫与骨感，对于 js 来说尤是。">
@@ -42,7 +42,7 @@
 		<meta property="article:modified_time" content="2021-08-24T17:22:43+08:00">
 		<meta property="article:tag" content="函数式编程">
 		<meta property="article:tag" content="编程随笔">
-		<meta property="article:tag" content="JavaScript">
+		<meta property="article:tag" content="Javascript">
 
 	<meta name="twitter:card" content="summary">
 	<meta name="twitter:title" content="函数式的骨感">
@@ -93,31 +93,31 @@
     </button>
   </div>
 </header>
-<main id="main">
-      <div class="wrap">
-  <article class="post">
-    <header class="post-header">
-      <h1>函数式的骨感</h1>
-      <div class="post-meta">
-        <span class="post-meta-cats"><a href="/categories/%E7%BC%96%E7%A8%8B%E9%9A%8F%E7%AC%94/">编程随笔</a></span>
-        <span>2021-08-24</span>
-        <span>592 字</span>
-        <span>2 分钟</span>
-      </div>
-    </header>
-    <details class="toc" open>
-      <summary>目录</summary>
-      <nav id="TableOfContents">
+<main id="main" class="post-main">
+      <div class="wrap"><div class="post-layout has-toc">
+    <article class="post">
+      <header class="post-header">
+        <h1>函数式的骨感</h1>
+        <div class="post-meta">
+          <span class="post-meta-cats"><a href="/categories/%E7%BC%96%E7%A8%8B%E9%9A%8F%E7%AC%94/">编程随笔</a></span>
+          <span>2021-08-24</span>
+          <span>592 字</span>
+          <span>2 分钟</span>
+        </div>
+      </header>
+      <details class="toc">
+        <summary>目录</summary>
+        <nav id="TableOfContents">
   <ul>
     <li><a href="#不可变与无副作用">不可变与无副作用</a></li>
     <li><a href="#递归与消失的尾递归">递归与消失的尾递归</a></li>
     <li><a href="#命令式编程的辅料">命令式编程的辅料</a></li>
   </ul>
 </nav>
-    </details>
+      </details>
 
-    <div class="prose">
-      <p>最近读了点 rambda 的源码。函数式是个很诱人的概念，借助函数式，你可以以十分数学的方式解决一些问题。虽然如此，函数式对于现实来说仍然过于抽象，如果我们不去关注底层，那他确实是好的，然而一旦我们逼视其实现，我们就会发现它的窘迫与骨感，对于 js 来说尤是。</p>
+      <div class="prose">
+        <p>最近读了点 rambda 的源码。函数式是个很诱人的概念，借助函数式，你可以以十分数学的方式解决一些问题。虽然如此，函数式对于现实来说仍然过于抽象，如果我们不去关注底层，那他确实是好的，然而一旦我们逼视其实现，我们就会发现它的窘迫与骨感，对于 js 来说尤是。</p>
 <h2 id="不可变与无副作用">不可变与无副作用</h2>
 <p>不可变与无副作用是函数式的两大特点，但对应到底层就意味着大量的复制。无论是深浅拷贝，拷贝的过程本身就要付出性能代价，而且每一次拷贝还要牺牲对应的空间。现实就是，函数式的库其实现并不能完全实现两者，需要依靠使用者的自觉，这完全是基于性能与抽象之平衡所考虑的。事实上，即使是函数式的语言，也会基于现实与抽象作出抉择。</p>
 <h2 id="递归与消失的尾递归">递归与消失的尾递归</h2>
@@ -125,25 +125,37 @@
 <h2 id="命令式编程的辅料">命令式编程的辅料</h2>
 <p>一个程序本质上是解决问题的，它必然是步骤的罗列，而函数式的理想在于抽象，在纯计算下，它有着出色的表达能力，然而程序不是单纯的计算，程序自身运行就会带有“副作用”。现实中的函数式并不存在，只存在作为命令式编程辅料的函数式，它只是用于改进原来命令式计算之缺陷而被加入到现有的很多命令式语言之中，我们只需要在性能可容许的范围用就可以了。但对于函数式本身来说，除了在理论堆中蜷缩，这样的现实未免过于骨感了。</p>
 
-    </div>
-    <footer class="post-footer">
-      <ul class="tag-list">
-        <li><a href="/tags/%E5%87%BD%E6%95%B0%E5%BC%8F%E7%BC%96%E7%A8%8B/"># 函数式编程</a></li>
-        <li><a href="/tags/%E7%BC%96%E7%A8%8B%E9%9A%8F%E7%AC%94/"># 编程随笔</a></li>
-        <li><a href="/tags/javascript/"># JavaScript</a></li>
-      </ul>
-      <nav class="post-nav" aria-label="相邻文章">
-        <a class="prev" href="/post/how-to-write-a-deep-copy-function/">
-          <span class="nav-label">← 上一篇</span>
-          <span class="nav-title">如何写一个深拷贝函数</span>
-        </a>
-        <a class="next" href="/post/sharp/">
-          <span class="nav-label">下一篇 →</span>
-          <span class="nav-title">使用 Sharp 压缩图片、改变图片大小</span>
-        </a>
-      </nav>
-    </footer>
-  </article>
+      </div>
+
+      <div class="post-finial" aria-hidden="true"></div>
+      <footer class="post-footer">
+        <ul class="tag-list">
+          <li><a href="/tags/%E5%87%BD%E6%95%B0%E5%BC%8F%E7%BC%96%E7%A8%8B/"># 函数式编程</a></li>
+          <li><a href="/tags/%E7%BC%96%E7%A8%8B%E9%9A%8F%E7%AC%94/"># 编程随笔</a></li>
+          <li><a href="/tags/javascript/"># Javascript</a></li>
+        </ul>
+        <nav class="post-nav" aria-label="相邻文章">
+          <a class="prev" href="/post/how-to-write-a-deep-copy-function/">
+            <span class="nav-label">← 上一篇</span>
+            <span class="nav-title">如何写一个深拷贝函数</span>
+          </a>
+          <a class="next" href="/post/sharp/">
+            <span class="nav-label">下一篇 →</span>
+            <span class="nav-title">使用 Sharp 压缩图片、改变图片大小</span>
+          </a>
+        </nav>
+      </footer>
+    </article>
+    <aside class="post-toc" aria-label="文章目录">
+      <nav id="TableOfContentsSide">
+  <ul>
+    <li><a href="#不可变与无副作用">不可变与无副作用</a></li>
+    <li><a href="#递归与消失的尾递归">递归与消失的尾递归</a></li>
+    <li><a href="#命令式编程的辅料">命令式编程的辅料</a></li>
+  </ul>
+</nav>
+    </aside>
+  </div>
 </div>
     </main><footer class="site-footer">
   <div class="wrap footer-inner">
@@ -189,6 +201,6 @@
     start();
   }
 </script>
-<script src="/js/main.min.5397e1a127772dd73ed13e7465419333493a937f2ef791be3bb9566c47219d39.js" integrity="sha256-U5fhoSd3Ldc&#43;0T50ZUGTM0k6k38u95G&#43;O7lWbEchnTk=" defer></script>
+<script src="/js/main.min.0409c3d2a41c0b1ff7f7389e5db4929f931096d9815274c22a66ef449dff30fd.js" integrity="sha256-BAnD0qQcCx/39zieXbSSn5MQltmBUnTCKmbvRJ3/MP0=" defer></script>
   </body>
 </html>

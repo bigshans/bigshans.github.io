@@ -30,7 +30,7 @@
     }, 1500);
   })();
 </script>
-<link rel="stylesheet" href="/css/main.min.82fab8e90b60340916cd1747614d17a7612f4baf653357233294c09602eb41cb.css" integrity="sha256-gvq46QtgNAkWzRdHYU0Xp2EvS69lM1cjMpTAlgLrQcs="><meta property="og:url" content="https://bigshans.github.io/post/userchrome-usage/">
+<link rel="stylesheet" href="/css/main.min.513cc6857ed3eab4f283ef20911a4ec37bcac150990b75f3f357de957536695f.css" integrity="sha256-UTzGhX7T6rTyg&#43;8gkRpOw3vKwVCZC3Xz81felXU2aV8="><meta property="og:url" content="https://bigshans.github.io/post/userchrome-usage/">
 	<meta property="og:site_name" content="Bigshans&#39; Blog">
 	<meta property="og:title" content="userChrome.js 的使用">
 	<meta property="og:description" content="userChrome.js 是 Firefox 的一种玩法，可以高度自定义 Firefox 的界面、样式、功能。虽然 XUL 很早就死掉了，但所幸 userChrome.js 仍然是可用的。需要注意的是， userChrome.js 是非正式且冷门的自定义玩法，常常随着 Firefox 的升级而失效，所以，你需要随时 Break 的准备。">
@@ -91,31 +91,31 @@
     </button>
   </div>
 </header>
-<main id="main">
-      <div class="wrap">
-  <article class="post">
-    <header class="post-header">
-      <h1>userChrome.js 的使用</h1>
-      <div class="post-meta">
-        <span class="post-meta-cats"><a href="/categories/software/">Software</a></span>
-        <span>2022-08-14</span>
-        <span>643 字</span>
-        <span>2 分钟</span>
-      </div>
-    </header>
-    <details class="toc" open>
-      <summary>目录</summary>
-      <nav id="TableOfContents">
+<main id="main" class="post-main">
+      <div class="wrap"><div class="post-layout has-toc">
+    <article class="post">
+      <header class="post-header">
+        <h1>userChrome.js 的使用</h1>
+        <div class="post-meta">
+          <span class="post-meta-cats"><a href="/categories/software/">Software</a></span>
+          <span>2022-08-14</span>
+          <span>643 字</span>
+          <span>2 分钟</span>
+        </div>
+      </header>
+      <details class="toc">
+        <summary>目录</summary>
+        <nav id="TableOfContents">
   <ul>
     <li><a href="#安装-userchromejs">安装 userChrome.js</a></li>
     <li><a href="#安装-userscript">安装 userScript</a></li>
     <li><a href="#示例">示例</a></li>
   </ul>
 </nav>
-    </details>
+      </details>
 
-    <div class="prose">
-      <p>userChrome.js 是 Firefox 的一种玩法，可以高度自定义 Firefox 的界面、样式、功能。虽然 XUL 很早就死掉了，但所幸 userChrome.js 仍然是可用的。需要注意的是， userChrome.js 是非正式且冷门的自定义玩法，常常随着 Firefox 的升级而失效，所以，你需要随时 Break 的准备。</p>
+      <div class="prose">
+        <p>userChrome.js 是 Firefox 的一种玩法，可以高度自定义 Firefox 的界面、样式、功能。虽然 XUL 很早就死掉了，但所幸 userChrome.js 仍然是可用的。需要注意的是， userChrome.js 是非正式且冷门的自定义玩法，常常随着 Firefox 的升级而失效，所以，你需要随时 Break 的准备。</p>
 <h2 id="安装-userchromejs">安装 userChrome.js</h2>
 <p>我们需要一个 load script 来自动加载各个 <code>.uc.js</code> 脚本。</p>
 <p>目前还在维护的脚本仓库在 <a href="https://github.com/alice0775/userChrome.js">https://github.com/alice0775/userChrome.js</a> 。由于是日本人维护的，所以是日语。在安装前需要确认版本，我的 Firefox 是 Nightly 版，所以尽量往新的选。。</p>
@@ -128,24 +128,36 @@
 <p>你可以从 userChrome.js 的仓库获取一些脚本，我自己也修改了一个脚本，主要是为了能让侧边栏浮动的，我自己改动得更符合我的心意而已。</p>
 <p>Gist: <a href="https://gist.github.com/bigshans/be9eb72e6590760a7e3d81f9823d28ed.js">https://gist.github.com/bigshans/be9eb72e6590760a7e3d81f9823d28ed.js</a></p>
 
-    </div>
-    <footer class="post-footer">
-      <ul class="tag-list">
-        <li><a href="/tags/firefox/"># Firefox</a></li>
-        <li><a href="/tags/userchrome/"># UserChrome</a></li>
-      </ul>
-      <nav class="post-nav" aria-label="相邻文章">
-        <a class="prev" href="/post/bigfile-problem-for-node/">
-          <span class="nav-label">← 上一篇</span>
-          <span class="nav-title">NodeJs 上的大文件问题</span>
-        </a>
-        <a class="next" href="/post/%E5%AF%B9golang%E7%9A%84%E6%89%B9%E8%AF%84/">
-          <span class="nav-label">下一篇 →</span>
-          <span class="nav-title">对 Golang 的批评</span>
-        </a>
-      </nav>
-    </footer>
-  </article>
+      </div>
+
+      <div class="post-finial" aria-hidden="true"></div>
+      <footer class="post-footer">
+        <ul class="tag-list">
+          <li><a href="/tags/firefox/"># Firefox</a></li>
+          <li><a href="/tags/userchrome/"># UserChrome</a></li>
+        </ul>
+        <nav class="post-nav" aria-label="相邻文章">
+          <a class="prev" href="/post/bigfile-problem-for-node/">
+            <span class="nav-label">← 上一篇</span>
+            <span class="nav-title">NodeJs 上的大文件问题</span>
+          </a>
+          <a class="next" href="/post/%E5%AF%B9golang%E7%9A%84%E6%89%B9%E8%AF%84/">
+            <span class="nav-label">下一篇 →</span>
+            <span class="nav-title">对 Golang 的批评</span>
+          </a>
+        </nav>
+      </footer>
+    </article>
+    <aside class="post-toc" aria-label="文章目录">
+      <nav id="TableOfContentsSide">
+  <ul>
+    <li><a href="#安装-userchromejs">安装 userChrome.js</a></li>
+    <li><a href="#安装-userscript">安装 userScript</a></li>
+    <li><a href="#示例">示例</a></li>
+  </ul>
+</nav>
+    </aside>
+  </div>
 </div>
     </main><footer class="site-footer">
   <div class="wrap footer-inner">
@@ -191,6 +203,6 @@
     start();
   }
 </script>
-<script src="/js/main.min.5397e1a127772dd73ed13e7465419333493a937f2ef791be3bb9566c47219d39.js" integrity="sha256-U5fhoSd3Ldc&#43;0T50ZUGTM0k6k38u95G&#43;O7lWbEchnTk=" defer></script>
+<script src="/js/main.min.0409c3d2a41c0b1ff7f7389e5db4929f931096d9815274c22a66ef449dff30fd.js" integrity="sha256-BAnD0qQcCx/39zieXbSSn5MQltmBUnTCKmbvRJ3/MP0=" defer></script>
   </body>
 </html>

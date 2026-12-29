@@ -31,7 +31,7 @@
     }, 1500);
   })();
 </script>
-<link rel="stylesheet" href="/css/main.min.82fab8e90b60340916cd1747614d17a7612f4baf653357233294c09602eb41cb.css" integrity="sha256-gvq46QtgNAkWzRdHYU0Xp2EvS69lM1cjMpTAlgLrQcs="><meta property="og:url" content="https://bigshans.github.io/post/the-go-scheduler/">
+<link rel="stylesheet" href="/css/main.min.513cc6857ed3eab4f283ef20911a4ec37bcac150990b75f3f357de957536695f.css" integrity="sha256-UTzGhX7T6rTyg&#43;8gkRpOw3vKwVCZC3Xz81felXU2aV8="><meta property="og:url" content="https://bigshans.github.io/post/the-go-scheduler/">
 	<meta property="og:site_name" content="Bigshans&#39; Blog">
 	<meta property="og:title" content="GO 的调度器">
 	<meta property="og:description" content="译前序 本文翻译自 The Go Scheduler ，虽然时间有点久了，但只是阐释思想的话并没有太大问题。由于我个人翻译水平有限，若有纰漏，敬请谅解。
@@ -93,21 +93,21 @@
     </button>
   </div>
 </header>
-<main id="main">
-      <div class="wrap">
-  <article class="post">
-    <header class="post-header">
-      <h1>GO 的调度器</h1>
-      <div class="post-meta">
-        <span class="post-meta-cats"><a href="/categories/golang/">Golang</a></span>
-        <span>2022-05-31</span>
-        <span>2178 字</span>
-        <span>5 分钟</span>
-      </div>
-    </header>
-    <details class="toc" open>
-      <summary>目录</summary>
-      <nav id="TableOfContents">
+<main id="main" class="post-main">
+      <div class="wrap"><div class="post-layout has-toc">
+    <article class="post">
+      <header class="post-header">
+        <h1>GO 的调度器</h1>
+        <div class="post-meta">
+          <span class="post-meta-cats"><a href="/categories/golang/">Golang</a></span>
+          <span>2022-05-31</span>
+          <span>2178 字</span>
+          <span>5 分钟</span>
+        </div>
+      </header>
+      <details class="toc">
+        <summary>目录</summary>
+        <nav id="TableOfContents">
   <ul>
     <li><a href="#译前序">译前序</a></li>
     <li><a href="#序">序</a></li>
@@ -118,10 +118,10 @@
     <li><a href="#下一步">下一步</a></li>
   </ul>
 </nav>
-    </details>
+      </details>
 
-    <div class="prose">
-      <h2 id="译前序">译前序</h2>
+      <div class="prose">
+        <h2 id="译前序">译前序</h2>
 <p>本文翻译自 <a href="https://morsmachine.dk/go-scheduler">The Go Scheduler</a> ，虽然时间有点久了，但只是阐释思想的话并没有太大问题。由于我个人翻译水平有限，若有纰漏，敬请谅解。</p>
 <h2 id="序">序</h2>
 <p>由 Dmitry Vyukov 贡献的新调度器是 Go 1.1 版本中的一个重大功能。新的调度器大幅提高了 Go 程序的并发性能，没有什么比这更好的事了，我想我会写一些关于调度器的东西。</p>
@@ -161,23 +161,39 @@
 <p>调度器还有很多细节，比如 cgo 线程， <code>LockOSThread()</code> 功能并与网络轮询器集成。 这些超出了本文的范围，但仍然值得研究。我以后可能会写这些。在 Go 运行时库中肯定有很多有趣的结构。</p>
 <p><em>By Daniel Morsing</em></p>
 
-    </div>
-    <footer class="post-footer">
-      <ul class="tag-list">
-        <li><a href="/tags/golang/"># Golang</a></li>
-      </ul>
-      <nav class="post-nav" aria-label="相邻文章">
-        <a class="prev" href="/post/%E8%B0%88%E8%B0%88%E7%8E%8B%E5%9E%A0/">
-          <span class="nav-label">← 上一篇</span>
-          <span class="nav-title">谈谈王垠</span>
-        </a>
-        <a class="next" href="/post/%E8%B0%88%E8%B0%88%E5%A2%A8%E5%AD%90/">
-          <span class="nav-label">下一篇 →</span>
-          <span class="nav-title">谈谈墨子</span>
-        </a>
-      </nav>
-    </footer>
-  </article>
+      </div>
+
+      <div class="post-finial" aria-hidden="true"></div>
+      <footer class="post-footer">
+        <ul class="tag-list">
+          <li><a href="/tags/golang/"># Golang</a></li>
+        </ul>
+        <nav class="post-nav" aria-label="相邻文章">
+          <a class="prev" href="/post/%E8%B0%88%E8%B0%88%E7%8E%8B%E5%9E%A0/">
+            <span class="nav-label">← 上一篇</span>
+            <span class="nav-title">谈谈王垠</span>
+          </a>
+          <a class="next" href="/post/%E8%B0%88%E8%B0%88%E5%A2%A8%E5%AD%90/">
+            <span class="nav-label">下一篇 →</span>
+            <span class="nav-title">谈谈墨子</span>
+          </a>
+        </nav>
+      </footer>
+    </article>
+    <aside class="post-toc" aria-label="文章目录">
+      <nav id="TableOfContentsSide">
+  <ul>
+    <li><a href="#译前序">译前序</a></li>
+    <li><a href="#序">序</a></li>
+    <li><a href="#go-的运行时需要什么样的调度器">Go 的运行时需要什么样的调度器？</a></li>
+    <li><a href="#我们的角色阵容">我们的角色阵容</a></li>
+    <li><a href="#你要打电话系统调用给谁">你要打电话（系统调用）给谁？</a></li>
+    <li><a href="#偷工">偷工</a></li>
+    <li><a href="#下一步">下一步</a></li>
+  </ul>
+</nav>
+    </aside>
+  </div>
 </div>
     </main><footer class="site-footer">
   <div class="wrap footer-inner">
@@ -223,6 +239,6 @@
     start();
   }
 </script>
-<script src="/js/main.min.5397e1a127772dd73ed13e7465419333493a937f2ef791be3bb9566c47219d39.js" integrity="sha256-U5fhoSd3Ldc&#43;0T50ZUGTM0k6k38u95G&#43;O7lWbEchnTk=" defer></script>
+<script src="/js/main.min.0409c3d2a41c0b1ff7f7389e5db4929f931096d9815274c22a66ef449dff30fd.js" integrity="sha256-BAnD0qQcCx/39zieXbSSn5MQltmBUnTCKmbvRJ3/MP0=" defer></script>
   </body>
 </html>

@@ -31,7 +31,7 @@
     }, 1500);
   })();
 </script>
-<link rel="stylesheet" href="/css/main.min.82fab8e90b60340916cd1747614d17a7612f4baf653357233294c09602eb41cb.css" integrity="sha256-gvq46QtgNAkWzRdHYU0Xp2EvS69lM1cjMpTAlgLrQcs="><meta property="og:url" content="https://bigshans.github.io/post/how-to-use-webhook-to-deploy-project/">
+<link rel="stylesheet" href="/css/main.min.513cc6857ed3eab4f283ef20911a4ec37bcac150990b75f3f357de957536695f.css" integrity="sha256-UTzGhX7T6rTyg&#43;8gkRpOw3vKwVCZC3Xz81felXU2aV8="><meta property="og:url" content="https://bigshans.github.io/post/how-to-use-webhook-to-deploy-project/">
 	<meta property="og:site_name" content="Bigshans&#39; Blog">
 	<meta property="og:title" content="如何使用 Webhook 来实现自动部署项目">
 	<meta property="og:description" content="自动部署是个很香的想法，你只需要把代码一推，然后系统就可以自动的帮你完成繁琐的部署流程，前提你的部署流程足够的程式化。
@@ -95,31 +95,31 @@
     </button>
   </div>
 </header>
-<main id="main">
-      <div class="wrap">
-  <article class="post">
-    <header class="post-header">
-      <h1>如何使用 Webhook 来实现自动部署项目</h1>
-      <div class="post-meta">
-        <span class="post-meta-cats"><a href="/categories/%E5%90%8E%E7%AB%AF/">后端</a></span>
-        <span>2020-11-15</span>
-        <span>752 字</span>
-        <span>2 分钟</span>
-      </div>
-    </header>
-    <details class="toc" open>
-      <summary>目录</summary>
-      <nav id="TableOfContents">
+<main id="main" class="post-main">
+      <div class="wrap"><div class="post-layout has-toc">
+    <article class="post">
+      <header class="post-header">
+        <h1>如何使用 Webhook 来实现自动部署项目</h1>
+        <div class="post-meta">
+          <span class="post-meta-cats"><a href="/categories/%E5%90%8E%E7%AB%AF/">后端</a></span>
+          <span>2020-11-15</span>
+          <span>752 字</span>
+          <span>2 分钟</span>
+        </div>
+      </header>
+      <details class="toc">
+        <summary>目录</summary>
+        <nav id="TableOfContents">
   <ul>
     <li><a href="#在服务器上部署自动部署服务">在服务器上部署自动部署服务</a></li>
     <li><a href="#在-github-上配置-webhook">在 Github 上配置 Webhook</a></li>
     <li><a href="#enjoy-it">Enjoy it!</a></li>
   </ul>
 </nav>
-    </details>
+      </details>
 
-    <div class="prose">
-      <p>自动部署是个很香的想法，你只需要把代码一推，然后系统就可以自动的帮你完成繁琐的部署流程，前提你的部署流程足够的程式化。</p>
+      <div class="prose">
+        <p>自动部署是个很香的想法，你只需要把代码一推，然后系统就可以自动的帮你完成繁琐的部署流程，前提你的部署流程足够的程式化。</p>
 <p>在上家公司我也体验过自动部署，本质上是推代码时自动触发脚本运行。他们是使用 <code>K8S</code> 实现的，而我现在一台可怜巴巴的服务器，这样的配置太重了。于是， Webhook 就很适合我的场景。</p>
 <p>我的主要需求是推一些静态页面到我的网站页面下，我查询了一些资料大概有了一些方案，并实践成功，在此与大家分享一下。</p>
 <h2 id="在服务器上部署自动部署服务">在服务器上部署自动部署服务</h2>
@@ -167,25 +167,37 @@
 <h2 id="enjoy-it">Enjoy it!</h2>
 <p>至此，我们完成了我们的一个简单的 Webhook ，我们还可以做很多的 Webhook 以用于自动化，当然，跟完全的自动化工具没法比较，作为一个小玩意儿还是挺有意思的。</p>
 
-    </div>
-    <footer class="post-footer">
-      <ul class="tag-list">
-        <li><a href="/tags/webhooks/"># Webhooks</a></li>
-        <li><a href="/tags/nginx/"># Nginx</a></li>
-        <li><a href="/tags/php/"># PHP</a></li>
-      </ul>
-      <nav class="post-nav" aria-label="相邻文章">
-        <a class="prev" href="/post/move-to-hugo/">
-          <span class="nav-label">← 上一篇</span>
-          <span class="nav-title">迁移到 Hugo 上</span>
-        </a>
-        <a class="next" href="/post/react-native-begin/">
-          <span class="nav-label">下一篇 →</span>
-          <span class="nav-title">初识 React Native （一）</span>
-        </a>
-      </nav>
-    </footer>
-  </article>
+      </div>
+
+      <div class="post-finial" aria-hidden="true"></div>
+      <footer class="post-footer">
+        <ul class="tag-list">
+          <li><a href="/tags/webhooks/"># Webhooks</a></li>
+          <li><a href="/tags/nginx/"># Nginx</a></li>
+          <li><a href="/tags/php/"># PHP</a></li>
+        </ul>
+        <nav class="post-nav" aria-label="相邻文章">
+          <a class="prev" href="/post/move-to-hugo/">
+            <span class="nav-label">← 上一篇</span>
+            <span class="nav-title">迁移到 Hugo 上</span>
+          </a>
+          <a class="next" href="/post/react-native-begin/">
+            <span class="nav-label">下一篇 →</span>
+            <span class="nav-title">初识 React Native （一）</span>
+          </a>
+        </nav>
+      </footer>
+    </article>
+    <aside class="post-toc" aria-label="文章目录">
+      <nav id="TableOfContentsSide">
+  <ul>
+    <li><a href="#在服务器上部署自动部署服务">在服务器上部署自动部署服务</a></li>
+    <li><a href="#在-github-上配置-webhook">在 Github 上配置 Webhook</a></li>
+    <li><a href="#enjoy-it">Enjoy it!</a></li>
+  </ul>
+</nav>
+    </aside>
+  </div>
 </div>
     </main><footer class="site-footer">
   <div class="wrap footer-inner">
@@ -231,6 +243,6 @@
     start();
   }
 </script>
-<script src="/js/main.min.5397e1a127772dd73ed13e7465419333493a937f2ef791be3bb9566c47219d39.js" integrity="sha256-U5fhoSd3Ldc&#43;0T50ZUGTM0k6k38u95G&#43;O7lWbEchnTk=" defer></script>
+<script src="/js/main.min.0409c3d2a41c0b1ff7f7389e5db4929f931096d9815274c22a66ef449dff30fd.js" integrity="sha256-BAnD0qQcCx/39zieXbSSn5MQltmBUnTCKmbvRJ3/MP0=" defer></script>
   </body>
 </html>

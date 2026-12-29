@@ -30,7 +30,7 @@
     }, 1500);
   })();
 </script>
-<link rel="stylesheet" href="/css/main.min.82fab8e90b60340916cd1747614d17a7612f4baf653357233294c09602eb41cb.css" integrity="sha256-gvq46QtgNAkWzRdHYU0Xp2EvS69lM1cjMpTAlgLrQcs="><meta property="og:url" content="https://bigshans.github.io/post/talk-about-rust-memory/">
+<link rel="stylesheet" href="/css/main.min.513cc6857ed3eab4f283ef20911a4ec37bcac150990b75f3f357de957536695f.css" integrity="sha256-UTzGhX7T6rTyg&#43;8gkRpOw3vKwVCZC3Xz81felXU2aV8="><meta property="og:url" content="https://bigshans.github.io/post/talk-about-rust-memory/">
 	<meta property="og:site_name" content="Bigshans&#39; Blog">
 	<meta property="og:title" content="简单谈一谈 Rust 的内存管理">
 	<meta property="og:description" content="本来是准备发一篇非常长的 Rust 入门文章的，但是坚持了很多次，实在是受不了了。主要是边学边写完全是一直在打脸，非要等到全部学完了才行，那篇反反复复返工意义不大，不如当作笔记，学完了然后自己再重新写一篇。本篇文章主要就是来讲一讲 Rust 的内存所有权机制，这部分其实不难，但与我们平常代码的编码有很大不同。本文主要也是将学习 Rust 过程中的一些见解进行发布，内容比较单独，可以独立成篇。">
@@ -90,21 +90,21 @@
     </button>
   </div>
 </header>
-<main id="main">
-      <div class="wrap">
-  <article class="post">
-    <header class="post-header">
-      <h1>简单谈一谈 Rust 的内存管理</h1>
-      <div class="post-meta">
-        <span class="post-meta-cats"><a href="/categories/rust/">Rust</a></span>
-        <span>2021-10-31</span>
-        <span>1212 字</span>
-        <span>3 分钟</span>
-      </div>
-    </header>
-    <details class="toc" open>
-      <summary>目录</summary>
-      <nav id="TableOfContents">
+<main id="main" class="post-main">
+      <div class="wrap"><div class="post-layout has-toc">
+    <article class="post">
+      <header class="post-header">
+        <h1>简单谈一谈 Rust 的内存管理</h1>
+        <div class="post-meta">
+          <span class="post-meta-cats"><a href="/categories/rust/">Rust</a></span>
+          <span>2021-10-31</span>
+          <span>1212 字</span>
+          <span>3 分钟</span>
+        </div>
+      </header>
+      <details class="toc">
+        <summary>目录</summary>
+        <nav id="TableOfContents">
   <ul>
     <li><a href="#所有权与-gc">所有权与 GC</a></li>
     <li><a href="#什么是所有权">什么是所有权？</a></li>
@@ -112,10 +112,10 @@
     <li><a href="#结语">结语</a></li>
   </ul>
 </nav>
-    </details>
+      </details>
 
-    <div class="prose">
-      <p>本来是准备发一篇非常长的 Rust 入门文章的，但是坚持了很多次，实在是受不了了。主要是边学边写完全是一直在打脸，非要等到全部学完了才行，那篇反反复复返工意义不大，不如当作笔记，学完了然后自己再重新写一篇。本篇文章主要就是来讲一讲 Rust 的内存所有权机制，这部分其实不难，但与我们平常代码的编码有很大不同。本文主要也是将学习 Rust 过程中的一些见解进行发布，内容比较单独，可以独立成篇。</p>
+      <div class="prose">
+        <p>本来是准备发一篇非常长的 Rust 入门文章的，但是坚持了很多次，实在是受不了了。主要是边学边写完全是一直在打脸，非要等到全部学完了才行，那篇反反复复返工意义不大，不如当作笔记，学完了然后自己再重新写一篇。本篇文章主要就是来讲一讲 Rust 的内存所有权机制，这部分其实不难，但与我们平常代码的编码有很大不同。本文主要也是将学习 Rust 过程中的一些见解进行发布，内容比较单独，可以独立成篇。</p>
 <h2 id="所有权与-gc">所有权与 GC</h2>
 <p>Rust 所有权乍看之下似乎与其他语言格格不入，但你细看之下就会发现它实际上是另一种形式的 GC 。它依靠编译将可能出现的、实际上会影响 GC 的麻烦排除掉，并直接在语法层面去杜绝循环依赖。相比之下， Rust 不需要像 Java 、 Go 、 Python 等一样 “Stop the World” ，但代价就是，你必须放弃原来在 Java 上的那套代码习惯，不过，带来的好处是，如果你的代码能够通过编译，那么无论是 GC 、 内存还是依赖，你都可以放很多心。</p>
 <h2 id="什么是所有权">什么是所有权？</h2>
@@ -149,23 +149,36 @@
 <h2 id="结语">结语</h2>
 <p>Rust 是一门很工程的语言，它将代码上探索的最佳实践当作语法，以期在编译期杜绝潜在的烂代码。只要有足够的代码实践其实就能明白 Rust 的好处，但 Rust 的方法固然不错，对于很多初学者来说还是过于难了，因此还是推荐有一定编程经验的人学习。即使不写代码，学习思想也是很有益处的。</p>
 
-    </div>
-    <footer class="post-footer">
-      <ul class="tag-list">
-        <li><a href="/tags/rust/"># Rust</a></li>
-      </ul>
-      <nav class="post-nav" aria-label="相邻文章">
-        <a class="prev" href="/post/discussion-of-death/">
-          <span class="nav-label">← 上一篇</span>
-          <span class="nav-title">对死亡的讨论</span>
-        </a>
-        <a class="next" href="/post/minimal-linear-regression-of-tensorflow/">
-          <span class="nav-label">下一篇 →</span>
-          <span class="nav-title">使用 Tensorflow 极简实现线性回归</span>
-        </a>
-      </nav>
-    </footer>
-  </article>
+      </div>
+
+      <div class="post-finial" aria-hidden="true"></div>
+      <footer class="post-footer">
+        <ul class="tag-list">
+          <li><a href="/tags/rust/"># Rust</a></li>
+        </ul>
+        <nav class="post-nav" aria-label="相邻文章">
+          <a class="prev" href="/post/discussion-of-death/">
+            <span class="nav-label">← 上一篇</span>
+            <span class="nav-title">对死亡的讨论</span>
+          </a>
+          <a class="next" href="/post/minimal-linear-regression-of-tensorflow/">
+            <span class="nav-label">下一篇 →</span>
+            <span class="nav-title">使用 Tensorflow 极简实现线性回归</span>
+          </a>
+        </nav>
+      </footer>
+    </article>
+    <aside class="post-toc" aria-label="文章目录">
+      <nav id="TableOfContentsSide">
+  <ul>
+    <li><a href="#所有权与-gc">所有权与 GC</a></li>
+    <li><a href="#什么是所有权">什么是所有权？</a></li>
+    <li><a href="#借用">借用</a></li>
+    <li><a href="#结语">结语</a></li>
+  </ul>
+</nav>
+    </aside>
+  </div>
 </div>
     </main><footer class="site-footer">
   <div class="wrap footer-inner">
@@ -211,6 +224,6 @@
     start();
   }
 </script>
-<script src="/js/main.min.5397e1a127772dd73ed13e7465419333493a937f2ef791be3bb9566c47219d39.js" integrity="sha256-U5fhoSd3Ldc&#43;0T50ZUGTM0k6k38u95G&#43;O7lWbEchnTk=" defer></script>
+<script src="/js/main.min.0409c3d2a41c0b1ff7f7389e5db4929f931096d9815274c22a66ef449dff30fd.js" integrity="sha256-BAnD0qQcCx/39zieXbSSn5MQltmBUnTCKmbvRJ3/MP0=" defer></script>
   </body>
 </html>

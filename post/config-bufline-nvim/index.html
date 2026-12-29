@@ -32,7 +32,7 @@ Plug &#39;akinsho/bufferline.nvim&#39;, { &#39;tag&#39;: &#39;*&#39; } 然后需
     }, 1500);
   })();
 </script>
-<link rel="stylesheet" href="/css/main.min.82fab8e90b60340916cd1747614d17a7612f4baf653357233294c09602eb41cb.css" integrity="sha256-gvq46QtgNAkWzRdHYU0Xp2EvS69lM1cjMpTAlgLrQcs="><meta property="og:url" content="https://bigshans.github.io/post/config-bufline-nvim/">
+<link rel="stylesheet" href="/css/main.min.513cc6857ed3eab4f283ef20911a4ec37bcac150990b75f3f357de957536695f.css" integrity="sha256-UTzGhX7T6rTyg&#43;8gkRpOw3vKwVCZC3Xz81felXU2aV8="><meta property="og:url" content="https://bigshans.github.io/post/config-bufline-nvim/">
 	<meta property="og:site_name" content="Bigshans&#39; Blog">
 	<meta property="og:title" content="配置 bufferline.nvim">
 	<meta property="og:description" content="眼馋这个 bufferline 很久了，最近想尝试一下。
@@ -101,30 +101,30 @@ require(&#39;bufferline&#39;).setup{} 如此，安装就安装完成了。
     </button>
   </div>
 </header>
-<main id="main">
-      <div class="wrap">
-  <article class="post">
-    <header class="post-header">
-      <h1>配置 bufferline.nvim</h1>
-      <div class="post-meta">
-        <span class="post-meta-cats"><a href="/categories/nvim/">NVim</a></span>
-        <span>2022-04-20</span>
-        <span>746 字</span>
-        <span>2 分钟</span>
-      </div>
-    </header>
-    <details class="toc" open>
-      <summary>目录</summary>
-      <nav id="TableOfContents">
+<main id="main" class="post-main">
+      <div class="wrap"><div class="post-layout has-toc">
+    <article class="post">
+      <header class="post-header">
+        <h1>配置 bufferline.nvim</h1>
+        <div class="post-meta">
+          <span class="post-meta-cats"><a href="/categories/nvim/">NVim</a></span>
+          <span>2022-04-20</span>
+          <span>746 字</span>
+          <span>2 分钟</span>
+        </div>
+      </header>
+      <details class="toc">
+        <summary>目录</summary>
+        <nav id="TableOfContents">
   <ul>
     <li><a href="#安装">安装</a></li>
     <li><a href="#配置">配置</a></li>
   </ul>
 </nav>
-    </details>
+      </details>
 
-    <div class="prose">
-      <p>眼馋这个 bufferline 很久了，最近想尝试一下。</p>
+      <div class="prose">
+        <p>眼馋这个 bufferline 很久了，最近想尝试一下。</p>
 <h2 id="安装">安装</h2>
 <p>首先，安装就是很简单的使用 vim-plug 。</p>
 <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-fallback" data-lang="fallback"><span class="line"><span class="cl">Plug &#39;akinsho/bufferline.nvim&#39;, { &#39;tag&#39;: &#39;*&#39; }
@@ -261,24 +261,35 @@ require(&#39;bufferline&#39;).setup{} 如此，安装就安装完成了。
 <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-fallback" data-lang="fallback"><span class="line"><span class="cl">nmap &lt;silent&gt;&lt;leader&gt;q :call functions#bufQuit()&lt;CR&gt;
 </span></span></code></pre></div><p>现在，这个 buffer 就真的像是 tab 了。</p>
 
-    </div>
-    <footer class="post-footer">
-      <ul class="tag-list">
-        <li><a href="/tags/nvim/"># NVim</a></li>
-        <li><a href="/tags/bufferline.nvim/"># Bufferline.nvim</a></li>
-      </ul>
-      <nav class="post-nav" aria-label="相邻文章">
-        <a class="prev" href="/post/learn-deno-by-example/">
-          <span class="nav-label">← 上一篇</span>
-          <span class="nav-title">从例子开始学习 Deno</span>
-        </a>
-        <a class="next" href="/post/%E5%85%B3%E4%BA%8Eip%E6%89%80%E5%B1%9E%E5%9C%B0%E7%9A%84%E5%85%AC%E5%BC%80/">
-          <span class="nav-label">下一篇 →</span>
-          <span class="nav-title">关于 IP 所属地的公开</span>
-        </a>
-      </nav>
-    </footer>
-  </article>
+      </div>
+
+      <div class="post-finial" aria-hidden="true"></div>
+      <footer class="post-footer">
+        <ul class="tag-list">
+          <li><a href="/tags/nvim/"># NVim</a></li>
+          <li><a href="/tags/bufferline.nvim/"># Bufferline.nvim</a></li>
+        </ul>
+        <nav class="post-nav" aria-label="相邻文章">
+          <a class="prev" href="/post/learn-deno-by-example/">
+            <span class="nav-label">← 上一篇</span>
+            <span class="nav-title">从例子开始学习 Deno</span>
+          </a>
+          <a class="next" href="/post/%E5%85%B3%E4%BA%8Eip%E6%89%80%E5%B1%9E%E5%9C%B0%E7%9A%84%E5%85%AC%E5%BC%80/">
+            <span class="nav-label">下一篇 →</span>
+            <span class="nav-title">关于 IP 所属地的公开</span>
+          </a>
+        </nav>
+      </footer>
+    </article>
+    <aside class="post-toc" aria-label="文章目录">
+      <nav id="TableOfContentsSide">
+  <ul>
+    <li><a href="#安装">安装</a></li>
+    <li><a href="#配置">配置</a></li>
+  </ul>
+</nav>
+    </aside>
+  </div>
 </div>
     </main><footer class="site-footer">
   <div class="wrap footer-inner">
@@ -324,6 +335,6 @@ require(&#39;bufferline&#39;).setup{} 如此，安装就安装完成了。
     start();
   }
 </script>
-<script src="/js/main.min.5397e1a127772dd73ed13e7465419333493a937f2ef791be3bb9566c47219d39.js" integrity="sha256-U5fhoSd3Ldc&#43;0T50ZUGTM0k6k38u95G&#43;O7lWbEchnTk=" defer></script>
+<script src="/js/main.min.0409c3d2a41c0b1ff7f7389e5db4929f931096d9815274c22a66ef449dff30fd.js" integrity="sha256-BAnD0qQcCx/39zieXbSSn5MQltmBUnTCKmbvRJ3/MP0=" defer></script>
   </body>
 </html>

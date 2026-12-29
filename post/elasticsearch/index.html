@@ -31,7 +31,7 @@
     }, 1500);
   })();
 </script>
-<link rel="stylesheet" href="/css/main.min.82fab8e90b60340916cd1747614d17a7612f4baf653357233294c09602eb41cb.css" integrity="sha256-gvq46QtgNAkWzRdHYU0Xp2EvS69lM1cjMpTAlgLrQcs="><meta property="og:url" content="https://bigshans.github.io/post/elasticsearch/">
+<link rel="stylesheet" href="/css/main.min.513cc6857ed3eab4f283ef20911a4ec37bcac150990b75f3f357de957536695f.css" integrity="sha256-UTzGhX7T6rTyg&#43;8gkRpOw3vKwVCZC3Xz81felXU2aV8="><meta property="og:url" content="https://bigshans.github.io/post/elasticsearch/">
 	<meta property="og:site_name" content="Bigshans&#39; Blog">
 	<meta property="og:title" content="elasticsearch 的简单使用">
 	<meta property="og:description" content="最近由于业务的增长，所以决定使用 elasticsearch 。">
@@ -91,21 +91,21 @@
     </button>
   </div>
 </header>
-<main id="main">
-      <div class="wrap">
-  <article class="post">
-    <header class="post-header">
-      <h1>elasticsearch 的简单使用</h1>
-      <div class="post-meta">
-        <span class="post-meta-cats"><a href="/categories/elasticsearch/">Elasticsearch</a></span>
-        <span>2020-03-30</span>
-        <span>668 字</span>
-        <span>2 分钟</span>
-      </div>
-    </header>
-    <details class="toc" open>
-      <summary>目录</summary>
-      <nav id="TableOfContents">
+<main id="main" class="post-main">
+      <div class="wrap"><div class="post-layout has-toc">
+    <article class="post">
+      <header class="post-header">
+        <h1>elasticsearch 的简单使用</h1>
+        <div class="post-meta">
+          <span class="post-meta-cats"><a href="/categories/elasticsearch/">Elasticsearch</a></span>
+          <span>2020-03-30</span>
+          <span>668 字</span>
+          <span>2 分钟</span>
+        </div>
+      </header>
+      <details class="toc">
+        <summary>目录</summary>
+        <nav id="TableOfContents">
   <ul>
     <li><a href="#安装">安装</a></li>
     <li><a href="#启动">启动</a></li>
@@ -123,10 +123,10 @@
     <li><a href="#总结">总结</a></li>
   </ul>
 </nav>
-    </details>
+      </details>
 
-    <div class="prose">
-      <p>最近由于业务的增长，所以决定使用 elasticsearch 。</p>
+      <div class="prose">
+        <p>最近由于业务的增长，所以决定使用 elasticsearch 。</p>
 <h2 id="安装">安装</h2>
 <p>由于是 Debian 系统，所以可以使用 deb ，官方提供了源可以安装。</p>
 <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-sh" data-lang="sh"><span class="line"><span class="cl">wget -qO - https://artifacts.elastic.co/GPG-KEY-elasticsearch <span class="p">|</span> sudo apt-key add -
@@ -236,23 +236,46 @@
 </span></span><span class="line"><span class="cl"><span class="p">}</span>
 </span></span></code></pre></div><h2 id="总结">总结</h2>
 <p>elasticsearch 整体用下来还是非常顺畅的，之前压崩 mongo 的查询量交给 elasticsearch 还是很轻松的。不过，对比单纯的数据库有失灵活，但想要两全哪有那么好的东西呢？</p>
-    </div>
-    <footer class="post-footer">
-      <ul class="tag-list">
-        <li><a href="/tags/elasticsearch/"># Elasticsearch</a></li>
+      </div>
+
+      <div class="post-finial" aria-hidden="true"></div>
+      <footer class="post-footer">
+        <ul class="tag-list">
+          <li><a href="/tags/elasticsearch/"># Elasticsearch</a></li>
+        </ul>
+        <nav class="post-nav" aria-label="相邻文章">
+          <a class="prev" href="/post/rinted/">
+            <span class="nav-label">← 上一篇</span>
+            <span class="nav-title">rinted 做端口转发</span>
+          </a>
+          <a class="next" href="/post/elasticsearch-update/">
+            <span class="nav-label">下一篇 →</span>
+            <span class="nav-title">elasticsearch 频繁更新问题</span>
+          </a>
+        </nav>
+      </footer>
+    </article>
+    <aside class="post-toc" aria-label="文章目录">
+      <nav id="TableOfContentsSide">
+  <ul>
+    <li><a href="#安装">安装</a></li>
+    <li><a href="#启动">启动</a></li>
+    <li><a href="#curd">CURD</a>
+      <ul>
+        <li><a href="#增加一个-index">增加一个 index</a></li>
+        <li><a href="#增加一个-document">增加一个 document</a></li>
+        <li><a href="#删除一个-document">删除一个 document</a></li>
+        <li><a href="#修改一个-document">修改一个 document</a></li>
+        <li><a href="#按条件修改一个-document">按条件修改一个 document</a></li>
+        <li><a href="#按条件删除一个-document">按条件删除一个 document</a></li>
+        <li><a href="#搜索-document">搜索 document</a></li>
       </ul>
-      <nav class="post-nav" aria-label="相邻文章">
-        <a class="prev" href="/post/rinted/">
-          <span class="nav-label">← 上一篇</span>
-          <span class="nav-title">rinted 做端口转发</span>
-        </a>
-        <a class="next" href="/post/elasticsearch-update/">
-          <span class="nav-label">下一篇 →</span>
-          <span class="nav-title">elasticsearch 频繁更新问题</span>
-        </a>
-      </nav>
-    </footer>
-  </article>
+    </li>
+    <li><a href="#总结">总结</a></li>
+  </ul>
+</nav>
+    </aside>
+  </div>
 </div>
     </main><footer class="site-footer">
   <div class="wrap footer-inner">
@@ -298,6 +321,6 @@
     start();
   }
 </script>
-<script src="/js/main.min.5397e1a127772dd73ed13e7465419333493a937f2ef791be3bb9566c47219d39.js" integrity="sha256-U5fhoSd3Ldc&#43;0T50ZUGTM0k6k38u95G&#43;O7lWbEchnTk=" defer></script>
+<script src="/js/main.min.0409c3d2a41c0b1ff7f7389e5db4929f931096d9815274c22a66ef449dff30fd.js" integrity="sha256-BAnD0qQcCx/39zieXbSSn5MQltmBUnTCKmbvRJ3/MP0=" defer></script>
   </body>
 </html>

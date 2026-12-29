@@ -32,7 +32,7 @@
     }, 1500);
   })();
 </script>
-<link rel="stylesheet" href="/css/main.min.82fab8e90b60340916cd1747614d17a7612f4baf653357233294c09602eb41cb.css" integrity="sha256-gvq46QtgNAkWzRdHYU0Xp2EvS69lM1cjMpTAlgLrQcs="><meta property="og:url" content="https://bigshans.github.io/post/postgresql-tricks-1/">
+<link rel="stylesheet" href="/css/main.min.513cc6857ed3eab4f283ef20911a4ec37bcac150990b75f3f357de957536695f.css" integrity="sha256-UTzGhX7T6rTyg&#43;8gkRpOw3vKwVCZC3Xz81felXU2aV8="><meta property="og:url" content="https://bigshans.github.io/post/postgresql-tricks-1/">
 	<meta property="og:site_name" content="Bigshans&#39; Blog">
 	<meta property="og:title" content="Postgresql 创建用户和数据库并赋权">
 	<meta property="og:description" content="由于我经常忘记这个该怎么写了（因为不经常用），所以特地记录誊写一篇用来记忆。
@@ -96,29 +96,29 @@
     </button>
   </div>
 </header>
-<main id="main">
-      <div class="wrap">
-  <article class="post">
-    <header class="post-header">
-      <h1>Postgresql 创建用户和数据库并赋权</h1>
-      <div class="post-meta">
-        <span class="post-meta-cats"><a href="/categories/postgresql/">Postgresql</a></span>
-        <span>2021-06-08</span>
-        <span>128 字</span>
-        <span>1 分钟</span>
-      </div>
-    </header>
-    <details class="toc" open>
-      <summary>目录</summary>
-      <nav id="TableOfContents">
+<main id="main" class="post-main">
+      <div class="wrap"><div class="post-layout has-toc">
+    <article class="post">
+      <header class="post-header">
+        <h1>Postgresql 创建用户和数据库并赋权</h1>
+        <div class="post-meta">
+          <span class="post-meta-cats"><a href="/categories/postgresql/">Postgresql</a></span>
+          <span>2021-06-08</span>
+          <span>128 字</span>
+          <span>1 分钟</span>
+        </div>
+      </header>
+      <details class="toc">
+        <summary>目录</summary>
+        <nav id="TableOfContents">
   <ul>
     <li><a href="#创建新的数据库用户">创建新的数据库用户</a></li>
   </ul>
 </nav>
-    </details>
+      </details>
 
-    <div class="prose">
-      <p>由于我经常忘记这个该怎么写了（因为不经常用），所以特地记录誊写一篇用来记忆。</p>
+      <div class="prose">
+        <p>由于我经常忘记这个该怎么写了（因为不经常用），所以特地记录誊写一篇用来记忆。</p>
 <h2 id="创建新的数据库用户">创建新的数据库用户</h2>
 <p>先进入到 postgres 用户下，然后用运行 <code>psql</code> 进入数据库的命令行下。</p>
 <ol>
@@ -134,23 +134,33 @@
 </ol>
 <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-sql" data-lang="sql"><span class="line"><span class="cl"><span class="k">GRANT</span><span class="w"> </span><span class="k">ALL</span><span class="w"> </span><span class="k">PRIVILEGES</span><span class="w"> </span><span class="k">ON</span><span class="w"> </span><span class="k">DATABASE</span><span class="w"> </span><span class="n">exampledb</span><span class="w"> </span><span class="k">TO</span><span class="w"> </span><span class="n">dbuser</span><span class="p">.</span><span class="w">
 </span></span></span></code></pre></div>
-    </div>
-    <footer class="post-footer">
-      <ul class="tag-list">
-        <li><a href="/tags/postgresql/"># Postgresql</a></li>
-      </ul>
-      <nav class="post-nav" aria-label="相邻文章">
-        <a class="prev" href="/post/whoogle-self-host/">
-          <span class="nav-label">← 上一篇</span>
-          <span class="nav-title">使用 Whoogle 自建搜索网站</span>
-        </a>
-        <a class="next" href="/post/flex/">
-          <span class="nav-label">下一篇 →</span>
-          <span class="nav-title">flex 布局简说</span>
-        </a>
-      </nav>
-    </footer>
-  </article>
+      </div>
+
+      <div class="post-finial" aria-hidden="true"></div>
+      <footer class="post-footer">
+        <ul class="tag-list">
+          <li><a href="/tags/postgresql/"># Postgresql</a></li>
+        </ul>
+        <nav class="post-nav" aria-label="相邻文章">
+          <a class="prev" href="/post/whoogle-self-host/">
+            <span class="nav-label">← 上一篇</span>
+            <span class="nav-title">使用 Whoogle 自建搜索网站</span>
+          </a>
+          <a class="next" href="/post/flex/">
+            <span class="nav-label">下一篇 →</span>
+            <span class="nav-title">flex 布局简说</span>
+          </a>
+        </nav>
+      </footer>
+    </article>
+    <aside class="post-toc" aria-label="文章目录">
+      <nav id="TableOfContentsSide">
+  <ul>
+    <li><a href="#创建新的数据库用户">创建新的数据库用户</a></li>
+  </ul>
+</nav>
+    </aside>
+  </div>
 </div>
     </main><footer class="site-footer">
   <div class="wrap footer-inner">
@@ -196,6 +206,6 @@
     start();
   }
 </script>
-<script src="/js/main.min.5397e1a127772dd73ed13e7465419333493a937f2ef791be3bb9566c47219d39.js" integrity="sha256-U5fhoSd3Ldc&#43;0T50ZUGTM0k6k38u95G&#43;O7lWbEchnTk=" defer></script>
+<script src="/js/main.min.0409c3d2a41c0b1ff7f7389e5db4929f931096d9815274c22a66ef449dff30fd.js" integrity="sha256-BAnD0qQcCx/39zieXbSSn5MQltmBUnTCKmbvRJ3/MP0=" defer></script>
   </body>
 </html>

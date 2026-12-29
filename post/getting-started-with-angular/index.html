@@ -31,7 +31,7 @@
     }, 1500);
   })();
 </script>
-<link rel="stylesheet" href="/css/main.min.82fab8e90b60340916cd1747614d17a7612f4baf653357233294c09602eb41cb.css" integrity="sha256-gvq46QtgNAkWzRdHYU0Xp2EvS69lM1cjMpTAlgLrQcs="><meta property="og:url" content="https://bigshans.github.io/post/getting-started-with-angular/">
+<link rel="stylesheet" href="/css/main.min.513cc6857ed3eab4f283ef20911a4ec37bcac150990b75f3f357de957536695f.css" integrity="sha256-UTzGhX7T6rTyg&#43;8gkRpOw3vKwVCZC3Xz81felXU2aV8="><meta property="og:url" content="https://bigshans.github.io/post/getting-started-with-angular/">
 	<meta property="og:site_name" content="Bigshans&#39; Blog">
 	<meta property="og:title" content="Angular 简易入门">
 	<meta property="og:description" content="因为最近重新用了用 Angular ，在有了 Vue 和 React 的使用经验之后，对 Angular 又有了新的理解。 Angular 是真正意义上与 Vue 和 React 区分的框架，因为其思想与二者截然不同。不过我不讨论这个，我是来讲 Angular 入门。">
@@ -92,21 +92,21 @@
     </button>
   </div>
 </header>
-<main id="main">
-      <div class="wrap">
-  <article class="post">
-    <header class="post-header">
-      <h1>Angular 简易入门</h1>
-      <div class="post-meta">
-        <span class="post-meta-cats"><a href="/categories/angular/">Angular</a></span>
-        <span>2021-12-06</span>
-        <span>3648 字</span>
-        <span>8 分钟</span>
-      </div>
-    </header>
-    <details class="toc" open>
-      <summary>目录</summary>
-      <nav id="TableOfContents">
+<main id="main" class="post-main">
+      <div class="wrap"><div class="post-layout has-toc">
+    <article class="post">
+      <header class="post-header">
+        <h1>Angular 简易入门</h1>
+        <div class="post-meta">
+          <span class="post-meta-cats"><a href="/categories/angular/">Angular</a></span>
+          <span>2021-12-06</span>
+          <span>3648 字</span>
+          <span>8 分钟</span>
+        </div>
+      </header>
+      <details class="toc">
+        <summary>目录</summary>
+        <nav id="TableOfContents">
   <ul>
     <li><a href="#前言">前言</a></li>
     <li><a href="#ng-cli-安装">ng cli 安装</a></li>
@@ -130,12 +130,7 @@
     </li>
     <li><a href="#组件路由">组件路由</a>
       <ul>
-        <li><a href="#路由跳转">路由跳转</a>
-          <ul>
-            <li><a href="#编程式跳转">编程式跳转</a></li>
-            <li><a href="#导航式跳转">导航式跳转</a></li>
-          </ul>
-        </li>
+        <li><a href="#路由跳转">路由跳转</a></li>
         <li><a href="#获取参数">获取参数</a></li>
       </ul>
     </li>
@@ -145,23 +140,16 @@
     <li><a href="#httpclient"><code>HttpClient</code></a></li>
     <li><a href="#angular-的生命周期">Angular 的生命周期</a>
       <ul>
-        <li><a href="#生命周期钩子">生命周期钩子</a>
-          <ul>
-            <li><a href="#ngoninit"><code>ngOnInit()</code></a></li>
-            <li><a href="#ngonchanges"><code>ngOnChanges()</code></a></li>
-            <li><a href="#ngafterviewinit"><code>ngAfterViewInit()</code></a></li>
-            <li><a href="#ngondestory"><code>ngOnDestory()</code></a></li>
-          </ul>
-        </li>
+        <li><a href="#生命周期钩子">生命周期钩子</a></li>
       </ul>
     </li>
     <li><a href="#结尾">结尾</a></li>
   </ul>
 </nav>
-    </details>
+      </details>
 
-    <div class="prose">
-      <p>因为最近重新用了用 Angular ，在有了 Vue 和 React 的使用经验之后，对 Angular 又有了新的理解。 Angular 是真正意义上与 Vue 和 React 区分的框架，因为其思想与二者截然不同。不过我不讨论这个，我是来讲 Angular 入门。</p>
+      <div class="prose">
+        <p>因为最近重新用了用 Angular ，在有了 Vue 和 React 的使用经验之后，对 Angular 又有了新的理解。 Angular 是真正意义上与 Vue 和 React 区分的框架，因为其思想与二者截然不同。不过我不讨论这个，我是来讲 Angular 入门。</p>
 <h2 id="前言">前言</h2>
 <p>Angular 教程，官方有一个非常好的已经提供了，我这里主要是整理一些要点与语法点，方便快速学习 Angular 。当然，按照官方教程走一遍是再好不过的了，我当时跟着教程回忆也不过一两个小时。</p>
 <p>Angluar 就其结构而言，是严格规定了编程方法。作为工程而言是相当规范的，但若是作为小项目，则拘束地很了。不过，好处就是， Angular 为各种情况都制定了解决方案。望各位能根据实情选定技术。</p>
@@ -418,24 +406,69 @@
 <p>以上便是 Angular 入门的一个简单的教程，其实你可以跟着官方的教程一起对照着本篇文章。既然我们已经完成了基本的入门，那么我们来写一个简单的 Angular 项目吧 ：）</p>
 <p><img src="https://img.moegirl.org.cn/common/f/f0/%E7%BC%96%E7%A8%8B%E6%95%B0%E5%AD%A6%E4%B9%A6.jpg" alt=""></p>
 
-    </div>
-    <footer class="post-footer">
-      <ul class="tag-list">
-        <li><a href="/tags/%E5%89%8D%E7%AB%AF/"># 前端</a></li>
-        <li><a href="/tags/angular/"># Angular</a></li>
+      </div>
+
+      <div class="post-finial" aria-hidden="true"></div>
+      <footer class="post-footer">
+        <ul class="tag-list">
+          <li><a href="/tags/%E5%89%8D%E7%AB%AF/"># 前端</a></li>
+          <li><a href="/tags/angular/"># Angular</a></li>
+        </ul>
+        <nav class="post-nav" aria-label="相邻文章">
+          <a class="prev" href="/post/chun-qiu-zuozhuan-zhu-1/">
+            <span class="nav-label">← 上一篇</span>
+            <span class="nav-title">抄书——春秋左传注（一）</span>
+          </a>
+          <a class="next" href="/post/past-memory-for-high-school/">
+            <span class="nav-label">下一篇 →</span>
+            <span class="nav-title">旧事记——高中</span>
+          </a>
+        </nav>
+      </footer>
+    </article>
+    <aside class="post-toc" aria-label="文章目录">
+      <nav id="TableOfContentsSide">
+  <ul>
+    <li><a href="#前言">前言</a></li>
+    <li><a href="#ng-cli-安装">ng cli 安装</a></li>
+    <li><a href="#module">module</a></li>
+    <li><a href="#生成一个-component">生成一个 component</a></li>
+    <li><a href="#生成一个-service">生成一个 service</a></li>
+    <li><a href="#控制反转和依赖注入">控制反转和依赖注入</a></li>
+    <li><a href="#rxjs">RxJS</a></li>
+    <li><a href="#模板基本语法">模板基本语法</a>
+      <ul>
+        <li><a href="#ngif"><code>*ngIf</code></a></li>
+        <li><a href="#ngfor"><code>*ngFor</code></a></li>
+        <li><a href="#事件处理">事件处理</a></li>
       </ul>
-      <nav class="post-nav" aria-label="相邻文章">
-        <a class="prev" href="/post/chun-qiu-zuozhuan-zhu-1/">
-          <span class="nav-label">← 上一篇</span>
-          <span class="nav-title">抄书——春秋左传注（一）</span>
-        </a>
-        <a class="next" href="/post/past-memory-for-high-school/">
-          <span class="nav-label">下一篇 →</span>
-          <span class="nav-title">旧事记——高中</span>
-        </a>
-      </nav>
-    </footer>
-  </article>
+    </li>
+    <li><a href="#自定义插槽">自定义插槽</a>
+      <ul>
+        <li><a href="#定义入参">定义入参</a></li>
+        <li><a href="#定义事件">定义事件</a></li>
+      </ul>
+    </li>
+    <li><a href="#组件路由">组件路由</a>
+      <ul>
+        <li><a href="#路由跳转">路由跳转</a></li>
+        <li><a href="#获取参数">获取参数</a></li>
+      </ul>
+    </li>
+    <li><a href="#组件引用">组件引用</a></li>
+    <li><a href="#ng-template"><code>ng-template</code></a></li>
+    <li><a href="#rxjs-的使用">RxJS 的使用</a></li>
+    <li><a href="#httpclient"><code>HttpClient</code></a></li>
+    <li><a href="#angular-的生命周期">Angular 的生命周期</a>
+      <ul>
+        <li><a href="#生命周期钩子">生命周期钩子</a></li>
+      </ul>
+    </li>
+    <li><a href="#结尾">结尾</a></li>
+  </ul>
+</nav>
+    </aside>
+  </div>
 </div>
     </main><footer class="site-footer">
   <div class="wrap footer-inner">
@@ -481,6 +514,6 @@
     start();
   }
 </script>
-<script src="/js/main.min.5397e1a127772dd73ed13e7465419333493a937f2ef791be3bb9566c47219d39.js" integrity="sha256-U5fhoSd3Ldc&#43;0T50ZUGTM0k6k38u95G&#43;O7lWbEchnTk=" defer></script>
+<script src="/js/main.min.0409c3d2a41c0b1ff7f7389e5db4929f931096d9815274c22a66ef449dff30fd.js" integrity="sha256-BAnD0qQcCx/39zieXbSSn5MQltmBUnTCKmbvRJ3/MP0=" defer></script>
   </body>
 </html>

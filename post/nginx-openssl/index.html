@@ -33,7 +33,7 @@
     }, 1500);
   })();
 </script>
-<link rel="stylesheet" href="/css/main.min.82fab8e90b60340916cd1747614d17a7612f4baf653357233294c09602eb41cb.css" integrity="sha256-gvq46QtgNAkWzRdHYU0Xp2EvS69lM1cjMpTAlgLrQcs="><meta property="og:url" content="https://bigshans.github.io/post/nginx-openssl/">
+<link rel="stylesheet" href="/css/main.min.513cc6857ed3eab4f283ef20911a4ec37bcac150990b75f3f357de957536695f.css" integrity="sha256-UTzGhX7T6rTyg&#43;8gkRpOw3vKwVCZC3Xz81felXU2aV8="><meta property="og:url" content="https://bigshans.github.io/post/nginx-openssl/">
 	<meta property="og:site_name" content="Bigshans&#39; Blog">
 	<meta property="og:title" content="使用 OpenSSL 自建 CA">
 	<meta property="og:description" content="谷歌上找了半天终于找到了，https://www.cnblogs.com/luo630/p/9534734.html 。
@@ -98,31 +98,31 @@
     </button>
   </div>
 </header>
-<main id="main">
-      <div class="wrap">
-  <article class="post">
-    <header class="post-header">
-      <h1>使用 OpenSSL 自建 CA</h1>
-      <div class="post-meta">
-        <span class="post-meta-cats"><a href="/categories/%E5%90%8E%E7%AB%AF/">后端</a></span>
-        <span>2018-10-13</span>
-        <span>472 字</span>
-        <span>1 分钟</span>
-      </div>
-    </header>
-    <details class="toc" open>
-      <summary>目录</summary>
-      <nav id="TableOfContents">
+<main id="main" class="post-main">
+      <div class="wrap"><div class="post-layout has-toc">
+    <article class="post">
+      <header class="post-header">
+        <h1>使用 OpenSSL 自建 CA</h1>
+        <div class="post-meta">
+          <span class="post-meta-cats"><a href="/categories/%E5%90%8E%E7%AB%AF/">后端</a></span>
+          <span>2018-10-13</span>
+          <span>472 字</span>
+          <span>1 分钟</span>
+        </div>
+      </header>
+      <details class="toc">
+        <summary>目录</summary>
+        <nav id="TableOfContents">
   <ul>
     <li><a href="#自建-ca">自建 CA</a></li>
     <li><a href="#自建服务器端证书">自建服务器端证书</a></li>
     <li><a href="#服务器端的配置">服务器端的配置</a></li>
   </ul>
 </nav>
-    </details>
+      </details>
 
-    <div class="prose">
-      <p>谷歌上找了半天终于找到了，https://www.cnblogs.com/luo630/p/9534734.html 。</p>
+      <div class="prose">
+        <p>谷歌上找了半天终于找到了，https://www.cnblogs.com/luo630/p/9534734.html 。</p>
 <p>当然自己动手就有点不太一样了。这个主要是为了将 pixiv nginx 的 ca 证书进行替换，不依赖于他人，也防止其他的各种问题。</p>
 <p>下面是一些步骤总结：</p>
 <h2 id="自建-ca">自建 CA</h2>
@@ -198,24 +198,36 @@
 </span></span><span class="line"><span class="cl">ssl_certificate_key 对应 key 文件路径
 </span></span></code></pre></div><p>写入就完事儿了。</p>
 <p>重启服务器，打开网页，成功。</p>
-    </div>
-    <footer class="post-footer">
-      <ul class="tag-list">
-        <li><a href="/tags/nginx/"># Nginx</a></li>
-        <li><a href="/tags/openssl/"># Openssl</a></li>
-      </ul>
-      <nav class="post-nav" aria-label="相邻文章">
-        <a class="prev" href="/post/nginx-pixiv-2/">
-          <span class="nav-label">← 上一篇</span>
-          <span class="nav-title">nginx 反向代理上 Pixiv（二）</span>
-        </a>
-        <a class="next" href="/post/python-base64/">
-          <span class="nav-label">下一篇 →</span>
-          <span class="nav-title">python3 下使用 base64</span>
-        </a>
-      </nav>
-    </footer>
-  </article>
+      </div>
+
+      <div class="post-finial" aria-hidden="true"></div>
+      <footer class="post-footer">
+        <ul class="tag-list">
+          <li><a href="/tags/nginx/"># Nginx</a></li>
+          <li><a href="/tags/openssl/"># Openssl</a></li>
+        </ul>
+        <nav class="post-nav" aria-label="相邻文章">
+          <a class="prev" href="/post/nginx-pixiv-2/">
+            <span class="nav-label">← 上一篇</span>
+            <span class="nav-title">nginx 反向代理上 Pixiv（二）</span>
+          </a>
+          <a class="next" href="/post/python-base64/">
+            <span class="nav-label">下一篇 →</span>
+            <span class="nav-title">python3 下使用 base64</span>
+          </a>
+        </nav>
+      </footer>
+    </article>
+    <aside class="post-toc" aria-label="文章目录">
+      <nav id="TableOfContentsSide">
+  <ul>
+    <li><a href="#自建-ca">自建 CA</a></li>
+    <li><a href="#自建服务器端证书">自建服务器端证书</a></li>
+    <li><a href="#服务器端的配置">服务器端的配置</a></li>
+  </ul>
+</nav>
+    </aside>
+  </div>
 </div>
     </main><footer class="site-footer">
   <div class="wrap footer-inner">
@@ -261,6 +273,6 @@
     start();
   }
 </script>
-<script src="/js/main.min.5397e1a127772dd73ed13e7465419333493a937f2ef791be3bb9566c47219d39.js" integrity="sha256-U5fhoSd3Ldc&#43;0T50ZUGTM0k6k38u95G&#43;O7lWbEchnTk=" defer></script>
+<script src="/js/main.min.0409c3d2a41c0b1ff7f7389e5db4929f931096d9815274c22a66ef449dff30fd.js" integrity="sha256-BAnD0qQcCx/39zieXbSSn5MQltmBUnTCKmbvRJ3/MP0=" defer></script>
   </body>
 </html>

@@ -31,7 +31,7 @@ snap 包实际上是一个 squashfs …">
     }, 1500);
   })();
 </script>
-<link rel="stylesheet" href="/css/main.min.82fab8e90b60340916cd1747614d17a7612f4baf653357233294c09602eb41cb.css" integrity="sha256-gvq46QtgNAkWzRdHYU0Xp2EvS69lM1cjMpTAlgLrQcs="><meta property="og:url" content="https://bigshans.github.io/post/package-snap-to-pkg/">
+<link rel="stylesheet" href="/css/main.min.513cc6857ed3eab4f283ef20911a4ec37bcac150990b75f3f357de957536695f.css" integrity="sha256-UTzGhX7T6rTyg&#43;8gkRpOw3vKwVCZC3Xz81felXU2aV8="><meta property="og:url" content="https://bigshans.github.io/post/package-snap-to-pkg/">
 	<meta property="og:site_name" content="Bigshans&#39; Blog">
 	<meta property="og:title" content="将 snap 打包成 AUR">
 	<meta property="og:description" content="masscode 仅仅提供了 snap 包给 Linux 版，但我并不想使用 snap ，所以就想单独打包。由于 masscode 是 electron 应用，所以理论上只需要拿到 resources/app.asar 就万事大吉了。
@@ -95,45 +95,48 @@ snap 包实际上是一个 squashfs ，所以打包需要使用 squashfs-tools �
     </button>
   </div>
 </header>
-<main id="main">
-      <div class="wrap">
-  <article class="post">
-    <header class="post-header">
-      <h1>将 snap 打包成 AUR</h1>
-      <div class="post-meta">
-        <span class="post-meta-cats"><a href="/categories/linux/">Linux</a></span>
-        <span>2022-09-09</span>
-        <span>312 字</span>
-        <span>1 分钟</span>
-      </div>
-    </header>
+<main id="main" class="post-main">
+      <div class="wrap"><div class="post-layout">
+    <article class="post">
+      <header class="post-header">
+        <h1>将 snap 打包成 AUR</h1>
+        <div class="post-meta">
+          <span class="post-meta-cats"><a href="/categories/linux/">Linux</a></span>
+          <span>2022-09-09</span>
+          <span>312 字</span>
+          <span>1 分钟</span>
+        </div>
+      </header>
 
-    <div class="prose">
-      <p>masscode 仅仅提供了 snap 包给 Linux 版，但我并不想使用 snap ，所以就想单独打包。由于 masscode 是 electron 应用，所以理论上只需要拿到 <code>resources/app.asar</code> 就万事大吉了。</p>
+      <div class="prose">
+        <p>masscode 仅仅提供了 snap 包给 Linux 版，但我并不想使用 snap ，所以就想单独打包。由于 masscode 是 electron 应用，所以理论上只需要拿到 <code>resources/app.asar</code> 就万事大吉了。</p>
 <p>snap 包实际上是一个 squashfs ，所以打包需要使用 squashfs-tools 。解包直接运行命令 <code>unsquashfs &lt;snap-name&gt;</code> 即可，包的内容放在当前目录的 <code>squashfs-root</code> 文件夹下。进入文件夹就会发现与一般的 electron 应用无异了。接着可以按照一般的 electron 应用打包。</p>
 <p>中间出现了一点意外。我总是无法使用 electron 单独启动 masscode ，而我的 pnpm 又因为版本过高无法正常安装源码依赖，最终我不得不降低版本依赖安装调试。经过简单的调试，我发现 masscode 通过环境变量判断是否出于 dev 环境，但我的 NODE_ENV 恰恰是 development ，从而导致，通过 electron 启动的应用总是会进入到调试模式去。这个问题很好解决，只要在启动脚本单独设置环境变量就可以了。</p>
 <p>最终成果： <a href="https://aur.archlinux.org/packages/masscode">https://aur.archlinux.org/packages/masscode</a></p>
 <p>用起来我还是挺喜欢的。</p>
 
-    </div>
-    <footer class="post-footer">
-      <ul class="tag-list">
-        <li><a href="/tags/linux/"># Linux</a></li>
-        <li><a href="/tags/aur/"># AUR</a></li>
-        <li><a href="/tags/masscode/"># Masscode</a></li>
-      </ul>
-      <nav class="post-nav" aria-label="相邻文章">
-        <a class="prev" href="/post/firefox-pwa/">
-          <span class="nav-label">← 上一篇</span>
-          <span class="nav-title">使用 Firefox PWA</span>
-        </a>
-        <a class="next" href="/post/konsole-emoji-show/">
-          <span class="nav-label">下一篇 →</span>
-          <span class="nav-title">解决在 Konsole 下的 Emoji 展示问题</span>
-        </a>
-      </nav>
-    </footer>
-  </article>
+      </div>
+
+      <div class="post-finial" aria-hidden="true"></div>
+      <footer class="post-footer">
+        <ul class="tag-list">
+          <li><a href="/tags/linux/"># Linux</a></li>
+          <li><a href="/tags/aur/"># AUR</a></li>
+          <li><a href="/tags/masscode/"># Masscode</a></li>
+        </ul>
+        <nav class="post-nav" aria-label="相邻文章">
+          <a class="prev" href="/post/firefox-pwa/">
+            <span class="nav-label">← 上一篇</span>
+            <span class="nav-title">使用 Firefox PWA</span>
+          </a>
+          <a class="next" href="/post/konsole-emoji-show/">
+            <span class="nav-label">下一篇 →</span>
+            <span class="nav-title">解决在 Konsole 下的 Emoji 展示问题</span>
+          </a>
+        </nav>
+      </footer>
+    </article>
+  </div>
 </div>
     </main><footer class="site-footer">
   <div class="wrap footer-inner">
@@ -179,6 +182,6 @@ snap 包实际上是一个 squashfs ，所以打包需要使用 squashfs-tools �
     start();
   }
 </script>
-<script src="/js/main.min.5397e1a127772dd73ed13e7465419333493a937f2ef791be3bb9566c47219d39.js" integrity="sha256-U5fhoSd3Ldc&#43;0T50ZUGTM0k6k38u95G&#43;O7lWbEchnTk=" defer></script>
+<script src="/js/main.min.0409c3d2a41c0b1ff7f7389e5db4929f931096d9815274c22a66ef449dff30fd.js" integrity="sha256-BAnD0qQcCx/39zieXbSSn5MQltmBUnTCKmbvRJ3/MP0=" defer></script>
   </body>
 </html>

@@ -31,7 +31,7 @@ import java.util.HashMap; public class Collec { public static void main(String[]
     }, 1500);
   })();
 </script>
-<link rel="stylesheet" href="/css/main.min.82fab8e90b60340916cd1747614d17a7612f4baf653357233294c09602eb41cb.css" integrity="sha256-gvq46QtgNAkWzRdHYU0Xp2EvS69lM1cjMpTAlgLrQcs="><meta property="og:url" content="https://bigshans.github.io/post/src-java-hashmap/">
+<link rel="stylesheet" href="/css/main.min.513cc6857ed3eab4f283ef20911a4ec37bcac150990b75f3f357de957536695f.css" integrity="sha256-UTzGhX7T6rTyg&#43;8gkRpOw3vKwVCZC3Xz81felXU2aV8="><meta property="og:url" content="https://bigshans.github.io/post/src-java-hashmap/">
 	<meta property="og:site_name" content="Bigshans&#39; Blog">
 	<meta property="og:title" content="Java 源码阅读之 HashMap">
 	<meta property="og:description" content="对以下一段代码进行 Debug，阅读建议边 Debug 边看。
@@ -94,21 +94,21 @@ import java.util.HashMap; public class Collec { public static void main(String[]
     </button>
   </div>
 </header>
-<main id="main">
-      <div class="wrap">
-  <article class="post">
-    <header class="post-header">
-      <h1>Java 源码阅读之 HashMap</h1>
-      <div class="post-meta">
-        <span class="post-meta-cats"><a href="/categories/java/">Java</a></span>
-        <span>2019-10-04</span>
-        <span>2552 字</span>
-        <span>6 分钟</span>
-      </div>
-    </header>
-    <details class="toc" open>
-      <summary>目录</summary>
-      <nav id="TableOfContents">
+<main id="main" class="post-main">
+      <div class="wrap"><div class="post-layout has-toc">
+    <article class="post">
+      <header class="post-header">
+        <h1>Java 源码阅读之 HashMap</h1>
+        <div class="post-meta">
+          <span class="post-meta-cats"><a href="/categories/java/">Java</a></span>
+          <span>2019-10-04</span>
+          <span>2552 字</span>
+          <span>6 分钟</span>
+        </div>
+      </header>
+      <details class="toc">
+        <summary>目录</summary>
+        <nav id="TableOfContents">
   <ul>
     <li><a href="#继承关系">继承关系</a></li>
     <li><a href="#初始化">初始化</a></li>
@@ -121,10 +121,10 @@ import java.util.HashMap; public class Collec { public static void main(String[]
     <li><a href="#后记">后记</a></li>
   </ul>
 </nav>
-    </details>
+      </details>
 
-    <div class="prose">
-      <p>对以下一段代码进行 Debug，阅读建议边 Debug 边看。</p>
+      <div class="prose">
+        <p>对以下一段代码进行 Debug，阅读建议边 Debug 边看。</p>
 <pre><code>import java.util.HashMap;
 
 public class Collec {
@@ -401,24 +401,42 @@ if (hiTail != null) {
 </code></pre>
 <h2 id="后记">后记</h2>
 <p>为了写这个前前后后 Debug 了很久，收获很大。建议有能力的同学一定要自己 Debug 一下。你看一下源码就会发现，这里面坑好多ORZ。后续有时间的话还会再写的。</p>
-    </div>
-    <footer class="post-footer">
-      <ul class="tag-list">
-        <li><a href="/tags/java/"># Java</a></li>
-        <li><a href="/tags/hashmap/"># HashMap</a></li>
-      </ul>
-      <nav class="post-nav" aria-label="相邻文章">
-        <a class="prev" href="/post/%E9%9A%8F%E7%AC%94-readingback/">
-          <span class="nav-label">← 上一篇</span>
-          <span class="nav-title">读书的退步</span>
-        </a>
-        <a class="next" href="/post/src-node-%E7%AE%80%E5%8D%95%E7%9A%84%E9%94%81%E5%AE%9E%E7%8E%B0-js/">
-          <span class="nav-label">下一篇 →</span>
-          <span class="nav-title">分布式锁的简单实现</span>
-        </a>
-      </nav>
-    </footer>
-  </article>
+      </div>
+
+      <div class="post-finial" aria-hidden="true"></div>
+      <footer class="post-footer">
+        <ul class="tag-list">
+          <li><a href="/tags/java/"># Java</a></li>
+          <li><a href="/tags/hashmap/"># HashMap</a></li>
+        </ul>
+        <nav class="post-nav" aria-label="相邻文章">
+          <a class="prev" href="/post/%E9%9A%8F%E7%AC%94-readingback/">
+            <span class="nav-label">← 上一篇</span>
+            <span class="nav-title">读书的退步</span>
+          </a>
+          <a class="next" href="/post/src-node-%E7%AE%80%E5%8D%95%E7%9A%84%E9%94%81%E5%AE%9E%E7%8E%B0-js/">
+            <span class="nav-label">下一篇 →</span>
+            <span class="nav-title">分布式锁的简单实现</span>
+          </a>
+        </nav>
+      </footer>
+    </article>
+    <aside class="post-toc" aria-label="文章目录">
+      <nav id="TableOfContentsSide">
+  <ul>
+    <li><a href="#继承关系">继承关系</a></li>
+    <li><a href="#初始化">初始化</a></li>
+    <li><a href="#put-方法">put 方法</a></li>
+    <li><a href="#resize-方法">resize 方法</a></li>
+    <li><a href="#putval-方法">putVal 方法</a></li>
+    <li><a href="#第二个-put-方法">第二个 put 方法</a></li>
+    <li><a href="#另一段代码">另一段代码</a></li>
+    <li><a href="#resize-方法-1">resize 方法</a></li>
+    <li><a href="#后记">后记</a></li>
+  </ul>
+</nav>
+    </aside>
+  </div>
 </div>
     </main><footer class="site-footer">
   <div class="wrap footer-inner">
@@ -464,6 +482,6 @@ if (hiTail != null) {
     start();
   }
 </script>
-<script src="/js/main.min.5397e1a127772dd73ed13e7465419333493a937f2ef791be3bb9566c47219d39.js" integrity="sha256-U5fhoSd3Ldc&#43;0T50ZUGTM0k6k38u95G&#43;O7lWbEchnTk=" defer></script>
+<script src="/js/main.min.0409c3d2a41c0b1ff7f7389e5db4929f931096d9815274c22a66ef449dff30fd.js" integrity="sha256-BAnD0qQcCx/39zieXbSSn5MQltmBUnTCKmbvRJ3/MP0=" defer></script>
   </body>
 </html>

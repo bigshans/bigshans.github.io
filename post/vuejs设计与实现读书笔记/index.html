@@ -31,7 +31,7 @@ const bucket = new Set(); const data = { text: &#39;hello …">
     }, 1500);
   })();
 </script>
-<link rel="stylesheet" href="/css/main.min.82fab8e90b60340916cd1747614d17a7612f4baf653357233294c09602eb41cb.css" integrity="sha256-gvq46QtgNAkWzRdHYU0Xp2EvS69lM1cjMpTAlgLrQcs="><meta property="og:url" content="https://bigshans.github.io/post/vuejs%E8%AE%BE%E8%AE%A1%E4%B8%8E%E5%AE%9E%E7%8E%B0%E8%AF%BB%E4%B9%A6%E7%AC%94%E8%AE%B0/">
+<link rel="stylesheet" href="/css/main.min.513cc6857ed3eab4f283ef20911a4ec37bcac150990b75f3f357de957536695f.css" integrity="sha256-UTzGhX7T6rTyg&#43;8gkRpOw3vKwVCZC3Xz81felXU2aV8="><meta property="og:url" content="https://bigshans.github.io/post/vuejs%E8%AE%BE%E8%AE%A1%E4%B8%8E%E5%AE%9E%E7%8E%B0%E8%AF%BB%E4%B9%A6%E7%AC%94%E8%AE%B0/">
 	<meta property="og:site_name" content="Bigshans&#39; Blog">
 	<meta property="og:title" content="《Vuejs设计与实现》读书笔记">
 	<meta property="og:description" content="第二篇 响应系统 第四章 响应系统的作用与实现 设计完善的响应式系统 借助 Proxy ，我们实现一个基本的响应式系统。书中代码我改成可以在 Node 中运行的代码了。
@@ -94,39 +94,33 @@ const bucket = new Set(); const data = { text: &#39;hello world&#39; }; const ob
     </button>
   </div>
 </header>
-<main id="main">
-      <div class="wrap">
-  <article class="post">
-    <header class="post-header">
-      <h1>《Vuejs设计与实现》读书笔记</h1>
-      <div class="post-meta">
-        <span class="post-meta-cats"><a href="/categories/%E7%AC%94%E8%AE%B0/">笔记</a></span>
-        <span>2023-01-08</span>
-        <span>1472 字</span>
-        <span>3 分钟</span>
-      </div>
-    </header>
-    <details class="toc" open>
-      <summary>目录</summary>
-      <nav id="TableOfContents">
+<main id="main" class="post-main">
+      <div class="wrap"><div class="post-layout has-toc">
+    <article class="post">
+      <header class="post-header">
+        <h1>《Vuejs设计与实现》读书笔记</h1>
+        <div class="post-meta">
+          <span class="post-meta-cats"><a href="/categories/%E7%AC%94%E8%AE%B0/">笔记</a></span>
+          <span>2023-01-08</span>
+          <span>1472 字</span>
+          <span>3 分钟</span>
+        </div>
+      </header>
+      <details class="toc">
+        <summary>目录</summary>
+        <nav id="TableOfContents">
   <ul>
     <li><a href="#第二篇-响应系统">第二篇 响应系统</a>
       <ul>
-        <li><a href="#第四章-响应系统的作用与实现">第四章 响应系统的作用与实现</a>
-          <ul>
-            <li><a href="#设计完善的响应式系统">设计完善的响应式系统</a></li>
-            <li><a href="#嵌套-effect">嵌套 effect</a></li>
-            <li><a href="#避免无限循环">避免无限循环</a></li>
-          </ul>
-        </li>
+        <li><a href="#第四章-响应系统的作用与实现">第四章 响应系统的作用与实现</a></li>
       </ul>
     </li>
   </ul>
 </nav>
-    </details>
+      </details>
 
-    <div class="prose">
-      <h2 id="第二篇-响应系统">第二篇 响应系统</h2>
+      <div class="prose">
+        <h2 id="第二篇-响应系统">第二篇 响应系统</h2>
 <h3 id="第四章-响应系统的作用与实现">第四章 响应系统的作用与实现</h3>
 <h4 id="设计完善的响应式系统">设计完善的响应式系统</h4>
 <p>借助 <code>Proxy</code> ，我们实现一个基本的响应式系统。书中代码我改成可以在 Node 中运行的代码了。</p>
@@ -429,24 +423,38 @@ const bucket = new Set(); const data = { text: &#39;hello world&#39; }; const ob
 </span></span><span class="line"><span class="cl"><span class="p">});</span>
 </span></span></code></pre></div><p>未完待续。</p>
 
-    </div>
-    <footer class="post-footer">
-      <ul class="tag-list">
-        <li><a href="/tags/%E7%AC%94%E8%AE%B0/"># 笔记</a></li>
-        <li><a href="/tags/vue/"># Vue</a></li>
+      </div>
+
+      <div class="post-finial" aria-hidden="true"></div>
+      <footer class="post-footer">
+        <ul class="tag-list">
+          <li><a href="/tags/%E7%AC%94%E8%AE%B0/"># 笔记</a></li>
+          <li><a href="/tags/vue/"># Vue</a></li>
+        </ul>
+        <nav class="post-nav" aria-label="相邻文章">
+          <a class="prev" href="/post/%E8%B0%88%E8%AE%B8%E7%AB%8B%E5%BF%97/">
+            <span class="nav-label">← 上一篇</span>
+            <span class="nav-title">谈许立志</span>
+          </a>
+          <a class="next" href="/post/css%E4%B8%89%E6%A0%8F%E5%B8%83%E5%B1%80/">
+            <span class="nav-label">下一篇 →</span>
+            <span class="nav-title">CSS 三栏布局</span>
+          </a>
+        </nav>
+      </footer>
+    </article>
+    <aside class="post-toc" aria-label="文章目录">
+      <nav id="TableOfContentsSide">
+  <ul>
+    <li><a href="#第二篇-响应系统">第二篇 响应系统</a>
+      <ul>
+        <li><a href="#第四章-响应系统的作用与实现">第四章 响应系统的作用与实现</a></li>
       </ul>
-      <nav class="post-nav" aria-label="相邻文章">
-        <a class="prev" href="/post/%E8%B0%88%E8%AE%B8%E7%AB%8B%E5%BF%97/">
-          <span class="nav-label">← 上一篇</span>
-          <span class="nav-title">谈许立志</span>
-        </a>
-        <a class="next" href="/post/css%E4%B8%89%E6%A0%8F%E5%B8%83%E5%B1%80/">
-          <span class="nav-label">下一篇 →</span>
-          <span class="nav-title">CSS 三栏布局</span>
-        </a>
-      </nav>
-    </footer>
-  </article>
+    </li>
+  </ul>
+</nav>
+    </aside>
+  </div>
 </div>
     </main><footer class="site-footer">
   <div class="wrap footer-inner">
@@ -492,6 +500,6 @@ const bucket = new Set(); const data = { text: &#39;hello world&#39; }; const ob
     start();
   }
 </script>
-<script src="/js/main.min.5397e1a127772dd73ed13e7465419333493a937f2ef791be3bb9566c47219d39.js" integrity="sha256-U5fhoSd3Ldc&#43;0T50ZUGTM0k6k38u95G&#43;O7lWbEchnTk=" defer></script>
+<script src="/js/main.min.0409c3d2a41c0b1ff7f7389e5db4929f931096d9815274c22a66ef449dff30fd.js" integrity="sha256-BAnD0qQcCx/39zieXbSSn5MQltmBUnTCKmbvRJ3/MP0=" defer></script>
   </body>
 </html>

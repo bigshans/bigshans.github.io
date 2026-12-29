@@ -31,7 +31,7 @@
     }, 1500);
   })();
 </script>
-<link rel="stylesheet" href="/css/main.min.82fab8e90b60340916cd1747614d17a7612f4baf653357233294c09602eb41cb.css" integrity="sha256-gvq46QtgNAkWzRdHYU0Xp2EvS69lM1cjMpTAlgLrQcs="><meta property="og:url" content="https://bigshans.github.io/post/bfc/">
+<link rel="stylesheet" href="/css/main.min.513cc6857ed3eab4f283ef20911a4ec37bcac150990b75f3f357de957536695f.css" integrity="sha256-UTzGhX7T6rTyg&#43;8gkRpOw3vKwVCZC3Xz81felXU2aV8="><meta property="og:url" content="https://bigshans.github.io/post/bfc/">
 	<meta property="og:site_name" content="Bigshans&#39; Blog">
 	<meta property="og:title" content="BFC 简述">
 	<meta property="og:description" content="BFC 指块格式上下文。格式上下文定义了一个元素内部如何排布，以及与外部元素间如何排布。BFC 即定义了块元素的格式上下文。
@@ -93,21 +93,21 @@
     </button>
   </div>
 </header>
-<main id="main">
-      <div class="wrap">
-  <article class="post">
-    <header class="post-header">
-      <h1>BFC 简述</h1>
-      <div class="post-meta">
-        <span class="post-meta-cats"><a href="/categories/%E5%89%8D%E7%AB%AF/">前端</a></span>
-        <span>2023-08-06</span>
-        <span>328 字</span>
-        <span>1 分钟</span>
-      </div>
-    </header>
+<main id="main" class="post-main">
+      <div class="wrap"><div class="post-layout">
+    <article class="post">
+      <header class="post-header">
+        <h1>BFC 简述</h1>
+        <div class="post-meta">
+          <span class="post-meta-cats"><a href="/categories/%E5%89%8D%E7%AB%AF/">前端</a></span>
+          <span>2023-08-06</span>
+          <span>328 字</span>
+          <span>1 分钟</span>
+        </div>
+      </header>
 
-    <div class="prose">
-      <p>BFC 指块格式上下文。格式上下文定义了一个元素内部如何排布，以及与外部元素间如何排布。BFC 即定义了块元素的格式上下文。</p>
+      <div class="prose">
+        <p>BFC 指块格式上下文。格式上下文定义了一个元素内部如何排布，以及与外部元素间如何排布。BFC 即定义了块元素的格式上下文。</p>
 <p>默认情况下，<code>&lt;html&gt;</code> 为块格式上下文。块元素的子元素将按块排布，或者按行排布，如果出现混合排布的情况，则会将内联元素用匿名块包裹起来，然后按块排布。同时，匿名块不能被 CSS 指定，不受 CSS 样式影响。</p>
 <p>在一些情况下，浏览器将会为元素创建新的独立 BFC ：</p>
 <ol>
@@ -123,23 +123,26 @@
 </ol>
 <p>我们一般通过给父元素添加 CSS 来创建 BFC 来清除浮动。虽然子元素是独立的 BFC ，但父元素也是独立 BFC ，同样属于独立 BFC 的情况下，就按父子元素的原则正常包含了。</p>
 
-    </div>
-    <footer class="post-footer">
-      <ul class="tag-list">
-        <li><a href="/tags/%E5%89%8D%E7%AB%AF/"># 前端</a></li>
-      </ul>
-      <nav class="post-nav" aria-label="相邻文章">
-        <a class="prev" href="/post/d8%E7%BC%96%E8%AF%91%E8%A6%81%E7%82%B9/">
-          <span class="nav-label">← 上一篇</span>
-          <span class="nav-title">d8 编译要点</span>
-        </a>
-        <a class="next" href="/post/curry/">
-          <span class="nav-label">下一篇 →</span>
-          <span class="nav-title">函数柯里化</span>
-        </a>
-      </nav>
-    </footer>
-  </article>
+      </div>
+
+      <div class="post-finial" aria-hidden="true"></div>
+      <footer class="post-footer">
+        <ul class="tag-list">
+          <li><a href="/tags/%E5%89%8D%E7%AB%AF/"># 前端</a></li>
+        </ul>
+        <nav class="post-nav" aria-label="相邻文章">
+          <a class="prev" href="/post/d8%E7%BC%96%E8%AF%91%E8%A6%81%E7%82%B9/">
+            <span class="nav-label">← 上一篇</span>
+            <span class="nav-title">d8 编译要点</span>
+          </a>
+          <a class="next" href="/post/curry/">
+            <span class="nav-label">下一篇 →</span>
+            <span class="nav-title">函数柯里化</span>
+          </a>
+        </nav>
+      </footer>
+    </article>
+  </div>
 </div>
     </main><footer class="site-footer">
   <div class="wrap footer-inner">
@@ -185,6 +188,6 @@
     start();
   }
 </script>
-<script src="/js/main.min.5397e1a127772dd73ed13e7465419333493a937f2ef791be3bb9566c47219d39.js" integrity="sha256-U5fhoSd3Ldc&#43;0T50ZUGTM0k6k38u95G&#43;O7lWbEchnTk=" defer></script>
+<script src="/js/main.min.0409c3d2a41c0b1ff7f7389e5db4929f931096d9815274c22a66ef449dff30fd.js" integrity="sha256-BAnD0qQcCx/39zieXbSSn5MQltmBUnTCKmbvRJ3/MP0=" defer></script>
   </body>
 </html>

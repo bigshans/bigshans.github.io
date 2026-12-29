@@ -30,7 +30,7 @@
     }, 1500);
   })();
 </script>
-<link rel="stylesheet" href="/css/main.min.82fab8e90b60340916cd1747614d17a7612f4baf653357233294c09602eb41cb.css" integrity="sha256-gvq46QtgNAkWzRdHYU0Xp2EvS69lM1cjMpTAlgLrQcs="><meta property="og:url" content="https://bigshans.github.io/post/nginx-pixiv/">
+<link rel="stylesheet" href="/css/main.min.513cc6857ed3eab4f283ef20911a4ec37bcac150990b75f3f357de957536695f.css" integrity="sha256-UTzGhX7T6rTyg&#43;8gkRpOw3vKwVCZC3Xz81felXU2aV8="><meta property="og:url" content="https://bigshans.github.io/post/nginx-pixiv/">
 	<meta property="og:site_name" content="Bigshans&#39; Blog">
 	<meta property="og:title" content="nginx 反向代理上 Pixiv">
 	<meta property="og:description" content="Pixiv 被墙了，上不了。我上了 Pixiv 的贴吧，刚好发现有人发帖说如何再上 P 站（ https://tieba.baidu.com/p/5882385726 ） 。使用 nginx 做反向代理，看着比较简单，于是自己试了试，由于 nginx 自己不太熟，所以是尽量完成。">
@@ -92,21 +92,21 @@
     </button>
   </div>
 </header>
-<main id="main">
-      <div class="wrap">
-  <article class="post">
-    <header class="post-header">
-      <h1>nginx 反向代理上 Pixiv</h1>
-      <div class="post-meta">
-        <span class="post-meta-cats"><a href="/categories/%E5%90%8E%E7%AB%AF/">后端</a></span>
-        <span>2018-09-24</span>
-        <span>450 字</span>
-        <span>1 分钟</span>
-      </div>
-    </header>
+<main id="main" class="post-main">
+      <div class="wrap"><div class="post-layout">
+    <article class="post">
+      <header class="post-header">
+        <h1>nginx 反向代理上 Pixiv</h1>
+        <div class="post-meta">
+          <span class="post-meta-cats"><a href="/categories/%E5%90%8E%E7%AB%AF/">后端</a></span>
+          <span>2018-09-24</span>
+          <span>450 字</span>
+          <span>1 分钟</span>
+        </div>
+      </header>
 
-    <div class="prose">
-      <p>Pixiv 被墙了，上不了。我上了 Pixiv 的贴吧，刚好发现有人发帖说如何再上 P 站（ <a href="https://tieba.baidu.com/p/5882385726">https://tieba.baidu.com/p/5882385726</a> ） 。使用 nginx 做反向代理，看着比较简单，于是自己试了试，由于 nginx 自己不太熟，所以是尽量完成。</p>
+      <div class="prose">
+        <p>Pixiv 被墙了，上不了。我上了 Pixiv 的贴吧，刚好发现有人发帖说如何再上 P 站（ <a href="https://tieba.baidu.com/p/5882385726">https://tieba.baidu.com/p/5882385726</a> ） 。使用 nginx 做反向代理，看着比较简单，于是自己试了试，由于 nginx 自己不太熟，所以是尽量完成。</p>
 <p>首先得说明的是，帖子里给的是 windows 和安卓的，我个人用 linux ，所以有出入，可以根据原理改一下以适应于 linux 。</p>
 <p>首先先把文件下下来，然后在电脑上安装 nginx 。这里有挺多坑的，如果有问题先用 -t 选项测一测，没有问题就可以运行。 Debian 默认要 root 才能运行。</p>
 <p>把下载的文件解压，然后把 conf 文件夹下面所有的文件移动到 conf.d 下，测试运行一下有错。打开 conf.d 下的 nginx.conf ，把里面除了 server 这个选项的其他选项全部注释，将将证书地址改为绝对地址，然后启动 nginx 。</p>
@@ -114,25 +114,28 @@
 <p>将 pixiv 全部指向 localhost ，刷一下网络。在浏览器里打开 P 站，出现安全问题。</p>
 <p>如果是火狐，可以直接点高级选项添加例外；如果是 chrome 的话则要打开设置，进入管理证书，加入授权证书。现在可以正常打开了。</p>
 <p>总的来说其实不是特别完美，不过能用是差不多了。出现安全问题主要是不是所有的连接都使用 https 造成的，这样反向代理如果能改成 https 的话就好很多，不过能用已经很开心了，有时间可以再鼓捣。</p>
-    </div>
-    <footer class="post-footer">
-      <ul class="tag-list">
-        <li><a href="/tags/nginx/"># Nginx</a></li>
-        <li><a href="/tags/hosts/"># Hosts</a></li>
-        <li><a href="/tags/linux/"># Linux</a></li>
-      </ul>
-      <nav class="post-nav" aria-label="相邻文章">
-        <a class="prev" href="/post/linux-deb-package/">
-          <span class="nav-label">← 上一篇</span>
-          <span class="nav-title">deb 打包指北</span>
-        </a>
-        <a class="next" href="/post/js-tampermonkey-user-script/">
-          <span class="nav-label">下一篇 →</span>
-          <span class="nav-title">新写了两个油猴脚本</span>
-        </a>
-      </nav>
-    </footer>
-  </article>
+      </div>
+
+      <div class="post-finial" aria-hidden="true"></div>
+      <footer class="post-footer">
+        <ul class="tag-list">
+          <li><a href="/tags/nginx/"># Nginx</a></li>
+          <li><a href="/tags/hosts/"># Hosts</a></li>
+          <li><a href="/tags/linux/"># Linux</a></li>
+        </ul>
+        <nav class="post-nav" aria-label="相邻文章">
+          <a class="prev" href="/post/linux-deb-package/">
+            <span class="nav-label">← 上一篇</span>
+            <span class="nav-title">deb 打包指北</span>
+          </a>
+          <a class="next" href="/post/js-tampermonkey-user-script/">
+            <span class="nav-label">下一篇 →</span>
+            <span class="nav-title">新写了两个油猴脚本</span>
+          </a>
+        </nav>
+      </footer>
+    </article>
+  </div>
 </div>
     </main><footer class="site-footer">
   <div class="wrap footer-inner">
@@ -178,6 +181,6 @@
     start();
   }
 </script>
-<script src="/js/main.min.5397e1a127772dd73ed13e7465419333493a937f2ef791be3bb9566c47219d39.js" integrity="sha256-U5fhoSd3Ldc&#43;0T50ZUGTM0k6k38u95G&#43;O7lWbEchnTk=" defer></script>
+<script src="/js/main.min.0409c3d2a41c0b1ff7f7389e5db4929f931096d9815274c22a66ef449dff30fd.js" integrity="sha256-BAnD0qQcCx/39zieXbSSn5MQltmBUnTCKmbvRJ3/MP0=" defer></script>
   </body>
 </html>

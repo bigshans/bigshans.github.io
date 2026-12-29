@@ -30,7 +30,7 @@
     }, 1500);
   })();
 </script>
-<link rel="stylesheet" href="/css/main.min.82fab8e90b60340916cd1747614d17a7612f4baf653357233294c09602eb41cb.css" integrity="sha256-gvq46QtgNAkWzRdHYU0Xp2EvS69lM1cjMpTAlgLrQcs="><meta property="og:url" content="https://bigshans.github.io/post/lua-quickly-begin/">
+<link rel="stylesheet" href="/css/main.min.513cc6857ed3eab4f283ef20911a4ec37bcac150990b75f3f357de957536695f.css" integrity="sha256-UTzGhX7T6rTyg&#43;8gkRpOw3vKwVCZC3Xz81felXU2aV8="><meta property="og:url" content="https://bigshans.github.io/post/lua-quickly-begin/">
 	<meta property="og:site_name" content="Bigshans&#39; Blog">
 	<meta property="og:title" content="lua 快速入门">
 	<meta property="og:description" content="lua 是一门用标准 C 语言编写的、轻量小巧的脚本语言，它常常被嵌入到各种 C 语言项目中做扩展语言。它与 C 的兼容性不必多说，本身也是用 C 写的，速度也是非常的快。像 Redis 、 Nginx 、 AwesomeWM 等都拿它做扩展语言，现在 Neovim 也加入了增强 lua 语言扩展，性能也是非常好。虽然我目前没有用 lua 语言扩展的打算，但也不打算未来不用。总之，先学起来。">
@@ -90,21 +90,21 @@
     </button>
   </div>
 </header>
-<main id="main">
-      <div class="wrap">
-  <article class="post">
-    <header class="post-header">
-      <h1>lua 快速入门</h1>
-      <div class="post-meta">
-        <span class="post-meta-cats"><a href="/categories/lua/">Lua</a></span>
-        <span>2022-01-09</span>
-        <span>2588 字</span>
-        <span>6 分钟</span>
-      </div>
-    </header>
-    <details class="toc" open>
-      <summary>目录</summary>
-      <nav id="TableOfContents">
+<main id="main" class="post-main">
+      <div class="wrap"><div class="post-layout has-toc">
+    <article class="post">
+      <header class="post-header">
+        <h1>lua 快速入门</h1>
+        <div class="post-meta">
+          <span class="post-meta-cats"><a href="/categories/lua/">Lua</a></span>
+          <span>2022-01-09</span>
+          <span>2588 字</span>
+          <span>6 分钟</span>
+        </div>
+      </header>
+      <details class="toc">
+        <summary>目录</summary>
+        <nav id="TableOfContents">
   <ul>
     <li><a href="#learn-lua-in-y-minutes">Learn Lua in Y minutes</a></li>
     <li><a href="#数据类型">数据类型</a>
@@ -124,13 +124,7 @@
         <li><a href="#while">while</a></li>
         <li><a href="#repeat">repeat</a></li>
         <li><a href="#for">for</a></li>
-        <li><a href="#break-return-和-goto">break, return 和 goto</a>
-          <ul>
-            <li><a href="#break">break</a></li>
-            <li><a href="#return">return</a></li>
-            <li><a href="#goto">goto</a></li>
-          </ul>
-        </li>
+        <li><a href="#break-return-和-goto">break, return 和 goto</a></li>
       </ul>
     </li>
     <li><a href="#and-or--not">and, or , not</a></li>
@@ -149,10 +143,10 @@
     </li>
   </ul>
 </nav>
-    </details>
+      </details>
 
-    <div class="prose">
-      <p>lua 是一门用标准 C 语言编写的、轻量小巧的脚本语言，它常常被嵌入到各种 C 语言项目中做扩展语言。它与 C 的兼容性不必多说，本身也是用 C 写的，速度也是非常的快。像 Redis 、 Nginx 、 AwesomeWM 等都拿它做扩展语言，现在 Neovim 也加入了增强 lua 语言扩展，性能也是非常好。虽然我目前没有用 lua 语言扩展的打算，但也不打算未来不用。总之，先学起来。</p>
+      <div class="prose">
+        <p>lua 是一门用标准 C 语言编写的、轻量小巧的脚本语言，它常常被嵌入到各种 C 语言项目中做扩展语言。它与 C 的兼容性不必多说，本身也是用 C 写的，速度也是非常的快。像 Redis 、 Nginx 、 AwesomeWM 等都拿它做扩展语言，现在 Neovim 也加入了增强 lua 语言扩展，性能也是非常好。虽然我目前没有用 lua 语言扩展的打算，但也不打算未来不用。总之，先学起来。</p>
 <h2 id="learn-lua-in-y-minutes">Learn Lua in Y minutes</h2>
 <p>lua 快速学习， <a href="https://learnxinyminutes.com/docs/lua/">https://learnxinyminutes.com/docs/lua/</a> 。</p>
 <h2 id="数据类型">数据类型</h2>
@@ -521,23 +515,67 @@
 </span></span><span class="line"><span class="cl">    <span class="n">print</span><span class="p">(</span><span class="n">self.x</span><span class="p">)</span>
 </span></span><span class="line"><span class="cl"><span class="kr">end</span>
 </span></span></code></pre></div>
-    </div>
-    <footer class="post-footer">
-      <ul class="tag-list">
-        <li><a href="/tags/lua/"># Lua</a></li>
+      </div>
+
+      <div class="post-finial" aria-hidden="true"></div>
+      <footer class="post-footer">
+        <ul class="tag-list">
+          <li><a href="/tags/lua/"># Lua</a></li>
+        </ul>
+        <nav class="post-nav" aria-label="相邻文章">
+          <a class="prev" href="/post/%E5%AF%B9%E8%AE%A4%E8%AF%86%E8%AE%BA%E7%9A%84%E7%BA%AF%E7%B2%B9%E6%89%B9%E5%88%A4/">
+            <span class="nav-label">← 上一篇</span>
+            <span class="nav-title">对认识论的纯粹批判</span>
+          </a>
+          <a class="next" href="/post/open-source-is-dying/">
+            <span class="nav-label">下一篇 →</span>
+            <span class="nav-title">开源正在死亡</span>
+          </a>
+        </nav>
+      </footer>
+    </article>
+    <aside class="post-toc" aria-label="文章目录">
+      <nav id="TableOfContentsSide">
+  <ul>
+    <li><a href="#learn-lua-in-y-minutes">Learn Lua in Y minutes</a></li>
+    <li><a href="#数据类型">数据类型</a>
+      <ul>
+        <li><a href="#nil">nil</a></li>
+        <li><a href="#number">number</a></li>
+        <li><a href="#boolean">boolean</a></li>
+        <li><a href="#string">string</a></li>
+        <li><a href="#function">function</a></li>
+        <li><a href="#table">table</a></li>
       </ul>
-      <nav class="post-nav" aria-label="相邻文章">
-        <a class="prev" href="/post/%E5%AF%B9%E8%AE%A4%E8%AF%86%E8%AE%BA%E7%9A%84%E7%BA%AF%E7%B2%B9%E6%89%B9%E5%88%A4/">
-          <span class="nav-label">← 上一篇</span>
-          <span class="nav-title">对认识论的纯粹批判</span>
-        </a>
-        <a class="next" href="/post/open-source-is-dying/">
-          <span class="nav-label">下一篇 →</span>
-          <span class="nav-title">开源正在死亡</span>
-        </a>
-      </nav>
-    </footer>
-  </article>
+    </li>
+    <li><a href="#局部变量和全局变量">局部变量和全局变量</a></li>
+    <li><a href="#控制流">控制流</a>
+      <ul>
+        <li><a href="#ifelse">if/else</a></li>
+        <li><a href="#while">while</a></li>
+        <li><a href="#repeat">repeat</a></li>
+        <li><a href="#for">for</a></li>
+        <li><a href="#break-return-和-goto">break, return 和 goto</a></li>
+      </ul>
+    </li>
+    <li><a href="#and-or--not">and, or , not</a></li>
+    <li><a href="#函数">函数</a></li>
+    <li><a href="#函数回调">函数回调</a></li>
+    <li><a href="#简单的面向对象">简单的面向对象</a></li>
+    <li><a href="#模块">模块</a></li>
+    <li><a href="#其他一些要注意的">其他一些要注意的</a>
+      <ul>
+        <li><a href="#数组大小的获取">数组大小的获取</a></li>
+        <li><a href="#虚变量">虚变量</a></li>
+        <li><a href="#比较运算符">比较运算符</a></li>
+        <li><a href="#调用代码前先定义函数">调用代码前先定义函数</a></li>
+        <li><a href="#点号与冒号操作符的区别">点号与冒号操作符的区别</a></li>
+      </ul>
+    </li>
+  </ul>
+</nav>
+    </aside>
+  </div>
 </div>
     </main><footer class="site-footer">
   <div class="wrap footer-inner">
@@ -583,6 +621,6 @@
     start();
   }
 </script>
-<script src="/js/main.min.5397e1a127772dd73ed13e7465419333493a937f2ef791be3bb9566c47219d39.js" integrity="sha256-U5fhoSd3Ldc&#43;0T50ZUGTM0k6k38u95G&#43;O7lWbEchnTk=" defer></script>
+<script src="/js/main.min.0409c3d2a41c0b1ff7f7389e5db4929f931096d9815274c22a66ef449dff30fd.js" integrity="sha256-BAnD0qQcCx/39zieXbSSn5MQltmBUnTCKmbvRJ3/MP0=" defer></script>
   </body>
 </html>

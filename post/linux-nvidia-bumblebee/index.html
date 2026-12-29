@@ -31,7 +31,7 @@
     }, 1500);
   })();
 </script>
-<link rel="stylesheet" href="/css/main.min.82fab8e90b60340916cd1747614d17a7612f4baf653357233294c09602eb41cb.css" integrity="sha256-gvq46QtgNAkWzRdHYU0Xp2EvS69lM1cjMpTAlgLrQcs="><meta property="og:url" content="https://bigshans.github.io/post/linux-nvidia-bumblebee/">
+<link rel="stylesheet" href="/css/main.min.513cc6857ed3eab4f283ef20911a4ec37bcac150990b75f3f357de957536695f.css" integrity="sha256-UTzGhX7T6rTyg&#43;8gkRpOw3vKwVCZC3Xz81felXU2aV8="><meta property="og:url" content="https://bigshans.github.io/post/linux-nvidia-bumblebee/">
 	<meta property="og:site_name" content="Bigshans&#39; Blog">
 	<meta property="og:title" content="在 linux 下搞定 nvidia 双显卡">
 	<meta property="og:description" content="终于终于把双显卡整好了，该死的 NVIDIA 。为了双显卡我的桌面崩溃了几次，不过终于整好了。下面讲讲我处理这些的一些过程。">
@@ -93,21 +93,21 @@
     </button>
   </div>
 </header>
-<main id="main">
-      <div class="wrap">
-  <article class="post">
-    <header class="post-header">
-      <h1>在 linux 下搞定 nvidia 双显卡</h1>
-      <div class="post-meta">
-        <span class="post-meta-cats"><a href="/categories/linux/">Linux</a></span>
-        <span>2018-09-08</span>
-        <span>429 字</span>
-        <span>1 分钟</span>
-      </div>
-    </header>
+<main id="main" class="post-main">
+      <div class="wrap"><div class="post-layout">
+    <article class="post">
+      <header class="post-header">
+        <h1>在 linux 下搞定 nvidia 双显卡</h1>
+        <div class="post-meta">
+          <span class="post-meta-cats"><a href="/categories/linux/">Linux</a></span>
+          <span>2018-09-08</span>
+          <span>429 字</span>
+          <span>1 分钟</span>
+        </div>
+      </header>
 
-    <div class="prose">
-      <p>终于终于把双显卡整好了，该死的 NVIDIA 。为了双显卡我的桌面崩溃了几次，不过终于整好了。下面讲讲我处理这些的一些过程。</p>
+      <div class="prose">
+        <p>终于终于把双显卡整好了，该死的 NVIDIA 。为了双显卡我的桌面崩溃了几次，不过终于整好了。下面讲讲我处理这些的一些过程。</p>
 <p>经过我桌面反复崩溃，查看 xorg 的 log 文件，终于确定 nouveau 不支持我的显卡。于是我终于决定把 nouveau 给卸载了，再把之前装的 bumblebee 给完全卸载了。</p>
 <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-shell" data-lang="shell"><span class="line"><span class="cl">sudo apt-get purge bumblebee
 </span></span><span class="line"><span class="cl">sudo apt-get purge nouveau
@@ -119,25 +119,28 @@
 <p>最后，你会发现 nvidia-setting 无法正常运行。请无视，并用以下命令启动：</p>
 <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-shell" data-lang="shell"><span class="line"><span class="cl">optirun nvidia-settings -c :8
 </span></span></code></pre></div><p>千万不要运行 nvidia-x-config ，那是针对单显卡的。</p>
-    </div>
-    <footer class="post-footer">
-      <ul class="tag-list">
-        <li><a href="/tags/bumbeeble/"># Bumbeeble</a></li>
-        <li><a href="/tags/linux/"># Linux</a></li>
-        <li><a href="/tags/nvidia/"># Nvidia</a></li>
-      </ul>
-      <nav class="post-nav" aria-label="相邻文章">
-        <a class="prev" href="/post/java-struts-idea/">
-          <span class="nav-label">← 上一篇</span>
-          <span class="nav-title">在 idea 中布置 struts 2.5</span>
-        </a>
-        <a class="next" href="/post/linux-deb-package/">
-          <span class="nav-label">下一篇 →</span>
-          <span class="nav-title">deb 打包指北</span>
-        </a>
-      </nav>
-    </footer>
-  </article>
+      </div>
+
+      <div class="post-finial" aria-hidden="true"></div>
+      <footer class="post-footer">
+        <ul class="tag-list">
+          <li><a href="/tags/bumbeeble/"># Bumbeeble</a></li>
+          <li><a href="/tags/linux/"># Linux</a></li>
+          <li><a href="/tags/nvidia/"># Nvidia</a></li>
+        </ul>
+        <nav class="post-nav" aria-label="相邻文章">
+          <a class="prev" href="/post/java-struts-idea/">
+            <span class="nav-label">← 上一篇</span>
+            <span class="nav-title">在 idea 中布置 struts 2.5</span>
+          </a>
+          <a class="next" href="/post/linux-deb-package/">
+            <span class="nav-label">下一篇 →</span>
+            <span class="nav-title">deb 打包指北</span>
+          </a>
+        </nav>
+      </footer>
+    </article>
+  </div>
 </div>
     </main><footer class="site-footer">
   <div class="wrap footer-inner">
@@ -183,6 +186,6 @@
     start();
   }
 </script>
-<script src="/js/main.min.5397e1a127772dd73ed13e7465419333493a937f2ef791be3bb9566c47219d39.js" integrity="sha256-U5fhoSd3Ldc&#43;0T50ZUGTM0k6k38u95G&#43;O7lWbEchnTk=" defer></script>
+<script src="/js/main.min.0409c3d2a41c0b1ff7f7389e5db4929f931096d9815274c22a66ef449dff30fd.js" integrity="sha256-BAnD0qQcCx/39zieXbSSn5MQltmBUnTCKmbvRJ3/MP0=" defer></script>
   </body>
 </html>

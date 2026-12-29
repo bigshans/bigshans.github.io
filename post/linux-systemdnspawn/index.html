@@ -30,7 +30,7 @@
     }, 1500);
   })();
 </script>
-<link rel="stylesheet" href="/css/main.min.82fab8e90b60340916cd1747614d17a7612f4baf653357233294c09602eb41cb.css" integrity="sha256-gvq46QtgNAkWzRdHYU0Xp2EvS69lM1cjMpTAlgLrQcs="><meta property="og:url" content="https://bigshans.github.io/post/linux-systemdnspawn/">
+<link rel="stylesheet" href="/css/main.min.513cc6857ed3eab4f283ef20911a4ec37bcac150990b75f3f357de957536695f.css" integrity="sha256-UTzGhX7T6rTyg&#43;8gkRpOw3vKwVCZC3Xz81felXU2aV8="><meta property="og:url" content="https://bigshans.github.io/post/linux-systemdnspawn/">
 	<meta property="og:site_name" content="Bigshans&#39; Blog">
 	<meta property="og:title" content="systemd-nspawn 的简单使用">
 	<meta property="og:description" content="systemd-nspawn 是 docker 与一样的 container 应用，只不过 docker 相比，跟类似于 chroot 。个人还是比较喜欢 chroot 这样的，这样有种子系统的感觉，与 docker 的 container 相比， chroot 下的操作是会被保留下来的， docker 和 chroot 还是两种不同情况，不可同语。">
@@ -92,21 +92,21 @@
     </button>
   </div>
 </header>
-<main id="main">
-      <div class="wrap">
-  <article class="post">
-    <header class="post-header">
-      <h1>systemd-nspawn 的简单使用</h1>
-      <div class="post-meta">
-        <span class="post-meta-cats"><a href="/categories/linux/">Linux</a></span>
-        <span>2019-11-24</span>
-        <span>352 字</span>
-        <span>1 分钟</span>
-      </div>
-    </header>
+<main id="main" class="post-main">
+      <div class="wrap"><div class="post-layout">
+    <article class="post">
+      <header class="post-header">
+        <h1>systemd-nspawn 的简单使用</h1>
+        <div class="post-meta">
+          <span class="post-meta-cats"><a href="/categories/linux/">Linux</a></span>
+          <span>2019-11-24</span>
+          <span>352 字</span>
+          <span>1 分钟</span>
+        </div>
+      </header>
 
-    <div class="prose">
-      <p>systemd-nspawn 是 docker 与一样的 container 应用，只不过 docker 相比，跟类似于 chroot 。个人还是比较喜欢 chroot 这样的，这样有种子系统的感觉，与 docker 的 container 相比， chroot 下的操作是会被保留下来的， docker 和 chroot 还是两种不同情况，不可同语。</p>
+      <div class="prose">
+        <p>systemd-nspawn 是 docker 与一样的 container 应用，只不过 docker 相比，跟类似于 chroot 。个人还是比较喜欢 chroot 这样的，这样有种子系统的感觉，与 docker 的 container 相比， chroot 下的操作是会被保留下来的， docker 和 chroot 还是两种不同情况，不可同语。</p>
 <p>chroot 和 systemd-nspawn 还是有所不同的， systemd-nspawn 是真正把系统启动了起来，而 chroot 只是改变了 root ，而不继承某些环境变量。system-nspawn 的使用需要用镜像，我是使用 debootstrap 搭了个 deepin 镜像。</p>
 <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-sh" data-lang="sh"><span class="line"><span class="cl">sudo debootstrap --include<span class="o">=</span>systemd-container stable deepin http://mirrors.ustc.edu.cn/deepin/
 </span></span></code></pre></div><p>经过漫长的等待，我们的镜像终于搭好了。由于 Debian 系登陆需要用户名密码，我们先进入系统设置个用户名密码。</p>
@@ -116,25 +116,28 @@
 <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-sh" data-lang="sh"><span class="line"><span class="cl">sudo systemd-nspawn --bind<span class="o">=</span>/tmp/.X11-unix:/tmp/.X11-unix --bind<span class="o">=</span>/run/user/1000/pulse:/run/user/host/pulse --setenv<span class="o">=</span><span class="nv">LANGUAGE</span><span class="o">=</span>zh_CN:zh -bD deepin
 </span></span></code></pre></div><p>其实也没有什么好看的，不过我硬盘里有个系统，我可通过以上指令，让我硬盘里的系统在我主系统下启动，有时候出于维护的目的，这个命令挺好用的，毕竟真正启动了系统。</p>
 <p>然后三下 <code>C-]</code> ，关闭启动的系统。</p>
-    </div>
-    <footer class="post-footer">
-      <ul class="tag-list">
-        <li><a href="/tags/linux/"># Linux</a></li>
-        <li><a href="/tags/systemd/"># Systemd</a></li>
-        <li><a href="/tags/system-nspwan/"># System-Nspwan</a></li>
-      </ul>
-      <nav class="post-nav" aria-label="相邻文章">
-        <a class="prev" href="/post/linux-backup/">
-          <span class="nav-label">← 上一篇</span>
-          <span class="nav-title">在 linux 下备份系统</span>
-        </a>
-        <a class="next" href="/post/node-express-source-read/">
-          <span class="nav-label">下一篇 →</span>
-          <span class="nav-title">Express 源码阅读（一）</span>
-        </a>
-      </nav>
-    </footer>
-  </article>
+      </div>
+
+      <div class="post-finial" aria-hidden="true"></div>
+      <footer class="post-footer">
+        <ul class="tag-list">
+          <li><a href="/tags/linux/"># Linux</a></li>
+          <li><a href="/tags/systemd/"># Systemd</a></li>
+          <li><a href="/tags/system-nspwan/"># System-Nspwan</a></li>
+        </ul>
+        <nav class="post-nav" aria-label="相邻文章">
+          <a class="prev" href="/post/linux-backup/">
+            <span class="nav-label">← 上一篇</span>
+            <span class="nav-title">在 linux 下备份系统</span>
+          </a>
+          <a class="next" href="/post/node-express-source-read/">
+            <span class="nav-label">下一篇 →</span>
+            <span class="nav-title">Express 源码阅读（一）</span>
+          </a>
+        </nav>
+      </footer>
+    </article>
+  </div>
 </div>
     </main><footer class="site-footer">
   <div class="wrap footer-inner">
@@ -180,6 +183,6 @@
     start();
   }
 </script>
-<script src="/js/main.min.5397e1a127772dd73ed13e7465419333493a937f2ef791be3bb9566c47219d39.js" integrity="sha256-U5fhoSd3Ldc&#43;0T50ZUGTM0k6k38u95G&#43;O7lWbEchnTk=" defer></script>
+<script src="/js/main.min.0409c3d2a41c0b1ff7f7389e5db4929f931096d9815274c22a66ef449dff30fd.js" integrity="sha256-BAnD0qQcCx/39zieXbSSn5MQltmBUnTCKmbvRJ3/MP0=" defer></script>
   </body>
 </html>

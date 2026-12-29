@@ -30,7 +30,7 @@
     }, 1500);
   })();
 </script>
-<link rel="stylesheet" href="/css/main.min.82fab8e90b60340916cd1747614d17a7612f4baf653357233294c09602eb41cb.css" integrity="sha256-gvq46QtgNAkWzRdHYU0Xp2EvS69lM1cjMpTAlgLrQcs="><meta property="og:url" content="https://bigshans.github.io/post/open-link-in-lazada-app/">
+<link rel="stylesheet" href="/css/main.min.513cc6857ed3eab4f283ef20911a4ec37bcac150990b75f3f357de957536695f.css" integrity="sha256-UTzGhX7T6rTyg&#43;8gkRpOw3vKwVCZC3Xz81felXU2aV8="><meta property="og:url" content="https://bigshans.github.io/post/open-link-in-lazada-app/">
 	<meta property="og:site_name" content="Bigshans&#39; Blog">
 	<meta property="og:title" content="在 Lazada App 里面打开链接">
 	<meta property="og:description" content="由于需要爬 Lazada 的销量信息，所以我不得不在手机上进行爬虫。麻烦的是，PC 的链接虽然可以在移动端打开，但不能跳转进 App ， App 分享的链接虽然可以跳转，但让业务方在手机端复制分享链接再给到我，对他们而言也是不小的工作量。做 RPA 数据爬取本来就是为了帮他们减少负担，这样反倒适得其反。所以，还是得研究研究，能否直接从 PC 端的链接，直接跳转到 App 内部。">
@@ -90,31 +90,31 @@
     </button>
   </div>
 </header>
-<main id="main">
-      <div class="wrap">
-  <article class="post">
-    <header class="post-header">
-      <h1>在 Lazada App 里面打开链接</h1>
-      <div class="post-meta">
-        <span class="post-meta-cats"><a href="/categories/%E7%88%AC%E8%99%AB/">爬虫</a></span>
-        <span>2023-02-28</span>
-        <span>700 字</span>
-        <span>2 分钟</span>
-      </div>
-    </header>
-    <details class="toc" open>
-      <summary>目录</summary>
-      <nav id="TableOfContents">
+<main id="main" class="post-main">
+      <div class="wrap"><div class="post-layout has-toc">
+    <article class="post">
+      <header class="post-header">
+        <h1>在 Lazada App 里面打开链接</h1>
+        <div class="post-meta">
+          <span class="post-meta-cats"><a href="/categories/%E7%88%AC%E8%99%AB/">爬虫</a></span>
+          <span>2023-02-28</span>
+          <span>700 字</span>
+          <span>2 分钟</span>
+        </div>
+      </header>
+      <details class="toc">
+        <summary>目录</summary>
+        <nav id="TableOfContents">
   <ul>
     <li><a href="#分析">分析</a></li>
     <li><a href="#解决">解决</a></li>
     <li><a href="#最后">最后</a></li>
   </ul>
 </nav>
-    </details>
+      </details>
 
-    <div class="prose">
-      <p>由于需要爬 Lazada 的销量信息，所以我不得不在手机上进行爬虫。麻烦的是，PC 的链接虽然可以在移动端打开，但不能跳转进 App ， App 分享的链接虽然可以跳转，但让业务方在手机端复制分享链接再给到我，对他们而言也是不小的工作量。做 RPA 数据爬取本来就是为了帮他们减少负担，这样反倒适得其反。所以，还是得研究研究，能否直接从 PC 端的链接，直接跳转到 App 内部。</p>
+      <div class="prose">
+        <p>由于需要爬 Lazada 的销量信息，所以我不得不在手机上进行爬虫。麻烦的是，PC 的链接虽然可以在移动端打开，但不能跳转进 App ， App 分享的链接虽然可以跳转，但让业务方在手机端复制分享链接再给到我，对他们而言也是不小的工作量。做 RPA 数据爬取本来就是为了帮他们减少负担，这样反倒适得其反。所以，还是得研究研究，能否直接从 PC 端的链接，直接跳转到 App 内部。</p>
 <h2 id="分析">分析</h2>
 <p>首先，在移动端 App 内，我们可以通过扫描 PC 端详情页上的二维码进入特定详情页。这就说明，在 App 内部，是存在一个可跳转的 Activity 的。通过扫描二维码，发现内容就是 PC 端地址。由此可以大胆猜测，这里跳转的数据，就是链接地址，而且是对外暴露的。复制链接可以跳转，肯定是走了一个中间的跳转页，然后回调对应 App 的地址。</p>
 <p>我首先尝试了一下 <code>scheme</code> 的方式打开，不行。然后解包 Lazada 的 App ，在 <code>AndroidManifest.xml</code> 里找对应的 Activity ，最终找到了 <code>com.lazada.activities.ForwardActivity</code> ，是 <code>exported</code> 为 <code>true</code>，里面有 <code>intent-filter</code> 刚好符合要求。只要能够正常 <code>intent</code> 过去就行了。个人感觉，就跟调用浏览器一样，我试了试手机上的浏览器，打开都没用。最后用微信内置的浏览器打开，打开还是老样子，但微信有一个选项是在浏览器里打开，我一点，页面就跳到了 Lazada 内部的详情页去了。</p>
@@ -142,23 +142,35 @@
 <h2 id="最后">最后</h2>
 <p>不得不说，Lazada 的反爬是做得真绝，宁杀错，不放过，不愧是阿里的产品。我正常使用都遇到几次滑块验证，难怪市面上 Lazada 爬虫那么少见。</p>
 
-    </div>
-    <footer class="post-footer">
-      <ul class="tag-list">
-        <li><a href="/tags/%E7%88%AC%E8%99%AB/"># 爬虫</a></li>
-      </ul>
-      <nav class="post-nav" aria-label="相邻文章">
-        <a class="prev" href="/post/%E9%87%8D%E8%A3%85arch/">
-          <span class="nav-label">← 上一篇</span>
-          <span class="nav-title">重装 arch</span>
-        </a>
-        <a class="next" href="/post/attack-lab%E4%B8%80%E4%BA%8C%E9%A2%98%E9%A2%98%E8%A7%A3/">
-          <span class="nav-label">下一篇 →</span>
-          <span class="nav-title">Attack Lab 一二题题解</span>
-        </a>
-      </nav>
-    </footer>
-  </article>
+      </div>
+
+      <div class="post-finial" aria-hidden="true"></div>
+      <footer class="post-footer">
+        <ul class="tag-list">
+          <li><a href="/tags/%E7%88%AC%E8%99%AB/"># 爬虫</a></li>
+        </ul>
+        <nav class="post-nav" aria-label="相邻文章">
+          <a class="prev" href="/post/%E9%87%8D%E8%A3%85arch/">
+            <span class="nav-label">← 上一篇</span>
+            <span class="nav-title">重装 arch</span>
+          </a>
+          <a class="next" href="/post/attack-lab%E4%B8%80%E4%BA%8C%E9%A2%98%E9%A2%98%E8%A7%A3/">
+            <span class="nav-label">下一篇 →</span>
+            <span class="nav-title">Attack Lab 一二题题解</span>
+          </a>
+        </nav>
+      </footer>
+    </article>
+    <aside class="post-toc" aria-label="文章目录">
+      <nav id="TableOfContentsSide">
+  <ul>
+    <li><a href="#分析">分析</a></li>
+    <li><a href="#解决">解决</a></li>
+    <li><a href="#最后">最后</a></li>
+  </ul>
+</nav>
+    </aside>
+  </div>
 </div>
     </main><footer class="site-footer">
   <div class="wrap footer-inner">
@@ -204,6 +216,6 @@
     start();
   }
 </script>
-<script src="/js/main.min.5397e1a127772dd73ed13e7465419333493a937f2ef791be3bb9566c47219d39.js" integrity="sha256-U5fhoSd3Ldc&#43;0T50ZUGTM0k6k38u95G&#43;O7lWbEchnTk=" defer></script>
+<script src="/js/main.min.0409c3d2a41c0b1ff7f7389e5db4929f931096d9815274c22a66ef449dff30fd.js" integrity="sha256-BAnD0qQcCx/39zieXbSSn5MQltmBUnTCKmbvRJ3/MP0=" defer></script>
   </body>
 </html>

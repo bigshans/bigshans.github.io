@@ -31,7 +31,7 @@ function reactive(target) { return new Proxy(target, { …">
     }, 1500);
   })();
 </script>
-<link rel="stylesheet" href="/css/main.min.82fab8e90b60340916cd1747614d17a7612f4baf653357233294c09602eb41cb.css" integrity="sha256-gvq46QtgNAkWzRdHYU0Xp2EvS69lM1cjMpTAlgLrQcs="><meta property="og:url" content="https://bigshans.github.io/post/vue_s_reactive/">
+<link rel="stylesheet" href="/css/main.min.513cc6857ed3eab4f283ef20911a4ec37bcac150990b75f3f357de957536695f.css" integrity="sha256-UTzGhX7T6rTyg&#43;8gkRpOw3vKwVCZC3Xz81felXU2aV8="><meta property="og:url" content="https://bigshans.github.io/post/vue_s_reactive/">
 	<meta property="og:site_name" content="Bigshans&#39; Blog">
 	<meta property="og:title" content="Vue 的响应式原理">
 	<meta property="og:description" content="Vue 3 使用 Proxy 是一大创举，它成功解决了 Vue 2 无法追踪新增属性的问题。不过，仅仅是如此吗？不如我们用简单的代码实现一个 reactive 看看。
@@ -94,21 +94,21 @@ function reactive(target) { return new Proxy(target, { get(target, key, recevier
     </button>
   </div>
 </header>
-<main id="main">
-      <div class="wrap">
-  <article class="post">
-    <header class="post-header">
-      <h1>Vue 的响应式原理</h1>
-      <div class="post-meta">
-        <span class="post-meta-cats"><a href="/categories/vue/">Vue</a></span>
-        <span>2026-03-04</span>
-        <span>1769 字</span>
-        <span>4 分钟</span>
-      </div>
-    </header>
+<main id="main" class="post-main">
+      <div class="wrap"><div class="post-layout">
+    <article class="post">
+      <header class="post-header">
+        <h1>Vue 的响应式原理</h1>
+        <div class="post-meta">
+          <span class="post-meta-cats"><a href="/categories/vue/">Vue</a></span>
+          <span>2026-03-04</span>
+          <span>1769 字</span>
+          <span>4 分钟</span>
+        </div>
+      </header>
 
-    <div class="prose">
-      <p>Vue 3 使用 <code>Proxy</code> 是一大创举，它成功解决了 Vue 2 无法追踪新增属性的问题。不过，仅仅是如此吗？不如我们用简单的代码实现一个 <code>reactive</code> 看看。</p>
+      <div class="prose">
+        <p>Vue 3 使用 <code>Proxy</code> 是一大创举，它成功解决了 Vue 2 无法追踪新增属性的问题。不过，仅仅是如此吗？不如我们用简单的代码实现一个 <code>reactive</code> 看看。</p>
 <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-javascript" data-lang="javascript"><span class="line"><span class="cl"><span class="kd">function</span> <span class="nx">reactive</span><span class="p">(</span><span class="nx">target</span><span class="p">)</span> <span class="p">{</span>
 </span></span><span class="line"><span class="cl">  <span class="k">return</span> <span class="k">new</span> <span class="nb">Proxy</span><span class="p">(</span><span class="nx">target</span><span class="p">,</span> <span class="p">{</span>
 </span></span><span class="line"><span class="cl">    <span class="nx">get</span><span class="p">(</span><span class="nx">target</span><span class="p">,</span> <span class="nx">key</span><span class="p">,</span> <span class="nx">recevier</span><span class="p">)</span> <span class="p">{</span>
@@ -260,24 +260,27 @@ function reactive(target) { return new Proxy(target, { get(target, key, recevier
 <p>在 Vue 2 下，受限于 API 的使用，我们只能使用 <code>Object.defineProperty()</code> ，而在 Vue 3 ，我们才算真正实现了这一思想。在原本 Vue 3 代码的基础上，我们只是在 <code>reactive()</code> 中改用了 <code>Object.defineProperty()</code>，并修改了存储依赖的数据结构 ，就获得 Vue 2 版本的代码。Vue 2 和 Vue 3 在范式上的变化是表层，其核心思想是一直不变的。如果你观察尤雨溪初版的 Vue 3 代码，你会发现，他几乎是在将 Vue 2 版本的代码转译成 Vue 3 的。</p>
 <p>很多面试题都会考察 Vue 2 与 Vue 3 之间的区别，却鲜少着眼于 Vue 2 和 Vue 3 之间不变的地方。这是不对的。当你掌握了什么东西是不变的，你才能知道什么东西是可变的。变化的是表象，而不变的才是根基。</p>
 
-    </div>
-    <footer class="post-footer">
-      <ul class="tag-list">
-        <li><a href="/tags/vue/"># Vue</a></li>
-        <li><a href="/tags/%E5%89%8D%E7%AB%AF/"># 前端</a></li>
-      </ul>
-      <nav class="post-nav" aria-label="相邻文章">
-        <a class="prev" href="/post/2025%E5%B9%B4%E5%B9%B4%E7%BB%88%E6%80%BB%E7%BB%93/">
-          <span class="nav-label">← 上一篇</span>
-          <span class="nav-title">2025年年终总结</span>
-        </a>
-        <a class="next" href="/post/%E5%A4%87%E5%BF%98%E5%BD%95/">
-          <span class="nav-label">下一篇 →</span>
-          <span class="nav-title">[置顶] 备忘录</span>
-        </a>
-      </nav>
-    </footer>
-  </article>
+      </div>
+
+      <div class="post-finial" aria-hidden="true"></div>
+      <footer class="post-footer">
+        <ul class="tag-list">
+          <li><a href="/tags/vue/"># Vue</a></li>
+          <li><a href="/tags/%E5%89%8D%E7%AB%AF/"># 前端</a></li>
+        </ul>
+        <nav class="post-nav" aria-label="相邻文章">
+          <a class="prev" href="/post/2025%E5%B9%B4%E5%B9%B4%E7%BB%88%E6%80%BB%E7%BB%93/">
+            <span class="nav-label">← 上一篇</span>
+            <span class="nav-title">2025年年终总结</span>
+          </a>
+          <a class="next" href="/post/%E5%A4%87%E5%BF%98%E5%BD%95/">
+            <span class="nav-label">下一篇 →</span>
+            <span class="nav-title">[置顶] 备忘录</span>
+          </a>
+        </nav>
+      </footer>
+    </article>
+  </div>
 </div>
     </main><footer class="site-footer">
   <div class="wrap footer-inner">
@@ -323,6 +326,6 @@ function reactive(target) { return new Proxy(target, { get(target, key, recevier
     start();
   }
 </script>
-<script src="/js/main.min.5397e1a127772dd73ed13e7465419333493a937f2ef791be3bb9566c47219d39.js" integrity="sha256-U5fhoSd3Ldc&#43;0T50ZUGTM0k6k38u95G&#43;O7lWbEchnTk=" defer></script>
+<script src="/js/main.min.0409c3d2a41c0b1ff7f7389e5db4929f931096d9815274c22a66ef449dff30fd.js" integrity="sha256-BAnD0qQcCx/39zieXbSSn5MQltmBUnTCKmbvRJ3/MP0=" defer></script>
   </body>
 </html>

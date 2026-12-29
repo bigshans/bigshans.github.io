@@ -31,7 +31,7 @@
     }, 1500);
   })();
 </script>
-<link rel="stylesheet" href="/css/main.min.82fab8e90b60340916cd1747614d17a7612f4baf653357233294c09602eb41cb.css" integrity="sha256-gvq46QtgNAkWzRdHYU0Xp2EvS69lM1cjMpTAlgLrQcs="><meta property="og:url" content="https://bigshans.github.io/post/nginx-route-to-different-items-by-address/">
+<link rel="stylesheet" href="/css/main.min.513cc6857ed3eab4f283ef20911a4ec37bcac150990b75f3f357de957536695f.css" integrity="sha256-UTzGhX7T6rTyg&#43;8gkRpOw3vKwVCZC3Xz81felXU2aV8="><meta property="og:url" content="https://bigshans.github.io/post/nginx-route-to-different-items-by-address/">
 	<meta property="og:site_name" content="Bigshans&#39; Blog">
 	<meta property="og:title" content="Nginx 按路由分流请求">
 	<meta property="og:description" content="一个很恶心的需求，到部署最后部署的时候才发现问题很大，但只好死马当活马医了。
@@ -95,31 +95,31 @@
     </button>
   </div>
 </header>
-<main id="main">
-      <div class="wrap">
-  <article class="post">
-    <header class="post-header">
-      <h1>Nginx 按路由分流请求</h1>
-      <div class="post-meta">
-        <span class="post-meta-cats"><a href="/categories/%E5%90%8E%E7%AB%AF/">后端</a></span>
-        <span>2021-11-30</span>
-        <span>609 字</span>
-        <span>2 分钟</span>
-      </div>
-    </header>
-    <details class="toc" open>
-      <summary>目录</summary>
-      <nav id="TableOfContents">
+<main id="main" class="post-main">
+      <div class="wrap"><div class="post-layout has-toc">
+    <article class="post">
+      <header class="post-header">
+        <h1>Nginx 按路由分流请求</h1>
+        <div class="post-meta">
+          <span class="post-meta-cats"><a href="/categories/%E5%90%8E%E7%AB%AF/">后端</a></span>
+          <span>2021-11-30</span>
+          <span>609 字</span>
+          <span>2 分钟</span>
+        </div>
+      </header>
+      <details class="toc">
+        <summary>目录</summary>
+        <nav id="TableOfContents">
   <ul>
     <li><a href="#问题">问题</a></li>
     <li><a href="#解决办法">解决办法</a></li>
     <li><a href="#总结">总结</a></li>
   </ul>
 </nav>
-    </details>
+      </details>
 
-    <div class="prose">
-      <p>一个很恶心的需求，到部署最后部署的时候才发现问题很大，但只好死马当活马医了。</p>
+      <div class="prose">
+        <p>一个很恶心的需求，到部署最后部署的时候才发现问题很大，但只好死马当活马医了。</p>
 <p>我们目前搞了两个项目，其中一个项目是传统 Vue 项目，另一个是 Angular SSR ，刚开始的时候，我们设想两个项目会由 Nginx 根据路由进行分流请求到不同项目，这样我们就可以不用将全部项目改造为 SSR 。设想很美好，但是我们漏考虑了一个点，我接下来就会说。</p>
 <h2 id="问题">问题</h2>
 <p>其实按路由将请求分流其实不是什么难题，但问题是，两个项目生成后最后都有各自的样式，如果我们仅仅导流了页面而没有导流对应的 js 、 css 、图片等文件，必然会造成其中一个项目无法正常运行，这与我们的设想严重背离。</p>
@@ -131,25 +131,37 @@
 <h2 id="总结">总结</h2>
 <p>搞其实还挺吐血的，前期没有思虑到这个问题。问题解决的思路其实蛮类似微前端的处理方案，需要把样式之类的最终打包到一起，只不过我没发打包就只好放到一起了。目前来说，两边代码发生重合的机率挺低的，毕竟框架不同生成的结构不同，但一旦出现重合，最好就再打包让它们避开，除此之外，实在没有更好的办法了。</p>
 
-    </div>
-    <footer class="post-footer">
-      <ul class="tag-list">
-        <li><a href="/tags/nginx/"># Nginx</a></li>
-        <li><a href="/tags/%E5%89%8D%E7%AB%AF/"># 前端</a></li>
-        <li><a href="/tags/%E8%BF%90%E7%BB%B4/"># 运维</a></li>
-      </ul>
-      <nav class="post-nav" aria-label="相邻文章">
-        <a class="prev" href="/post/why-use-or-why-not-use-ts/">
-          <span class="nav-label">← 上一篇</span>
-          <span class="nav-title">为什么使用或为什么不用 TypeScript</span>
-        </a>
-        <a class="next" href="/post/drop-shadow-hidden-origin-image/">
-          <span class="nav-label">下一篇 →</span>
-          <span class="nav-title">drop-shadow 隐藏原始图像</span>
-        </a>
-      </nav>
-    </footer>
-  </article>
+      </div>
+
+      <div class="post-finial" aria-hidden="true"></div>
+      <footer class="post-footer">
+        <ul class="tag-list">
+          <li><a href="/tags/nginx/"># Nginx</a></li>
+          <li><a href="/tags/%E5%89%8D%E7%AB%AF/"># 前端</a></li>
+          <li><a href="/tags/%E8%BF%90%E7%BB%B4/"># 运维</a></li>
+        </ul>
+        <nav class="post-nav" aria-label="相邻文章">
+          <a class="prev" href="/post/why-use-or-why-not-use-ts/">
+            <span class="nav-label">← 上一篇</span>
+            <span class="nav-title">为什么使用或为什么不用 TypeScript</span>
+          </a>
+          <a class="next" href="/post/drop-shadow-hidden-origin-image/">
+            <span class="nav-label">下一篇 →</span>
+            <span class="nav-title">drop-shadow 隐藏原始图像</span>
+          </a>
+        </nav>
+      </footer>
+    </article>
+    <aside class="post-toc" aria-label="文章目录">
+      <nav id="TableOfContentsSide">
+  <ul>
+    <li><a href="#问题">问题</a></li>
+    <li><a href="#解决办法">解决办法</a></li>
+    <li><a href="#总结">总结</a></li>
+  </ul>
+</nav>
+    </aside>
+  </div>
 </div>
     </main><footer class="site-footer">
   <div class="wrap footer-inner">
@@ -195,6 +207,6 @@
     start();
   }
 </script>
-<script src="/js/main.min.5397e1a127772dd73ed13e7465419333493a937f2ef791be3bb9566c47219d39.js" integrity="sha256-U5fhoSd3Ldc&#43;0T50ZUGTM0k6k38u95G&#43;O7lWbEchnTk=" defer></script>
+<script src="/js/main.min.0409c3d2a41c0b1ff7f7389e5db4929f931096d9815274c22a66ef449dff30fd.js" integrity="sha256-BAnD0qQcCx/39zieXbSSn5MQltmBUnTCKmbvRJ3/MP0=" defer></script>
   </body>
 </html>

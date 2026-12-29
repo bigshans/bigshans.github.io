@@ -31,7 +31,7 @@
     }, 1500);
   })();
 </script>
-<link rel="stylesheet" href="/css/main.min.82fab8e90b60340916cd1747614d17a7612f4baf653357233294c09602eb41cb.css" integrity="sha256-gvq46QtgNAkWzRdHYU0Xp2EvS69lM1cjMpTAlgLrQcs="><meta property="og:url" content="https://bigshans.github.io/post/arch-pack-memo/">
+<link rel="stylesheet" href="/css/main.min.513cc6857ed3eab4f283ef20911a4ec37bcac150990b75f3f357de957536695f.css" integrity="sha256-UTzGhX7T6rTyg&#43;8gkRpOw3vKwVCZC3Xz81felXU2aV8="><meta property="og:url" content="https://bigshans.github.io/post/arch-pack-memo/">
 	<meta property="og:site_name" content="Bigshans&#39; Blog">
 	<meta property="og:title" content="Arch 打包备忘录">
 	<meta property="og:description" content="最近又写了一个 PKGBUILD 传到了 AUR 。不过距离上一次打包已经过去很久了，这些包其实许久没有更新了，就到我自己都忘了要怎么打包了。因为一些常用命令经常记不住，所以就简单写一篇记录一下。">
@@ -92,21 +92,21 @@
     </button>
   </div>
 </header>
-<main id="main">
-      <div class="wrap">
-  <article class="post">
-    <header class="post-header">
-      <h1>Arch 打包备忘录</h1>
-      <div class="post-meta">
-        <span class="post-meta-cats"><a href="/categories/linux/">Linux</a></span>
-        <span>2021-10-30</span>
-        <span>426 字</span>
-        <span>1 分钟</span>
-      </div>
-    </header>
-    <details class="toc" open>
-      <summary>目录</summary>
-      <nav id="TableOfContents">
+<main id="main" class="post-main">
+      <div class="wrap"><div class="post-layout has-toc">
+    <article class="post">
+      <header class="post-header">
+        <h1>Arch 打包备忘录</h1>
+        <div class="post-meta">
+          <span class="post-meta-cats"><a href="/categories/linux/">Linux</a></span>
+          <span>2021-10-30</span>
+          <span>426 字</span>
+          <span>1 分钟</span>
+        </div>
+      </header>
+      <details class="toc">
+        <summary>目录</summary>
+        <nav id="TableOfContents">
   <ul>
     <li><a href="#打包过程中源码所在的位置">打包过程中源码所在的位置</a></li>
     <li><a href="#shasum256-生成">shasum256 生成</a></li>
@@ -114,10 +114,10 @@
     <li><a href="#查看已安装软件的信息">查看已安装软件的信息</a></li>
   </ul>
 </nav>
-    </details>
+      </details>
 
-    <div class="prose">
-      <p>最近又写了一个 PKGBUILD 传到了 AUR 。不过距离上一次打包已经过去很久了，这些包其实许久没有更新了，就到我自己都忘了要怎么打包了。因为一些常用命令经常记不住，所以就简单写一篇记录一下。</p>
+      <div class="prose">
+        <p>最近又写了一个 PKGBUILD 传到了 AUR 。不过距离上一次打包已经过去很久了，这些包其实许久没有更新了，就到我自己都忘了要怎么打包了。因为一些常用命令经常记不住，所以就简单写一篇记录一下。</p>
 <h2 id="打包过程中源码所在的位置">打包过程中源码所在的位置</h2>
 <p>源码位于 <code>srcdir</code> 下与 <code>source</code> 里的文件（夹）同名的位置。最终打包是要放到 <code>pkgdir</code> 下的，这个目录下没有文件，那打出来的就是空包。</p>
 <p>如果我们要在 <code>pkgdir</code> 下建对应系统的目录，用 <code>install -d &quot;$pkgdir&quot;/&lt;system-dir&gt;</code> 。安装源码到对应文件也是用 <code>install</code> 。举个例子。</p>
@@ -134,24 +134,37 @@
 </span></span><span class="line"><span class="cl">pacman -Qi &lt;package-name&gt; <span class="c1"># 显示包详细信息</span>
 </span></span></code></pre></div><p>以上就是一些备忘。</p>
 
-    </div>
-    <footer class="post-footer">
-      <ul class="tag-list">
-        <li><a href="/tags/linux/"># Linux</a></li>
-        <li><a href="/tags/%E6%89%93%E5%8C%85/"># 打包</a></li>
-      </ul>
-      <nav class="post-nav" aria-label="相邻文章">
-        <a class="prev" href="/post/numpy-basic/">
-          <span class="nav-label">← 上一篇</span>
-          <span class="nav-title">numpy 基础</span>
-        </a>
-        <a class="next" href="/post/discussion-of-death/">
-          <span class="nav-label">下一篇 →</span>
-          <span class="nav-title">对死亡的讨论</span>
-        </a>
-      </nav>
-    </footer>
-  </article>
+      </div>
+
+      <div class="post-finial" aria-hidden="true"></div>
+      <footer class="post-footer">
+        <ul class="tag-list">
+          <li><a href="/tags/linux/"># Linux</a></li>
+          <li><a href="/tags/%E6%89%93%E5%8C%85/"># 打包</a></li>
+        </ul>
+        <nav class="post-nav" aria-label="相邻文章">
+          <a class="prev" href="/post/numpy-basic/">
+            <span class="nav-label">← 上一篇</span>
+            <span class="nav-title">numpy 基础</span>
+          </a>
+          <a class="next" href="/post/discussion-of-death/">
+            <span class="nav-label">下一篇 →</span>
+            <span class="nav-title">对死亡的讨论</span>
+          </a>
+        </nav>
+      </footer>
+    </article>
+    <aside class="post-toc" aria-label="文章目录">
+      <nav id="TableOfContentsSide">
+  <ul>
+    <li><a href="#打包过程中源码所在的位置">打包过程中源码所在的位置</a></li>
+    <li><a href="#shasum256-生成">shasum256 生成</a></li>
+    <li><a href="#srcinfo-的生成"><code>.SRCINFO</code> 的生成</a></li>
+    <li><a href="#查看已安装软件的信息">查看已安装软件的信息</a></li>
+  </ul>
+</nav>
+    </aside>
+  </div>
 </div>
     </main><footer class="site-footer">
   <div class="wrap footer-inner">
@@ -197,6 +210,6 @@
     start();
   }
 </script>
-<script src="/js/main.min.5397e1a127772dd73ed13e7465419333493a937f2ef791be3bb9566c47219d39.js" integrity="sha256-U5fhoSd3Ldc&#43;0T50ZUGTM0k6k38u95G&#43;O7lWbEchnTk=" defer></script>
+<script src="/js/main.min.0409c3d2a41c0b1ff7f7389e5db4929f931096d9815274c22a66ef449dff30fd.js" integrity="sha256-BAnD0qQcCx/39zieXbSSn5MQltmBUnTCKmbvRJ3/MP0=" defer></script>
   </body>
 </html>

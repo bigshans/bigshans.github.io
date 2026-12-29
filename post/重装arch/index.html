@@ -31,7 +31,7 @@
     }, 1500);
   })();
 </script>
-<link rel="stylesheet" href="/css/main.min.82fab8e90b60340916cd1747614d17a7612f4baf653357233294c09602eb41cb.css" integrity="sha256-gvq46QtgNAkWzRdHYU0Xp2EvS69lM1cjMpTAlgLrQcs="><meta property="og:url" content="https://bigshans.github.io/post/%E9%87%8D%E8%A3%85arch/">
+<link rel="stylesheet" href="/css/main.min.513cc6857ed3eab4f283ef20911a4ec37bcac150990b75f3f357de957536695f.css" integrity="sha256-UTzGhX7T6rTyg&#43;8gkRpOw3vKwVCZC3Xz81felXU2aV8="><meta property="og:url" content="https://bigshans.github.io/post/%E9%87%8D%E8%A3%85arch/">
 	<meta property="og:site_name" content="Bigshans&#39; Blog">
 	<meta property="og:title" content="重装 arch">
 	<meta property="og:description" content="昨天 KDE 不知道什么原因滚挂了，于是我决定重装系统。最近 KDE 在我的机子上经常崩溃，我也不想修了，因为真的修不起来。距离上一次重装不知道什么时候了，但 Arch 的稳定程度其实是可以的，只要你不是故意去 Arch Testing 。">
@@ -92,21 +92,21 @@
     </button>
   </div>
 </header>
-<main id="main">
-      <div class="wrap">
-  <article class="post">
-    <header class="post-header">
-      <h1>重装 arch</h1>
-      <div class="post-meta">
-        <span class="post-meta-cats"><a href="/categories/linux/">Linux</a></span>
-        <span>2023-02-26</span>
-        <span>1135 字</span>
-        <span>3 分钟</span>
-      </div>
-    </header>
-    <details class="toc" open>
-      <summary>目录</summary>
-      <nav id="TableOfContents">
+<main id="main" class="post-main">
+      <div class="wrap"><div class="post-layout has-toc">
+    <article class="post">
+      <header class="post-header">
+        <h1>重装 arch</h1>
+        <div class="post-meta">
+          <span class="post-meta-cats"><a href="/categories/linux/">Linux</a></span>
+          <span>2023-02-26</span>
+          <span>1135 字</span>
+          <span>3 分钟</span>
+        </div>
+      </header>
+      <details class="toc">
+        <summary>目录</summary>
+        <nav id="TableOfContents">
   <ul>
     <li><a href="#网络连接">网络连接</a></li>
     <li><a href="#分区与格式化">分区与格式化</a></li>
@@ -130,10 +130,10 @@
     <li><a href="#备份软件列表">备份软件列表</a></li>
   </ul>
 </nav>
-    </details>
+      </details>
 
-    <div class="prose">
-      <p>昨天 KDE 不知道什么原因滚挂了，于是我决定重装系统。最近 KDE 在我的机子上经常崩溃，我也不想修了，因为真的修不起来。距离上一次重装不知道什么时候了，但 Arch 的稳定程度其实是可以的，只要你不是故意去 Arch Testing 。</p>
+      <div class="prose">
+        <p>昨天 KDE 不知道什么原因滚挂了，于是我决定重装系统。最近 KDE 在我的机子上经常崩溃，我也不想修了，因为真的修不起来。距离上一次重装不知道什么时候了，但 Arch 的稳定程度其实是可以的，只要你不是故意去 Arch Testing 。</p>
 <p>主要参考 Arch 的安装文档，这里主要是做个记录。</p>
 <h2 id="网络连接">网络连接</h2>
 <p>在 livecd 里默认启用了 iwd ，直接用 <code>iwctl</code> 进行网络连接即可。</p>
@@ -227,24 +227,53 @@
 </span></span></code></pre></div><p>恢复可以直接使用 pkglist 。</p>
 <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-bash" data-lang="bash"><span class="line"><span class="cl">pacman -S <span class="k">$(</span>cat pkglist<span class="k">)</span>
 </span></span></code></pre></div>
-    </div>
-    <footer class="post-footer">
-      <ul class="tag-list">
-        <li><a href="/tags/linux/"># Linux</a></li>
-        <li><a href="/tags/%E9%87%8D%E8%A3%85-arch/"># 重装 Arch</a></li>
+      </div>
+
+      <div class="post-finial" aria-hidden="true"></div>
+      <footer class="post-footer">
+        <ul class="tag-list">
+          <li><a href="/tags/linux/"># Linux</a></li>
+          <li><a href="/tags/%E9%87%8D%E8%A3%85-arch/"># 重装 Arch</a></li>
+        </ul>
+        <nav class="post-nav" aria-label="相邻文章">
+          <a class="prev" href="/post/%E4%B8%80%E5%BF%83%E6%84%81%E8%B0%A2%E5%A6%82%E6%9E%AF%E5%85%B0/">
+            <span class="nav-label">← 上一篇</span>
+            <span class="nav-title">一心愁谢如枯兰</span>
+          </a>
+          <a class="next" href="/post/open-link-in-lazada-app/">
+            <span class="nav-label">下一篇 →</span>
+            <span class="nav-title">在 Lazada App 里面打开链接</span>
+          </a>
+        </nav>
+      </footer>
+    </article>
+    <aside class="post-toc" aria-label="文章目录">
+      <nav id="TableOfContentsSide">
+  <ul>
+    <li><a href="#网络连接">网络连接</a></li>
+    <li><a href="#分区与格式化">分区与格式化</a></li>
+    <li><a href="#正式安装">正式安装</a></li>
+    <li><a href="#基本配置">基本配置</a>
+      <ul>
+        <li><a href="#调整时区">调整时区</a></li>
+        <li><a href="#本地化">本地化</a></li>
+        <li><a href="#设置-hostname">设置 hostname</a></li>
+        <li><a href="#创建-initramfs">创建 initramfs</a></li>
+        <li><a href="#重置密码">重置密码</a></li>
+        <li><a href="#安装网络环境">安装网络环境</a></li>
+        <li><a href="#安装-bootloader">安装 bootloader</a></li>
+        <li><a href="#安装一些软件">安装一些软件</a></li>
       </ul>
-      <nav class="post-nav" aria-label="相邻文章">
-        <a class="prev" href="/post/%E4%B8%80%E5%BF%83%E6%84%81%E8%B0%A2%E5%A6%82%E6%9E%AF%E5%85%B0/">
-          <span class="nav-label">← 上一篇</span>
-          <span class="nav-title">一心愁谢如枯兰</span>
-        </a>
-        <a class="next" href="/post/open-link-in-lazada-app/">
-          <span class="nav-label">下一篇 →</span>
-          <span class="nav-title">在 Lazada App 里面打开链接</span>
-        </a>
-      </nav>
-    </footer>
-  </article>
+    </li>
+    <li><a href="#安装图形界面">安装图形界面</a></li>
+    <li><a href="#添加日常用户">添加日常用户</a></li>
+    <li><a href="#sudo-问题">sudo 问题</a></li>
+    <li><a href="#修复-nextcloud-每次都要登录的问题">修复 nextcloud 每次都要登录的问题</a></li>
+    <li><a href="#备份软件列表">备份软件列表</a></li>
+  </ul>
+</nav>
+    </aside>
+  </div>
 </div>
     </main><footer class="site-footer">
   <div class="wrap footer-inner">
@@ -290,6 +319,6 @@
     start();
   }
 </script>
-<script src="/js/main.min.5397e1a127772dd73ed13e7465419333493a937f2ef791be3bb9566c47219d39.js" integrity="sha256-U5fhoSd3Ldc&#43;0T50ZUGTM0k6k38u95G&#43;O7lWbEchnTk=" defer></script>
+<script src="/js/main.min.0409c3d2a41c0b1ff7f7389e5db4929f931096d9815274c22a66ef449dff30fd.js" integrity="sha256-BAnD0qQcCx/39zieXbSSn5MQltmBUnTCKmbvRJ3/MP0=" defer></script>
   </body>
 </html>

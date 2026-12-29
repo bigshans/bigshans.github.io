@@ -31,7 +31,7 @@
     }, 1500);
   })();
 </script>
-<link rel="stylesheet" href="/css/main.min.82fab8e90b60340916cd1747614d17a7612f4baf653357233294c09602eb41cb.css" integrity="sha256-gvq46QtgNAkWzRdHYU0Xp2EvS69lM1cjMpTAlgLrQcs="><meta property="og:url" content="https://bigshans.github.io/post/fix-locale/">
+<link rel="stylesheet" href="/css/main.min.513cc6857ed3eab4f283ef20911a4ec37bcac150990b75f3f357de957536695f.css" integrity="sha256-UTzGhX7T6rTyg&#43;8gkRpOw3vKwVCZC3Xz81felXU2aV8="><meta property="og:url" content="https://bigshans.github.io/post/fix-locale/">
 	<meta property="og:site_name" content="Bigshans&#39; Blog">
 	<meta property="og:title" content="修复 Broken 了的 locale">
 	<meta property="og:description" content="昨天做了一件非常错误的事情，就是使用 Bleachbit 清理了一下系统。 Bleachbit 直接把我的 locale 给直接删掉了，然而当时我并没有关注到这一点，关上电脑就睡觉了，然后第二天，中文就炸了。">
@@ -92,42 +92,45 @@
     </button>
   </div>
 </header>
-<main id="main">
-      <div class="wrap">
-  <article class="post">
-    <header class="post-header">
-      <h1>修复 Broken 了的 locale</h1>
-      <div class="post-meta">
-        <span>2021-04-26</span>
-        <span>378 字</span>
-        <span>1 分钟</span>
-      </div>
-    </header>
+<main id="main" class="post-main">
+      <div class="wrap"><div class="post-layout">
+    <article class="post">
+      <header class="post-header">
+        <h1>修复 Broken 了的 locale</h1>
+        <div class="post-meta">
+          <span>2021-04-26</span>
+          <span>378 字</span>
+          <span>1 分钟</span>
+        </div>
+      </header>
 
-    <div class="prose">
-      <p>昨天做了一件非常错误的事情，就是使用 Bleachbit 清理了一下系统。 Bleachbit 直接把我的 locale 给直接删掉了，然而当时我并没有关注到这一点，关上电脑就睡觉了，然后第二天，中文就炸了。</p>
+      <div class="prose">
+        <p>昨天做了一件非常错误的事情，就是使用 Bleachbit 清理了一下系统。 Bleachbit 直接把我的 locale 给直接删掉了，然而当时我并没有关注到这一点，关上电脑就睡觉了，然后第二天，中文就炸了。</p>
 <p>这个中文炸了的表现具体表现是怎样的呢？部分软件无法使用中文输入法，界面全部变英文，而 Dolphi 则是诡谲的一半中文一半英文。很明显，这个就是 locale 的原因，但是呢，我并没有动语言相关的配置， <code>locale -a</code> 显示缺失文件。我上网查了半天，重装了 glibc 之后就不报错了。然而问题仍然存在，不管我怎么设置，相关配置都不会生效。于是我陷入了僵局，转而求助 tg 群的大佬们。</p>
 <p>不过呢，大佬们看了看，配置没什么问题，然而就是不生效。于是我就重装了 libx11、base 和 linux ，重启了一下结果输入法居然可用了。于是大佬建议直接所有软件重装，我牺牲了午睡的时间，终于把 locale 给修复好了！</p>
 <p>感谢各位的帮助，真的是太艰难了！各位用 Bleachbit 的时候也要绝对小心啊，反正我是卸载了！</p>
 
-    </div>
-    <footer class="post-footer">
-      <ul class="tag-list">
-        <li><a href="/tags/linux/"># Linux</a></li>
-        <li><a href="/tags/locale/"># Locale</a></li>
-      </ul>
-      <nav class="post-nav" aria-label="相邻文章">
-        <a class="prev" href="/post/why-choose-linux-desktop/">
-          <span class="nav-label">← 上一篇</span>
-          <span class="nav-title">为什么选择 Linux 桌面</span>
-        </a>
-        <a class="next" href="/post/unlock-screen-sercet/">
-          <span class="nav-label">下一篇 →</span>
-          <span class="nav-title">在 root 下去除 MIUI 锁屏密码</span>
-        </a>
-      </nav>
-    </footer>
-  </article>
+      </div>
+
+      <div class="post-finial" aria-hidden="true"></div>
+      <footer class="post-footer">
+        <ul class="tag-list">
+          <li><a href="/tags/linux/"># Linux</a></li>
+          <li><a href="/tags/locale/"># Locale</a></li>
+        </ul>
+        <nav class="post-nav" aria-label="相邻文章">
+          <a class="prev" href="/post/why-choose-linux-desktop/">
+            <span class="nav-label">← 上一篇</span>
+            <span class="nav-title">为什么选择 Linux 桌面</span>
+          </a>
+          <a class="next" href="/post/unlock-screen-sercet/">
+            <span class="nav-label">下一篇 →</span>
+            <span class="nav-title">在 root 下去除 MIUI 锁屏密码</span>
+          </a>
+        </nav>
+      </footer>
+    </article>
+  </div>
 </div>
     </main><footer class="site-footer">
   <div class="wrap footer-inner">
@@ -173,6 +176,6 @@
     start();
   }
 </script>
-<script src="/js/main.min.5397e1a127772dd73ed13e7465419333493a937f2ef791be3bb9566c47219d39.js" integrity="sha256-U5fhoSd3Ldc&#43;0T50ZUGTM0k6k38u95G&#43;O7lWbEchnTk=" defer></script>
+<script src="/js/main.min.0409c3d2a41c0b1ff7f7389e5db4929f931096d9815274c22a66ef449dff30fd.js" integrity="sha256-BAnD0qQcCx/39zieXbSSn5MQltmBUnTCKmbvRJ3/MP0=" defer></script>
   </body>
 </html>
