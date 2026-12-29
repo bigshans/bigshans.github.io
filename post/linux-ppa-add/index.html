@@ -29,7 +29,7 @@
     }, 1500);
   })();
 </script>
-<link rel="stylesheet" href="/css/main.min.eed1135b770ac97e721da0e4988c53703237aca23a70a91733fb4e26e72e36d8.css" integrity="sha256-7tETW3cKyX5yHaDkmIxTcDI3rKI6cKkXM/tOJucuNtg="><meta property="og:url" content="https://bigshans.github.io/post/linux-ppa-add/">
+<link rel="stylesheet" href="/css/main.min.f2b824e635a8f70153ea79c96d91955dd9079740452b51346219350e27bd4ccb.css" integrity="sha256-8rgk5jWo9wFT6nnJbZGVXdkHl0BFK1E0Yhk1Die9TMs="><meta property="og:url" content="https://bigshans.github.io/post/linux-ppa-add/">
 	<meta property="og:site_name" content="Bigshans&#39; Blog">
 	<meta property="og:title" content="在 Debian 下使用 PPA">
 	<meta property="og:description" content="仅仅使用 Debian 源里的软件包并不是很够，所以不可避免的，我们会使用一些第三方的软件源，比如 Arch 下的 aur ， Ubuntu 的 PPA ，等等。由于 Ubuntu 是 Debian 系的发行版，两者的包管理是相通的，所以我们可以借用一下 Ubuntu 的 PPA 来扩充我们的软件库。然而，两者毕竟不是同一发行版，所以还是会有很多的差别，我们并不能保证两者的软件包一定能通用，毕竟打包并不是针对 Debian 的，不过， Ubuntu 能用的， Debian 基本能用，所以，把 Ubuntu 的 ppa 拉过来还是很有意义的。">
@@ -185,9 +185,27 @@
     </span>
   </div>
 </footer>
-<div class="mascot" aria-hidden="true">
-  <img src="/img/mascot.webp" width="380" height="853" alt="" decoding="async">
-</div>
+
+<script type="module">
+  import "\/live2d\/waifu-tips.js";
+  const start = () => {
+    if (window.matchMedia("(max-width: 1000px)").matches) return;
+    window.initWidget({
+      waifuPath: "\/live2d\/tips.json",
+      cdnPath: "\/live2d\/api\/",
+      cubism2Path: "\/live2d\/live2d.min.js",
+      modelId: 0,
+      tools: [],
+      drag: false,
+      logLevel: "error",
+    });
+  };
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", start);
+  } else {
+    start();
+  }
+</script>
 <script src="/js/main.min.5397e1a127772dd73ed13e7465419333493a937f2ef791be3bb9566c47219d39.js" integrity="sha256-U5fhoSd3Ldc&#43;0T50ZUGTM0k6k38u95G&#43;O7lWbEchnTk=" defer></script>
   </body>
 </html>

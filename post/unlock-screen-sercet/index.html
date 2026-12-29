@@ -29,7 +29,7 @@
     }, 1500);
   })();
 </script>
-<link rel="stylesheet" href="/css/main.min.eed1135b770ac97e721da0e4988c53703237aca23a70a91733fb4e26e72e36d8.css" integrity="sha256-7tETW3cKyX5yHaDkmIxTcDI3rKI6cKkXM/tOJucuNtg="><meta property="og:url" content="https://bigshans.github.io/post/unlock-screen-sercet/">
+<link rel="stylesheet" href="/css/main.min.f2b824e635a8f70153ea79c96d91955dd9079740452b51346219350e27bd4ccb.css" integrity="sha256-8rgk5jWo9wFT6nnJbZGVXdkHl0BFK1E0Yhk1Die9TMs="><meta property="og:url" content="https://bigshans.github.io/post/unlock-screen-sercet/">
 	<meta property="og:site_name" content="Bigshans&#39; Blog">
 	<meta property="og:title" content="在 root 下去除 MIUI 锁屏密码">
 	<meta property="og:description" content="因为 root 手机忘了锁屏密码，所以想要破解掉。因为手机已经提前 root 了，我本以为这个问题只需要搜一下就可以了，然而搜索的结果却让我大跌眼镜。使用 adb 删除 password.key 或者 gesture.key ，问题是根本没有这几个文件！我把几个 key 文件删了根本没有效果，然后我仔细研究了一下在 /data/system 下的文件，发现有几个名为 locksetting 的 db 文件，怀疑这个才是真正的屏幕锁文件，因为这几个文件看着像是 Sqlite 数据库。于是在 recovery 模式下我删除了这几个文件，重启之后，锁屏密码就去掉了。">
@@ -116,9 +116,27 @@
     </span>
   </div>
 </footer>
-<div class="mascot" aria-hidden="true">
-  <img src="/img/mascot.webp" width="380" height="853" alt="" decoding="async">
-</div>
+
+<script type="module">
+  import "\/live2d\/waifu-tips.js";
+  const start = () => {
+    if (window.matchMedia("(max-width: 1000px)").matches) return;
+    window.initWidget({
+      waifuPath: "\/live2d\/tips.json",
+      cdnPath: "\/live2d\/api\/",
+      cubism2Path: "\/live2d\/live2d.min.js",
+      modelId: 0,
+      tools: [],
+      drag: false,
+      logLevel: "error",
+    });
+  };
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", start);
+  } else {
+    start();
+  }
+</script>
 <script src="/js/main.min.5397e1a127772dd73ed13e7465419333493a937f2ef791be3bb9566c47219d39.js" integrity="sha256-U5fhoSd3Ldc&#43;0T50ZUGTM0k6k38u95G&#43;O7lWbEchnTk=" defer></script>
   </body>
 </html>

@@ -1,13 +1,13 @@
 <!doctype html>
 <html lang="zh-CN">
-  <head><script src="/livereload.js?mindelay=10&amp;v=2&amp;port=1313&amp;path=livereload" data-no-instant defer></script><meta charset="utf-8">
+  <head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Bigshans&#39; Blog</title>
 <meta name="description" content="记录技术、阅读与生活。">
 <meta name="author" content="bigshans">
 <meta name="generator" content="Hugo 0.174.0-DEV">
-<link rel="canonical" href="http://localhost:1313/">
-<link rel="alternate" type="application/rss+xml" href="http://localhost:1313/index.xml" title="Bigshans&#39; Blog">
+<link rel="canonical" href="https://bigshans.github.io/">
+<link rel="alternate" type="application/rss+xml" href="https://bigshans.github.io/index.xml" title="Bigshans&#39; Blog">
 <link rel="preload" href="/fonts/great-vibes-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/fonts/newsreader-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
@@ -30,7 +30,7 @@
     }, 1500);
   })();
 </script>
-<link rel="stylesheet" href="/css/main.min.eed1135b770ac97e721da0e4988c53703237aca23a70a91733fb4e26e72e36d8.css" integrity="sha256-7tETW3cKyX5yHaDkmIxTcDI3rKI6cKkXM/tOJucuNtg=">
+<link rel="stylesheet" href="/css/main.min.f2b824e635a8f70153ea79c96d91955dd9079740452b51346219350e27bd4ccb.css" integrity="sha256-8rgk5jWo9wFT6nnJbZGVXdkHl0BFK1E0Yhk1Die9TMs=">
 </head>
   <body>
     <a class="skip-link" href="#main">跳到正文</a><header class="site-header">
@@ -59,8 +59,22 @@
   <section class="masthead">
     <div class="masthead-copy">
       <p class="eyebrow">Since 2020</p>
-      <p class="masthead-desc">记录技术、阅读与生活。</p>
+      <h1 class="masthead-title">记录技术、阅读<span class="mark">与生活</span>。</h1>
+      <p class="masthead-sub">Notes on code, books &amp; everyday life.</p>
+      <ul class="masthead-stats">
+        <li><span class="stat-num">228</span><span class="stat-label">文章</span></li>
+        <li><span class="stat-num">185</span><span class="stat-label">标签</span></li>
+        <li><span class="stat-num">2020</span><span class="stat-label">年起</span></li>
+      </ul>
     </div>
+    <a class="latest-card" href="/post/vue_s_reactive/">
+      <span class="latest-kicker">最近更新</span>
+      <span class="latest-title">Vue 的响应式原理</span>
+      <span class="latest-meta">
+        <span>2026-03-04</span>
+        <span class="latest-arrow" aria-hidden="true">→</span>
+      </span>
+    </a>
   </section>
   <div><ul class="post-list">
   <li data-reveal style="--d: 0ms">
@@ -162,9 +176,27 @@ npm install @delance/runtime 安装完成，第一次使用时报错，通过阅
     </span>
   </div>
 </footer>
-<div class="mascot" aria-hidden="true">
-  <img src="/img/mascot.webp" width="380" height="853" alt="" decoding="async">
-</div>
+
+<script type="module">
+  import "\/live2d\/waifu-tips.js";
+  const start = () => {
+    if (window.matchMedia("(max-width: 1000px)").matches) return;
+    window.initWidget({
+      waifuPath: "\/live2d\/tips.json",
+      cdnPath: "\/live2d\/api\/",
+      cubism2Path: "\/live2d\/live2d.min.js",
+      modelId: 0,
+      tools: [],
+      drag: false,
+      logLevel: "error",
+    });
+  };
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", start);
+  } else {
+    start();
+  }
+</script>
 <script src="/js/main.min.5397e1a127772dd73ed13e7465419333493a937f2ef791be3bb9566c47219d39.js" integrity="sha256-U5fhoSd3Ldc&#43;0T50ZUGTM0k6k38u95G&#43;O7lWbEchnTk=" defer></script>
   </body>
 </html>

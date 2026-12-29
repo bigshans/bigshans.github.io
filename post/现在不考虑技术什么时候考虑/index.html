@@ -29,7 +29,7 @@
     }, 1500);
   })();
 </script>
-<link rel="stylesheet" href="/css/main.min.eed1135b770ac97e721da0e4988c53703237aca23a70a91733fb4e26e72e36d8.css" integrity="sha256-7tETW3cKyX5yHaDkmIxTcDI3rKI6cKkXM/tOJucuNtg="><meta property="og:url" content="https://bigshans.github.io/post/%E7%8E%B0%E5%9C%A8%E4%B8%8D%E8%80%83%E8%99%91%E6%8A%80%E6%9C%AF%E4%BB%80%E4%B9%88%E6%97%B6%E5%80%99%E8%80%83%E8%99%91/">
+<link rel="stylesheet" href="/css/main.min.f2b824e635a8f70153ea79c96d91955dd9079740452b51346219350e27bd4ccb.css" integrity="sha256-8rgk5jWo9wFT6nnJbZGVXdkHl0BFK1E0Yhk1Die9TMs="><meta property="og:url" content="https://bigshans.github.io/post/%E7%8E%B0%E5%9C%A8%E4%B8%8D%E8%80%83%E8%99%91%E6%8A%80%E6%9C%AF%E4%BB%80%E4%B9%88%E6%97%B6%E5%80%99%E8%80%83%E8%99%91/">
 	<meta property="og:site_name" content="Bigshans&#39; Blog">
 	<meta property="og:title" content="现在不考虑技术什么时候考虑">
 	<meta property="og:description" content="技术情结总是一个可以批判的东西，可以被用来批判任何不合时宜的技术优化思想，然而，此种批判也存在着滥用。对于小公司来说，还没有达到可以随意不谈技术，只谈业务的地步。事实上，很多公司的业务短板就是技术短板，然而这些公司的领导往往并不这么认为。他们视此种技术上的需求归为技术人员的一种技术情结，并斥责技术人员“不切实际”。">
@@ -121,9 +121,27 @@
     </span>
   </div>
 </footer>
-<div class="mascot" aria-hidden="true">
-  <img src="/img/mascot.webp" width="380" height="853" alt="" decoding="async">
-</div>
+
+<script type="module">
+  import "\/live2d\/waifu-tips.js";
+  const start = () => {
+    if (window.matchMedia("(max-width: 1000px)").matches) return;
+    window.initWidget({
+      waifuPath: "\/live2d\/tips.json",
+      cdnPath: "\/live2d\/api\/",
+      cubism2Path: "\/live2d\/live2d.min.js",
+      modelId: 0,
+      tools: [],
+      drag: false,
+      logLevel: "error",
+    });
+  };
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", start);
+  } else {
+    start();
+  }
+</script>
 <script src="/js/main.min.5397e1a127772dd73ed13e7465419333493a937f2ef791be3bb9566c47219d39.js" integrity="sha256-U5fhoSd3Ldc&#43;0T50ZUGTM0k6k38u95G&#43;O7lWbEchnTk=" defer></script>
   </body>
 </html>

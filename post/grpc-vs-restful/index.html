@@ -29,7 +29,7 @@
     }, 1500);
   })();
 </script>
-<link rel="stylesheet" href="/css/main.min.eed1135b770ac97e721da0e4988c53703237aca23a70a91733fb4e26e72e36d8.css" integrity="sha256-7tETW3cKyX5yHaDkmIxTcDI3rKI6cKkXM/tOJucuNtg="><meta property="og:url" content="https://bigshans.github.io/post/grpc-vs-restful/">
+<link rel="stylesheet" href="/css/main.min.f2b824e635a8f70153ea79c96d91955dd9079740452b51346219350e27bd4ccb.css" integrity="sha256-8rgk5jWo9wFT6nnJbZGVXdkHl0BFK1E0Yhk1Die9TMs="><meta property="og:url" content="https://bigshans.github.io/post/grpc-vs-restful/">
 	<meta property="og:site_name" content="Bigshans&#39; Blog">
 	<meta property="og:title" content="gRPC vs RESTful">
 	<meta property="og:description" content="gRPC 和 RESTful 的比较是两套 API 风格的比较。虽然 gRPC 采取了 HTTP2 ，但这并不代表 RESTful 不能基于 HTTP2 ，但 RESTful 也可以采用 HTTP1 ，这是因为二者的着眼点有所不同。 gRPC 采用了二进制的方式进行传输，目的是为了更快、更多样化的传输数据，而 RESTful 采用 JSON 作为传输数据的格式，相应的也就牺牲了速度与传输数据的多样化，但同时收获了数据的可读性。我们深入进去就会发现，为了数据的可读性， RESTful 必须对数据进行冗余，以此来保证传输数据的可读性，而 gRPC 则对数据进行压缩，以保证大数据能够被更快的传输过去，但同时加深了调试的难度。因此，当我们传输的数据越大的时候， gRPC 就越具有优势，因为当数据量过大是，可读性反而成了拖累，速度会反向影响调试和可读性。且二进制对于计算机来说是比 JSON 结构好读的， JSON 解析必然是一大负担，当 JSON 足够大时，解析也会变得十分困难，而栈帧的结构对于计算机来说更好。">
@@ -131,9 +131,27 @@
     </span>
   </div>
 </footer>
-<div class="mascot" aria-hidden="true">
-  <img src="/img/mascot.webp" width="380" height="853" alt="" decoding="async">
-</div>
+
+<script type="module">
+  import "\/live2d\/waifu-tips.js";
+  const start = () => {
+    if (window.matchMedia("(max-width: 1000px)").matches) return;
+    window.initWidget({
+      waifuPath: "\/live2d\/tips.json",
+      cdnPath: "\/live2d\/api\/",
+      cubism2Path: "\/live2d\/live2d.min.js",
+      modelId: 0,
+      tools: [],
+      drag: false,
+      logLevel: "error",
+    });
+  };
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", start);
+  } else {
+    start();
+  }
+</script>
 <script src="/js/main.min.5397e1a127772dd73ed13e7465419333493a937f2ef791be3bb9566c47219d39.js" integrity="sha256-U5fhoSd3Ldc&#43;0T50ZUGTM0k6k38u95G&#43;O7lWbEchnTk=" defer></script>
   </body>
 </html>
