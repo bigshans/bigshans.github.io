@@ -44,14 +44,14 @@
   </url>
   
   <url>
-    <loc>https://bigshans.github.io/tags/vue/</loc>
+    <loc>https://bigshans.github.io/categories/vue/</loc>
     <lastmod>2026-03-04T19:46:28+08:00</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
   </url>
   
   <url>
-    <loc>https://bigshans.github.io/categories/vue/</loc>
+    <loc>https://bigshans.github.io/tags/vue/</loc>
     <lastmod>2026-03-04T19:46:28+08:00</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
@@ -79,14 +79,14 @@
   </url>
   
   <url>
-    <loc>https://bigshans.github.io/tags/%E5%B9%B4%E7%BB%88%E6%80%BB%E7%BB%93/</loc>
+    <loc>https://bigshans.github.io/categories/%E5%B9%B4%E7%BB%88%E6%80%BB%E7%BB%93/</loc>
     <lastmod>2025-12-29T20:03:24+08:00</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
   </url>
   
   <url>
-    <loc>https://bigshans.github.io/categories/%E5%B9%B4%E7%BB%88%E6%80%BB%E7%BB%93/</loc>
+    <loc>https://bigshans.github.io/tags/%E5%B9%B4%E7%BB%88%E6%80%BB%E7%BB%93/</loc>
     <lastmod>2025-12-29T20:03:24+08:00</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
@@ -95,20 +95,6 @@
   <url>
     <loc>https://bigshans.github.io/post/2024%E5%B9%B4%E5%B9%B4%E7%BB%88%E6%80%BB%E7%BB%93/</loc>
     <lastmod>2024-12-29T22:56:17+08:00</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.5</priority>
-  </url>
-  
-  <url>
-    <loc>https://bigshans.github.io/private/</loc>
-    <lastmod>2024-05-10T18:14:39+08:00</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.5</priority>
-  </url>
-  
-  <url>
-    <loc>https://bigshans.github.io/private/%E8%A2%AB%E8%A3%81/</loc>
-    <lastmod>2024-05-10T18:14:39+08:00</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
   </url>
@@ -135,14 +121,14 @@
   </url>
   
   <url>
-    <loc>https://bigshans.github.io/tags/linux/</loc>
+    <loc>https://bigshans.github.io/categories/linux/</loc>
     <lastmod>2024-05-03T13:38:44+08:00</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
   </url>
   
   <url>
-    <loc>https://bigshans.github.io/categories/linux/</loc>
+    <loc>https://bigshans.github.io/tags/linux/</loc>
     <lastmod>2024-05-03T13:38:44+08:00</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
@@ -163,14 +149,14 @@
   </url>
   
   <url>
-    <loc>https://bigshans.github.io/tags/node/</loc>
+    <loc>https://bigshans.github.io/categories/node/</loc>
     <lastmod>2024-03-24T23:18:40+08:00</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
   </url>
   
   <url>
-    <loc>https://bigshans.github.io/categories/node/</loc>
+    <loc>https://bigshans.github.io/tags/node/</loc>
     <lastmod>2024-03-24T23:18:40+08:00</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
@@ -233,8 +219,8 @@
   </url>
   
   <url>
-    <loc>https://bigshans.github.io/private/%E9%98%B4%E6%80%92/</loc>
-    <lastmod>2023-10-30T21:27:35+08:00</lastmod>
+    <loc>https://bigshans.github.io/categories/javascript/</loc>
+    <lastmod>2023-10-14T11:52:10+08:00</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
   </url>
@@ -247,22 +233,8 @@
   </url>
   
   <url>
-    <loc>https://bigshans.github.io/categories/javascript/</loc>
-    <lastmod>2023-10-14T11:52:10+08:00</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.5</priority>
-  </url>
-  
-  <url>
     <loc>https://bigshans.github.io/post/curry/</loc>
     <lastmod>2023-10-14T11:52:10+08:00</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.5</priority>
-  </url>
-  
-  <url>
-    <loc>https://bigshans.github.io/private/%E5%8A%A0%E7%8F%AD%E5%90%8E%E8%B0%88/</loc>
-    <lastmod>2023-09-29T19:20:36+08:00</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
   </url>
@@ -289,13 +261,6 @@
   </url>
   
   <url>
-    <loc>https://bigshans.github.io/tags/v8/</loc>
-    <lastmod>2023-08-04T09:06:08+08:00</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.5</priority>
-  </url>
-  
-  <url>
     <loc>https://bigshans.github.io/categories/v8/</loc>
     <lastmod>2023-08-04T09:06:08+08:00</lastmod>
     <changefreq>weekly</changefreq>
@@ -303,14 +268,21 @@
   </url>
   
   <url>
-    <loc>https://bigshans.github.io/tags/buucft/</loc>
-    <lastmod>2023-07-23T08:19:53+08:00</lastmod>
+    <loc>https://bigshans.github.io/tags/v8/</loc>
+    <lastmod>2023-08-04T09:06:08+08:00</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
   </url>
   
   <url>
     <loc>https://bigshans.github.io/categories/buucft/</loc>
+    <lastmod>2023-07-23T08:19:53+08:00</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  
+  <url>
+    <loc>https://bigshans.github.io/tags/buucft/</loc>
     <lastmod>2023-07-23T08:19:53+08:00</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
@@ -352,8 +324,8 @@
   </url>
   
   <url>
-    <loc>https://bigshans.github.io/private/%E5%86%B0%E5%86%BB%E7%9A%84%E6%B4%8B%E8%91%B1/</loc>
-    <lastmod>2023-06-17T11:48:41+08:00</lastmod>
+    <loc>https://bigshans.github.io/categories/%E9%9A%8F%E7%AC%94/</loc>
+    <lastmod>2023-08-10T14:57:25+00:00</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
   </url>
@@ -361,13 +333,6 @@
   <url>
     <loc>https://bigshans.github.io/tags/%E9%9A%8F%E7%AC%94/</loc>
     <lastmod>2023-07-23T02:51:45+00:00</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.5</priority>
-  </url>
-  
-  <url>
-    <loc>https://bigshans.github.io/categories/%E9%9A%8F%E7%AC%94/</loc>
-    <lastmod>2023-08-10T14:57:25+00:00</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
   </url>
@@ -387,21 +352,7 @@
   </url>
   
   <url>
-    <loc>https://bigshans.github.io/private/%E5%A4%8F%E5%A4%A9%E5%B0%86%E8%87%B3%E8%9C%B7%E7%BC%A9%E5%9C%A8%E5%AF%92%E5%86%AC%E4%B9%8B%E4%B8%AD/</loc>
-    <lastmod>2023-04-19T01:30:05+08:00</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.5</priority>
-  </url>
-  
-  <url>
     <loc>https://bigshans.github.io/post/%E7%BA%BA%E7%BB%87%E5%B7%A5%E4%BA%BA%E7%9A%84%E6%AF%94%E5%96%BB/</loc>
-    <lastmod>2023-04-11T23:46:02+08:00</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.5</priority>
-  </url>
-  
-  <url>
-    <loc>https://bigshans.github.io/tags/%E6%80%9D%E8%BE%A8/</loc>
     <lastmod>2023-04-11T23:46:02+08:00</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
@@ -415,14 +366,21 @@
   </url>
   
   <url>
-    <loc>https://bigshans.github.io/tags/%E7%BC%96%E7%A8%8B%E9%9A%8F%E7%AC%94/</loc>
-    <lastmod>2023-03-13T14:34:09+08:00</lastmod>
+    <loc>https://bigshans.github.io/tags/%E6%80%9D%E8%BE%A8/</loc>
+    <lastmod>2023-04-11T23:46:02+08:00</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
   </url>
   
   <url>
     <loc>https://bigshans.github.io/categories/%E7%BC%96%E7%A8%8B%E9%9A%8F%E7%AC%94/</loc>
+    <lastmod>2023-03-13T14:34:09+08:00</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  
+  <url>
+    <loc>https://bigshans.github.io/tags/%E7%BC%96%E7%A8%8B%E9%9A%8F%E7%AC%94/</loc>
     <lastmod>2023-03-13T14:34:09+08:00</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
@@ -457,14 +415,14 @@
   </url>
   
   <url>
-    <loc>https://bigshans.github.io/tags/%E7%88%AC%E8%99%AB/</loc>
+    <loc>https://bigshans.github.io/categories/%E7%88%AC%E8%99%AB/</loc>
     <lastmod>2023-02-28T17:57:44+08:00</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
   </url>
   
   <url>
-    <loc>https://bigshans.github.io/categories/%E7%88%AC%E8%99%AB/</loc>
+    <loc>https://bigshans.github.io/tags/%E7%88%AC%E8%99%AB/</loc>
     <lastmod>2023-02-28T17:57:44+08:00</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
@@ -513,13 +471,6 @@
   </url>
   
   <url>
-    <loc>https://bigshans.github.io/tags/%E7%BD%91%E7%BB%9C/</loc>
-    <lastmod>2023-02-23T10:46:04+08:00</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.5</priority>
-  </url>
-  
-  <url>
     <loc>https://bigshans.github.io/categories/%E7%BD%91%E7%BB%9C/</loc>
     <lastmod>2023-02-23T10:46:04+08:00</lastmod>
     <changefreq>weekly</changefreq>
@@ -527,8 +478,8 @@
   </url>
   
   <url>
-    <loc>https://bigshans.github.io/private/%E7%A2%8E%E7%89%87/</loc>
-    <lastmod>2023-02-19T11:17:50+08:00</lastmod>
+    <loc>https://bigshans.github.io/tags/%E7%BD%91%E7%BB%9C/</loc>
+    <lastmod>2023-02-23T10:46:04+08:00</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
   </url>
@@ -541,42 +492,14 @@
   </url>
   
   <url>
-    <loc>https://bigshans.github.io/tags/%E7%A0%B4%E8%A7%A3/</loc>
-    <lastmod>2023-02-18T09:26:22+08:00</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.5</priority>
-  </url>
-  
-  <url>
-    <loc>https://bigshans.github.io/categories/%E7%A0%B4%E8%A7%A3/</loc>
-    <lastmod>2023-02-18T09:26:22+08:00</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.5</priority>
-  </url>
-  
-  <url>
-    <loc>https://bigshans.github.io/private/%E5%A6%82%E4%BD%95%E7%A0%B4%E8%A7%A3gitkraken/</loc>
-    <lastmod>2023-02-18T09:26:22+08:00</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.5</priority>
-  </url>
-  
-  <url>
-    <loc>https://bigshans.github.io/private/%E6%B8%BA%E5%B0%8F%E7%9A%84%E4%BA%BA/</loc>
-    <lastmod>2023-02-17T16:58:36+08:00</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.5</priority>
-  </url>
-  
-  <url>
-    <loc>https://bigshans.github.io/tags/hugo/</loc>
+    <loc>https://bigshans.github.io/categories/hugo/</loc>
     <lastmod>2023-07-21T01:51:47+00:00</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
   </url>
   
   <url>
-    <loc>https://bigshans.github.io/categories/hugo/</loc>
+    <loc>https://bigshans.github.io/tags/hugo/</loc>
     <lastmod>2023-07-21T01:51:47+00:00</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
@@ -599,13 +522,6 @@
   <url>
     <loc>https://bigshans.github.io/post/private-blog-page/</loc>
     <lastmod>2023-07-21T01:51:47+00:00</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.5</priority>
-  </url>
-  
-  <url>
-    <loc>https://bigshans.github.io/private/test/</loc>
-    <lastmod>2023-02-17T12:05:15+08:00</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
   </url>
@@ -674,14 +590,14 @@
   </url>
   
   <url>
-    <loc>https://bigshans.github.io/tags/%E7%AC%94%E8%AE%B0/</loc>
+    <loc>https://bigshans.github.io/categories/%E7%AC%94%E8%AE%B0/</loc>
     <lastmod>2023-01-08T13:37:21+08:00</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
   </url>
   
   <url>
-    <loc>https://bigshans.github.io/categories/%E7%AC%94%E8%AE%B0/</loc>
+    <loc>https://bigshans.github.io/tags/%E7%AC%94%E8%AE%B0/</loc>
     <lastmod>2023-01-08T13:37:21+08:00</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
@@ -737,14 +653,14 @@
   </url>
   
   <url>
-    <loc>https://bigshans.github.io/tags/%E8%AF%97/</loc>
+    <loc>https://bigshans.github.io/post/%E8%AF%97/</loc>
     <lastmod>2023-08-10T14:57:25+00:00</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
   </url>
   
   <url>
-    <loc>https://bigshans.github.io/post/%E8%AF%97/</loc>
+    <loc>https://bigshans.github.io/tags/%E8%AF%97/</loc>
     <lastmod>2023-08-10T14:57:25+00:00</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
@@ -800,14 +716,14 @@
   </url>
   
   <url>
-    <loc>https://bigshans.github.io/tags/postgresql/</loc>
+    <loc>https://bigshans.github.io/categories/postgresql/</loc>
     <lastmod>2022-09-29T01:10:10+08:00</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
   </url>
   
   <url>
-    <loc>https://bigshans.github.io/categories/postgresql/</loc>
+    <loc>https://bigshans.github.io/tags/postgresql/</loc>
     <lastmod>2022-09-29T01:10:10+08:00</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
@@ -898,14 +814,14 @@
   </url>
   
   <url>
-    <loc>https://bigshans.github.io/tags/golang/</loc>
+    <loc>https://bigshans.github.io/categories/golang/</loc>
     <lastmod>2022-08-18T03:42:04+08:00</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
   </url>
   
   <url>
-    <loc>https://bigshans.github.io/categories/golang/</loc>
+    <loc>https://bigshans.github.io/tags/golang/</loc>
     <lastmod>2022-08-18T03:42:04+08:00</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
@@ -1192,14 +1108,14 @@
   </url>
   
   <url>
-    <loc>https://bigshans.github.io/tags/nvim/</loc>
+    <loc>https://bigshans.github.io/categories/nvim/</loc>
     <lastmod>2022-04-20T15:55:27+08:00</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
   </url>
   
   <url>
-    <loc>https://bigshans.github.io/categories/nvim/</loc>
+    <loc>https://bigshans.github.io/tags/nvim/</loc>
     <lastmod>2022-04-20T15:55:27+08:00</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
@@ -1213,14 +1129,14 @@
   </url>
   
   <url>
-    <loc>https://bigshans.github.io/tags/deno/</loc>
+    <loc>https://bigshans.github.io/categories/deno/</loc>
     <lastmod>2022-04-14T17:30:03+08:00</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
   </url>
   
   <url>
-    <loc>https://bigshans.github.io/categories/deno/</loc>
+    <loc>https://bigshans.github.io/tags/deno/</loc>
     <lastmod>2022-04-14T17:30:03+08:00</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
@@ -1416,14 +1332,14 @@
   </url>
   
   <url>
-    <loc>https://bigshans.github.io/tags/php/</loc>
+    <loc>https://bigshans.github.io/categories/php/</loc>
     <lastmod>2022-01-12T11:51:08+08:00</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
   </url>
   
   <url>
-    <loc>https://bigshans.github.io/categories/php/</loc>
+    <loc>https://bigshans.github.io/tags/php/</loc>
     <lastmod>2022-01-12T11:51:08+08:00</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
@@ -1493,14 +1409,14 @@
   </url>
   
   <url>
-    <loc>https://bigshans.github.io/tags/%E5%9C%88%E5%A4%8D%E6%9D%82%E5%BA%A6/</loc>
+    <loc>https://bigshans.github.io/post/cc/</loc>
     <lastmod>2021-12-28T13:41:37+08:00</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
   </url>
   
   <url>
-    <loc>https://bigshans.github.io/post/cc/</loc>
+    <loc>https://bigshans.github.io/tags/%E5%9C%88%E5%A4%8D%E6%9D%82%E5%BA%A6/</loc>
     <lastmod>2021-12-28T13:41:37+08:00</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
@@ -1570,14 +1486,14 @@
   </url>
   
   <url>
-    <loc>https://bigshans.github.io/tags/angular/</loc>
+    <loc>https://bigshans.github.io/categories/angular/</loc>
     <lastmod>2021-12-06T09:29:04+08:00</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
   </url>
   
   <url>
-    <loc>https://bigshans.github.io/categories/angular/</loc>
+    <loc>https://bigshans.github.io/tags/angular/</loc>
     <lastmod>2021-12-06T09:29:04+08:00</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
@@ -1696,14 +1612,14 @@
   </url>
   
   <url>
-    <loc>https://bigshans.github.io/tags/%E6%9C%BA%E5%99%A8%E5%AD%A6%E4%B9%A0/</loc>
+    <loc>https://bigshans.github.io/categories/%E6%9C%BA%E5%99%A8%E5%AD%A6%E4%B9%A0/</loc>
     <lastmod>2021-11-08T15:16:47+08:00</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
   </url>
   
   <url>
-    <loc>https://bigshans.github.io/categories/%E6%9C%BA%E5%99%A8%E5%AD%A6%E4%B9%A0/</loc>
+    <loc>https://bigshans.github.io/tags/%E6%9C%BA%E5%99%A8%E5%AD%A6%E4%B9%A0/</loc>
     <lastmod>2021-11-08T15:16:47+08:00</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
@@ -1731,14 +1647,14 @@
   </url>
   
   <url>
-    <loc>https://bigshans.github.io/tags/rust/</loc>
+    <loc>https://bigshans.github.io/categories/rust/</loc>
     <lastmod>2021-10-31T17:13:41+08:00</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
   </url>
   
   <url>
-    <loc>https://bigshans.github.io/categories/rust/</loc>
+    <loc>https://bigshans.github.io/tags/rust/</loc>
     <lastmod>2021-10-31T17:13:41+08:00</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
@@ -1864,14 +1780,14 @@
   </url>
   
   <url>
-    <loc>https://bigshans.github.io/tags/algorithm/</loc>
+    <loc>https://bigshans.github.io/categories/algorithm/</loc>
     <lastmod>2021-09-27T17:41:12+08:00</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
   </url>
   
   <url>
-    <loc>https://bigshans.github.io/categories/algorithm/</loc>
+    <loc>https://bigshans.github.io/tags/algorithm/</loc>
     <lastmod>2021-09-27T17:41:12+08:00</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
@@ -1990,14 +1906,14 @@
   </url>
   
   <url>
-    <loc>https://bigshans.github.io/tags/objective-c/</loc>
+    <loc>https://bigshans.github.io/categories/objective-c/</loc>
     <lastmod>2021-09-12T20:33:41+08:00</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
   </url>
   
   <url>
-    <loc>https://bigshans.github.io/categories/objective-c/</loc>
+    <loc>https://bigshans.github.io/tags/objective-c/</loc>
     <lastmod>2021-09-12T20:33:41+08:00</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
@@ -2396,14 +2312,14 @@
   </url>
   
   <url>
-    <loc>https://bigshans.github.io/tags/svelte/</loc>
+    <loc>https://bigshans.github.io/categories/svelte/</loc>
     <lastmod>2021-02-16T20:30:32+08:00</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
   </url>
   
   <url>
-    <loc>https://bigshans.github.io/categories/svelte/</loc>
+    <loc>https://bigshans.github.io/tags/svelte/</loc>
     <lastmod>2021-02-16T20:30:32+08:00</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
@@ -2473,14 +2389,14 @@
   </url>
   
   <url>
-    <loc>https://bigshans.github.io/tags/elasticsearch/</loc>
+    <loc>https://bigshans.github.io/categories/elasticsearch/</loc>
     <lastmod>2020-04-07T10:24:48+00:00</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
   </url>
   
   <url>
-    <loc>https://bigshans.github.io/categories/elasticsearch/</loc>
+    <loc>https://bigshans.github.io/tags/elasticsearch/</loc>
     <lastmod>2020-04-07T10:24:48+00:00</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
@@ -2648,14 +2564,14 @@
   </url>
   
   <url>
-    <loc>https://bigshans.github.io/tags/emacs/</loc>
+    <loc>https://bigshans.github.io/categories/emacs/</loc>
     <lastmod>2019-11-10T20:35:36+00:00</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
   </url>
   
   <url>
-    <loc>https://bigshans.github.io/categories/emacs/</loc>
+    <loc>https://bigshans.github.io/tags/emacs/</loc>
     <lastmod>2019-11-10T20:35:36+00:00</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
@@ -2711,14 +2627,14 @@
   </url>
   
   <url>
-    <loc>https://bigshans.github.io/tags/java/</loc>
+    <loc>https://bigshans.github.io/categories/java/</loc>
     <lastmod>2019-10-04T22:32:30+00:00</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
   </url>
   
   <url>
-    <loc>https://bigshans.github.io/categories/java/</loc>
+    <loc>https://bigshans.github.io/tags/java/</loc>
     <lastmod>2019-10-04T22:32:30+00:00</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
@@ -2823,14 +2739,14 @@
   </url>
   
   <url>
-    <loc>https://bigshans.github.io/tags/rime/</loc>
+    <loc>https://bigshans.github.io/categories/rime/</loc>
     <lastmod>2019-01-31T11:27:53+00:00</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
   </url>
   
   <url>
-    <loc>https://bigshans.github.io/categories/rime/</loc>
+    <loc>https://bigshans.github.io/tags/rime/</loc>
     <lastmod>2019-01-31T11:27:53+00:00</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
@@ -2879,14 +2795,14 @@
   </url>
   
   <url>
-    <loc>https://bigshans.github.io/tags/latex/</loc>
+    <loc>https://bigshans.github.io/categories/latex/</loc>
     <lastmod>2018-12-26T15:46:18+00:00</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
   </url>
   
   <url>
-    <loc>https://bigshans.github.io/categories/latex/</loc>
+    <loc>https://bigshans.github.io/tags/latex/</loc>
     <lastmod>2018-12-26T15:46:18+00:00</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
