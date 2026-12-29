@@ -7,7 +7,7 @@
 <meta name="author" content="bigshans">
 <meta name="generator" content="Hugo 0.174.0-DEV">
 <link rel="canonical" href="https://bigshans.github.io/post/minimal-linear-regression-of-tensorflow/">
-<link rel="preload" href="/fonts/instrument-serif-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/great-vibes-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/fonts/newsreader-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <link rel="sitemap" type="application/xml" href="/sitemap.xml">
@@ -29,7 +29,7 @@
     } catch (e) {}
   })();
 </script>
-<link rel="stylesheet" href="/css/main.min.5b7213e8c5cae4449f87cf0724cebfdacca692fac594506f5dfc3b188f903b15.css" integrity="sha256-W3IT6MXK5ESfh88HJM6/2symkvrFlFBvXfw7GI&#43;QOxU="><meta property="og:url" content="https://bigshans.github.io/post/minimal-linear-regression-of-tensorflow/">
+<link rel="stylesheet" href="/css/main.min.2c0ad16290f47d305a66411f7a881c0ef7e389993dab2c6460934f9c824aa08e.css" integrity="sha256-LArRYpD0fTBaZkEfeogcDvfjiZk9qyxkYJNPnIJKoI4="><meta property="og:url" content="https://bigshans.github.io/post/minimal-linear-regression-of-tensorflow/">
 	<meta property="og:site_name" content="Bigshans&#39; Blog">
 	<meta property="og:title" content="使用 Tensorflow 极简实现线性回归">
 	<meta property="og:description" content="应工作之要，最近在看机器学习。虽然机器学习挺火的，然而好的机器学习教程真的少，不少是掐住了人们急功近利的心态，提供各种“一口吃成个胖子”的“食谱”。我也是品尝了许多，现在隐隐约约看出点门道来。入门机器学习，不等于入门深度学习，初学者没必要一开始深扎到学术前沿去，而且不少像我这样的开发者更习惯从用出发，像机器学习这种原理性较强的工程，我们就很吃亏了。比起如何提供更好的算法，我们更关心如何针对现有问题利用现有算法解决问题。虽然相关的包已经很多了，但一些特殊需求还是驱使我们去学习 Tensorflow 以特异化我们的工程。">
@@ -48,10 +48,9 @@
 </head>
   <body>
     <a class="skip-link" href="#main">跳到正文</a><header class="site-header">
-  <div class="wrap header-inner"><a class="brand" href="/" aria-label="Bigshans&#39; Blog">
-      <span class="brand-text"><span class="brand-main">Bigshans&#39;</span>
-        <span class="brand-alt">Blog</span>
-      </span>
+  <div class="wrap header-inner">
+    <a class="brand" href="/" aria-label="Bigshans&#39; Blog">
+      <span class="brand-text">Bigshans&#39; Blog</span>
       <span class="brand-seal" aria-hidden="true">山</span>
     </a>
     <nav class="site-nav" aria-label="主导航">
