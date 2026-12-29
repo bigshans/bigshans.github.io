@@ -7,7 +7,6 @@
 <meta name="author" content="bigshans">
 <meta name="generator" content="Hugo 0.174.0-DEV">
 <link rel="canonical" href="https://bigshans.github.io/post/src-node-%E7%AE%80%E5%8D%95%E7%9A%84%E9%94%81%E5%AE%9E%E7%8E%B0-js/">
-<link rel="preload" href="/fonts/great-vibes-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/fonts/newsreader-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <link rel="sitemap" type="application/xml" href="/sitemap.xml">
@@ -29,7 +28,7 @@
     }, 1500);
   })();
 </script>
-<link rel="stylesheet" href="/css/main.min.e5586670b6361328983c6eed899575bdbe3f0dfea718693938cfc684831ffc12.css" integrity="sha256-5VhmcLY2EyiYPG7tiZV1vb4/Df6nGGk5OM/GhIMf/BI="><meta property="og:url" content="https://bigshans.github.io/post/src-node-%E7%AE%80%E5%8D%95%E7%9A%84%E9%94%81%E5%AE%9E%E7%8E%B0-js/">
+<link rel="stylesheet" href="/css/main.min.ce4be2f18ac60d6b091b23e6e4bcd402ef457674a6bf14401950fcf37b0c54f5.css" integrity="sha256-zkvi8YrGDWsJGyPm5LzUAu9FdnSmvxRAGVD883sMVPU="><meta property="og:url" content="https://bigshans.github.io/post/src-node-%E7%AE%80%E5%8D%95%E7%9A%84%E9%94%81%E5%AE%9E%E7%8E%B0-js/">
 	<meta property="og:site_name" content="Bigshans&#39; Blog">
 	<meta property="og:title" content="分布式锁的简单实现">
 	<meta property="og:description" content="打算每周写一篇博客，希望每周都能有新的收获。本周写的博客是我在工作中应用写的一个有趣的东西。 我们采用 pm2 进行进程管理，我们开启了多个进程，但各个进程之间并没有交流，所以，我想要全局操作某个变量时，就会出现数据安全问题，虽然在 redis 里面单个操作是原子，但我也要保证复合操作也是原子的。但我并不使用 redis 的事务，是因为这个事务会阻塞其他操作，所以，不如在应用层上实现锁，从而不阻塞 redis 。我们虽然不是分布式系统，但是是分布式进程，所以实现也参考分布式锁。">
