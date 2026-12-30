@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="zh-CN">
-  <head><meta charset="utf-8">
+  <head><script src="/livereload.js?mindelay=10&amp;v=2&amp;port=1313&amp;path=livereload" data-no-instant defer></script><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>numpy 基础 · Bigshans&#39; Blog</title>
 <meta name="description" content="numpy 几乎可以说是 python 矩阵计算的基础库了，众多大数据处理框架都引用了它。因此，如果我们有意向大数据前进，我们必不可不面对它。
@@ -8,9 +8,10 @@
 ">
 <meta name="author" content="bigshans">
 <meta name="generator" content="Hugo 0.174.0-DEV">
-<link rel="canonical" href="https://bigshans.github.io/post/numpy-basic/">
+<link rel="canonical" href="http://localhost:1313/post/numpy-basic/">
 <link rel="preload" href="/fonts/apple-chancery-webfont.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/fonts/newsreader-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <link rel="icon" type="image/png" sizes="64x64" href="/favicon.png">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="sitemap" type="application/xml" href="/sitemap.xml">
@@ -32,7 +33,12 @@
     }, 1500);
   })();
 </script>
-<link rel="stylesheet" href="/css/main.min.78abc0ca3e1a19f24f2110fdb033a7e930f6c5208458564e0b11d1c42072e437.css" integrity="sha256-eKvAyj4aGfJPIRD9sDOn6TD2xSCEWFZOCxHRxCBy5Dc="><meta property="og:url" content="https://bigshans.github.io/post/numpy-basic/">
+<link rel="stylesheet" href="/css/main.min.32551834cc4ab3f57569565d6163047c500e0358d757b7d90f96dc3f00dc97b3.css" integrity="sha256-MlUYNMxKs/V1aVZdYWMEfFAOA1jXV7fZD5bcPwDcl7M=">
+<link rel="stylesheet" href="/css/deconstruct.min.e439266574d823507b248a08fc62426daf45285a05fd900ce2c3b82d964d6e77.css" integrity="sha256-5DkmZXTYI1B7JIoI/GJCba9FKFoF/ZAM4sO4LZZNbnc=">
+<link rel="stylesheet" href="/css/frame.min.93e11f2aab89cd8195f17e56d143104af25048d399c5993cf2a6cecdcfc087ea.css" integrity="sha256-k&#43;EfKquJzYGV8X5W0UMQSvJQSNOZxZk88qbOzc/Ah&#43;o=">
+<link rel="stylesheet" href="/css/zoom.min.280f3512b5ba61883c229d2698ca6943481f557686d79860fcb986c945d05220.css" integrity="sha256-KA81ErW6YYg8Ip0mmMppQ0gfVXaG15hg/LmGyUXQUiA=">
+<link rel="stylesheet" href="/css/reader.min.789f779ffe40133d6e26236348d30d2bfdca16fcac55f0d39173ea431d73133a.css" integrity="sha256-eJ93n/5AEz1uJiNjSNMNK/3KFvysVfDTkXPqQx1zEzo=">
+<link rel="stylesheet" href="/css/listing.min.e01fc8a4562573a3e0b69416c1fc106b7ead5f9345e4663eaa02806a68693f2d.css" integrity="sha256-4B/IpFYlc6PgtpQWwfwQa36tX5NF5GY&#43;qgKAamhpPy0="><meta property="og:url" content="http://localhost:1313/post/numpy-basic/">
 	<meta property="og:site_name" content="Bigshans&#39; Blog">
 	<meta property="og:title" content="numpy 基础">
 	<meta property="og:description" content="numpy 几乎可以说是 python 矩阵计算的基础库了，众多大数据处理框架都引用了它。因此，如果我们有意向大数据前进，我们必不可不面对它。
@@ -57,6 +63,7 @@
     <a class="skip-link" href="#main">跳到正文</a><header class="site-header">
   <div class="wrap header-inner">
     <a class="brand" href="/" aria-label="Bigshans&#39; Blog">
+      <span class="brand-icon" aria-hidden="true"></span>
       <span class="brand-text">Bigshans&#39; Blog</span>
     </a>
     <nav class="site-nav" aria-label="主导航">
@@ -100,12 +107,23 @@
       <div class="wrap"><div class="post-layout has-toc">
     <article class="post">
       <header class="post-header">
-        <h1>numpy 基础</h1>
-        <div class="post-meta">
-          <span class="post-meta-cats"><a href="/categories/%E6%9C%BA%E5%99%A8%E5%AD%A6%E4%B9%A0/">机器学习</a></span>
+        <p class="eyebrow post-eyebrow">
           <span>2021-10-22</span>
-          <span>1294 字</span>
-          <span>3 分钟</span>
+          <span class="post-eyebrow-cats"><a href="/categories/%E6%9C%BA%E5%99%A8%E5%AD%A6%E4%B9%A0/">机器学习</a></span>
+        </p>
+        <div class="post-title-row">
+          <h1>numpy 基础</h1>
+          <div class="post-title-meta">
+            <span>1294 字</span>
+            <span>3 分钟</span>
+          </div>
+        </div>
+        <div class="post-meta">
+          <ul class="tag-list post-meta-tags">
+            <li><a href="/tags/python/"># Python</a></li>
+            <li><a href="/tags/numpy/"># Numpy</a></li>
+            <li><a href="/tags/%E6%9C%BA%E5%99%A8%E5%AD%A6%E4%B9%A0/"># 机器学习</a></li>
+          </ul>
         </div>
       </header>
       <details class="toc">
@@ -224,14 +242,8 @@
 <p>写这篇文章的主要目的是为了整理最近所学的。最近看机器学习、数据分析的内容比较多，这样将学习转化为文章、从学到教的角色转变更有利于对这些内容的深入理解，至少我体验来看是不错的。</p>
 
       </div>
-
       <div class="post-finial" aria-hidden="true"></div>
       <footer class="post-footer">
-        <ul class="tag-list">
-          <li><a href="/tags/python/"># Python</a></li>
-          <li><a href="/tags/numpy/"># Numpy</a></li>
-          <li><a href="/tags/%E6%9C%BA%E5%99%A8%E5%AD%A6%E4%B9%A0/"># 机器学习</a></li>
-        </ul>
         <nav class="post-nav" aria-label="相邻文章">
           <a class="prev" href="/post/different-command-read-between-zsh-and-bash/">
             <span class="nav-label">← 上一篇</span>
@@ -245,6 +257,7 @@
       </footer>
     </article>
     <aside class="post-toc" aria-label="文章目录">
+      <p class="eyebrow post-toc-label">目录</p>
       <nav id="TableOfContentsSide">
   <ul>
     <li><a href="#预备前提">预备前提</a></li>
@@ -304,5 +317,6 @@
   }
 </script>
 <script src="/js/main.min.0409c3d2a41c0b1ff7f7389e5db4929f931096d9815274c22a66ef449dff30fd.js" integrity="sha256-BAnD0qQcCx/39zieXbSSn5MQltmBUnTCKmbvRJ3/MP0=" defer></script>
+    <script src="/js/zoom.min.4454122a15c82d54ee2f69432ba22d38df3453d1f19546b3bb2b4287c6b18766.js" integrity="sha256-RFQSKhXILVTuL2lDK6ItON80U9HxlUazuytCh8axh2Y=" defer></script>
   </body>
 </html>

@@ -1,15 +1,16 @@
 <!doctype html>
 <html lang="zh-CN">
-  <head><meta charset="utf-8">
+  <head><script src="/livereload.js?mindelay=10&amp;v=2&amp;port=1313&amp;path=livereload" data-no-instant defer></script><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Posts · Bigshans&#39; Blog</title>
 <meta name="description" content="记录技术、阅读与生活。">
 <meta name="author" content="bigshans">
 <meta name="generator" content="Hugo 0.174.0-DEV">
-<link rel="canonical" href="https://bigshans.github.io/post/">
-<link rel="alternate" type="application/rss+xml" href="https://bigshans.github.io/post/index.xml" title="Bigshans&#39; Blog">
+<link rel="canonical" href="http://localhost:1313/post/">
+<link rel="alternate" type="application/rss+xml" href="http://localhost:1313/post/index.xml" title="Bigshans&#39; Blog">
 <link rel="preload" href="/fonts/apple-chancery-webfont.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/fonts/newsreader-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <link rel="icon" type="image/png" sizes="64x64" href="/favicon.png">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="sitemap" type="application/xml" href="/sitemap.xml">
@@ -31,12 +32,18 @@
     }, 1500);
   })();
 </script>
-<link rel="stylesheet" href="/css/main.min.78abc0ca3e1a19f24f2110fdb033a7e930f6c5208458564e0b11d1c42072e437.css" integrity="sha256-eKvAyj4aGfJPIRD9sDOn6TD2xSCEWFZOCxHRxCBy5Dc=">
+<link rel="stylesheet" href="/css/main.min.32551834cc4ab3f57569565d6163047c500e0358d757b7d90f96dc3f00dc97b3.css" integrity="sha256-MlUYNMxKs/V1aVZdYWMEfFAOA1jXV7fZD5bcPwDcl7M=">
+<link rel="stylesheet" href="/css/deconstruct.min.e439266574d823507b248a08fc62426daf45285a05fd900ce2c3b82d964d6e77.css" integrity="sha256-5DkmZXTYI1B7JIoI/GJCba9FKFoF/ZAM4sO4LZZNbnc=">
+<link rel="stylesheet" href="/css/frame.min.93e11f2aab89cd8195f17e56d143104af25048d399c5993cf2a6cecdcfc087ea.css" integrity="sha256-k&#43;EfKquJzYGV8X5W0UMQSvJQSNOZxZk88qbOzc/Ah&#43;o=">
+<link rel="stylesheet" href="/css/zoom.min.280f3512b5ba61883c229d2698ca6943481f557686d79860fcb986c945d05220.css" integrity="sha256-KA81ErW6YYg8Ip0mmMppQ0gfVXaG15hg/LmGyUXQUiA=">
+<link rel="stylesheet" href="/css/reader.min.789f779ffe40133d6e26236348d30d2bfdca16fcac55f0d39173ea431d73133a.css" integrity="sha256-eJ93n/5AEz1uJiNjSNMNK/3KFvysVfDTkXPqQx1zEzo=">
+<link rel="stylesheet" href="/css/listing.min.e01fc8a4562573a3e0b69416c1fc106b7ead5f9345e4663eaa02806a68693f2d.css" integrity="sha256-4B/IpFYlc6PgtpQWwfwQa36tX5NF5GY&#43;qgKAamhpPy0=">
 </head>
   <body>
     <a class="skip-link" href="#main">跳到正文</a><header class="site-header">
   <div class="wrap header-inner">
     <a class="brand" href="/" aria-label="Bigshans&#39; Blog">
+      <span class="brand-icon" aria-hidden="true"></span>
       <span class="brand-text">Bigshans&#39; Blog</span>
     </a>
     <nav class="site-nav" aria-label="主导航">
@@ -93,7 +100,11 @@
       <ul>
         <li data-reveal style="--d: 0ms">
           <time class="post-date" datetime="2026-03-04">03-04</time>
-          <a class="post-link" href="/post/vue_s_reactive/">Vue 的响应式原理</a>
+          <div class="post-entry">
+            <a class="post-link" href="/post/vue_s_reactive/">Vue 的响应式原理</a>
+            <p class="post-summary">Vue 3 使用 Proxy 是一大创举，它成功解决了 Vue 2 无法追踪新增属性的问题。不过，仅仅是如此吗？不如我们用简单的代码实现一个 reactive 看看。
+function reactive(target) …</p>
+          </div>
         </li>
       </ul>
     </section>
@@ -105,7 +116,11 @@
       <ul>
         <li data-reveal style="--d: 0ms">
           <time class="post-date" datetime="2025-12-29">12-29</time>
-          <a class="post-link" href="/post/2025%E5%B9%B4%E5%B9%B4%E7%BB%88%E6%80%BB%E7%BB%93/">2025年年终总结</a>
+          <div class="post-entry">
+            <a class="post-link" href="/post/2025%E5%B9%B4%E5%B9%B4%E7%BB%88%E6%80%BB%E7%BB%93/">2025年年终总结</a>
+            <p class="post-summary">除开年终总结，今年没有写文章，连年中总结也没有写，但年终总结还是要写的。
+今年过得不好，本以为去年是低谷了，但没想到还能更低。人一旦能够吃苦，遂有更多的苦可以吃。今年我没怎么关注技术了，这大概也是我没有写技术文章的原因。 …</p>
+          </div>
         </li>
       </ul>
     </section>
@@ -117,27 +132,49 @@
       <ul>
         <li data-reveal style="--d: 0ms">
           <time class="post-date" datetime="2024-12-29">12-29</time>
-          <a class="post-link" href="/post/2024%E5%B9%B4%E5%B9%B4%E7%BB%88%E6%80%BB%E7%BB%93/">2024 年年终总结</a>
+          <div class="post-entry">
+            <a class="post-link" href="/post/2024%E5%B9%B4%E5%B9%B4%E7%BB%88%E6%80%BB%E7%BB%93/">2024 年年终总结</a>
+            <p class="post-summary">距离上一次写博客已经有半年之久了，没写也无别的原因，纯粹是没动力。
+今年过得并不好，原本以为去年是最糟的，没想到今年开年还能给我惊喜。从正泰离职后，休息一段时间，找到一份新工作，原本以为可以就此安定了，结果却遇到一系列糟 …</p>
+          </div>
         </li>
         <li data-reveal style="--d: 40ms">
           <time class="post-date" datetime="2024-05-03">05-03</time>
-          <a class="post-link" href="/post/pnpm-with-monorepo/">使用 pnpm 管理 monorepo</a>
+          <div class="post-entry">
+            <a class="post-link" href="/post/pnpm-with-monorepo/">使用 pnpm 管理 monorepo</a>
+            <p class="post-summary">心血来潮使用 pnpm 将项目改为了 monorepo 的结构。最重要的是 pnpm-workspace.yaml 文件，我们可以简单写一个放到根目录下面：
+packages: - packages/** 这代表在目录 …</p>
+          </div>
         </li>
         <li data-reveal style="--d: 80ms">
           <time class="post-date" datetime="2024-05-03">05-03</time>
-          <a class="post-link" href="/post/use-meta-only-for-plasma/">在 plasma 上使用 Meta 打开开始菜单</a>
+          <div class="post-entry">
+            <a class="post-link" href="/post/use-meta-only-for-plasma/">在 plasma 上使用 Meta 打开开始菜单</a>
+            <p class="post-summary">使用 Meta 打开开始菜单是一个非常方便的功能，最早在 Plasma 上，可以使用 ksuperkey 来实现。不过 ksuperkey 仅支持 X11 ，在 Plasma on Wayland 就失去作用了。不过 …</p>
+          </div>
         </li>
         <li data-reveal style="--d: 120ms">
           <time class="post-date" datetime="2024-03-24">03-24</time>
-          <a class="post-link" href="/post/fabric-on-node/">在 Node 上使用 FabricJs</a>
+          <div class="post-entry">
+            <a class="post-link" href="/post/fabric-on-node/">在 Node 上使用 FabricJs</a>
+            <p class="post-summary">最近开发项目用到 FabricJs ，记录一下使用的坑点。FabricJs 的文档非常难用，许多关键的点都没有讲。FabricJs 的 TypeScript 类型标注也非常难用，经常货不对板，跟文档不一致，跟用例也不一致 …</p>
+          </div>
         </li>
         <li data-reveal style="--d: 160ms">
           <time class="post-date" datetime="2024-02-16">02-16</time>
-          <a class="post-link" href="/post/coc-delance/">使用 coc 配置 @delance/runtime</a>
+          <div class="post-entry">
+            <a class="post-link" href="/post/coc-delance/">使用 coc 配置 @delance/runtime</a>
+            <p class="post-summary">首先需要安装 delance-langserver。
+npm install @delance/runtime 安装完成，第一次使用时报错，通过阅读源码发现是因为第一次安装需要连接网络。由于需要翻墙，所以加个代理即可。直 …</p>
+          </div>
         </li>
         <li data-reveal style="--d: 200ms">
           <time class="post-date" datetime="2024-01-28">01-28</time>
-          <a class="post-link" href="/post/dl-google-host/">修改 hosts 加速访问 dl.google.com</a>
+          <div class="post-entry">
+            <a class="post-link" href="/post/dl-google-host/">修改 hosts 加速访问 dl.google.com</a>
+            <p class="post-summary">https://dl.google.com 是 Android Studio 下载 Android SDK 的网站，国内有个镜像可以用。我们通过修改 hosts 文件让 Android Studio 去镜像站下载。
+首先 …</p>
+          </div>
         </li>
       </ul>
     </section>
@@ -149,111 +186,211 @@
       <ul>
         <li data-reveal style="--d: 0ms">
           <time class="post-date" datetime="2023-12-29">12-29</time>
-          <a class="post-link" href="/post/how-to-install-betterfox-on-android-firefox-using-adb/">如何使用 adb 将 Betterfox 安装到 Firefox Android 上</a>
+          <div class="post-entry">
+            <a class="post-link" href="/post/how-to-install-betterfox-on-android-firefox-using-adb/">如何使用 adb 将 Betterfox 安装到 Firefox Android 上</a>
+            <p class="post-summary">最近使用了 Betterfox 优化了我的 Firefox 效果相当不错。在性能上表现得比之前默认的配置好。在 Betterfox 的 issue 里，有人提到了可以安装 Betterfox 到安卓手机的 Firefox …</p>
+          </div>
         </li>
         <li data-reveal style="--d: 40ms">
           <time class="post-date" datetime="2023-12-14">12-14</time>
-          <a class="post-link" href="/post/%E5%86%99%E5%9C%A8%E5%B9%B4%E7%BB%88%E4%B9%8B%E5%89%8D/">写在年终之前</a>
+          <div class="post-entry">
+            <a class="post-link" href="/post/%E5%86%99%E5%9C%A8%E5%B9%B4%E7%BB%88%E4%B9%8B%E5%89%8D/">写在年终之前</a>
+            <p class="post-summary">这是写在年终之前的一片博文，是年终总结性质，因为我年末可能来不及写总结了。
+工作 今年过得并不开心，年初上家公司内部办公室政治，人员流动走了一大批人，而我也差不多也是那时候走的。上家公司经营每况愈下，技术部门也日渐紧缩， …</p>
+          </div>
         </li>
         <li data-reveal style="--d: 80ms">
           <time class="post-date" datetime="2023-10-14">10-14</time>
-          <a class="post-link" href="/post/curry/">函数柯里化</a>
+          <div class="post-entry">
+            <a class="post-link" href="/post/curry/">函数柯里化</a>
+            <p class="post-summary">函数柯里化是一种可以将函数转换为另一个函数的技巧，通常是用来减少函数参数的。
+用一个简单的例子以表示这种使用:
+function sum(a, b) { return a &#43; b; } const add1 = …</p>
+          </div>
         </li>
         <li data-reveal style="--d: 120ms">
           <time class="post-date" datetime="2023-08-06">08-06</time>
-          <a class="post-link" href="/post/bfc/">BFC 简述</a>
+          <div class="post-entry">
+            <a class="post-link" href="/post/bfc/">BFC 简述</a>
+            <p class="post-summary">BFC 指块格式上下文。格式上下文定义了一个元素内部如何排布，以及与外部元素间如何排布。BFC 即定义了块元素的格式上下文。
+默认情况下，&lt;html&gt; 为块格式上下文。块元素的子元素将按块排布，或者按行排布，如果出现混合 …</p>
+          </div>
         </li>
         <li data-reveal style="--d: 160ms">
           <time class="post-date" datetime="2023-08-04">08-04</time>
-          <a class="post-link" href="/post/d8%E7%BC%96%E8%AF%91%E8%A6%81%E7%82%B9/">d8 编译要点</a>
+          <div class="post-entry">
+            <a class="post-link" href="/post/d8%E7%BC%96%E8%AF%91%E8%A6%81%E7%82%B9/">d8 编译要点</a>
+            <p class="post-summary">d8 是 v8 提供的用以 debug v8 的 shell ，因为 v8 自身就是一个库，不提供 console 的实现。d8 会在编译 v8 时顺便实现，不过我只想编译 d8 。
+主要参考了 v81 文档和一篇博文 …</p>
+          </div>
         </li>
         <li data-reveal style="--d: 200ms">
           <time class="post-date" datetime="2023-07-23">07-23</time>
-          <a class="post-link" href="/post/buucft/">BUUCFT 题解</a>
+          <div class="post-entry">
+            <a class="post-link" href="/post/buucft/">BUUCFT 题解</a>
+            <p class="post-summary">娱乐性质，玩一玩。
+Linux Lab 使用 ssh 连接到靶机即可。
+ssh root@address -p port flag.txt 就放在根目录下面。
+BUUCFT 打开页面，首先给了一段代码。
+&lt;?php …</p>
+          </div>
         </li>
         <li data-reveal style="--d: 0ms">
           <time class="post-date" datetime="2023-07-13">07-13</time>
-          <a class="post-link" href="/post/obsidian-%E4%BD%BF%E7%94%A8%E4%BD%93%E9%AA%8C/">Obsidian 使用体验</a>
+          <div class="post-entry">
+            <a class="post-link" href="/post/obsidian-%E4%BD%BF%E7%94%A8%E4%BD%93%E9%AA%8C/">Obsidian 使用体验</a>
+            <p class="post-summary">因为已经用了一段时间的 Obsidian ，所以整体说一下，包括使用的手感和我自己的 workflow 。
+Obsidian 与 Logseq 同属于双链编辑器，我最早使用的是 Logseq ，因为 Obsidian 总 …</p>
+          </div>
         </li>
         <li data-reveal style="--d: 40ms">
           <time class="post-date" datetime="2023-05-03">05-03</time>
-          <a class="post-link" href="/post/%E8%B0%88%E6%95%99%E8%82%B2/">谈教育</a>
+          <div class="post-entry">
+            <a class="post-link" href="/post/%E8%B0%88%E6%95%99%E8%82%B2/">谈教育</a>
+            <p class="post-summary">对于应试教育，我的评价一直是烂中烂。现在越来越多的声音说，应试教育也有好处，什么为了更好的“阶级跃迁”，什么保证公平，把大家拉到同一起跑线上。我感觉就像这些话跟高考时候标语一样，什么“提高一分，干掉千人”？教育本身就是为 …</p>
+          </div>
         </li>
         <li data-reveal style="--d: 80ms">
           <time class="post-date" datetime="2023-05-02">05-02</time>
-          <a class="post-link" href="/post/%E7%9B%AE%E5%89%8D%E4%B8%BA%E6%AD%A2%E7%9A%84%E7%94%9F%E6%B4%BB/">目前为止的生活</a>
+          <div class="post-entry">
+            <a class="post-link" href="/post/%E7%9B%AE%E5%89%8D%E4%B8%BA%E6%AD%A2%E7%9A%84%E7%94%9F%E6%B4%BB/">目前为止的生活</a>
+            <p class="post-summary">真是好久没有在电脑上码字了。最近下腰部莫名的疼痛，去医院看了一下，说问题不大，开了一些药让我回去吃。现在差不多一周多了，好也是好得差不多了。但还是得吃完，因为还有些地方不利索。</p>
+          </div>
         </li>
         <li data-reveal style="--d: 120ms">
           <time class="post-date" datetime="2023-04-11">04-11</time>
-          <a class="post-link" href="/post/%E7%BA%BA%E7%BB%87%E5%B7%A5%E4%BA%BA%E7%9A%84%E6%AF%94%E5%96%BB/">纺织工人的比喻</a>
+          <div class="post-entry">
+            <a class="post-link" href="/post/%E7%BA%BA%E7%BB%87%E5%B7%A5%E4%BA%BA%E7%9A%84%E6%AF%94%E5%96%BB/">纺织工人的比喻</a>
+            <p class="post-summary">自从 ChatGPT 出现之后，纺织工人的这个比喻就不绝于耳。人们常用这个比喻来表达时代之洪流不可阻挡，而那些“纺织工人”不过是生产力进步不可避免的代价。
+首先，这个比喻是恰当的，但结论是有问题的。工业革命的工人砸机器， …</p>
+          </div>
         </li>
         <li data-reveal style="--d: 160ms">
           <time class="post-date" datetime="2023-03-13">03-13</time>
-          <a class="post-link" href="/post/dont-optimize-requirements-too-early/">不要过早地优化需求</a>
+          <div class="post-entry">
+            <a class="post-link" href="/post/dont-optimize-requirements-too-early/">不要过早地优化需求</a>
+            <p class="post-summary">开发界有一句话：“不要做过早优化。”这句话同样适用于产品经理。
+我们不应当认为用户的需求背后总存在一个根本性的需求，这会我把我们引入误区。比如我就要一份西红柿炒鸡蛋，你非要给我推销全自动做菜机器人，认为它符合我的需求，没 …</p>
+          </div>
         </li>
         <li data-reveal style="--d: 200ms">
           <time class="post-date" datetime="2023-03-12">03-12</time>
-          <a class="post-link" href="/post/attack-lab%E4%B8%80%E4%BA%8C%E9%A2%98%E9%A2%98%E8%A7%A3/">Attack Lab 一二题题解</a>
+          <div class="post-entry">
+            <a class="post-link" href="/post/attack-lab%E4%B8%80%E4%BA%8C%E9%A2%98%E9%A2%98%E8%A7%A3/">Attack Lab 一二题题解</a>
+            <p class="post-summary">最近看深入理解计算机系统的视频，对他们的 Attack Lab 非常感兴趣，于是就找到程序做了一下，感觉还是蛮有意思的。代码和程序需要在 cmu 的网站上下载。下载后解压就可以开始做题了。</p>
+          </div>
         </li>
         <li data-reveal style="--d: 0ms">
           <time class="post-date" datetime="2023-02-28">02-28</time>
-          <a class="post-link" href="/post/open-link-in-lazada-app/">在 Lazada App 里面打开链接</a>
+          <div class="post-entry">
+            <a class="post-link" href="/post/open-link-in-lazada-app/">在 Lazada App 里面打开链接</a>
+            <p class="post-summary">由于需要爬 Lazada 的销量信息，所以我不得不在手机上进行爬虫。麻烦的是，PC 的链接虽然可以在移动端打开，但不能跳转进 App ， App 分享的链接虽然可以跳转，但让业务方在手机端复制分享链接再给到我，对他们而言 …</p>
+          </div>
         </li>
         <li data-reveal style="--d: 40ms">
           <time class="post-date" datetime="2023-02-26">02-26</time>
-          <a class="post-link" href="/post/%E9%87%8D%E8%A3%85arch/">重装 arch</a>
+          <div class="post-entry">
+            <a class="post-link" href="/post/%E9%87%8D%E8%A3%85arch/">重装 arch</a>
+            <p class="post-summary">昨天 KDE 不知道什么原因滚挂了，于是我决定重装系统。最近 KDE 在我的机子上经常崩溃，我也不想修了，因为真的修不起来。距离上一次重装不知道什么时候了，但 Arch 的稳定程度其实是可以的，只要你不是故意去 Arch …</p>
+          </div>
         </li>
         <li data-reveal style="--d: 80ms">
           <time class="post-date" datetime="2023-02-25">02-25</time>
-          <a class="post-link" href="/post/%E4%B8%80%E5%BF%83%E6%84%81%E8%B0%A2%E5%A6%82%E6%9E%AF%E5%85%B0/">一心愁谢如枯兰</a>
+          <div class="post-entry">
+            <a class="post-link" href="/post/%E4%B8%80%E5%BF%83%E6%84%81%E8%B0%A2%E5%A6%82%E6%9E%AF%E5%85%B0/">一心愁谢如枯兰</a>
+            <p class="post-summary">说来也不怕别人笑话，我这个就是很容易被别人好意欺骗，到头来总是被当作枪。来这家公司三年，感觉自己当初要是能再明白点，再决绝点，不至于在此痛苦三年。</p>
+          </div>
         </li>
         <li data-reveal style="--d: 120ms">
           <time class="post-date" datetime="2023-02-23">02-23</time>
-          <a class="post-link" href="/post/tcp%E7%9A%84%E6%8F%A1%E6%89%8B%E5%92%8C%E6%8C%A5%E6%89%8B/">TCP 的握手和挥手</a>
+          <div class="post-entry">
+            <a class="post-link" href="/post/tcp%E7%9A%84%E6%8F%A1%E6%89%8B%E5%92%8C%E6%8C%A5%E6%89%8B/">TCP 的握手和挥手</a>
+            <p class="post-summary">TCP 的握手和挥手想必很多人都已经很熟悉了，“三次握手”和“四次挥手”在面试的时候几乎都是八股文了。光是背这个的话，着实了无趣味。我们可以通过 tcpdump 和 wireshark 来看整个过程。</p>
+          </div>
         </li>
         <li data-reveal style="--d: 160ms">
           <time class="post-date" datetime="2023-02-18">02-18</time>
-          <a class="post-link" href="/post/sethtml/">如何正确的替换 HTML</a>
+          <div class="post-entry">
+            <a class="post-link" href="/post/sethtml/">如何正确的替换 HTML</a>
+            <p class="post-summary">算是私人页的一个 BUG ，之前没有注意到。使用 innerHTML 进行替换后，替换内容内所有的 script 都失效了，这是符合浏览器预期的，可见 MDN 。
+Although this may look like …</p>
+          </div>
         </li>
         <li data-reveal style="--d: 200ms">
           <time class="post-date" datetime="2023-02-17">02-17</time>
-          <a class="post-link" href="/post/private-blog-page/">如何在 Hugo 上实现私人加密页</a>
+          <div class="post-entry">
+            <a class="post-link" href="/post/private-blog-page/">如何在 Hugo 上实现私人加密页</a>
+            <p class="post-summary">做了一些更新，现在把 private 单独放到一个路径下面，同时把私人也从 post 列表移除，从另一个地址进去。如此页面的观感就好多了。同时也对整个处理的过程进行了大幅修改，重写了原来的 script 脚本，并用 …</p>
+          </div>
         </li>
         <li data-reveal style="--d: 0ms">
           <time class="post-date" datetime="2023-02-16">02-16</time>
-          <a class="post-link" href="/post/core-js%E7%9A%84%E5%85%AC%E5%9C%B0%E6%82%B2%E5%89%A7/">core-js 的公地悲剧</a>
+          <div class="post-entry">
+            <a class="post-link" href="/post/core-js%E7%9A%84%E5%85%AC%E5%9C%B0%E6%82%B2%E5%89%A7/">core-js 的公地悲剧</a>
+            <p class="post-summary">看完 core-js 作者的长文后，有感而发，写一点文字。
+core-js 面临的问题是，由大多数人共享的东西，得到越少人的照顾。我现在依旧可以看到一些言论，对于作者这样讨钱，当初就不应该开源，或者协议选得不对。在 …</p>
+          </div>
         </li>
         <li data-reveal style="--d: 40ms">
           <time class="post-date" datetime="2023-02-15">02-15</time>
-          <a class="post-link" href="/post/%E8%B0%88%E8%B0%88rpa/">谈谈 RPA</a>
+          <div class="post-entry">
+            <a class="post-link" href="/post/%E8%B0%88%E8%B0%88rpa/">谈谈 RPA</a>
+            <p class="post-summary">最近 RPA 用得比较多，我谈一下这个。
+RPA 在办公室自动化方面应用极广，而对应的软件在 Windows 上也是遍地开花。为什么是在 Windows 上呢？原因也很好理解，因为 Windows 在办公方面用得最多，一 …</p>
+          </div>
         </li>
         <li data-reveal style="--d: 80ms">
           <time class="post-date" datetime="2023-02-09">02-09</time>
-          <a class="post-link" href="/post/node%E4%BA%8B%E4%BB%B6%E5%BE%AA%E7%8E%AF/">Node 事件循环</a>
+          <div class="post-entry">
+            <a class="post-link" href="/post/node%E4%BA%8B%E4%BB%B6%E5%BE%AA%E7%8E%AF/">Node 事件循环</a>
+            <p class="post-summary">JavaScript 是一门和事件循环结合非常紧密的语言，它最早出现在浏览器上，因为 JavaScript 为了保持 DOM 与操作相分离，同时协调浏览器上的各种资源，因而不得不有一个总线去处理，这个总线就是事件循环。 …</p>
+          </div>
         </li>
         <li data-reveal style="--d: 120ms">
           <time class="post-date" datetime="2023-02-05">02-05</time>
-          <a class="post-link" href="/post/%E5%B0%8F%E5%85%AC%E5%8F%B8%E7%9A%84%E7%8B%82%E5%A6%84%E8%87%AA%E5%A4%A7/">小公司的狂妄自大</a>
+          <div class="post-entry">
+            <a class="post-link" href="/post/%E5%B0%8F%E5%85%AC%E5%8F%B8%E7%9A%84%E7%8B%82%E5%A6%84%E8%87%AA%E5%A4%A7/">小公司的狂妄自大</a>
+            <p class="post-summary">一些大厂出来的人会一种错觉，以为自己离开了大厂仍能干一番事业。尤其是一些领导层，以为自己有一些人脉，似乎就可以登天。殊不知自己离开了大厂什么都不是。所谓的人脉，也不过是一些能够把自己当作工具出卖的机会。</p>
+          </div>
         </li>
         <li data-reveal style="--d: 160ms">
           <time class="post-date" datetime="2023-02-04">02-04</time>
-          <a class="post-link" href="/post/%E4%BF%AE%E5%A4%8Dplasma%E5%85%A8%E5%B1%80%E5%BF%AB%E6%8D%B7%E9%94%AE%E6%97%A0%E6%B3%95%E8%AE%BE%E7%BD%AE/">修复plasma全局快捷键无法设置</a>
+          <div class="post-entry">
+            <a class="post-link" href="/post/%E4%BF%AE%E5%A4%8Dplasma%E5%85%A8%E5%B1%80%E5%BF%AB%E6%8D%B7%E9%94%AE%E6%97%A0%E6%B3%95%E8%AE%BE%E7%BD%AE/">修复plasma全局快捷键无法设置</a>
+            <p class="post-summary">起因是不知道什么时候，我打开 Plasma 的快捷键设置时，全局设置总是报错，但虽然报错，全局快捷键亦然很好使。
+经过我一番努力的探索，我终于发现了问题所在。
+可以参考以下的帖子： …</p>
+          </div>
         </li>
         <li data-reveal style="--d: 200ms">
           <time class="post-date" datetime="2023-01-13">01-13</time>
-          <a class="post-link" href="/post/css-box/">CSS 盒子模型</a>
+          <div class="post-entry">
+            <a class="post-link" href="/post/css-box/">CSS 盒子模型</a>
+            <p class="post-summary">一个 HTML 文档在浏览器内将会被解析为一棵文档树，这是众所周知的。 CSS 的盒子模型则描述了文档上的每一个节点所生成的模型，这是 CSS 布局排版的基础。
+标准盒型 每一个盒子都一块内容（content）区域，围绕 …</p>
+          </div>
         </li>
         <li data-reveal style="--d: 0ms">
           <time class="post-date" datetime="2023-01-10">01-10</time>
-          <a class="post-link" href="/post/css%E4%B8%89%E6%A0%8F%E5%B8%83%E5%B1%80/">CSS 三栏布局</a>
+          <div class="post-entry">
+            <a class="post-link" href="/post/css%E4%B8%89%E6%A0%8F%E5%B8%83%E5%B1%80/">CSS 三栏布局</a>
+            <p class="post-summary">三栏布局是比较经典的 CSS 布局，特点就是中间内容自适应，首先渲染，其次左右内容大小保持不变分布两旁。结构上打破了一般意义上的左中右的顺序，变成了中左右的顺序，但视觉展示仍然要求是左中右的布局，于是，如何将中间内容放回 …</p>
+          </div>
         </li>
         <li data-reveal style="--d: 40ms">
           <time class="post-date" datetime="2023-01-08">01-08</time>
-          <a class="post-link" href="/post/vuejs%E8%AE%BE%E8%AE%A1%E4%B8%8E%E5%AE%9E%E7%8E%B0%E8%AF%BB%E4%B9%A6%E7%AC%94%E8%AE%B0/">《Vuejs设计与实现》读书笔记</a>
+          <div class="post-entry">
+            <a class="post-link" href="/post/vuejs%E8%AE%BE%E8%AE%A1%E4%B8%8E%E5%AE%9E%E7%8E%B0%E8%AF%BB%E4%B9%A6%E7%AC%94%E8%AE%B0/">《Vuejs设计与实现》读书笔记</a>
+            <p class="post-summary">第二篇 响应系统 第四章 响应系统的作用与实现 设计完善的响应式系统 借助 Proxy ，我们实现一个基本的响应式系统。书中代码我改成可以在 Node 中运行的代码了。
+const bucket = new Set(); …</p>
+          </div>
         </li>
         <li data-reveal style="--d: 80ms">
           <time class="post-date" datetime="2023-01-07">01-07</time>
-          <a class="post-link" href="/post/%E8%B0%88%E8%AE%B8%E7%AB%8B%E5%BF%97/">谈许立志</a>
+          <div class="post-entry">
+            <a class="post-link" href="/post/%E8%B0%88%E8%AE%B8%E7%AB%8B%E5%BF%97/">谈许立志</a>
+            <p class="post-summary">最近在读许立志的诗，他的诗集《新的一天》。他离去的太早了，诗集还很粗糙，来不及打磨，但纵使如此，也有些诗的力量仍力透纸背，字字泣血。我最喜欢他的三首诗，《我谈到血》、《我咽下一枚铁做的月亮》和《夜班》。</p>
+          </div>
         </li>
       </ul>
     </section>
@@ -265,259 +402,497 @@
       <ul>
         <li data-reveal style="--d: 0ms">
           <time class="post-date" datetime="2022-12-28">12-28</time>
-          <a class="post-link" href="/post/2022%E5%B9%B4%E5%B9%B4%E7%BB%88%E6%80%BB%E7%BB%93/">2022 年年终总结</a>
+          <div class="post-entry">
+            <a class="post-link" href="/post/2022%E5%B9%B4%E5%B9%B4%E7%BB%88%E6%80%BB%E7%BB%93/">2022 年年终总结</a>
+            <p class="post-summary">看看去年写年终总结的时间，差不多是同一时刻。年末国内终于放开封控了，我也“有幸”感染了新冠，过去差不多一周了，咳嗽鼻塞还没好。现在感觉其实有点像咽喉炎鼻炎发作，真不知道什么时候是个头啊！</p>
+          </div>
         </li>
         <li data-reveal style="--d: 40ms">
           <time class="post-date" datetime="2022-12-27">12-27</time>
-          <a class="post-link" href="/post/%E9%98%B3%E4%BA%86%E4%B9%8B%E5%90%8E/">阳了之后</a>
+          <div class="post-entry">
+            <a class="post-link" href="/post/%E9%98%B3%E4%BA%86%E4%B9%8B%E5%90%8E/">阳了之后</a>
+            <p class="post-summary">大约是在上周三晚上，感觉鼻子喉咙不大对劲儿，然后推测大抵是阳了。第二天硬着头皮去上班，上午还没结束就撑不住了，感觉回家去休息。同时给了我两粒感康，但我到最后也没有吃。</p>
+          </div>
         </li>
         <li data-reveal style="--d: 80ms">
           <time class="post-date" datetime="2022-12-16">12-16</time>
-          <a class="post-link" href="/post/tagged-template-string/">JavaScript 的标签模板字符串</a>
+          <div class="post-entry">
+            <a class="post-link" href="/post/tagged-template-string/">JavaScript 的标签模板字符串</a>
+            <p class="post-summary">标签模板是个看起来很 Magic 的语法，写起来像是这样。
+console.log`Hello, World!`; // Output: [&#34;Hello, World!&#34;] 实际上，这里的模板标签被转换成这样的一句调用。 …</p>
+          </div>
         </li>
         <li data-reveal style="--d: 120ms">
           <time class="post-date" datetime="2022-12-15">12-15</time>
-          <a class="post-link" href="/post/await%E7%9A%84%E8%83%8C%E5%90%8E/">await 的背后</a>
+          <div class="post-entry">
+            <a class="post-link" href="/post/await%E7%9A%84%E8%83%8C%E5%90%8E/">await 的背后</a>
+            <p class="post-summary">我们一般会认为 async/await 是 Promise 的语法糖，实际上也没有错。但在 Node 10 的时候，一个 await 会产生三个微任务，导致单个 await 的性能远不如 Promise ，但在 Node …</p>
+          </div>
         </li>
         <li data-reveal style="--d: 160ms">
           <time class="post-date" datetime="2022-12-12">12-12</time>
-          <a class="post-link" href="/post/%E7%94%A8node%E5%AE%9E%E7%8E%B0%E4%B8%80%E4%B8%AA%E7%AE%80%E5%8D%95%E7%9A%84http%E4%BB%A3%E7%90%86/">用 node 实现一个简单的 http 代理</a>
+          <div class="post-entry">
+            <a class="post-link" href="/post/%E7%94%A8node%E5%AE%9E%E7%8E%B0%E4%B8%80%E4%B8%AA%E7%AE%80%E5%8D%95%E7%9A%84http%E4%BB%A3%E7%90%86/">用 node 实现一个简单的 http 代理</a>
+            <p class="post-summary">http 代理可分为两种，一种是普通的代理，作为中间人传递两边的信息；另一种则是隧道的方式。
+普通代理 const http = require(&#39;http&#39;); const url = require(&#39;url&#39;); …</p>
+          </div>
         </li>
         <li data-reveal style="--d: 200ms">
           <time class="post-date" datetime="2022-11-21">11-21</time>
-          <a class="post-link" href="/post/%E8%AF%97/">诗</a>
+          <div class="post-entry">
+            <a class="post-link" href="/post/%E8%AF%97/">诗</a>
+            <p class="post-summary">一些无题诗。
+一 世界，把我杀了吧！
+把我的血
+我的内脏，还有骨骼
+哦，我的心，我的心哟！
+喂给尚还在腐烂的泥土
+喂给尚还在饥饿的蛆虫
+喂给尚已死去，已干净的生灵
+钟声已到，不要留恋
+天空已开，雨水降下
+还要再下个一千年</p>
+          </div>
         </li>
         <li data-reveal style="--d: 0ms">
           <time class="post-date" datetime="2022-11-19">11-19</time>
-          <a class="post-link" href="/post/%E4%B8%AD%E6%96%87%E7%BC%96%E7%A8%8B%E4%B8%8D%E8%BF%87%E6%98%AF%E5%8F%A6%E4%B8%80%E7%A7%8D%E7%BC%96%E7%A8%8B%E8%AF%AD%E8%A8%80%E6%96%87%E5%AD%A6%E5%8C%96/">中文编程不过是另一种编程语言文学化</a>
+          <div class="post-entry">
+            <a class="post-link" href="/post/%E4%B8%AD%E6%96%87%E7%BC%96%E7%A8%8B%E4%B8%8D%E8%BF%87%E6%98%AF%E5%8F%A6%E4%B8%80%E7%A7%8D%E7%BC%96%E7%A8%8B%E8%AF%AD%E8%A8%80%E6%96%87%E5%AD%A6%E5%8C%96/">中文编程不过是另一种编程语言文学化</a>
+            <p class="post-summary">中文编程不过是另一种编程语言文学化。
+首先，中文编程强调用中文是为了解决代码的可读性问题，这与编程语言文学化的思路不谋而合。
+英语母语者在用英语编程时，可能并不像某些中文编程爱好者所想的那么容易。首先，所谓的英文编程，也 …</p>
+          </div>
         </li>
         <li data-reveal style="--d: 40ms">
           <time class="post-date" datetime="2022-11-13">11-13</time>
-          <a class="post-link" href="/post/how-to-increase-krunner-font/">如何放大 Krunner 的字体</a>
+          <div class="post-entry">
+            <a class="post-link" href="/post/how-to-increase-krunner-font/">如何放大 Krunner 的字体</a>
+            <p class="post-summary">最近 Plasma 不是很稳，于是我切换到了 Xfce 下避难。由于前我一直用的是 Plasma ，很多软件我还是习惯用 KDE ，所以 Krunner 我用的非常习惯。
+Krunner 的字体在 Plasma 下表现不 …</p>
+          </div>
         </li>
         <li data-reveal style="--d: 80ms">
           <time class="post-date" datetime="2022-10-17">10-17</time>
-          <a class="post-link" href="/post/%E5%AF%B9%E6%84%8F%E8%A7%81%E7%9A%84%E5%81%8F%E8%A7%81/">对意见的偏见</a>
+          <div class="post-entry">
+            <a class="post-link" href="/post/%E5%AF%B9%E6%84%8F%E8%A7%81%E7%9A%84%E5%81%8F%E8%A7%81/">对意见的偏见</a>
+            <p class="post-summary">鄙夷意见的传统从巴门尼德就开始了，认为“存在者存在，不存在者不存在”。但这里显然有一个元认识问题，为什么存在者可以被意识，而不存在者也被意识了呢？显然，这个问题很少有哲学家触及，因为这几乎是一个悖伦。如果说意识的认识并不 …</p>
+          </div>
         </li>
         <li data-reveal style="--d: 120ms">
           <time class="post-date" datetime="2022-10-02">10-02</time>
-          <a class="post-link" href="/post/a-critique-of-gnu/">对 GNU 的批判</a>
+          <div class="post-entry">
+            <a class="post-link" href="/post/a-critique-of-gnu/">对 GNU 的批判</a>
+            <p class="post-summary">谈及 GNU ，我们总是称赞他们在过去，铸就了现代互联网的基础，但至于现在，则成了一种小众的趣味。这个问题比较复杂，简单来说，就是个人自由主义在面对资本主义的妥协性。虽然，我们不能整体说，是因为 GNU 的问题，但这并不 …</p>
+          </div>
         </li>
         <li data-reveal style="--d: 160ms">
           <time class="post-date" datetime="2022-09-29">09-29</time>
-          <a class="post-link" href="/post/postgre-inheritance/">PostgreSQL 继承的实现</a>
+          <div class="post-entry">
+            <a class="post-link" href="/post/postgre-inheritance/">PostgreSQL 继承的实现</a>
+            <p class="post-summary">PostgreSQL 的继承一般都被用来分区。 PostgreSQL 的分区实际上就是用继承实现的，硬要对比起来，就是继承要比单纯分区要灵活很多。
+PostgreSQL 继承之后，子表和父表是两张表，仅仅具有一部分相同的 …</p>
+          </div>
         </li>
         <li data-reveal style="--d: 200ms">
           <time class="post-date" datetime="2022-09-09">09-09</time>
-          <a class="post-link" href="/post/konsole-emoji-show/">解决在 Konsole 下的 Emoji 展示问题</a>
+          <div class="post-entry">
+            <a class="post-link" href="/post/konsole-emoji-show/">解决在 Konsole 下的 Emoji 展示问题</a>
+            <p class="post-summary">解决方法很简单，就是配置 fontconfig 。同时，该方案也解决了在其他一些软件内 emoji 显示异常的问题，比如说 qv2ray 。
+这里借助 Noto Emoji 来处理。 Arch 下安装 …</p>
+          </div>
         </li>
         <li data-reveal style="--d: 0ms">
           <time class="post-date" datetime="2022-09-09">09-09</time>
-          <a class="post-link" href="/post/package-snap-to-pkg/">将 snap 打包成 AUR</a>
+          <div class="post-entry">
+            <a class="post-link" href="/post/package-snap-to-pkg/">将 snap 打包成 AUR</a>
+            <p class="post-summary">masscode 仅仅提供了 snap 包给 Linux 版，但我并不想使用 snap ，所以就想单独打包。由于 masscode 是 electron 应用，所以理论上只需要拿到 resources/app.asar …</p>
+          </div>
         </li>
         <li data-reveal style="--d: 40ms">
           <time class="post-date" datetime="2022-09-04">09-04</time>
-          <a class="post-link" href="/post/firefox-pwa/">使用 Firefox PWA</a>
+          <div class="post-entry">
+            <a class="post-link" href="/post/firefox-pwa/">使用 Firefox PWA</a>
+            <p class="post-summary">Firefox 很久之前就停止支持 PWA 了，但现在 SPA 蓬勃发展，很多所谓的应用不过是网页套壳罢了， PWA 能够更简单的将网页安装为应用，比起要在系统里塞数个 Electron ，我觉得好很多。</p>
+          </div>
         </li>
         <li data-reveal style="--d: 80ms">
           <time class="post-date" datetime="2022-09-03">09-03</time>
-          <a class="post-link" href="/post/%E6%9C%BA%E5%99%A8%E4%B8%8E%E4%BA%BA/">机器与人</a>
+          <div class="post-entry">
+            <a class="post-link" href="/post/%E6%9C%BA%E5%99%A8%E4%B8%8E%E4%BA%BA/">机器与人</a>
+            <p class="post-summary">当 AI 将触手伸向人类引以为傲的艺术创作时，人类又一次陷入到类似当年机器大生产的时候。机器与人的对立似乎是近代才有的议题，人们认为，机器高超而稳定的工作能力，夺去在这些岗位上的人的工作，因而机器与人的矛盾产生，这是科技 …</p>
+          </div>
         </li>
         <li data-reveal style="--d: 120ms">
           <time class="post-date" datetime="2022-08-31">08-31</time>
-          <a class="post-link" href="/post/top-down-acid/">自顶向下的 ACID</a>
+          <div class="post-entry">
+            <a class="post-link" href="/post/top-down-acid/">自顶向下的 ACID</a>
+            <p class="post-summary">ACID ，即原子性（Atomicity）、一致性（Consistency）、隔离性（Isolation）和持久性（Durability），只要你接触数据库总是逃不掉的。现在，我问你一个问题，如果现在数据库不提供 …</p>
+          </div>
         </li>
         <li data-reveal style="--d: 160ms">
           <time class="post-date" datetime="2022-08-26">08-26</time>
-          <a class="post-link" href="/post/%E7%90%A2%E8%AF%8D%E9%9B%95%E5%8F%A5/">琢词雕句</a>
+          <div class="post-entry">
+            <a class="post-link" href="/post/%E7%90%A2%E8%AF%8D%E9%9B%95%E5%8F%A5/">琢词雕句</a>
+            <p class="post-summary">本文是对遣词造句的一些浅薄研究，未来必定会长久更新。
+中文不爱从句，因此复杂的从句要少用。凡可用从句的地方，都可拆成多个分句，并依前后逻辑缀连成一条长复句。但分句与分句间，逻辑不应该并列，并列的逻辑如若不靠连接词连接，则 …</p>
+          </div>
         </li>
         <li data-reveal style="--d: 200ms">
           <time class="post-date" datetime="2022-08-18">08-18</time>
-          <a class="post-link" href="/post/%E5%AF%B9golang%E7%9A%84%E6%89%B9%E8%AF%84/">对 Golang 的批评</a>
+          <div class="post-entry">
+            <a class="post-link" href="/post/%E5%AF%B9golang%E7%9A%84%E6%89%B9%E8%AF%84/">对 Golang 的批评</a>
+            <p class="post-summary">最近在用 Golang ，感觉有很多槽点。王垠曾经对 Golang 做过一番批判，我自己用的时候也感觉到了很多问题，在此我严正批评一下 Golang 。
+许多 Golang 的拥护者会称 Golang 是一门工程语言，他 …</p>
+          </div>
         </li>
         <li data-reveal style="--d: 0ms">
           <time class="post-date" datetime="2022-08-14">08-14</time>
-          <a class="post-link" href="/post/userchrome-usage/">userChrome.js 的使用</a>
+          <div class="post-entry">
+            <a class="post-link" href="/post/userchrome-usage/">userChrome.js 的使用</a>
+            <p class="post-summary">userChrome.js 是 Firefox 的一种玩法，可以高度自定义 Firefox 的界面、样式、功能。虽然 XUL 很早就死掉了，但所幸 userChrome.js 仍然是可用的。需要注意的是， …</p>
+          </div>
         </li>
         <li data-reveal style="--d: 40ms">
           <time class="post-date" datetime="2022-08-07">08-07</time>
-          <a class="post-link" href="/post/bigfile-problem-for-node/">NodeJs 上的大文件问题</a>
+          <div class="post-entry">
+            <a class="post-link" href="/post/bigfile-problem-for-node/">NodeJs 上的大文件问题</a>
+            <p class="post-summary">大文件的读取与写入问题，一般使用流（stream）就可以很好的处理了。但大文件的问题并不单单是这样，如果仅仅是单纯的读取或写入，那么解决方案到此为止确实也就可以了。一旦涉及到读写组合，大文件问题并不是一个简单的读取与写入 …</p>
+          </div>
         </li>
         <li data-reveal style="--d: 80ms">
           <time class="post-date" datetime="2022-08-05">08-05</time>
-          <a class="post-link" href="/post/trivial/">琐碎备录</a>
+          <div class="post-entry">
+            <a class="post-link" href="/post/trivial/">琐碎备录</a>
+            <p class="post-summary">Makefile .PHONY 可以用来重复编译，本意是将对应的对象视为虚假，从而强制执行编译。
+Joi joi.string().allow(&#39;&#39;).allow(null).empty(&#39;&#39;).optional() ， …</p>
+          </div>
         </li>
         <li data-reveal style="--d: 120ms">
           <time class="post-date" datetime="2022-07-30">07-30</time>
-          <a class="post-link" href="/post/write-a-daemon-with-c-in-linux/">在 Linux 上用 C 写一个守护进程</a>
+          <div class="post-entry">
+            <a class="post-link" href="/post/write-a-daemon-with-c-in-linux/">在 Linux 上用 C 写一个守护进程</a>
+            <p class="post-summary">因为打算写点东西，所以就看了看如何实现一个守护进程。在 Linux 实现守护进程的步骤都是类似的，即使使用不同的语言，其骨架都是类似的。因为都要用到 fork() 方法。</p>
+          </div>
         </li>
         <li data-reveal style="--d: 160ms">
           <time class="post-date" datetime="2022-07-27">07-27</time>
-          <a class="post-link" href="/post/how-to-use-wine-wechat-setup/">如何使用 wine-wechat-setup</a>
+          <div class="post-entry">
+            <a class="post-link" href="/post/how-to-use-wine-wechat-setup/">如何使用 wine-wechat-setup</a>
+            <p class="post-summary">最近升级了一下微信，好久没有这个脚本好像都不会用了。此脚本是依云姐写的，在 Archlinuxcn 源上，需要配合 wine-for-wechat 。
+wine-wechat-setup 提供了一个 wechat 命令， …</p>
+          </div>
         </li>
         <li data-reveal style="--d: 200ms">
           <time class="post-date" datetime="2022-07-23">07-23</time>
-          <a class="post-link" href="/post/%E5%AD%98%E5%9C%A8%E8%AE%BA%E6%8F%90%E7%BA%B2/">存在论提纲</a>
+          <div class="post-entry">
+            <a class="post-link" href="/post/%E5%AD%98%E5%9C%A8%E8%AE%BA%E6%8F%90%E7%BA%B2/">存在论提纲</a>
+            <p class="post-summary"> 人在世界上，如同水在水中。 意识不等于主体，人的主体就是整个人本身。因为在认识之中，整个人都投入到了认识之中。 人是不可分割的。 意识是人的一种官能。 主体对于世界来说是通透的，人从内向外看向，就像从完全透明的玻璃房子 …</p>
+          </div>
         </li>
         <li data-reveal style="--d: 0ms">
           <time class="post-date" datetime="2022-07-07">07-07</time>
-          <a class="post-link" href="/post/%E4%BA%BA-%E7%AE%A1%E7%90%86%E4%B8%8E%E8%BD%AF%E4%BB%B6%E5%BC%80%E5%8F%91/">人、管理与软件开发——从敏捷开发谈起</a>
+          <div class="post-entry">
+            <a class="post-link" href="/post/%E4%BA%BA-%E7%AE%A1%E7%90%86%E4%B8%8E%E8%BD%AF%E4%BB%B6%E5%BC%80%E5%8F%91/">人、管理与软件开发——从敏捷开发谈起</a>
+            <p class="post-summary">敏捷开发本质上是后福特主义在软件工程方面的实践，两者在组织管理方面的理念简直如出一辙。事实上，在欧美企业大量转向后福特的管理制度之后，敏捷的出现只不过是时间问题。甚至说，敏捷开发与管理制度关系如此紧密，以至于敏捷开发本身 …</p>
+          </div>
         </li>
         <li data-reveal style="--d: 40ms">
           <time class="post-date" datetime="2022-07-07">07-07</time>
-          <a class="post-link" href="/post/%E8%A7%A3%E4%B8%8D%E6%82%A3%E5%AF%A1%E8%80%8C%E6%82%A3%E4%B8%8D%E5%9D%87/">解“不患寡而患不均”</a>
+          <div class="post-entry">
+            <a class="post-link" href="/post/%E8%A7%A3%E4%B8%8D%E6%82%A3%E5%AF%A1%E8%80%8C%E6%82%A3%E4%B8%8D%E5%9D%87/">解“不患寡而患不均”</a>
+            <p class="post-summary">现代人按照平均主义去或者公平公正去理解，会觉得这句话很怪，因为“寡”与“均”似乎没有什么关联，而应该作“不患贫而患不均”才对。
+但古代经学家并没有这个疑惑。在《论语集解义疏》中说：</p>
+          </div>
         </li>
         <li data-reveal style="--d: 80ms">
           <time class="post-date" datetime="2022-07-02">07-02</time>
-          <a class="post-link" href="/post/notion-%E4%BD%BF%E7%94%A8%E4%BD%93%E9%AA%8C/">Notion 使用体验</a>
+          <div class="post-entry">
+            <a class="post-link" href="/post/notion-%E4%BD%BF%E7%94%A8%E4%BD%93%E9%AA%8C/">Notion 使用体验</a>
+            <p class="post-summary">以前我其实听说过 Notion ，也注册帐号尝试了一下，但由于过于复杂所以放弃了。不过最近我又开始使用了，而且发现上手之后感觉还不错，所以在此讲一下我的使用体验。</p>
+          </div>
         </li>
         <li data-reveal style="--d: 120ms">
           <time class="post-date" datetime="2022-06-24">06-24</time>
-          <a class="post-link" href="/post/critical-outline/">批判纲要</a>
+          <div class="post-entry">
+            <a class="post-link" href="/post/critical-outline/">批判纲要</a>
+            <p class="post-summary">因为经常性会有思想在我的头脑里出现但理不出文章，草率写文章也不太好，所以就一个地方单独记录。
+开发杂谈 关于规范，如果我们指定了一个规范，就要考虑由规范引起的连锁反应。就像针对贩卖人口，既要考虑对贩卖人口这件事的打击，也 …</p>
+          </div>
         </li>
         <li data-reveal style="--d: 160ms">
           <time class="post-date" datetime="2022-06-23">06-23</time>
-          <a class="post-link" href="/post/%E5%AE%9E%E7%94%A8%E4%B8%8E%E5%AE%9E%E8%B7%B5/">实用与实践</a>
+          <div class="post-entry">
+            <a class="post-link" href="/post/%E5%AE%9E%E7%94%A8%E4%B8%8E%E5%AE%9E%E8%B7%B5/">实用与实践</a>
+            <p class="post-summary">对实用主义实用的批判 对于实用性的反思我们可以窥见所谓实用主义的反实践内核。
+实用主义带给我们最大的不满在于，实用这个概念本身。我们如何得出一个理论是实用的，这个结论本身呢？首先，理论实不实用，最重要的依据是它在实践中可 …</p>
+          </div>
         </li>
         <li data-reveal style="--d: 200ms">
           <time class="post-date" datetime="2022-06-22">06-22</time>
-          <a class="post-link" href="/post/grpc-vs-restful/">gRPC vs RESTful</a>
+          <div class="post-entry">
+            <a class="post-link" href="/post/grpc-vs-restful/">gRPC vs RESTful</a>
+            <p class="post-summary">gRPC 和 RESTful 的比较是两套 API 风格的比较。虽然 gRPC 采取了 HTTP2 ，但这并不代表 RESTful 不能基于 HTTP2 ，但 RESTful 也可以采用 HTTP1 ，这是因为二者的着眼 …</p>
+          </div>
         </li>
         <li data-reveal style="--d: 0ms">
           <time class="post-date" datetime="2022-06-11">06-11</time>
-          <a class="post-link" href="/post/%E5%85%B3%E4%BA%8E%E5%94%90%E5%B1%B1%E6%89%93%E4%BA%BA%E4%BA%8B%E4%BB%B6%E7%9A%84%E4%B8%80%E7%82%B9%E8%AF%84%E8%AE%BA/">关于唐山打人事件的一点评论</a>
+          <div class="post-entry">
+            <a class="post-link" href="/post/%E5%85%B3%E4%BA%8E%E5%94%90%E5%B1%B1%E6%89%93%E4%BA%BA%E4%BA%8B%E4%BB%B6%E7%9A%84%E4%B8%80%E7%82%B9%E8%AF%84%E8%AE%BA/">关于唐山打人事件的一点评论</a>
+            <p class="post-summary">有两件事情是可以进行判断的：
+性骚扰是不对的。
+打人是不对的。
+对于施暴者的定性，毫无疑问是犯罪，两人也已经被抓获。关于本案，对于第二点我觉得没有什么好说的，但第一点就有很多人延伸了。</p>
+          </div>
         </li>
         <li data-reveal style="--d: 40ms">
           <time class="post-date" datetime="2022-06-02">06-02</time>
-          <a class="post-link" href="/post/%E8%B0%88%E8%B0%88%E5%A2%A8%E5%AD%90/">谈谈墨子</a>
+          <div class="post-entry">
+            <a class="post-link" href="/post/%E8%B0%88%E8%B0%88%E5%A2%A8%E5%AD%90/">谈谈墨子</a>
+            <p class="post-summary">以前我以为墨子思想的核心是兼爱非攻，但我读了十批判书后得到了一点有趣的观点，墨子的核心是天志明鬼。郭沫若的文章显得过于尊孔了，导致墨子的立场一开始就被固定，所以很难跳脱地思考一些东西。所以我们从天志开始考察。</p>
+          </div>
         </li>
         <li data-reveal style="--d: 80ms">
           <time class="post-date" datetime="2022-05-31">05-31</time>
-          <a class="post-link" href="/post/the-go-scheduler/">GO 的调度器</a>
+          <div class="post-entry">
+            <a class="post-link" href="/post/the-go-scheduler/">GO 的调度器</a>
+            <p class="post-summary">译前序 本文翻译自 The Go Scheduler ，虽然时间有点久了，但只是阐释思想的话并没有太大问题。由于我个人翻译水平有限，若有纰漏，敬请谅解。
+序 由 Dmitry Vyukov 贡献的新调度器是 Go 1.1 …</p>
+          </div>
         </li>
         <li data-reveal style="--d: 120ms">
           <time class="post-date" datetime="2022-05-30">05-30</time>
-          <a class="post-link" href="/post/%E8%B0%88%E8%B0%88%E7%8E%8B%E5%9E%A0/">谈谈王垠</a>
+          <div class="post-entry">
+            <a class="post-link" href="/post/%E8%B0%88%E8%B0%88%E7%8E%8B%E5%9E%A0/">谈谈王垠</a>
+            <p class="post-summary">王垠是个精英主义很重的人，偏爱理论多过实践。
+我以前读过一些他的文章，现在又读了一些，发现我与过去对他的评价不同了。现实是参差、复杂且匮乏的，理论上，理论符合现实，但现实中不是。他对别人的批评稍加修改也可以应用到他自己身 …</p>
+          </div>
         </li>
         <li data-reveal style="--d: 160ms">
           <time class="post-date" datetime="2022-05-22">05-22</time>
-          <a class="post-link" href="/post/%E7%BB%8F%E6%B5%8E%E5%AD%A6%E6%89%B9%E5%88%A4/">现代经济学批判</a>
+          <div class="post-entry">
+            <a class="post-link" href="/post/%E7%BB%8F%E6%B5%8E%E5%AD%A6%E6%89%B9%E5%88%A4/">现代经济学批判</a>
+            <p class="post-summary">正文 现代经济学是从古典经济学上发展过来的，现代经济学完成了古典经济学所要达成的目标，即一切价值的量化。而这种量化，正是通过消灭传统价值理论达成的。</p>
+          </div>
         </li>
         <li data-reveal style="--d: 200ms">
           <time class="post-date" datetime="2022-05-18">05-18</time>
-          <a class="post-link" href="/post/%E5%A4%87%E5%BF%98%E5%BD%95/">[置顶] 备忘录</a>
+          <div class="post-entry">
+            <a class="post-link" href="/post/%E5%A4%87%E5%BF%98%E5%BD%95/">[置顶] 备忘录</a>
+            <p class="post-summary">文章备忘录：
+Arch 打包备忘录 琐碎备录 如何合并 Git 无关历史 latex 部分常用公式代码 批判纲要 如何使用 wine-wechat-setup 诗 重装 arch </p>
+          </div>
         </li>
         <li data-reveal style="--d: 0ms">
           <time class="post-date" datetime="2022-05-17">05-17</time>
-          <a class="post-link" href="/post/%E4%BA%8B%E4%BB%B6%E6%8D%95%E8%8E%B7%E4%B8%8E%E4%BA%8B%E4%BB%B6%E5%86%92%E6%B3%A1/">《事件捕获与事件冒泡》补遗</a>
+          <div class="post-entry">
+            <a class="post-link" href="/post/%E4%BA%8B%E4%BB%B6%E6%8D%95%E8%8E%B7%E4%B8%8E%E4%BA%8B%E4%BB%B6%E5%86%92%E6%B3%A1/">《事件捕获与事件冒泡》补遗</a>
+            <p class="post-summary">阅读的文章是关于事件捕获与事件冒泡先后执行顺序 ，写得挺好的，就是我读的时候漏了一点。
+&lt;!DOCTYPE html&gt; &lt;html&gt; &lt;head&gt; &lt;meta charset=&#34;utf-8&#34;&gt; &lt;meta …</p>
+          </div>
         </li>
         <li data-reveal style="--d: 40ms">
           <time class="post-date" datetime="2022-05-15">05-15</time>
-          <a class="post-link" href="/post/%E7%AE%80%E8%B0%88%E5%A5%B3%E6%80%A7%E4%B8%BB%E4%B9%89%E7%9A%84%E9%97%AE%E9%A2%98/">简谈女性主义的问题</a>
+          <div class="post-entry">
+            <a class="post-link" href="/post/%E7%AE%80%E8%B0%88%E5%A5%B3%E6%80%A7%E4%B8%BB%E4%B9%89%E7%9A%84%E9%97%AE%E9%A2%98/">简谈女性主义的问题</a>
+            <p class="post-summary">最近在思考女性主义的问题，查找了很多资料，只能说有一些了解。女性主义目前的现状更类似于黑人运动，而很多方面也面临了跟黑人运动一样的困境。
+女性主义的仇恨政治 仇恨政治是这类主义中最常出现的问题，比如在女性主义中出现的仇男 …</p>
+          </div>
         </li>
         <li data-reveal style="--d: 80ms">
           <time class="post-date" datetime="2022-05-09">05-09</time>
-          <a class="post-link" href="/post/%E8%B4%B9%E5%B0%94%E5%B7%B4%E5%93%88%E6%8F%90%E7%BA%B2%E7%9A%84%E7%AC%AC%E4%BA%8C%E6%9D%A1/">费尔巴哈提纲的第二条</a>
+          <div class="post-entry">
+            <a class="post-link" href="/post/%E8%B4%B9%E5%B0%94%E5%B7%B4%E5%93%88%E6%8F%90%E7%BA%B2%E7%9A%84%E7%AC%AC%E4%BA%8C%E6%9D%A1/">费尔巴哈提纲的第二条</a>
+            <p class="post-summary">这是我在读实践论的时候发现的。传统马克思主义者对于实践和真理的认识很片面，其来源是费尔巴哈提纲的第二条。我觉得很荒诞。
+如何理解费尔巴哈提纲的第二条 人的思维是否具有客观的［gegenständliche］真理性，这不是 …</p>
+          </div>
         </li>
         <li data-reveal style="--d: 120ms">
           <time class="post-date" datetime="2022-05-06">05-06</time>
-          <a class="post-link" href="/post/nodejs%E5%90%AF%E5%8A%A8%E4%BB%A3%E7%A0%81%E8%A7%A3%E6%9E%90-1/">NodeJs 启动代码解析（一）</a>
+          <div class="post-entry">
+            <a class="post-link" href="/post/nodejs%E5%90%AF%E5%8A%A8%E4%BB%A3%E7%A0%81%E8%A7%A3%E6%9E%90-1/">NodeJs 启动代码解析（一）</a>
+            <p class="post-summary">NodeJs 的 main 函数在 node_main.cc 文件中， NodeJs 区分了 WIN32 、 UNIX 、 LINUX 。我们主要分析 Linux 部分。
+简化一下代码，我们得到 main 函数的主要代码 …</p>
+          </div>
         </li>
         <li data-reveal style="--d: 160ms">
           <time class="post-date" datetime="2022-05-04">05-04</time>
-          <a class="post-link" href="/post/%E5%85%B3%E4%BA%8Eip%E6%89%80%E5%B1%9E%E5%9C%B0%E7%9A%84%E5%85%AC%E5%BC%80/">关于 IP 所属地的公开</a>
+          <div class="post-entry">
+            <a class="post-link" href="/post/%E5%85%B3%E4%BA%8Eip%E6%89%80%E5%B1%9E%E5%9C%B0%E7%9A%84%E5%85%AC%E5%BC%80/">关于 IP 所属地的公开</a>
+            <p class="post-summary">不得不说李彦宏确实是懂中国人的，现在中国互联网市场上隐私权被严重侵犯的现状，有很大一部分原因也是因为国人自己不重视的缘故。有的人会抗辩说，这难道不是厂家造的孽吗？不给权限就不给使用。但这只是抗辩，嘴上说着不满，但实际用的 …</p>
+          </div>
         </li>
         <li data-reveal style="--d: 200ms">
           <time class="post-date" datetime="2022-04-20">04-20</time>
-          <a class="post-link" href="/post/config-bufline-nvim/">配置 bufferline.nvim</a>
+          <div class="post-entry">
+            <a class="post-link" href="/post/config-bufline-nvim/">配置 bufferline.nvim</a>
+            <p class="post-summary">眼馋这个 bufferline 很久了，最近想尝试一下。
+安装 首先，安装就是很简单的使用 vim-plug 。
+Plug &#39;akinsho/bufferline.nvim&#39;, { &#39;tag&#39;: &#39;*&#39; } 然后需要在 …</p>
+          </div>
         </li>
         <li data-reveal style="--d: 0ms">
           <time class="post-date" datetime="2022-04-14">04-14</time>
-          <a class="post-link" href="/post/learn-deno-by-example/">从例子开始学习 Deno</a>
+          <div class="post-entry">
+            <a class="post-link" href="/post/learn-deno-by-example/">从例子开始学习 Deno</a>
+            <p class="post-summary">Deno 算是一个新的 TypeScript 运行时，个人简单看了一下，感觉还可以。用来简单写一些东西还是很方便的。但网络上 Deno 相关的教程都很老了， Deno 都出正式了，但相关的教程大多还是尝鲜，所以找例子的时 …</p>
+          </div>
         </li>
         <li data-reveal style="--d: 40ms">
           <time class="post-date" datetime="2022-04-04">04-04</time>
-          <a class="post-link" href="/post/maybe-lua-is-not-the-solution/">可能 lua 不是配置 nvim 的最佳解决方案</a>
+          <div class="post-entry">
+            <a class="post-link" href="/post/maybe-lua-is-not-the-solution/">可能 lua 不是配置 nvim 的最佳解决方案</a>
+            <p class="post-summary">这几天折腾 nvim ，折腾的过程中也发现各个插件可能并不一定如我意，于是我就修改一部分插件并 fork 为己所用。不知不觉过去好久了，我积累下来的好多配置，以及好多插件都需要更换了，一些是无人维护了，一些是不兼容了。除 …</p>
+          </div>
         </li>
         <li data-reveal style="--d: 80ms">
           <time class="post-date" datetime="2022-03-31">03-31</time>
-          <a class="post-link" href="/post/%E7%8E%B0%E5%9C%A8%E4%B8%8D%E8%80%83%E8%99%91%E6%8A%80%E6%9C%AF%E4%BB%80%E4%B9%88%E6%97%B6%E5%80%99%E8%80%83%E8%99%91/">现在不考虑技术什么时候考虑</a>
+          <div class="post-entry">
+            <a class="post-link" href="/post/%E7%8E%B0%E5%9C%A8%E4%B8%8D%E8%80%83%E8%99%91%E6%8A%80%E6%9C%AF%E4%BB%80%E4%B9%88%E6%97%B6%E5%80%99%E8%80%83%E8%99%91/">现在不考虑技术什么时候考虑</a>
+            <p class="post-summary">技术情结总是一个可以批判的东西，可以被用来批判任何不合时宜的技术优化思想，然而，此种批判也存在着滥用。对于小公司来说，还没有达到可以随意不谈技术，只谈业务的地步。事实上，很多公司的业务短板就是技术短板，然而这些公司的领导 …</p>
+          </div>
         </li>
         <li data-reveal style="--d: 120ms">
           <time class="post-date" datetime="2022-03-31">03-31</time>
-          <a class="post-link" href="/post/different-sort-between-firefox-and-chrome/">sort 在 Chrome 和 Firefox 表现不同</a>
+          <div class="post-entry">
+            <a class="post-link" href="/post/different-sort-between-firefox-and-chrome/">sort 在 Chrome 和 Firefox 表现不同</a>
+            <p class="post-summary">首先，这个区别不算 BUG ，因为标准并没有规定该怎么排，但这个细微区别在实现一些特殊需求时需要被注意到。
+注意下面一段代码：
+var a = [1, 1, 1, 1, 1]; a = a.map((k, i) =&gt; …</p>
+          </div>
         </li>
         <li data-reveal style="--d: 160ms">
           <time class="post-date" datetime="2022-03-29">03-29</time>
-          <a class="post-link" href="/post/god-is-dead/">已死的上帝</a>
+          <div class="post-entry">
+            <a class="post-link" href="/post/god-is-dead/">已死的上帝</a>
+            <p class="post-summary">上帝已死，具有两个意思。一个表面的基督是虚无的，人心中的上帝轰然倒坍。另一个是一切规律、信仰，或死或活的，仿上帝的，这些主宰着人们思想的大他者，都将在根源上被摧毁。</p>
+          </div>
         </li>
         <li data-reveal style="--d: 200ms">
           <time class="post-date" datetime="2022-03-29">03-29</time>
-          <a class="post-link" href="/post/onset-diary/">随记</a>
+          <div class="post-entry">
+            <a class="post-link" href="/post/onset-diary/">随记</a>
+            <p class="post-summary">最近在听 One Last Kiss ，我很喜欢，甚至现在也在听，因为很好哭。然而我现在哭不出来，明明之前我难过得想要嚎啕，然而在一阵不可抑制的掩面后，痛苦减轻了。
+我很喜欢这首歌，她总是带着我触发一些内心深处的情感，让 …</p>
+          </div>
         </li>
         <li data-reveal style="--d: 0ms">
           <time class="post-date" datetime="2022-03-19">03-19</time>
-          <a class="post-link" href="/post/modern-creator/">现代创作者的异化</a>
+          <div class="post-entry">
+            <a class="post-link" href="/post/modern-creator/">现代创作者的异化</a>
+            <p class="post-summary">现代创作者们面对关于自己接广告的行为，有一套统一的辩解，即是他们的创作本身并不赚钱，而创作却过多的影响了他们的谋生，如果创作本身不能盈利，那么过多的创作是不可持续的，所以为了能够进行更多高质量的创作，所以与接广告是必须的 …</p>
+          </div>
         </li>
         <li data-reveal style="--d: 40ms">
           <time class="post-date" datetime="2022-03-19">03-19</time>
-          <a class="post-link" href="/post/gitea-config/">搞定了几个 Gitea 相关的问题</a>
+          <div class="post-entry">
+            <a class="post-link" href="/post/gitea-config/">搞定了几个 Gitea 相关的问题</a>
+            <p class="post-summary">Gitea 可以同步 Github 仓库之后，让我觉得仓库管理有很大的便利。因为我的很多代码毕竟保存在 Github 上，允许同步 Github 免去了我很多两头跑的工作。
+但是有几个我还是不太爽的地方，主要是之前没有配 …</p>
+          </div>
         </li>
         <li data-reveal style="--d: 80ms">
           <time class="post-date" datetime="2022-03-06">03-06</time>
-          <a class="post-link" href="/post/keychron-k2-fn-fixed/">修复 Keychron K2 的 Fn 键在 Arch 上不好使的问题</a>
+          <div class="post-entry">
+            <a class="post-link" href="/post/keychron-k2-fn-fixed/">修复 Keychron K2 的 Fn 键在 Arch 上不好使的问题</a>
+            <p class="post-summary">话说 Keychron 这个软件系统兼容做的真差，没想到基础的 Fn 键也能出岔子。
+虽然我已经将键盘布局改为 Windows 布局，但 Fn &#43; F1~F12 仍然处于完全不能用的状态。 Windows 用户也不能幸免 …</p>
+          </div>
         </li>
         <li data-reveal style="--d: 120ms">
           <time class="post-date" datetime="2022-03-05">03-05</time>
-          <a class="post-link" href="/post/bluetooth-erabuds-on-linux/">在 Arch 上启用 QCY-T8 蓝牙耳机</a>
+          <div class="post-entry">
+            <a class="post-link" href="/post/bluetooth-erabuds-on-linux/">在 Arch 上启用 QCY-T8 蓝牙耳机</a>
+            <p class="post-summary">突然发现原来可以用的蓝牙耳机突然又不能在 linux 上启用了 →_→ ，虽然安装了 bt-module ，但只是可以找出设备，不能正确识别。
+经过查找我发现了 pipeware ，一个 pulseaudio 的替代方案 …</p>
+          </div>
         </li>
         <li data-reveal style="--d: 160ms">
           <time class="post-date" datetime="2022-03-02">03-02</time>
-          <a class="post-link" href="/post/how-to-use-ja-netfilter/">如何使用 ja-netfilter</a>
+          <div class="post-entry">
+            <a class="post-link" href="/post/how-to-use-ja-netfilter/">如何使用 ja-netfilter</a>
+            <p class="post-summary">之前淘宝卖的 JB 帐号又失效了，连带着服务器也失效了，感觉店家是跑路了。 JB 家的东西是不错的，不过就是一个客户端套多个皮，当成多个 IDE ，让我觉得有点蠢。而且 JB 的价格并不便宜，因为公司并没有替我买，我自己 …</p>
+          </div>
         </li>
         <li data-reveal style="--d: 200ms">
           <time class="post-date" datetime="2022-02-23">02-23</time>
-          <a class="post-link" href="/post/fixed-conflicts-between-coc-and-indentline/">修复 coc.nvim 和 indentLines 的冲突</a>
+          <div class="post-entry">
+            <a class="post-link" href="/post/fixed-conflicts-between-coc-and-indentline/">修复 coc.nvim 和 indentLines 的冲突</a>
+            <p class="post-summary">我用的是 indentLines 是 Yggdrot/indentLine ，与 coc.nvim 存在冲突，主要是诊断的高亮覆盖了 indentLine 的高亮导致 indentLine 无法显示。当然，并不是所有的 …</p>
+          </div>
         </li>
         <li data-reveal style="--d: 0ms">
           <time class="post-date" datetime="2022-02-16">02-16</time>
-          <a class="post-link" href="/post/sed-quickly-note/">sed 速记</a>
+          <div class="post-entry">
+            <a class="post-link" href="/post/sed-quickly-note/">sed 速记</a>
+            <p class="post-summary">sed 命令是一个强大的、基于行的文本处理命令，它仍被广泛使用。 sed 借助正则表达式对文本的某行进行增删改查。
+基本格式 sed [options] {script} [input file] 增 cat …</p>
+          </div>
         </li>
         <li data-reveal style="--d: 40ms">
           <time class="post-date" datetime="2022-02-13">02-13</time>
-          <a class="post-link" href="/post/keyboard-experience-keychron-k2/">Keychron K2 使用体验</a>
+          <div class="post-entry">
+            <a class="post-link" href="/post/keyboard-experience-keychron-k2/">Keychron K2 使用体验</a>
+            <p class="post-summary">因为从来没用过机械键盘，一直用的薄膜和静电容，所以想尝试玩玩，入手了一块 K2 。怎么说呢？因为是随便选的，而且也没有深入了解，这块键盘真的是让我一言难尽啊！</p>
+          </div>
         </li>
         <li data-reveal style="--d: 80ms">
           <time class="post-date" datetime="2022-02-12">02-12</time>
-          <a class="post-link" href="/post/top-blog/">[置顶] 关于本博客</a>
+          <div class="post-entry">
+            <a class="post-link" href="/post/top-blog/">[置顶] 关于本博客</a>
+            <p class="post-summary"> 本博客所有文章，采取 CC BY-NC-SA 4.0 形式发布，禁止任何形式商业发布。本人在 B 站与公众号有号，有部分发布文章，但第一发布地点仍在此博客。
+本人受安那其主义、马克思主义、施蒂纳、拉康、尼采、齐泽克等影 …</p>
+          </div>
         </li>
         <li data-reveal style="--d: 120ms">
           <time class="post-date" datetime="2022-02-03">02-03</time>
-          <a class="post-link" href="/post/%E8%AF%BB%E4%B8%8A%E6%B5%B7%E6%88%BF%E5%9C%B0%E4%BA%A7%E7%A0%94%E7%A9%B6%E6%81%B6%E6%96%87%E6%9C%89%E6%84%9F/">读上海房地产研究恶文有感</a>
+          <div class="post-entry">
+            <a class="post-link" href="/post/%E8%AF%BB%E4%B8%8A%E6%B5%B7%E6%88%BF%E5%9C%B0%E4%BA%A7%E7%A0%94%E7%A9%B6%E6%81%B6%E6%96%87%E6%9C%89%E6%84%9F/">读上海房地产研究恶文有感</a>
+            <p class="post-summary">读完那厮的文章后，本来想写点驳斥的内容的。但细细想了想，他通篇像是说了什么东西，又似乎什么都没说，除了满口独断论式的发言之外，也没有别的东西。说的东西也不新奇，无非是“达不兼济天下，反怪穷人独善其身”的翻版。驳之无味，斥 …</p>
+          </div>
         </li>
         <li data-reveal style="--d: 160ms">
           <time class="post-date" datetime="2022-01-23">01-23</time>
-          <a class="post-link" href="/post/coc-kite-cmp-publish/">coc-kite-cmp 发布</a>
+          <div class="post-entry">
+            <a class="post-link" href="/post/coc-kite-cmp-publish/">coc-kite-cmp 发布</a>
+            <p class="post-summary">最近在尝试 AI complete ，主要是 TabNine 和 Kite ，两者可以基于本地代码作出较好的智能推测。在 VSCode 上，两者都有对应的插件，但在 Vim 上时，情况就不同了。我使用的是 …</p>
+          </div>
         </li>
         <li data-reveal style="--d: 200ms">
           <time class="post-date" datetime="2022-01-20">01-20</time>
-          <a class="post-link" href="/post/does-open-sources-need-bdfl/">开源社区需要终身仁慈的独裁者吗？</a>
+          <div class="post-entry">
+            <a class="post-link" href="/post/does-open-sources-need-bdfl/">开源社区需要终身仁慈的独裁者吗？</a>
+            <p class="post-summary">最近随笔确实有点多，但生活其实不能只有代码，回头看看也需要将随笔分分类了。说回正题， BDFL 像是个政治名词，但实际上是用来指代某些开源软件的开发者，比如 Linus 、 Python 之父。说起开源，人们印象里会是更 …</p>
+          </div>
         </li>
         <li data-reveal style="--d: 0ms">
           <time class="post-date" datetime="2022-01-12">01-12</time>
-          <a class="post-link" href="/post/php-study-1/">PHP学习（一）—— 面向过程的 PHP</a>
+          <div class="post-entry">
+            <a class="post-link" href="/post/php-study-1/">PHP学习（一）—— 面向过程的 PHP</a>
+            <p class="post-summary">PHP 其实很早之前就学过，但时间一长没有用，基本上是忘了。所以最近是重新捡起来。 PHP 很语法还是很缝合的，光看它面向过程的语法像 C ，但面向对象像 C&#43;&#43; 和 Java 的杂交，而且 PHP 虽然兼容，但如果尽量 …</p>
+          </div>
         </li>
         <li data-reveal style="--d: 40ms">
           <time class="post-date" datetime="2022-01-11">01-11</time>
-          <a class="post-link" href="/post/open-source-is-dying/">开源正在死亡</a>
+          <div class="post-entry">
+            <a class="post-link" href="/post/open-source-is-dying/">开源正在死亡</a>
+            <p class="post-summary">开源正在死亡，或者说，已经死亡。
+起因是 Faker.js 作者破坏代码的行为，本来这种行为按我以前的肯定是会批判作者的，但我想想不对，为什么每次遇上这样的问题都是作者的错？那么作为始作俑者的商业公司，不就在这样的指责声 …</p>
+          </div>
         </li>
         <li data-reveal style="--d: 80ms">
           <time class="post-date" datetime="2022-01-09">01-09</time>
-          <a class="post-link" href="/post/lua-quickly-begin/">lua 快速入门</a>
+          <div class="post-entry">
+            <a class="post-link" href="/post/lua-quickly-begin/">lua 快速入门</a>
+            <p class="post-summary">lua 是一门用标准 C 语言编写的、轻量小巧的脚本语言，它常常被嵌入到各种 C 语言项目中做扩展语言。它与 C 的兼容性不必多说，本身也是用 C 写的，速度也是非常的快。像 Redis 、 Nginx 、 …</p>
+          </div>
         </li>
         <li data-reveal style="--d: 120ms">
           <time class="post-date" datetime="2022-01-06">01-06</time>
-          <a class="post-link" href="/post/%E5%AF%B9%E8%AE%A4%E8%AF%86%E8%AE%BA%E7%9A%84%E7%BA%AF%E7%B2%B9%E6%89%B9%E5%88%A4/">对认识论的纯粹批判</a>
+          <div class="post-entry">
+            <a class="post-link" href="/post/%E5%AF%B9%E8%AE%A4%E8%AF%86%E8%AE%BA%E7%9A%84%E7%BA%AF%E7%B2%B9%E6%89%B9%E5%88%A4/">对认识论的纯粹批判</a>
+            <p class="post-summary">早上突然想到的就写了，唯我论批判部分还算清楚，后面认识论批判部分就稍显吃力了，但全文论证还算清晰吧！
+唯我论认为世界除了我之外没有别的存在，这就造成了一个问题，首先我之内外就被取消了，一切都在我之内，一切具足于我之内。其 …</p>
+          </div>
         </li>
       </ul>
     </section>
@@ -529,271 +904,513 @@
       <ul>
         <li data-reveal style="--d: 0ms">
           <time class="post-date" datetime="2021-12-30">12-30</time>
-          <a class="post-link" href="/post/%E4%B8%BA%E4%BB%80%E4%B9%88%E8%BF%98%E6%98%AF%E7%BA%B8%E8%B4%A8%E4%B9%A6/">为什么还是纸质书？</a>
+          <div class="post-entry">
+            <a class="post-link" href="/post/%E4%B8%BA%E4%BB%80%E4%B9%88%E8%BF%98%E6%98%AF%E7%BA%B8%E8%B4%A8%E4%B9%A6/">为什么还是纸质书？</a>
+            <p class="post-summary">我还是读电子书居多，没有为什么，因为量大，轻便，但正经读书的时候我还是喜欢纸质书。我不是什么传统的人，喜欢纸质书，主要还是因为读起来舒服，但现在纸质书购买已经很难了，一则是我狭小的家，二则是负担不起价格。一本两本还好，但 …</p>
+          </div>
         </li>
         <li data-reveal style="--d: 40ms">
           <time class="post-date" datetime="2021-12-28">12-28</time>
-          <a class="post-link" href="/post/2021%E5%B9%B4%E5%B9%B4%E7%BB%88%E6%80%BB%E7%BB%93/">2021 年年终总结</a>
+          <div class="post-entry">
+            <a class="post-link" href="/post/2021%E5%B9%B4%E5%B9%B4%E7%BB%88%E6%80%BB%E7%BB%93/">2021 年年终总结</a>
+            <p class="post-summary">大概是比较奇怪的一年吧！写这篇 blog 底时候，距离年底还差几天，不过大差不差了。
+今年公司扩张，从原来几十个人的小公司，变成了现在一百多号人的小公司。怎么说呢？隐约有点违和，公司大了之后，公司之间也有了业务旳割裂、部 …</p>
+          </div>
         </li>
         <li data-reveal style="--d: 80ms">
           <time class="post-date" datetime="2021-12-28">12-28</time>
-          <a class="post-link" href="/post/cc/">圈复杂度</a>
+          <div class="post-entry">
+            <a class="post-link" href="/post/cc/">圈复杂度</a>
+            <p class="post-summary">eslint 有个圈复杂度底配置，于是就顺便看了看。圈复杂度（Cyclomatic, CC），又称条件复杂度，是一种衡量代码复杂度底标准，其标记为 V(G) 。
+相比于认知复杂度，圈复杂度更倾向于用数学模型来构建对代码复 …</p>
+          </div>
         </li>
         <li data-reveal style="--d: 120ms">
           <time class="post-date" datetime="2021-12-28">12-28</time>
-          <a class="post-link" href="/post/programer-quotes/">广为流传的程序员语录摘抄</a>
+          <div class="post-entry">
+            <a class="post-link" href="/post/programer-quotes/">广为流传的程序员语录摘抄</a>
+            <p class="post-summary">这些网上传得到处都是，一些语录真是犀利，一针见血。我在这里也是简单吐槽一下，放松放松身心。
+程序员编程语录 一个好的程序员是那种过单行线马路都要往两边看的人。(Doug Linder)
+程序有问题时不要担心。如果所有东西 …</p>
+          </div>
         </li>
         <li data-reveal style="--d: 160ms">
           <time class="post-date" datetime="2021-12-26">12-26</time>
-          <a class="post-link" href="/post/%E6%8B%9F%E5%90%88%E8%AE%BA%E4%B8%8E%E8%83%BD%E5%8A%A8%E6%80%A7/">拟合论与能动性</a>
+          <div class="post-entry">
+            <a class="post-link" href="/post/%E6%8B%9F%E5%90%88%E8%AE%BA%E4%B8%8E%E8%83%BD%E5%8A%A8%E6%80%A7/">拟合论与能动性</a>
+            <p class="post-summary">拟合论 人的认识事物的本质，是人在拟合外在事物。拟合论与符合论是不同的，人拟合事物并不要求观念与对象的一致，因为不一致也能够实践。人所拟合的观念，最终是要落到实践，并经过实践检验的，人的拟合机制就是出于这样的目的去运作的 …</p>
+          </div>
         </li>
         <li data-reveal style="--d: 200ms">
           <time class="post-date" datetime="2021-12-19">12-19</time>
-          <a class="post-link" href="/post/%E4%BC%A4%E5%8F%98/">伤变</a>
+          <div class="post-entry">
+            <a class="post-link" href="/post/%E4%BC%A4%E5%8F%98/">伤变</a>
+            <p class="post-summary"> 昔人已乘黄鹤去，白云千载空悠悠。 固知一死生为虚诞，齐彭殇为妄作。
+事物自我总是处于否定的发展之中，他们首先是重复，像是被子上相似的褶皱，随后，这些褶皱因着历史而产生了差异，从而成了与之前完全不同的褶子。事物在重复之中 …</p>
+          </div>
         </li>
         <li data-reveal style="--d: 0ms">
           <time class="post-date" datetime="2021-12-17">12-17</time>
-          <a class="post-link" href="/post/type-gymnastics-for-typescript/">TypeScript 类型体操之斐波那契</a>
+          <div class="post-entry">
+            <a class="post-link" href="/post/type-gymnastics-for-typescript/">TypeScript 类型体操之斐波那契</a>
+            <p class="post-summary">类型体操如果不是写库的话，基本上是屠龙技。 TypeScript 的类型系统本质上是一个小函数式语言，通过类型体操能够更清晰的感受到这一点。不过 TypeScript 类型系统有限制，并不能跟真正的函数式相媲美。但我们仍 …</p>
+          </div>
         </li>
         <li data-reveal style="--d: 40ms">
           <time class="post-date" datetime="2021-12-16">12-16</time>
-          <a class="post-link" href="/post/pain-of-breathing/">呼吸之痛</a>
+          <div class="post-entry">
+            <a class="post-link" href="/post/pain-of-breathing/">呼吸之痛</a>
+            <p class="post-summary">我的咽喉炎、鼻炎不知道是什么时候落下的病根，也许是初中，也许是高中，我不清楚。但在高中的时候，我这两个病最为严重。最折磨的时候，二病总是接踵，鼻炎差不多干净了，咽喉炎就起来了；咽喉炎差不多干净了，鼻炎又被痰液刺激，来来回 …</p>
+          </div>
         </li>
         <li data-reveal style="--d: 80ms">
           <time class="post-date" datetime="2021-12-10">12-10</time>
-          <a class="post-link" href="/post/past-memory-for-high-school/">旧事记——高中</a>
+          <div class="post-entry">
+            <a class="post-link" href="/post/past-memory-for-high-school/">旧事记——高中</a>
+            <p class="post-summary">想起了一些旧事。
+我不是很喜欢我的高中，我中考那年赶上合校，几所市里几所学校与差校就合并起来，一些学校废掉了高中部，然后高中部的教资就和其他学校合并在一起，独立出一个高中部来。我后来入学的学校——姑且称之为 E 校——由 …</p>
+          </div>
         </li>
         <li data-reveal style="--d: 120ms">
           <time class="post-date" datetime="2021-12-06">12-06</time>
-          <a class="post-link" href="/post/getting-started-with-angular/">Angular 简易入门</a>
+          <div class="post-entry">
+            <a class="post-link" href="/post/getting-started-with-angular/">Angular 简易入门</a>
+            <p class="post-summary">因为最近重新用了用 Angular ，在有了 Vue 和 React 的使用经验之后，对 Angular 又有了新的理解。 Angular 是真正意义上与 Vue 和 React 区分的框架，因为其思想与二者截然不同。不 …</p>
+          </div>
         </li>
         <li data-reveal style="--d: 160ms">
           <time class="post-date" datetime="2021-12-04">12-04</time>
-          <a class="post-link" href="/post/chun-qiu-zuozhuan-zhu-1/">抄书——春秋左传注（一）</a>
+          <div class="post-entry">
+            <a class="post-link" href="/post/chun-qiu-zuozhuan-zhu-1/">抄书——春秋左传注（一）</a>
+            <p class="post-summary">由于内容是竖排繁体，不太好读，所以抄下来读，至于以后怎样再说。
+正文 前言 （一）春秋名义 《春秋》本是当时各国史书的通名，所以《国语晋语》七说：“羊舌肸习于春秋。”《楚语》上也说：“教之《春秋》”《墨子明鬼篇》也曾记各 …</p>
+          </div>
         </li>
         <li data-reveal style="--d: 200ms">
           <time class="post-date" datetime="2021-12-03">12-03</time>
-          <a class="post-link" href="/post/drop-shadow-hidden-origin-image/">drop-shadow 隐藏原始图像</a>
+          <div class="post-entry">
+            <a class="post-link" href="/post/drop-shadow-hidden-origin-image/">drop-shadow 隐藏原始图像</a>
+            <p class="post-summary">看到张鑫大佬的这篇文章很有意思。
+张鑫大佬讲述了如何使用 filter 中的 drop-shadow 实现 png 图标改颜色的技巧，本质上是利用阴影偏移实现的。不过我有一点我一直没有搞明白就是如何将原始图像遮住。</p>
+          </div>
         </li>
         <li data-reveal style="--d: 0ms">
           <time class="post-date" datetime="2021-11-30">11-30</time>
-          <a class="post-link" href="/post/nginx-route-to-different-items-by-address/">Nginx 按路由分流请求</a>
+          <div class="post-entry">
+            <a class="post-link" href="/post/nginx-route-to-different-items-by-address/">Nginx 按路由分流请求</a>
+            <p class="post-summary">一个很恶心的需求，到部署最后部署的时候才发现问题很大，但只好死马当活马医了。
+我们目前搞了两个项目，其中一个项目是传统 Vue 项目，另一个是 Angular SSR ，刚开始的时候，我们设想两个项目会由 Nginx 根 …</p>
+          </div>
         </li>
         <li data-reveal style="--d: 40ms">
           <time class="post-date" datetime="2021-11-29">11-29</time>
-          <a class="post-link" href="/post/why-use-or-why-not-use-ts/">为什么使用或为什么不用 TypeScript</a>
+          <div class="post-entry">
+            <a class="post-link" href="/post/why-use-or-why-not-use-ts/">为什么使用或为什么不用 TypeScript</a>
+            <p class="post-summary">最近在写 Angular ，众所周知，现在要写 Angular 基本上是除了 TypeScript 就没得跑了。不得不说， Angular 真是前端规范化的练兵场，前端三大框架中，唯 Angular 严格控制了编写的方式 …</p>
+          </div>
         </li>
         <li data-reveal style="--d: 80ms">
           <time class="post-date" datetime="2021-11-23">11-23</time>
-          <a class="post-link" href="/post/github-action-shorthand/">Github Action 使用速记</a>
+          <div class="post-entry">
+            <a class="post-link" href="/post/github-action-shorthand/">Github Action 使用速记</a>
+            <p class="post-summary">最近尝试搞一下 Github Action ，因为看到别人搞了一下，用起来挺方便的。先说一下使用的体验，首先速度比不上用自己电脑编译，但胜在方便，比较大的编译最好还是本地来处理， Github Action 提供机器性能 …</p>
+          </div>
         </li>
         <li data-reveal style="--d: 120ms">
           <time class="post-date" datetime="2021-11-08">11-08</time>
-          <a class="post-link" href="/post/numpy-knn/">纯 numpy 实现 KNN</a>
+          <div class="post-entry">
+            <a class="post-link" href="/post/numpy-knn/">纯 numpy 实现 KNN</a>
+            <p class="post-summary">首先，感谢知乎文章 https://zhuanlan.zhihu.com/p/59755939 提供了纯 numpy 的写法，我这个也基本上是抄他的。
+kNN 算法算是非常简单的了，但越是简单就越是要自己实现一下子。这里 …</p>
+          </div>
         </li>
         <li data-reveal style="--d: 160ms">
           <time class="post-date" datetime="2021-11-07">11-07</time>
-          <a class="post-link" href="/post/why-bfc-can-clear-flow/">为什么 overflow 能够清除 float</a>
+          <div class="post-entry">
+            <a class="post-link" href="/post/why-bfc-can-clear-flow/">为什么 overflow 能够清除 float</a>
+            <p class="post-summary">有些学问还是自己研究最为靠谱，像是 overflow 为什么能清 float ，都知道是 BFC ，但是为什么呢？因为在文档流中，普通的 div 其实也是 BFC ，所以，理论上添加 overflow 为非 …</p>
+          </div>
         </li>
         <li data-reveal style="--d: 200ms">
           <time class="post-date" datetime="2021-11-05">11-05</time>
-          <a class="post-link" href="/post/minimal-linear-regression-of-tensorflow/">使用 Tensorflow 极简实现线性回归</a>
+          <div class="post-entry">
+            <a class="post-link" href="/post/minimal-linear-regression-of-tensorflow/">使用 Tensorflow 极简实现线性回归</a>
+            <p class="post-summary">应工作之要，最近在看机器学习。虽然机器学习挺火的，然而好的机器学习教程真的少，不少是掐住了人们急功近利的心态，提供各种“一口吃成个胖子”的“食谱”。我也是品尝了许多，现在隐隐约约看出点门道来。入门机器学习，不等于入门深度 …</p>
+          </div>
         </li>
         <li data-reveal style="--d: 0ms">
           <time class="post-date" datetime="2021-10-31">10-31</time>
-          <a class="post-link" href="/post/talk-about-rust-memory/">简单谈一谈 Rust 的内存管理</a>
+          <div class="post-entry">
+            <a class="post-link" href="/post/talk-about-rust-memory/">简单谈一谈 Rust 的内存管理</a>
+            <p class="post-summary">本来是准备发一篇非常长的 Rust 入门文章的，但是坚持了很多次，实在是受不了了。主要是边学边写完全是一直在打脸，非要等到全部学完了才行，那篇反反复复返工意义不大，不如当作笔记，学完了然后自己再重新写一篇。本篇文章主要就 …</p>
+          </div>
         </li>
         <li data-reveal style="--d: 40ms">
           <time class="post-date" datetime="2021-10-30">10-30</time>
-          <a class="post-link" href="/post/discussion-of-death/">对死亡的讨论</a>
+          <div class="post-entry">
+            <a class="post-link" href="/post/discussion-of-death/">对死亡的讨论</a>
+            <p class="post-summary">关于死亡，最让我触动的一句话莫过于加缪在西西弗斯神话里的那句：
+唯一严肃的哲学问题，就是自杀。
+这个讨论十分有趣，我曾深深陷入到自杀的逻辑里面不可自拔。事实上，加缪正是要反对自杀，试图以哲学的方式赋予活著以必然性，然而他 …</p>
+          </div>
         </li>
         <li data-reveal style="--d: 80ms">
           <time class="post-date" datetime="2021-10-30">10-30</time>
-          <a class="post-link" href="/post/arch-pack-memo/">Arch 打包备忘录</a>
+          <div class="post-entry">
+            <a class="post-link" href="/post/arch-pack-memo/">Arch 打包备忘录</a>
+            <p class="post-summary">最近又写了一个 PKGBUILD 传到了 AUR 。不过距离上一次打包已经过去很久了，这些包其实许久没有更新了，就到我自己都忘了要怎么打包了。因为一些常用命令经常记不住，所以就简单写一篇记录一下。</p>
+          </div>
         </li>
         <li data-reveal style="--d: 120ms">
           <time class="post-date" datetime="2021-10-22">10-22</time>
-          <a class="post-link" href="/post/numpy-basic/">numpy 基础</a>
+          <div class="post-entry">
+            <a class="post-link" href="/post/numpy-basic/">numpy 基础</a>
+            <p class="post-summary">numpy 几乎可以说是 python 矩阵计算的基础库了，众多大数据处理框架都引用了它。因此，如果我们有意向大数据前进，我们必不可不面对它。
+预备前提 如果你想要学习 numpy ，你至少需要具备以下基础：</p>
+          </div>
         </li>
         <li data-reveal style="--d: 160ms">
           <time class="post-date" datetime="2021-10-22">10-22</time>
-          <a class="post-link" href="/post/different-command-read-between-zsh-and-bash/">read 在 zsh 和 bash 下的不同</a>
+          <div class="post-entry">
+            <a class="post-link" href="/post/different-command-read-between-zsh-and-bash/">read 在 zsh 和 bash 下的不同</a>
+            <p class="post-summary">不实际进行使用我还注意不到这个区别，就是 read 这个命令在 zsh 和 bash 下是不同的。
+缘起 起因是我在脚本里写的两个命令同时都用了 read ，区别在于一个是封装在 bash 脚本里的，另一个是封装成 …</p>
+          </div>
         </li>
         <li data-reveal style="--d: 200ms">
           <time class="post-date" datetime="2021-10-22">10-22</time>
-          <a class="post-link" href="/post/hugo-patch-with-pandoc/">给 Hugo 增加一些 Pandoc 支持增强</a>
+          <div class="post-entry">
+            <a class="post-link" href="/post/hugo-patch-with-pandoc/">给 Hugo 增加一些 Pandoc 支持增强</a>
+            <p class="post-summary">Hugo 可以使用不同的 markdown 引擎来解析 md ，pandoc 就是其中之一。不过问题在于，使用 pandoc 就不会有 TOC ，如果在意这个的话使用起来还是挺麻烦的。
+缘起 我个人使用 pandoc 主 …</p>
+          </div>
         </li>
         <li data-reveal style="--d: 0ms">
           <time class="post-date" datetime="2021-10-18">10-18</time>
-          <a class="post-link" href="/post/tensorflow-tutorial-math-basis/">Tensorflow 入门之数学基础</a>
+          <div class="post-entry">
+            <a class="post-link" href="/post/tensorflow-tutorial-math-basis/">Tensorflow 入门之数学基础</a>
+            <p class="post-summary">数学是通往机器学习不可避免的路径，它即是阶梯也是拦路虎。本篇以 d2l 第二版所提供的数学知识作为阅读内容进行学习。换而言之，本篇是 d2l 的读书笔记。我尽量把我能弄懂弄清楚，所以，开始吧！</p>
+          </div>
         </li>
         <li data-reveal style="--d: 40ms">
           <time class="post-date" datetime="2021-10-14">10-14</time>
-          <a class="post-link" href="/post/collabora-install/">安装 Collabora Office</a>
+          <div class="post-entry">
+            <a class="post-link" href="/post/collabora-install/">安装 Collabora Office</a>
+            <p class="post-summary">最近在配置 Nextcloud 的 Office 功能，尝试了一下 OnlyOffice ，实在是太不稳定了。我最终选择了 Collabora Office 作为替代。
+首先，极其不推荐使用 Docker 部署，因为 …</p>
+          </div>
         </li>
         <li data-reveal style="--d: 80ms">
           <time class="post-date" datetime="2021-10-08">10-08</time>
-          <a class="post-link" href="/post/win-numb/">赢麻了</a>
+          <div class="post-entry">
+            <a class="post-link" href="/post/win-numb/">赢麻了</a>
+            <p class="post-summary">这个词我都快看麻了=.= 。在经济下行的今天，社会环境真是越来越焦躁了。
+我在此并不发表什么政治观点，我只是在输出情绪。
+首先，政府对于未来的预测总是盲目乐观，总是低估风险。政府总是说，我们要对未来充满信心，但未来也会有 …</p>
+          </div>
         </li>
         <li data-reveal style="--d: 120ms">
           <time class="post-date" datetime="2021-10-02">10-02</time>
-          <a class="post-link" href="/post/rxjs-exploration/">RxJs 初探 —— 基于事件为中心的编程</a>
+          <div class="post-entry">
+            <a class="post-link" href="/post/rxjs-exploration/">RxJs 初探 —— 基于事件为中心的编程</a>
+            <p class="post-summary">这是我学习 RxJs 的一些整理 ，其实 RxJs 是个 FRP 库，理解它应该从 FRP 来落脚，但一开始就讲函数式就太难了，而且放在初学者面前未免喧宾夺主了，所以我从事件开始讲，把函数式放到一边，然而这个其实也是 …</p>
+          </div>
         </li>
         <li data-reveal style="--d: 160ms">
           <time class="post-date" datetime="2021-10-01">10-01</time>
-          <a class="post-link" href="/post/on-concrete-people-and-abstract-people/">论具体的人与抽象的人</a>
+          <div class="post-entry">
+            <a class="post-link" href="/post/on-concrete-people-and-abstract-people/">论具体的人与抽象的人</a>
+            <p class="post-summary">本篇的内容本来是突发的，要不要写本来是随意的，但随着我对这个问题更多的思考，兹文也处于不得不写之状态了。
+具体的人与抽象的人，分别指的是什么？简单来说就是符号与实在的差别。具体的人就是先于抽象的实在，它是人抽象前提，是人 …</p>
+          </div>
         </li>
         <li data-reveal style="--d: 200ms">
           <time class="post-date" datetime="2021-09-27">09-27</time>
-          <a class="post-link" href="/post/sku-algorithm/">Sku 算法浅讲</a>
+          <div class="post-entry">
+            <a class="post-link" href="/post/sku-algorithm/">Sku 算法浅讲</a>
+            <p class="post-summary">一个重复写过几次的老算法了，今天总结一下大体思路。这是一个在电商领域非常常见的算法，就是选择商品 Sku 时的算法。
+这个算法的写法非常只多，往往需要根据你自己的数据结构，还有业务的各种奇怪的需求。</p>
+          </div>
         </li>
         <li data-reveal style="--d: 0ms">
           <time class="post-date" datetime="2021-09-27">09-27</time>
-          <a class="post-link" href="/post/essay-1/">随笔之一</a>
+          <div class="post-entry">
+            <a class="post-link" href="/post/essay-1/">随笔之一</a>
+            <p class="post-summary">现在回看我几个月前的想法又觉得可笑了。
+想法总是在变的，这是好事。对于我来说，就是越来越能够将自己的觉得不对的地方表达出来了。但此种动态不意味着没有边界，任意为他人所欺凌，恰恰相反，反而要执着己见。因为，自我的形成总是无 …</p>
+          </div>
         </li>
         <li data-reveal style="--d: 40ms">
           <time class="post-date" datetime="2021-09-27">09-27</time>
-          <a class="post-link" href="/post/git-merge-unrealted-histories/">如何合并 Git 无关历史</a>
+          <div class="post-entry">
+            <a class="post-link" href="/post/git-merge-unrealted-histories/">如何合并 Git 无关历史</a>
+            <p class="post-summary">由于每次线上建仓库总会给我留一个文件，导致我仓库连接远程总是提示无法合并无关代码。这里就写统一写一下这个问题如何解决。
+git pull origin master --allow-unrelated-histories …</p>
+          </div>
         </li>
         <li data-reveal style="--d: 80ms">
           <time class="post-date" datetime="2021-09-22">09-22</time>
-          <a class="post-link" href="/post/minikube-introduction/">Minikube 简介</a>
+          <div class="post-entry">
+            <a class="post-link" href="/post/minikube-introduction/">Minikube 简介</a>
+            <p class="post-summary">k8s 是个非常著名的容器编排框架，凡稍有涉足运维后端者，未尝有不曾听闻。但是， k8s 本身非常庞大，安装复杂，对于学习和测试 k8s 来说，空耗于安装之上，未免失于实务，逐于稍末了，故 k8s 团队开发了 …</p>
+          </div>
         </li>
         <li data-reveal style="--d: 120ms">
           <time class="post-date" datetime="2021-09-22">09-22</time>
-          <a class="post-link" href="/post/why-and-how-use-zsh-this-way/">为什么使用 zsh 以及为什么这样使用</a>
+          <div class="post-entry">
+            <a class="post-link" href="/post/why-and-how-use-zsh-this-way/">为什么使用 zsh 以及为什么这样使用</a>
+            <p class="post-summary">我使用 zsh 作为我的默认 shell 已经很长时间了，大概是从我使用 Debian 就开始了。当初的原因其实很简单，因为强大的 Oh My Zsh ，如今我用了这么久，想要重新疏理一下，向你推荐这样使用 zsh 。</p>
+          </div>
         </li>
         <li data-reveal style="--d: 160ms">
           <time class="post-date" datetime="2021-09-20">09-20</time>
-          <a class="post-link" href="/post/write-a-bash-complete/">写一个 Bash 补全函数</a>
+          <div class="post-entry">
+            <a class="post-link" href="/post/write-a-bash-complete/">写一个 Bash 补全函数</a>
+            <p class="post-summary">我的配置文件里面有我以前封装的、用于管理博客文章的命令，只不过之前是用 Hexo ，而现在迁移到了 Hugo 上，已经好久没有了，现在发现，拂拂灰尘用起来还是很带感的，但是没有自动补全总是欠缺点味道，于是我自己写了一个自 …</p>
+          </div>
         </li>
         <li data-reveal style="--d: 200ms">
           <time class="post-date" datetime="2021-09-13">09-13</time>
-          <a class="post-link" href="/post/kk_tianya/">关于天涯神帖的议论</a>
+          <div class="post-entry">
+            <a class="post-link" href="/post/kk_tianya/">关于天涯神帖的议论</a>
+            <p class="post-summary">其实 kk 说的有很多问题，论证过程有很多经济学错误。房价的上涨是结果，而且也不是只有中国在涨。如果房价涨了，居民收入也跟上来了，这样良性发展也无可厚非，但现实就是热钱大量涌入，中国政府在这方面也当断不断，最终导致如今的 …</p>
+          </div>
         </li>
         <li data-reveal style="--d: 0ms">
           <time class="post-date" datetime="2021-09-12">09-12</time>
-          <a class="post-link" href="/post/remote-windows/">远程连接 Windows 开发的诸多尝试</a>
+          <div class="post-entry">
+            <a class="post-link" href="/post/remote-windows/">远程连接 Windows 开发的诸多尝试</a>
+            <p class="post-summary">由于最近要用到 uniapp 进行开发，但是，由于项目不是 CLI 项目，所以最终还是要用到 HBuilderX 进行开发，然而，它没有 Linux 版 Orz 。不过好在公司给了我一台 Windows 电脑，所以我就想 …</p>
+          </div>
         </li>
         <li data-reveal style="--d: 40ms">
           <time class="post-date" datetime="2021-09-12">09-12</time>
-          <a class="post-link" href="/post/write-hello-world-by-objective-c/">在 Linux 下使用 Objective-C 编程</a>
+          <div class="post-entry">
+            <a class="post-link" href="/post/write-hello-world-by-objective-c/">在 Linux 下使用 Objective-C 编程</a>
+            <p class="post-summary">GCC 本来就可以编译 Objective-C ，以前我虽然尝试过，但是并没有成功。不过最近又想要弄着玩一下，学习一下 Objective-C 。
+Linux 是没有 XCode 这样的环境的，而如果想要使用 GCC 编 …</p>
+          </div>
         </li>
         <li data-reveal style="--d: 80ms">
           <time class="post-date" datetime="2021-09-12">09-12</time>
-          <a class="post-link" href="/post/yuzu-setup/">使用 yuzu 模拟器玩《月姬R》</a>
+          <div class="post-entry">
+            <a class="post-link" href="/post/yuzu-setup/">使用 yuzu 模拟器玩《月姬R》</a>
+            <p class="post-summary">最近想要玩《月姬R》。目前，《月姬R》发布在了 PS4 和 Switch 上面，所以我在想能不能用模拟器去运行《月姬R》。简单查找了一下，发现了 yuzu ，嗯， Linux 下可运行的 Switch 模拟器。不错，就它 …</p>
+          </div>
         </li>
         <li data-reveal style="--d: 120ms">
           <time class="post-date" datetime="2021-08-26">08-26</time>
-          <a class="post-link" href="/post/vue3_2-setup/">Vue 3.2 &lt;script setup&gt; 摘要</a>
+          <div class="post-entry">
+            <a class="post-link" href="/post/vue3_2-setup/">Vue 3.2 &lt;script setup&gt; 摘要</a>
+            <p class="post-summary">在 Vue 3.2 发布的内容中，最主要内容就是 &lt;script setup&gt; 。 &lt;script setup&gt; 想必大家都有使用过，跟当初作为实验特性不同，这次正式发布还是有很多的修改的。
+废除 …</p>
+          </div>
         </li>
         <li data-reveal style="--d: 160ms">
           <time class="post-date" datetime="2021-08-24">08-24</time>
-          <a class="post-link" href="/post/sharp/">使用 Sharp 压缩图片、改变图片大小</a>
+          <div class="post-entry">
+            <a class="post-link" href="/post/sharp/">使用 Sharp 压缩图片、改变图片大小</a>
+            <p class="post-summary">因为业务需要就写了个图片压缩服务，顺带改变大小，因为用的是 nodejs ，于是我就选择了 sharp ，基于 libvips。
+代码非常好写：
+function resize(input, x, y) { return …</p>
+          </div>
         </li>
         <li data-reveal style="--d: 200ms">
           <time class="post-date" datetime="2021-08-24">08-24</time>
-          <a class="post-link" href="/post/function-comment/">函数式的骨感</a>
+          <div class="post-entry">
+            <a class="post-link" href="/post/function-comment/">函数式的骨感</a>
+            <p class="post-summary">最近读了点 rambda 的源码。函数式是个很诱人的概念，借助函数式，你可以以十分数学的方式解决一些问题。虽然如此，函数式对于现实来说仍然过于抽象，如果我们不去关注底层，那他确实是好的，然而一旦我们逼视其实现，我们就会发 …</p>
+          </div>
         </li>
         <li data-reveal style="--d: 0ms">
           <time class="post-date" datetime="2021-08-22">08-22</time>
-          <a class="post-link" href="/post/how-to-write-a-deep-copy-function/">如何写一个深拷贝函数</a>
+          <div class="post-entry">
+            <a class="post-link" href="/post/how-to-write-a-deep-copy-function/">如何写一个深拷贝函数</a>
+            <p class="post-summary">跟小伙伴们讨论的时候发现，es6 的解构其实和 Object.assign 一样属于是浅拷贝。那么一个深拷贝到底该怎么写呢？我个人阅读了一下 lodash 、 rambda 、 rfdc 的实现，发现思想其实都是一样，由 …</p>
+          </div>
         </li>
         <li data-reveal style="--d: 40ms">
           <time class="post-date" datetime="2021-08-15">08-15</time>
-          <a class="post-link" href="/post/chrome-extensions/">如何编写一个 Chrome 扩展</a>
+          <div class="post-entry">
+            <a class="post-link" href="/post/chrome-extensions/">如何编写一个 Chrome 扩展</a>
+            <p class="post-summary">最近工作需要用到 Chrome 扩展，于是就特意学习了一下。起初，我以为 Chrome 扩展权限挺大，操作起来应该挺方便的，但是，实际情况各种权限需要申请，而且有些操作还要不停的绕过，写起来也是挺烦的。</p>
+          </div>
         </li>
         <li data-reveal style="--d: 80ms">
           <time class="post-date" datetime="2021-07-24">07-24</time>
-          <a class="post-link" href="/post/anbox-install-guide/">安装 Anbox for Arch</a>
+          <div class="post-entry">
+            <a class="post-link" href="/post/anbox-install-guide/">安装 Anbox for Arch</a>
+            <p class="post-summary">台风天写这篇文章。
+最近更新了 Linux 的内核，然后日常发布合并，日常逛 Issues 的时候，发现有人提出要 Anbox 的需求。Anbox 我试着安装过几次，然后每次装上都因为各种问题而失败。然后这次我就想顺便把 …</p>
+          </div>
         </li>
         <li data-reveal style="--d: 120ms">
           <time class="post-date" datetime="2021-07-11">07-11</time>
-          <a class="post-link" href="/post/v8-study-1/">v8 学习（一）——编译个v8 好麻烦啊！</a>
+          <div class="post-entry">
+            <a class="post-link" href="/post/v8-study-1/">v8 学习（一）——编译个v8 好麻烦啊！</a>
+            <p class="post-summary">想要学习一下 v8 ，于是就尝试了一下编译 v8 源码，说实话，以国内的网络去做这件事超级麻烦。在折腾一番后，最后决定直接在我的海外服务器上进行编译。
+安装 depot_tools 你不能直接拉 v8 源码编译，你得用 …</p>
+          </div>
         </li>
         <li data-reveal style="--d: 160ms">
           <time class="post-date" datetime="2021-07-10">07-10</time>
-          <a class="post-link" href="/post/flex/">flex 布局简说</a>
+          <div class="post-entry">
+            <a class="post-link" href="/post/flex/">flex 布局简说</a>
+            <p class="post-summary">最近同事开分享会讲到了一点 flex 布局相关的东西，但是讲得很仓促，于是决定私下里整理一下，也算是对 flex 知识的总结。内容基本参考了 MDN 还有 W3C 文档的内容，当然，并不是面向初学者的内容，是知识整合。</p>
+          </div>
         </li>
         <li data-reveal style="--d: 200ms">
           <time class="post-date" datetime="2021-06-08">06-08</time>
-          <a class="post-link" href="/post/postgresql-tricks-1/">Postgresql 创建用户和数据库并赋权</a>
+          <div class="post-entry">
+            <a class="post-link" href="/post/postgresql-tricks-1/">Postgresql 创建用户和数据库并赋权</a>
+            <p class="post-summary">由于我经常忘记这个该怎么写了（因为不经常用），所以特地记录誊写一篇用来记忆。
+创建新的数据库用户 先进入到 postgres 用户下，然后用运行 psql 进入数据库的命令行下。
+创建数据库新用户的命令为： CREATE …</p>
+          </div>
         </li>
         <li data-reveal style="--d: 0ms">
           <time class="post-date" datetime="2021-05-30">05-30</time>
-          <a class="post-link" href="/post/whoogle-self-host/">使用 Whoogle 自建搜索网站</a>
+          <div class="post-entry">
+            <a class="post-link" href="/post/whoogle-self-host/">使用 Whoogle 自建搜索网站</a>
+            <p class="post-summary">准确来说，Whoogle 是一个元搜索引擎，他主要将 Google 的搜索结果过滤，并去除掉其中的隐私追踪部分。与 Whoogle 差不多的另一个网站框架是 SearX ，两者都是自建的元搜索引擎，二者代码都开源到了 …</p>
+          </div>
         </li>
         <li data-reveal style="--d: 40ms">
           <time class="post-date" datetime="2021-05-24">05-24</time>
-          <a class="post-link" href="/post/art-html/">写了一个基于 art 的静态网页模块化项目</a>
+          <div class="post-entry">
+            <a class="post-link" href="/post/art-html/">写了一个基于 art 的静态网页模块化项目</a>
+            <p class="post-summary">最近写的一个小项目，感觉很有意思就与大家分享一下，当然我给的这个是 Demo 。项目地址是 https://github.com/bigshans/art-html 。
+背景 公司的主页是用静态网页写的，主要是用来展示， …</p>
+          </div>
         </li>
         <li data-reveal style="--d: 80ms">
           <time class="post-date" datetime="2021-05-21">05-21</time>
-          <a class="post-link" href="/post/troubleshoot-pleroma/">Pleroma 安装排雷</a>
+          <div class="post-entry">
+            <a class="post-link" href="/post/troubleshoot-pleroma/">Pleroma 安装排雷</a>
+            <p class="post-summary">安装 Pleroma 倒也不是什么特别难的事，只要照着文档自己安装即可，但是，事情往往并没有你想的那么简单。
+Pleroma 是一款基于 Elixir 开发的轻量级的微博系统，而且还支持 Activity Pub 。提到 …</p>
+          </div>
         </li>
         <li data-reveal style="--d: 120ms">
           <time class="post-date" datetime="2021-05-06">05-06</time>
-          <a class="post-link" href="/post/cognitive-complexity/">认知复杂度——代码质量初探</a>
+          <div class="post-entry">
+            <a class="post-link" href="/post/cognitive-complexity/">认知复杂度——代码质量初探</a>
+            <p class="post-summary">Cognitive Complexity ，即认知复杂度，是来自于 Sonar 官方的一个概念。认知复杂度主要是以可测量的方式，将代码估算成一个数字，用以衡量代码的理解难度的。它基于一下三条准则：</p>
+          </div>
         </li>
         <li data-reveal style="--d: 160ms">
           <time class="post-date" datetime="2021-05-05">05-05</time>
-          <a class="post-link" href="/post/%E6%94%BF%E6%B2%BB%E8%A1%8C%E5%8A%A8%E8%AE%BA%E8%AE%A2%E6%AD%A3/">关于政治行动论的修正</a>
+          <div class="post-entry">
+            <a class="post-link" href="/post/%E6%94%BF%E6%B2%BB%E8%A1%8C%E5%8A%A8%E8%AE%BA%E8%AE%A2%E6%AD%A3/">关于政治行动论的修正</a>
+            <p class="post-summary">在这里我们重新确立一下标准，并重新订立一下我们所要讨论的目标。我们要讨论的是行为，而不是理论。当然，我们不希望孤立的讨论行为，因为这会让我们的讨论变得空泛，但在此之前，我们只谈论行为确保我们讨论的纯粹性。</p>
+          </div>
         </li>
         <li data-reveal style="--d: 200ms">
           <time class="post-date" datetime="2021-05-04">05-04</time>
-          <a class="post-link" href="/post/%E6%94%BF%E6%B2%BB%E8%A1%8C%E5%8A%A8%E8%AE%BA/">政治行动论——反政治光谱的新政治光谱</a>
+          <div class="post-entry">
+            <a class="post-link" href="/post/%E6%94%BF%E6%B2%BB%E8%A1%8C%E5%8A%A8%E8%AE%BA/">政治行动论——反政治光谱的新政治光谱</a>
+            <p class="post-summary"> 批判的武器当然不能代替武器的批判。——马克思
+我对于一般的政治理论的探索缺乏兴趣，因为这些争论往往流于立场，成了屁股决定脑袋的「政治先验决定论」。比起一般的理论，我更关心行为，因为无论理论如何，一个成功的政治活动往往空 …</p>
+          </div>
         </li>
         <li data-reveal style="--d: 0ms">
           <time class="post-date" datetime="2021-04-27">04-27</time>
-          <a class="post-link" href="/post/unlock-screen-sercet/">在 root 下去除 MIUI 锁屏密码</a>
+          <div class="post-entry">
+            <a class="post-link" href="/post/unlock-screen-sercet/">在 root 下去除 MIUI 锁屏密码</a>
+            <p class="post-summary">因为 root 手机忘了锁屏密码，所以想要破解掉。因为手机已经提前 root 了，我本以为这个问题只需要搜一下就可以了，然而搜索的结果却让我大跌眼镜。使用 adb 删除 password.key 或者 …</p>
+          </div>
         </li>
         <li data-reveal style="--d: 40ms">
           <time class="post-date" datetime="2021-04-26">04-26</time>
-          <a class="post-link" href="/post/fix-locale/">修复 Broken 了的 locale</a>
+          <div class="post-entry">
+            <a class="post-link" href="/post/fix-locale/">修复 Broken 了的 locale</a>
+            <p class="post-summary">昨天做了一件非常错误的事情，就是使用 Bleachbit 清理了一下系统。 Bleachbit 直接把我的 locale 给直接删掉了，然而当时我并没有关注到这一点，关上电脑就睡觉了，然后第二天，中文就炸了。</p>
+          </div>
         </li>
         <li data-reveal style="--d: 80ms">
           <time class="post-date" datetime="2021-04-11">04-11</time>
-          <a class="post-link" href="/post/why-choose-linux-desktop/">为什么选择 Linux 桌面</a>
+          <div class="post-entry">
+            <a class="post-link" href="/post/why-choose-linux-desktop/">为什么选择 Linux 桌面</a>
+            <p class="post-summary">今天算是创作欲爆棚了，想到了一点东西就又写一点。今天来探讨一下这个话题，为什么选择 Linux 桌面。
+为什么选择 Linux 市面上日用消费者最多的操作系统，主要是 Windows 和 MacOS ，你要把 …</p>
+          </div>
         </li>
         <li data-reveal style="--d: 120ms">
           <time class="post-date" datetime="2021-04-11">04-11</time>
-          <a class="post-link" href="/post/study-front-end-way/">前端学习之路</a>
+          <div class="post-entry">
+            <a class="post-link" href="/post/study-front-end-way/">前端学习之路</a>
+            <p class="post-summary">我在大学里面学的还是 Java ，然后工作之后，就一直在用 Node ，从一开始的 Node 后端，到现在的 Node 全栈，可以说是学习了不少，今天就在这里与大家分享一下我前端学习的一些经验之说，希望能对大家有帮助。</p>
+          </div>
         </li>
         <li data-reveal style="--d: 160ms">
           <time class="post-date" datetime="2021-04-11">04-11</time>
-          <a class="post-link" href="/post/essay-%E7%A7%91%E5%B9%BB%E5%B0%8F%E8%AF%B4%E4%B8%AD%E7%9A%84%E6%9C%BA%E5%99%A8%E4%BA%BA/">关于科幻小说中的机器人，或者是人工智能的讨论</a>
+          <div class="post-entry">
+            <a class="post-link" href="/post/essay-%E7%A7%91%E5%B9%BB%E5%B0%8F%E8%AF%B4%E4%B8%AD%E7%9A%84%E6%9C%BA%E5%99%A8%E4%BA%BA/">关于科幻小说中的机器人，或者是人工智能的讨论</a>
+            <p class="post-summary">这是我在看 vivy 时想到的，也是我看很多人工智能讨论时，经常看到的问题。我们经常在科幻小说中看到那种高智慧的机器人，但这种所谓的机器人，只是被降格的伪人类，是一种文学上的残次意象。我觉得机器人的讨论很大程度上是人类对 …</p>
+          </div>
         </li>
         <li data-reveal style="--d: 200ms">
           <time class="post-date" datetime="2021-04-10">04-10</time>
-          <a class="post-link" href="/post/philosophy-weimingzi/">对未明子视频的评价</a>
+          <div class="post-entry">
+            <a class="post-link" href="/post/philosophy-weimingzi/">对未明子视频的评价</a>
+            <p class="post-summary">时隔一年再来看这个评价，我觉得有些欠缺了。当时我的水平应该不足以评价他。
+未确实是双相，而且他的行为也确实是有博出位的意思。他的学术水平很难说，毕竟他确实很齐泽克，而且是早期齐泽克，舍弃掉了一部分先验唯物论的部分。 至于 …</p>
+          </div>
         </li>
         <li data-reveal style="--d: 0ms">
           <time class="post-date" datetime="2021-04-05">04-05</time>
-          <a class="post-link" href="/post/philosophy-miletos/">哲学原著选读笔记——米利都学派</a>
+          <div class="post-entry">
+            <a class="post-link" href="/post/philosophy-miletos/">哲学原著选读笔记——米利都学派</a>
+            <p class="post-summary">我还是重新疏理和学习一下哲学史吧，最近听后现代的内容感觉各种概念横飞，脑袋都要炸了，说到底还是哲学底子不牢，所以打算跟着哲学原著选读进行一些归纳和批判。当然，跟读原著还是有很多不同的，但是这也是邪道方法的速成法门。</p>
+          </div>
         </li>
         <li data-reveal style="--d: 40ms">
           <time class="post-date" datetime="2021-03-21">03-21</time>
-          <a class="post-link" href="/post/npm-pack-guide/">npm 打包指南</a>
+          <div class="post-entry">
+            <a class="post-link" href="/post/npm-pack-guide/">npm 打包指南</a>
+            <p class="post-summary">最近在修改一些很长时间无人维护的包，估计包作者都不维护了，于是我重新搞了一份传到了 npm 上，有兴趣的可以看一下：log4js-rabbitmq-appenders 。
+关于如何打包一个库，其实网上已经有很多教程了，核 …</p>
+          </div>
         </li>
         <li data-reveal style="--d: 80ms">
           <time class="post-date" datetime="2021-02-28">02-28</time>
-          <a class="post-link" href="/post/jest-api-test-supertest/">使用 jest 和 supertest 进行接口测试</a>
+          <div class="post-entry">
+            <a class="post-link" href="/post/jest-api-test-supertest/">使用 jest 和 supertest 进行接口测试</a>
+            <p class="post-summary">最近写接口代码尝试用测试，用了一下，感觉还是很爽的，提前解决了很多 bug 。不过因为不太熟练，所以常常在解决 supertest 的问题，在这里总结一下。
+登录测试 有些接口需要登录测试，而这些登录测试往往需要前后一致 …</p>
+          </div>
         </li>
         <li data-reveal style="--d: 120ms">
           <time class="post-date" datetime="2021-02-21">02-21</time>
-          <a class="post-link" href="/post/rn-android-docker/">在 Docker 内编译 React Native</a>
+          <div class="post-entry">
+            <a class="post-link" href="/post/rn-android-docker/">在 Docker 内编译 React Native</a>
+            <p class="post-summary">每次 Android Studio 升级，打开后总会带着 Android SDK 升级，还有我的 Gradle 、 Java ，然后就不能正常编译了，很烦。于是我决定搞一个 Docker 来让编译环境保持一致。
+选择 …</p>
+          </div>
         </li>
         <li data-reveal style="--d: 160ms">
           <time class="post-date" datetime="2021-02-16">02-16</time>
-          <a class="post-link" href="/post/svelte-todo/">用 Svelte 写个简单的 Todo</a>
+          <div class="post-entry">
+            <a class="post-link" href="/post/svelte-todo/">用 Svelte 写个简单的 Todo</a>
+            <p class="post-summary"> 官网： https://svelte.dev/
+Svelte 是个新的前端框架，发展强劲。与目前主流的三大框架不同的是，Svelte 不采用 vdom ，而是借助 complier 的能力，打包出最小化的包，不附带更多 …</p>
+          </div>
         </li>
         <li data-reveal style="--d: 200ms">
           <time class="post-date" datetime="2021-01-24">01-24</time>
-          <a class="post-link" href="/post/for-recent-things/">为了一些近期的新闻所写的随笔</a>
+          <div class="post-entry">
+            <a class="post-link" href="/post/for-recent-things/">为了一些近期的新闻所写的随笔</a>
+            <p class="post-summary">最近事情发生的蛮多的，我想写一点表达一下，发泄一下。
+新冠 当新冠从一种病毒，演变到一种政治表达时，一切都开始不对味儿了。
+去年，西方国家以一系列拉跨的表现，赢得我国人民的一致嘲讽。而现在，当这种无能和拉跨又放到自己身上 …</p>
+          </div>
         </li>
         <li data-reveal style="--d: 0ms">
           <time class="post-date" datetime="2021-01-03">01-03</time>
-          <a class="post-link" href="/post/2020-summary/">2020 总结</a>
+          <div class="post-entry">
+            <a class="post-link" href="/post/2020-summary/">2020 总结</a>
+            <p class="post-summary">2020 年真的是多灾多难的一年。我在年初主动辞退了在墨墨的工作，然后回到温州，准备到杭州找工作，然后历经四个月的磨难，终于平安落地。现在也找到了房子也踏踏实实地干了好几个月，不禁有些感慨。</p>
+          </div>
         </li>
       </ul>
     </section>
@@ -805,35 +1422,63 @@
       <ul>
         <li data-reveal style="--d: 0ms">
           <time class="post-date" datetime="2020-12-02">12-02</time>
-          <a class="post-link" href="/post/react-native-begin/">初识 React Native （一）</a>
+          <div class="post-entry">
+            <a class="post-link" href="/post/react-native-begin/">初识 React Native （一）</a>
+            <p class="post-summary">公司目前在用 RN 在开发 PDA 上的项目，我来来回回也写了很多次，虽然说也不是很清楚 RN 到底是个什么玩意儿，但摸得差不多了。今天我们就来正式认识认识 RN 。
+跨平台方案 手机 App 一般会有以下这两个问题：</p>
+          </div>
         </li>
         <li data-reveal style="--d: 40ms">
           <time class="post-date" datetime="2020-11-15">11-15</time>
-          <a class="post-link" href="/post/how-to-use-webhook-to-deploy-project/">如何使用 Webhook 来实现自动部署项目</a>
+          <div class="post-entry">
+            <a class="post-link" href="/post/how-to-use-webhook-to-deploy-project/">如何使用 Webhook 来实现自动部署项目</a>
+            <p class="post-summary">自动部署是个很香的想法，你只需要把代码一推，然后系统就可以自动的帮你完成繁琐的部署流程，前提你的部署流程足够的程式化。
+在上家公司我也体验过自动部署，本质上是推代码时自动触发脚本运行。他们是使用 K8S 实现的，而我现在 …</p>
+          </div>
         </li>
         <li data-reveal style="--d: 80ms">
           <time class="post-date" datetime="2020-11-14">11-14</time>
-          <a class="post-link" href="/post/move-to-hugo/">迁移到 Hugo 上</a>
+          <div class="post-entry">
+            <a class="post-link" href="/post/move-to-hugo/">迁移到 Hugo 上</a>
+            <p class="post-summary">好久没有写博客了。
+这次我终于把 Hexo 换掉，换成 Hugo 了。其实 Hexo 有很多主题挺不错，相较之下，Hugo 很多主题我都不是很满意。不过我还是选择了 Hugo ，一是 Hexo 巨慢无比，二是 Hexo …</p>
+          </div>
         </li>
         <li data-reveal style="--d: 120ms">
           <time class="post-date" datetime="2020-04-07">04-07</time>
-          <a class="post-link" href="/post/elasticsearch-update/">elasticsearch 频繁更新问题</a>
+          <div class="post-entry">
+            <a class="post-link" href="/post/elasticsearch-update/">elasticsearch 频繁更新问题</a>
+            <p class="post-summary">我一开始并没有发现这个问题，到后面 Debug 的时候猜想并与社区的小伙伴得到验证。
+我们的问题是 elasticsearch 返回成功但是却并没有发生更新。</p>
+          </div>
         </li>
         <li data-reveal style="--d: 160ms">
           <time class="post-date" datetime="2020-03-30">03-30</time>
-          <a class="post-link" href="/post/elasticsearch/">elasticsearch 的简单使用</a>
+          <div class="post-entry">
+            <a class="post-link" href="/post/elasticsearch/">elasticsearch 的简单使用</a>
+            <p class="post-summary">最近由于业务的增长，所以决定使用 elasticsearch 。</p>
+          </div>
         </li>
         <li data-reveal style="--d: 200ms">
           <time class="post-date" datetime="2020-02-15">02-15</time>
-          <a class="post-link" href="/post/rinted/">rinted 做端口转发</a>
+          <div class="post-entry">
+            <a class="post-link" href="/post/rinted/">rinted 做端口转发</a>
+            <p class="post-summary">因为腾讯云的 Mongo 和 Redis 都是内网的地址，不能访问，官方说内网进行内网转发就行，于是就用 rinted 做了一个内网转发。</p>
+          </div>
         </li>
         <li data-reveal style="--d: 0ms">
           <time class="post-date" datetime="2020-01-27">01-27</time>
-          <a class="post-link" href="/post/qosnodejs/">写个简单的 QOS</a>
+          <div class="post-entry">
+            <a class="post-link" href="/post/qosnodejs/">写个简单的 QOS</a>
+            <p class="post-summary">最近客户端发生了 bug ，导致我们的服务被疯狂请求， QPS 高达 1000 ！数据压力很大，tjt 让我写个 qos ，就是限制接口访问次数，我粗略写了个，还可以。</p>
+          </div>
         </li>
         <li data-reveal style="--d: 40ms">
           <time class="post-date" datetime="2020-01-18">01-18</time>
-          <a class="post-link" href="/post/mysqlfix/">解决 mysql 进程无法启动的问题</a>
+          <div class="post-entry">
+            <a class="post-link" href="/post/mysqlfix/">解决 mysql 进程无法启动的问题</a>
+            <p class="post-summary">最近想写一点小东西，就发现自己电脑上的 mysql 出了点问题，解决之后做个小记录。</p>
+          </div>
         </li>
       </ul>
     </section>
@@ -845,87 +1490,153 @@
       <ul>
         <li data-reveal style="--d: 0ms">
           <time class="post-date" datetime="2019-12-31">12-31</time>
-          <a class="post-link" href="/post/2019%E6%80%BB%E7%BB%93/">2019总结</a>
+          <div class="post-entry">
+            <a class="post-link" href="/post/2019%E6%80%BB%E7%BB%93/">2019总结</a>
+            <p class="post-summary">在 2019 年的最后一天写这一年最后一篇博文。这一年说实话，过得并不好，东北赛没有拿到奖，工作又找的不顺利，去医院诊断了双相情感障碍。工作越做越没有信心，越做越没有热情，感觉难以为继。</p>
+          </div>
         </li>
         <li data-reveal style="--d: 40ms">
           <time class="post-date" datetime="2019-12-22">12-22</time>
-          <a class="post-link" href="/post/css%E7%BB%98%E5%88%B6%E4%B8%89%E8%A7%92%E5%BD%A2/">css绘制三角形</a>
+          <div class="post-entry">
+            <a class="post-link" href="/post/css%E7%BB%98%E5%88%B6%E4%B8%89%E8%A7%92%E5%BD%A2/">css绘制三角形</a>
+            <p class="post-summary">最近写前端要一个下拉箭头，所以选择用 css 画一个三角形来用，话不多说，看代码：</p>
+          </div>
         </li>
         <li data-reveal style="--d: 80ms">
           <time class="post-date" datetime="2019-12-15">12-15</time>
-          <a class="post-link" href="/post/%E6%9C%8D%E5%8A%A1%E5%99%A8%E6%95%85%E9%9A%9C%E6%97%A5%E5%BF%97/">服务器故障日志</a>
+          <div class="post-entry">
+            <a class="post-link" href="/post/%E6%9C%8D%E5%8A%A1%E5%99%A8%E6%95%85%E9%9A%9C%E6%97%A5%E5%BF%97/">服务器故障日志</a>
+            <p class="post-summary">小公司的后端有时候就不得不兼任多职，既是后端又是运维。现在又差不多是全栈了，这样下去说不定会怎么样呢！说回正题，这回我负责的客服系统出了故障，虽然对用户影响不大，但对客服影响很大（亲爱的客服小姐姐，对不起），客服无法正常 …</p>
+          </div>
         </li>
         <li data-reveal style="--d: 120ms">
           <time class="post-date" datetime="2019-12-08">12-08</time>
-          <a class="post-link" href="/post/angular-virtual-scroll/">angular 虚拟滚动的一些坑</a>
+          <div class="post-entry">
+            <a class="post-link" href="/post/angular-virtual-scroll/">angular 虚拟滚动的一些坑</a>
+            <p class="post-summary">最近被赶过去写前端了。</p>
+          </div>
         </li>
         <li data-reveal style="--d: 160ms">
           <time class="post-date" datetime="2019-12-01">12-01</time>
-          <a class="post-link" href="/post/node-express-source-read/">Express 源码阅读（一）</a>
+          <div class="post-entry">
+            <a class="post-link" href="/post/node-express-source-read/">Express 源码阅读（一）</a>
+            <p class="post-summary">我们写一个简单的程序。
+const express = require(&#39;express&#39;); const app = express(); app.get(&#39;/&#39;, (req, res) =&gt; { …</p>
+          </div>
         </li>
         <li data-reveal style="--d: 200ms">
           <time class="post-date" datetime="2019-11-24">11-24</time>
-          <a class="post-link" href="/post/linux-systemdnspawn/">systemd-nspawn 的简单使用</a>
+          <div class="post-entry">
+            <a class="post-link" href="/post/linux-systemdnspawn/">systemd-nspawn 的简单使用</a>
+            <p class="post-summary">systemd-nspawn 是 docker 与一样的 container 应用，只不过 docker 相比，跟类似于 chroot 。个人还是比较喜欢 chroot 这样的，这样有种子系统的感觉，与 docker 的 …</p>
+          </div>
         </li>
         <li data-reveal style="--d: 0ms">
           <time class="post-date" datetime="2019-11-17">11-17</time>
-          <a class="post-link" href="/post/linux-backup/">在 linux 下备份系统</a>
+          <div class="post-entry">
+            <a class="post-link" href="/post/linux-backup/">在 linux 下备份系统</a>
+            <p class="post-summary">新买的移动硬盘到了，着手做新的启动盘。在硬盘上分了一个 G ，然后用 Deepin 的启动盘制作工具做了一个启动盘。然后重启，启动 Deepin live cd ，然后还备份还是失败了。没办法，只能另寻他路。</p>
+          </div>
         </li>
         <li data-reveal style="--d: 40ms">
           <time class="post-date" datetime="2019-11-10">11-10</time>
-          <a class="post-link" href="/post/docker-emacs/">玩玩 docker emacs</a>
+          <div class="post-entry">
+            <a class="post-link" href="/post/docker-emacs/">玩玩 docker emacs</a>
+            <p class="post-summary">最近倒腾公司电脑，结果装不上 emacs 26，我的很多配置无法启用，在这里我要批评一下 deepin 。我真的是很少有听过降系统升级的。 deepin 还在 Debian stretch 上，如今 Debian 都上 …</p>
+          </div>
         </li>
         <li data-reveal style="--d: 80ms">
           <time class="post-date" datetime="2019-11-03">11-03</time>
-          <a class="post-link" href="/post/infinality-font/">infinality font 字体渲染安装</a>
+          <div class="post-entry">
+            <a class="post-link" href="/post/infinality-font/">infinality font 字体渲染安装</a>
+            <p class="post-summary">最近在工作电脑上安装了 deepin ，发现字体渲染很糟糕，于是在想起了 infinality 补丁，由于我个人电脑上是 manjaro ， arch 源里就有该包，所以我查找一下，发现 Debian 系的也有打包，成功 …</p>
+          </div>
         </li>
         <li data-reveal style="--d: 120ms">
           <time class="post-date" datetime="2019-10-31">10-31</time>
-          <a class="post-link" href="/post/emacs-hacking/">happy hacking emacs</a>
+          <div class="post-entry">
+            <a class="post-link" href="/post/emacs-hacking/">happy hacking emacs</a>
+            <p class="post-summary">最近在折腾 emacs ，不得不说这个曲线真的是非常陡峭啊！但有些有趣的东西的确让人欲罢不能。今天就在这里跟大家分享一下折腾过程中出现的问题，希望能能给大家带来一点帮助。</p>
+          </div>
         </li>
         <li data-reveal style="--d: 160ms">
           <time class="post-date" datetime="2019-10-27">10-27</time>
-          <a class="post-link" href="/post/websocket/">长连接与 Websocket</a>
+          <div class="post-entry">
+            <a class="post-link" href="/post/websocket/">长连接与 Websocket</a>
+            <p class="post-summary">公司想要做一个聊天系统，原本打算上 Websocket ，我例程都写了，老板又不想弄长连接了，认为短连接就符合需求了，无奈。
+Websocket 还是值得说一说的，我们是使用 node 开发的。</p>
+          </div>
         </li>
         <li data-reveal style="--d: 200ms">
           <time class="post-date" datetime="2019-10-20">10-20</time>
-          <a class="post-link" href="/post/src-node-%E7%AE%80%E5%8D%95%E7%9A%84%E9%94%81%E5%AE%9E%E7%8E%B0-js/">分布式锁的简单实现</a>
+          <div class="post-entry">
+            <a class="post-link" href="/post/src-node-%E7%AE%80%E5%8D%95%E7%9A%84%E9%94%81%E5%AE%9E%E7%8E%B0-js/">分布式锁的简单实现</a>
+            <p class="post-summary">打算每周写一篇博客，希望每周都能有新的收获。本周写的博客是我在工作中应用写的一个有趣的东西。 我们采用 pm2 进行进程管理，我们开启了多个进程，但各个进程之间并没有交流，所以，我想要全局操作某个变量时，就会出现数据安全 …</p>
+          </div>
         </li>
         <li data-reveal style="--d: 0ms">
           <time class="post-date" datetime="2019-10-04">10-04</time>
-          <a class="post-link" href="/post/src-java-hashmap/">Java 源码阅读之 HashMap</a>
+          <div class="post-entry">
+            <a class="post-link" href="/post/src-java-hashmap/">Java 源码阅读之 HashMap</a>
+            <p class="post-summary">对以下一段代码进行 Debug，阅读建议边 Debug 边看。
+import java.util.HashMap; public class Collec { public static void …</p>
+          </div>
         </li>
         <li data-reveal style="--d: 40ms">
           <time class="post-date" datetime="2019-07-04">07-04</time>
-          <a class="post-link" href="/post/%E9%9A%8F%E7%AC%94-readingback/">读书的退步</a>
+          <div class="post-entry">
+            <a class="post-link" href="/post/%E9%9A%8F%E7%AC%94-readingback/">读书的退步</a>
+            <p class="post-summary">我自高中以后便没有写过什么作文了，一来是没有什么闲心，二来是没有什么动力。同样的情况，我从高三开始便没有再读书了，就是那些闲书，以前我最爱看的，什么小说啊，社科啊，哲学之类的。在我高三开始，为了省下复习的时间，于是便戒了 …</p>
+          </div>
         </li>
         <li data-reveal style="--d: 80ms">
           <time class="post-date" datetime="2019-06-27">06-27</time>
-          <a class="post-link" href="/post/nodejs-express-1/">Express 学习(一)</a>
+          <div class="post-entry">
+            <a class="post-link" href="/post/nodejs-express-1/">Express 学习(一)</a>
+            <p class="post-summary">公司后端采用了 nodejs &#43; express 环境，最近在看，现在记录一点笔记。</p>
+          </div>
         </li>
         <li data-reveal style="--d: 120ms">
           <time class="post-date" datetime="2019-06-26">06-26</time>
-          <a class="post-link" href="/post/linux-ppa-add/">在 Debian 下使用 PPA</a>
+          <div class="post-entry">
+            <a class="post-link" href="/post/linux-ppa-add/">在 Debian 下使用 PPA</a>
+            <p class="post-summary">仅仅使用 Debian 源里的软件包并不是很够，所以不可避免的，我们会使用一些第三方的软件源，比如 Arch 下的 aur ， Ubuntu 的 PPA ，等等。由于 Ubuntu 是 Debian 系的发行版，两者的包 …</p>
+          </div>
         </li>
         <li data-reveal style="--d: 160ms">
           <time class="post-date" datetime="2019-03-22">03-22</time>
-          <a class="post-link" href="/post/algorithm-lic/">最长上升子序列模板</a>
+          <div class="post-entry">
+            <a class="post-link" href="/post/algorithm-lic/">最长上升子序列模板</a>
+            <p class="post-summary">最长上升子序列模板。以 poj 3903 为例。</p>
+          </div>
         </li>
         <li data-reveal style="--d: 200ms">
           <time class="post-date" datetime="2019-03-22">03-22</time>
-          <a class="post-link" href="/post/algorithm-rmq-segdp/">动态规划求解 RMQ 问题</a>
+          <div class="post-entry">
+            <a class="post-link" href="/post/algorithm-rmq-segdp/">动态规划求解 RMQ 问题</a>
+            <p class="post-summary">rmq 即是区间最值问题，这里是动态规划模板的讲解。所谓 dp 的方法，就是区间 dp 的方法，如果采用原始的区间 dp 方法，那么当数据量很大时会出现时间和空间的双重爆破。这里我们采用了倍增法。我们通过这个模板来观察这 …</p>
+          </div>
         </li>
         <li data-reveal style="--d: 0ms">
           <time class="post-date" datetime="2019-03-08">03-08</time>
-          <a class="post-link" href="/post/algorithm-segtree/">线段树算法</a>
+          <div class="post-entry">
+            <a class="post-link" href="/post/algorithm-segtree/">线段树算法</a>
+            <p class="post-summary">我的 ACM 线段树模板。</p>
+          </div>
         </li>
         <li data-reveal style="--d: 40ms">
           <time class="post-date" datetime="2019-01-31">01-31</time>
-          <a class="post-link" href="/post/vim-rime/">在 vim 下修改自然码码表</a>
+          <div class="post-entry">
+            <a class="post-link" href="/post/vim-rime/">在 vim 下修改自然码码表</a>
+            <p class="post-summary">最近想要用 fcitx 来替代搜狗输入法，因为搜狗输入法占用真的太大了，所以我决定尝试替换。我首先尝试了给 fcitx-pinyin 添加词库，不过效果不是特别好，单字表不能再添加一些字，所以我决定换用别的输入法。 …</p>
+          </div>
         </li>
         <li data-reveal style="--d: 80ms">
           <time class="post-date" datetime="2019-01-17">01-17</time>
-          <a class="post-link" href="/post/vimscript-windowscmd/">写一个 vim 窗口跳转</a>
+          <div class="post-entry">
+            <a class="post-link" href="/post/vimscript-windowscmd/">写一个 vim 窗口跳转</a>
+            <p class="post-summary">spacemacs 的 which-key 可以实现 选择对应窗口，这个功能在 spacevim 上面都有，我挺喜欢的，不过不知道怎么实现的。之前我安装了 space-vim 项目的 vim-which-key 插件，根 …</p>
+          </div>
         </li>
       </ul>
     </section>
@@ -937,135 +1648,243 @@
       <ul>
         <li data-reveal style="--d: 0ms">
           <time class="post-date" datetime="2018-12-27">12-27</time>
-          <a class="post-link" href="/post/spring-tutorial/">spring 初步（一）</a>
+          <div class="post-entry">
+            <a class="post-link" href="/post/spring-tutorial/">spring 初步（一）</a>
+            <p class="post-summary">今天学习了一下 spring 。现在 spring 这一个系列的框架都挺火的，不管怎样都值得了解一番。不过，虽然如此，但我在网上查找的时候，看了半天基本没有找到一个好的切入口去学习。所以这个稍微学习一下也变得很「稍微」了 …</p>
+          </div>
         </li>
         <li data-reveal style="--d: 40ms">
           <time class="post-date" datetime="2018-12-26">12-26</time>
-          <a class="post-link" href="/post/latex/">latex 部分常用公式代码</a>
+          <div class="post-entry">
+            <a class="post-link" href="/post/latex/">latex 部分常用公式代码</a>
+            <p class="post-summary">我个人很喜欢在 emacs 里用 latex 写公式，而且可以从中到处对应的 pdf ，很方便。在这里我记录一下常用的代码。</p>
+          </div>
         </li>
         <li data-reveal style="--d: 80ms">
           <time class="post-date" datetime="2018-12-26">12-26</time>
-          <a class="post-link" href="/post/emacs-org-mode/">org-mode 个人常用快捷键</a>
+          <div class="post-entry">
+            <a class="post-link" href="/post/emacs-org-mode/">org-mode 个人常用快捷键</a>
+            <p class="post-summary">最近在用 emacs 的 org-mode 来做一些笔记和 agenda ，个人觉得挺好用的。不认默认的 emacs 快捷键用 ctrl ，用了四天结果我小拇指贼疼，虽然将 ctrl 与 caps 进行交换了，但最后将 …</p>
+          </div>
         </li>
         <li data-reveal style="--d: 120ms">
           <time class="post-date" datetime="2018-12-07">12-07</time>
-          <a class="post-link" href="/post/python-flask-flaskr-2/">Flask 入门项目 Flaskr（二）</a>
+          <div class="post-entry">
+            <a class="post-link" href="/post/python-flask-flaskr-2/">Flask 入门项目 Flaskr（二）</a>
+            <p class="post-summary">今天身体不太舒服，感冒了。不过还是照着官网大概打了一下。这个项目的主体是完成了，改天写写测试。</p>
+          </div>
         </li>
         <li data-reveal style="--d: 160ms">
           <time class="post-date" datetime="2018-12-06">12-06</time>
-          <a class="post-link" href="/post/python-flask-flaskr/">Flask 入门项目 Flaskr（一）</a>
+          <div class="post-entry">
+            <a class="post-link" href="/post/python-flask-flaskr/">Flask 入门项目 Flaskr（一）</a>
+            <p class="post-summary">昨天看了看 flask ，感觉很有意思，于是上官网看看文档，文档的 quickly started 很精简，讲述了基本用法。在 1.0.2 的文档下有一个小项目，很适合拿来练手。于是尝试跟着写了一下。</p>
+          </div>
         </li>
         <li data-reveal style="--d: 200ms">
           <time class="post-date" datetime="2018-12-02">12-02</time>
-          <a class="post-link" href="/post/java-hibernate-struts/">openjdk 11 配置 struts 2.5 &#43; hibernate 5.3 环境</a>
+          <div class="post-entry">
+            <a class="post-link" href="/post/java-hibernate-struts/">openjdk 11 配置 struts 2.5 &#43; hibernate 5.3 环境</a>
+            <p class="post-summary">从昨天开始配置这个环境配到吐血，今天终于解决了，采用 idea 默认的配置无法使用，以前的项目可以用现在新建的不行了，我也不是很懂。 struts 一直报找不到 action ，我猜可能生成的目录变了，但改来改去着实难受 …</p>
+          </div>
         </li>
         <li data-reveal style="--d: 0ms">
           <time class="post-date" datetime="2018-11-28">11-28</time>
-          <a class="post-link" href="/post/ssr-install/">在linux 上安装 ssr</a>
+          <div class="post-entry">
+            <a class="post-link" href="/post/ssr-install/">在linux 上安装 ssr</a>
+            <p class="post-summary">一直以来我都是用谷歌访问助手来访问谷歌的，不过有时候我还想要上推特和 YouTube ，虽然不经常吧，但一旦想要翻墙的时候还是很麻烦的。翻墙的方法有很多，借住 chrome 的插件可以完成一些，但是不完全，而且我要想白嫖 …</p>
+          </div>
         </li>
         <li data-reveal style="--d: 40ms">
           <time class="post-date" datetime="2018-10-28">10-28</time>
-          <a class="post-link" href="/post/java-idea-maven/">idea 一直加载 maven</a>
+          <div class="post-entry">
+            <a class="post-link" href="/post/java-idea-maven/">idea 一直加载 maven</a>
+            <p class="post-summary">之前遇到过一次 idea 无法正常加载 maven ，那时 hosts 里设置有问题，将 127.0.0.1 loacalhost 加入 hosts 里就行。现在又有新的问题，于是试了试在 import 里的 …</p>
+          </div>
         </li>
         <li data-reveal style="--d: 80ms">
           <time class="post-date" datetime="2018-10-26">10-26</time>
-          <a class="post-link" href="/post/python-import/">python3 在不同目录下 import 其他py 文件</a>
+          <div class="post-entry">
+            <a class="post-link" href="/post/python-import/">python3 在不同目录下 import 其他py 文件</a>
+            <p class="post-summary">python 的 import 机制实在是太弱。。
+今天我将不同目录下的 python 文件导入，试了半天快要吐血，虽然说最后解决了，但是我还是要说真的是 shit 啊！</p>
+          </div>
         </li>
         <li data-reveal style="--d: 120ms">
           <time class="post-date" datetime="2018-10-17">10-17</time>
-          <a class="post-link" href="/post/python-base64/">python3 下使用 base64</a>
+          <div class="post-entry">
+            <a class="post-link" href="/post/python-base64/">python3 下使用 base64</a>
+            <p class="post-summary">用自带库 base64 。
+import base64 encode = base64.b64encode(b&#39;i love python&#39;) # 加密 print(str(encode, &#39;utf-8&#39;)) # …</p>
+          </div>
         </li>
         <li data-reveal style="--d: 160ms">
           <time class="post-date" datetime="2018-10-13">10-13</time>
-          <a class="post-link" href="/post/nginx-openssl/">使用 OpenSSL 自建 CA</a>
+          <div class="post-entry">
+            <a class="post-link" href="/post/nginx-openssl/">使用 OpenSSL 自建 CA</a>
+            <p class="post-summary">谷歌上找了半天终于找到了，https://www.cnblogs.com/luo630/p/9534734.html 。
+当然自己动手就有点不太一样了。这个主要是为了将 pixiv nginx 的 ca 证书进行替换，不 …</p>
+          </div>
         </li>
         <li data-reveal style="--d: 200ms">
           <time class="post-date" datetime="2018-10-12">10-12</time>
-          <a class="post-link" href="/post/nginx-pixiv-2/">nginx 反向代理上 Pixiv（二）</a>
+          <div class="post-entry">
+            <a class="post-link" href="/post/nginx-pixiv-2/">nginx 反向代理上 Pixiv（二）</a>
+            <p class="post-summary">这篇文章我发在 B 站了，地址是 https://www.bilibili.com/read/cv1317348 。当然，这里我要讲细一点。</p>
+          </div>
         </li>
         <li data-reveal style="--d: 0ms">
           <time class="post-date" datetime="2018-10-07">10-07</time>
-          <a class="post-link" href="/post/js-dom-watch/">js 实现 DOM 监视</a>
+          <div class="post-entry">
+            <a class="post-link" href="/post/js-dom-watch/">js 实现 DOM 监视</a>
+            <p class="post-summary">花了点时间做了 b 站评论区地址链接化，比较麻烦的是 DOM 监视。找了很多，最后还是采用了 Muatation 来进行事件监视。
+给个文档地址 …</p>
+          </div>
         </li>
         <li data-reveal style="--d: 40ms">
           <time class="post-date" datetime="2018-10-05">10-05</time>
-          <a class="post-link" href="/post/js-tampermonkey-user-script/">新写了两个油猴脚本</a>
+          <div class="post-entry">
+            <a class="post-link" href="/post/js-tampermonkey-user-script/">新写了两个油猴脚本</a>
+            <p class="post-summary">新写了两个油猴脚本针对 bilibili 。具体可以到我的 gist 上看，一个是针对番剧更新的，原本有一个番剧更新的脚本，但只是加了个标签而已，我又加了一些东西，方便查看，不过具体效果一般，而且番剧状态不能很好的体现， …</p>
+          </div>
         </li>
         <li data-reveal style="--d: 80ms">
           <time class="post-date" datetime="2018-09-24">09-24</time>
-          <a class="post-link" href="/post/nginx-pixiv/">nginx 反向代理上 Pixiv</a>
+          <div class="post-entry">
+            <a class="post-link" href="/post/nginx-pixiv/">nginx 反向代理上 Pixiv</a>
+            <p class="post-summary">Pixiv 被墙了，上不了。我上了 Pixiv 的贴吧，刚好发现有人发帖说如何再上 P 站（ https://tieba.baidu.com/p/5882385726 ） 。使用 nginx 做反向代理，看着比较简单，于 …</p>
+          </div>
         </li>
         <li data-reveal style="--d: 120ms">
           <time class="post-date" datetime="2018-09-09">09-09</time>
-          <a class="post-link" href="/post/linux-deb-package/">deb 打包指北</a>
+          <div class="post-entry">
+            <a class="post-link" href="/post/linux-deb-package/">deb 打包指北</a>
+            <p class="post-summary">最近几天在给我的一些软件打包，原本打算建立一个私人仓库，不过没有云还是算了。本地打包的话貌似空间不太够，不过首先还是要学习一下 debian 的相关知识的。</p>
+          </div>
         </li>
         <li data-reveal style="--d: 160ms">
           <time class="post-date" datetime="2018-09-08">09-08</time>
-          <a class="post-link" href="/post/linux-nvidia-bumblebee/">在 linux 下搞定 nvidia 双显卡</a>
+          <div class="post-entry">
+            <a class="post-link" href="/post/linux-nvidia-bumblebee/">在 linux 下搞定 nvidia 双显卡</a>
+            <p class="post-summary">终于终于把双显卡整好了，该死的 NVIDIA 。为了双显卡我的桌面崩溃了几次，不过终于整好了。下面讲讲我处理这些的一些过程。</p>
+          </div>
         </li>
         <li data-reveal style="--d: 200ms">
           <time class="post-date" datetime="2018-09-06">09-06</time>
-          <a class="post-link" href="/post/java-struts-idea/">在 idea 中布置 struts 2.5</a>
+          <div class="post-entry">
+            <a class="post-link" href="/post/java-struts-idea/">在 idea 中布置 struts 2.5</a>
+            <p class="post-summary">不得不说百度跟谷歌比还差的远啊。我从官网上下载 struts 的最小包，布置到 idea 上不能正常使用，百度不行上谷歌，终于解决了。</p>
+          </div>
         </li>
         <li data-reveal style="--d: 0ms">
           <time class="post-date" datetime="2018-09-05">09-05</time>
-          <a class="post-link" href="/post/linux-hostname/">hostname 也不要随便取</a>
+          <div class="post-entry">
+            <a class="post-link" href="/post/linux-hostname/">hostname 也不要随便取</a>
+            <p class="post-summary">一个小问题，困扰很久了，最近解决掉了，就是不能以 root 打开任何 GUI ，打开之后不显示。 问题在于我的 hostname 取成 localhost 了，所以打不开。。（下次不这样了）改个 hostname 就行。 …</p>
+          </div>
         </li>
         <li data-reveal style="--d: 40ms">
           <time class="post-date" datetime="2018-09-03">09-03</time>
-          <a class="post-link" href="/post/software-graph-easy/">安装 graph-easy</a>
+          <div class="post-entry">
+            <a class="post-link" href="/post/software-graph-easy/">安装 graph-easy</a>
+            <p class="post-summary">推荐一个软件， graph-easy 。如果你查看文档的话，经常能看到一些 ascii 码流程画，个人觉得非常酷，于是去查找了一下，发现了这个软件。下面我将做一些简单的介绍。</p>
+          </div>
         </li>
         <li data-reveal style="--d: 80ms">
           <time class="post-date" datetime="2018-09-02">09-02</time>
-          <a class="post-link" href="/post/software-deepin-wine/">安装 deepin-wine 到 debian 上</a>
+          <div class="post-entry">
+            <a class="post-link" href="/post/software-deepin-wine/">安装 deepin-wine 到 debian 上</a>
+            <p class="post-summary">我尝试了一下 deepin-wine-ubuntu 项目，不过无法正常装上。所以我自己尝试了一下安装 deepin-wine 并尝试了一下 deepin 的 QQ 和 TIM 。效果还不错。</p>
+          </div>
         </li>
         <li data-reveal style="--d: 120ms">
           <time class="post-date" datetime="2018-08-30">08-30</time>
-          <a class="post-link" href="/post/vim-learn-textobject/">vim 学习笔记（一）</a>
+          <div class="post-entry">
+            <a class="post-link" href="/post/vim-learn-textobject/">vim 学习笔记（一）</a>
+            <p class="post-summary">vim 的文本对象是个很有趣的东西，使用它可以大幅提升效率，因此学习它还是很有必要的，如果想要在 vim 上进一步提高自己就必须学习这个。
+a 和 i</p>
+          </div>
         </li>
         <li data-reveal style="--d: 160ms">
           <time class="post-date" datetime="2018-08-29">08-29</time>
-          <a class="post-link" href="/post/python-bilibili-cover/">python 爬虫获取 bilibili 封面</a>
+          <div class="post-entry">
+            <a class="post-link" href="/post/python-bilibili-cover/">python 爬虫获取 bilibili 封面</a>
+            <p class="post-summary">以前写的一个脚本，获取 B 站视频封面的脚本，使用了 urllib 来爬虫，用 feh 来打开图片。
+以下是代码：</p>
+          </div>
         </li>
         <li data-reveal style="--d: 200ms">
           <time class="post-date" datetime="2018-08-29">08-29</time>
-          <a class="post-link" href="/post/software-netease-linux/">网易云音乐 for linux 不用 root 打开</a>
+          <div class="post-entry">
+            <a class="post-link" href="/post/software-netease-linux/">网易云音乐 for linux 不用 root 打开</a>
+            <p class="post-summary">从知乎上看到这个，非常感谢 Fancy 的努力。
+点击此处前往。</p>
+          </div>
         </li>
         <li data-reveal style="--d: 0ms">
           <time class="post-date" datetime="2018-08-28">08-28</time>
-          <a class="post-link" href="/post/python-learn/">python 实现尾递归斐波那契数列</a>
+          <div class="post-entry">
+            <a class="post-link" href="/post/python-learn/">python 实现尾递归斐波那契数列</a>
+            <p class="post-summary">看了一下 《 Python 简明教程》，发现了一个很有意思的项目，它推荐了这个项目来练手。这个项目是一份列表，关于用任何语言都可以实现的程序的项目。有兴趣可以实现一下。
+我在这里写一下简单的斐波那契数列。</p>
+          </div>
         </li>
         <li data-reveal style="--d: 40ms">
           <time class="post-date" datetime="2018-08-27">08-27</time>
-          <a class="post-link" href="/post/python-bak-1/">python 备忘录（一）</a>
+          <div class="post-entry">
+            <a class="post-link" href="/post/python-bak-1/">python 备忘录（一）</a>
+            <p class="post-summary">这些篇主要是记录 python 的一些知识，有些可能很基础，不过我总是忘记，以此备忘。</p>
+          </div>
         </li>
         <li data-reveal style="--d: 80ms">
           <time class="post-date" datetime="2018-08-27">08-27</time>
-          <a class="post-link" href="/post/net-musicvue-problem-set2/">将 router 的 js 混成一个</a>
+          <div class="post-entry">
+            <a class="post-link" href="/post/net-musicvue-problem-set2/">将 router 的 js 混成一个</a>
+            <p class="post-summary">NeteaseCloudMusicApi 得重构，首先得把 router 目录下的一大堆给归拢为一个 js 方便 exports 。然而下面有九十多个文件，所以一个个复制粘贴是不现实的，更何况未来这些文件有改动，于上游一 …</p>
+          </div>
         </li>
         <li data-reveal style="--d: 120ms">
           <time class="post-date" datetime="2018-08-26">08-26</time>
-          <a class="post-link" href="/post/nodejs-es6-import/">nodejs 的 import</a>
+          <div class="post-entry">
+            <a class="post-link" href="/post/nodejs-es6-import/">nodejs 的 import</a>
+            <p class="post-summary">nodejs 对 es 6 的支持目前并不完全，直接使用 import 不行，exports 也不行，可以用 babel 之类的编译， nodejs 10 可以尝试加上 flag ： …</p>
+          </div>
         </li>
         <li data-reveal style="--d: 160ms">
           <time class="post-date" datetime="2018-08-26">08-26</time>
-          <a class="post-link" href="/post/linux-desktop/">linux 桌面简单体验（一） ———— 关于 linux desktop 使用的总结</a>
+          <div class="post-entry">
+            <a class="post-link" href="/post/linux-desktop/">linux 桌面简单体验（一） ———— 关于 linux desktop 使用的总结</a>
+            <p class="post-summary">一直想写一个个人关于 linux desktop 的文章，算是个人在 linux 桌面上体验的总结。主要是 gnome 3 、 DDE 、KDE 、 i3wm 、 xfce4 、 cinnamon 等。陆续会写一下我在这 …</p>
+          </div>
         </li>
         <li data-reveal style="--d: 200ms">
           <time class="post-date" datetime="2018-08-26">08-26</time>
-          <a class="post-link" href="/post/net-musicvue-problem-set1/">webpack 的 require 和 import 相关的一点问题</a>
+          <div class="post-entry">
+            <a class="post-link" href="/post/net-musicvue-problem-set1/">webpack 的 require 和 import 相关的一点问题</a>
+            <p class="post-summary">今天继续用 electron-vue 写 NeteaseCloudMusic 的第三方 app， 用的 NeteaseCloudMusicApi 使用起来却很麻烦。不知道为什么之前可以正常使用，现在却不行了，摸索了好久， …</p>
+          </div>
         </li>
         <li data-reveal style="--d: 0ms">
           <time class="post-date" datetime="2018-08-25">08-25</time>
-          <a class="post-link" href="/post/%E5%85%B3%E4%BA%8E%E6%9A%91%E5%81%87%E7%9A%84%E6%80%BB%E7%BB%93/">关于暑假的总结</a>
+          <div class="post-entry">
+            <a class="post-link" href="/post/%E5%85%B3%E4%BA%8E%E6%9A%91%E5%81%87%E7%9A%84%E6%80%BB%E7%BB%93/">关于暑假的总结</a>
+            <p class="post-summary">最终使用了 hexo 搭建自己的博客，而不是闲得蛋疼非得自己写。
+这个暑假原本打算写一个网易云音乐的第三方客户端，然而最终还是弃了，UI 过于蛋疼，于是改用现有的主题。自己写了大半天发现主题并不好用=。= ，html 和 …</p>
+          </div>
         </li>
         <li data-reveal style="--d: 40ms">
           <time class="post-date" datetime="2018-08-25">08-25</time>
-          <a class="post-link" href="/post/firstblog/">FirstBlog</a>
+          <div class="post-entry">
+            <a class="post-link" href="/post/firstblog/">FirstBlog</a>
+            <p class="post-summary">个人尝试hexo&#43;gitpages</p>
+          </div>
         </li>
         <li data-reveal style="--d: 80ms">
           <time class="post-date" datetime="2018-08-25">08-25</time>
-          <a class="post-link" href="/post/hello-world/">Hello World</a>
+          <div class="post-entry">
+            <a class="post-link" href="/post/hello-world/">Hello World</a>
+            <p class="post-summary">Welcome to Hexo! This is your very first post. Check documentation for more info. If you get any problems when …</p>
+          </div>
         </li>
       </ul>
     </section>
@@ -1116,5 +1935,6 @@
   }
 </script>
 <script src="/js/main.min.0409c3d2a41c0b1ff7f7389e5db4929f931096d9815274c22a66ef449dff30fd.js" integrity="sha256-BAnD0qQcCx/39zieXbSSn5MQltmBUnTCKmbvRJ3/MP0=" defer></script>
+    <script src="/js/zoom.min.4454122a15c82d54ee2f69432ba22d38df3453d1f19546b3bb2b4287c6b18766.js" integrity="sha256-RFQSKhXILVTuL2lDK6ItON80U9HxlUazuytCh8axh2Y=" defer></script>
   </body>
 </html>

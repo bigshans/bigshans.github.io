@@ -2,7 +2,7 @@
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
 	<channel>
 		<title>Locale on Bigshans&#39; Blog</title>
-		<link>https://bigshans.github.io/tags/locale/</link>
+		<link>http://localhost:1313/tags/locale/</link>
 		<description>Recent content in Locale on Bigshans&#39; Blog</description>
 		<generator>Hugo</generator>
 		<language>zh-CN</language>
@@ -14,12 +14,12 @@
 		
 			<lastBuildDate>Mon, 26 Apr 2021 18:07:20 +0800</lastBuildDate>
 		
-			<atom:link href="https://bigshans.github.io/tags/locale/index.xml" rel="self" type="application/rss+xml" />
+			<atom:link href="http://localhost:1313/tags/locale/index.xml" rel="self" type="application/rss+xml" />
 			<item>
 				<title>修复 Broken 了的 locale</title>
-				<link>https://bigshans.github.io/post/fix-locale/</link>
+				<link>http://localhost:1313/post/fix-locale/</link>
 				<pubDate>Mon, 26 Apr 2021 18:07:20 +0800</pubDate>
-				<guid>https://bigshans.github.io/post/fix-locale/</guid>
+				<guid>http://localhost:1313/post/fix-locale/</guid>
 				<description>&lt;p&gt;昨天做了一件非常错误的事情，就是使用 Bleachbit 清理了一下系统。 Bleachbit 直接把我的 locale 给直接删掉了，然而当时我并没有关注到这一点，关上电脑就睡觉了，然后第二天，中文就炸了。&lt;/p&gt;</description>
 			</item>
 	</channel>

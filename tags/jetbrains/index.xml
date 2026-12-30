@@ -2,7 +2,7 @@
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
 	<channel>
 		<title>Jetbrains on Bigshans&#39; Blog</title>
-		<link>https://bigshans.github.io/tags/jetbrains/</link>
+		<link>http://localhost:1313/tags/jetbrains/</link>
 		<description>Recent content in Jetbrains on Bigshans&#39; Blog</description>
 		<generator>Hugo</generator>
 		<language>zh-CN</language>
@@ -14,12 +14,12 @@
 		
 			<lastBuildDate>Wed, 02 Mar 2022 21:29:21 +0800</lastBuildDate>
 		
-			<atom:link href="https://bigshans.github.io/tags/jetbrains/index.xml" rel="self" type="application/rss+xml" />
+			<atom:link href="http://localhost:1313/tags/jetbrains/index.xml" rel="self" type="application/rss+xml" />
 			<item>
 				<title>如何使用 ja-netfilter</title>
-				<link>https://bigshans.github.io/post/how-to-use-ja-netfilter/</link>
+				<link>http://localhost:1313/post/how-to-use-ja-netfilter/</link>
 				<pubDate>Wed, 02 Mar 2022 21:29:21 +0800</pubDate>
-				<guid>https://bigshans.github.io/post/how-to-use-ja-netfilter/</guid>
+				<guid>http://localhost:1313/post/how-to-use-ja-netfilter/</guid>
 				<description>&lt;p&gt;之前淘宝卖的 JB 帐号又失效了，连带着服务器也失效了，感觉店家是跑路了。 JB 家的东西是不错的，不过就是一个客户端套多个皮，当成多个 IDE ，让我觉得有点蠢。而且 JB 的价格并不便宜，因为公司并没有替我买，我自己也不想负担——虽然好，我也用，但不是绝对常用的。于是我选择了找破解方法。&lt;/p&gt;</description>
 			</item>
 	</channel>

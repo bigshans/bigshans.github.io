@@ -1,14 +1,15 @@
 <!doctype html>
 <html lang="zh-CN">
-  <head><meta charset="utf-8">
+  <head><script src="/livereload.js?mindelay=10&amp;v=2&amp;port=1313&amp;path=livereload" data-no-instant defer></script><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>开源社区需要终身仁慈的独裁者吗？ · Bigshans&#39; Blog</title>
 <meta name="description" content="最近随笔确实有点多，但生活其实不能只有代码，回头看看也需要将随笔分分类了。说回正题， BDFL 像是个政治名词，但实际上是用来指代某些开源软件的开发者，比如 Linus 、 Python 之父。说起开源，人们印象里会是更加民主的感觉，甚至是直接民主。但直接民主的开源是有问题的，用 …">
 <meta name="author" content="bigshans">
 <meta name="generator" content="Hugo 0.174.0-DEV">
-<link rel="canonical" href="https://bigshans.github.io/post/does-open-sources-need-bdfl/">
+<link rel="canonical" href="http://localhost:1313/post/does-open-sources-need-bdfl/">
 <link rel="preload" href="/fonts/apple-chancery-webfont.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/fonts/newsreader-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <link rel="icon" type="image/png" sizes="64x64" href="/favicon.png">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="sitemap" type="application/xml" href="/sitemap.xml">
@@ -30,7 +31,12 @@
     }, 1500);
   })();
 </script>
-<link rel="stylesheet" href="/css/main.min.78abc0ca3e1a19f24f2110fdb033a7e930f6c5208458564e0b11d1c42072e437.css" integrity="sha256-eKvAyj4aGfJPIRD9sDOn6TD2xSCEWFZOCxHRxCBy5Dc="><meta property="og:url" content="https://bigshans.github.io/post/does-open-sources-need-bdfl/">
+<link rel="stylesheet" href="/css/main.min.32551834cc4ab3f57569565d6163047c500e0358d757b7d90f96dc3f00dc97b3.css" integrity="sha256-MlUYNMxKs/V1aVZdYWMEfFAOA1jXV7fZD5bcPwDcl7M=">
+<link rel="stylesheet" href="/css/deconstruct.min.e439266574d823507b248a08fc62426daf45285a05fd900ce2c3b82d964d6e77.css" integrity="sha256-5DkmZXTYI1B7JIoI/GJCba9FKFoF/ZAM4sO4LZZNbnc=">
+<link rel="stylesheet" href="/css/frame.min.93e11f2aab89cd8195f17e56d143104af25048d399c5993cf2a6cecdcfc087ea.css" integrity="sha256-k&#43;EfKquJzYGV8X5W0UMQSvJQSNOZxZk88qbOzc/Ah&#43;o=">
+<link rel="stylesheet" href="/css/zoom.min.280f3512b5ba61883c229d2698ca6943481f557686d79860fcb986c945d05220.css" integrity="sha256-KA81ErW6YYg8Ip0mmMppQ0gfVXaG15hg/LmGyUXQUiA=">
+<link rel="stylesheet" href="/css/reader.min.789f779ffe40133d6e26236348d30d2bfdca16fcac55f0d39173ea431d73133a.css" integrity="sha256-eJ93n/5AEz1uJiNjSNMNK/3KFvysVfDTkXPqQx1zEzo=">
+<link rel="stylesheet" href="/css/listing.min.e01fc8a4562573a3e0b69416c1fc106b7ead5f9345e4663eaa02806a68693f2d.css" integrity="sha256-4B/IpFYlc6PgtpQWwfwQa36tX5NF5GY&#43;qgKAamhpPy0="><meta property="og:url" content="http://localhost:1313/post/does-open-sources-need-bdfl/">
 	<meta property="og:site_name" content="Bigshans&#39; Blog">
 	<meta property="og:title" content="开源社区需要终身仁慈的独裁者吗？">
 	<meta property="og:description" content="最近随笔确实有点多，但生活其实不能只有代码，回头看看也需要将随笔分分类了。说回正题， BDFL 像是个政治名词，但实际上是用来指代某些开源软件的开发者，比如 Linus 、 Python 之父。说起开源，人们印象里会是更加民主的感觉，甚至是直接民主。但直接民主的开源是有问题的，用户提出的想法不能等同于需求，也未必合适于项目，因此筛选是必须的，而仁慈的独裁者在这其中拥有绝对的主导权。">
@@ -51,6 +57,7 @@
     <a class="skip-link" href="#main">跳到正文</a><header class="site-header">
   <div class="wrap header-inner">
     <a class="brand" href="/" aria-label="Bigshans&#39; Blog">
+      <span class="brand-icon" aria-hidden="true"></span>
       <span class="brand-text">Bigshans&#39; Blog</span>
     </a>
     <nav class="site-nav" aria-label="主导航">
@@ -94,12 +101,21 @@
       <div class="wrap"><div class="post-layout">
     <article class="post">
       <header class="post-header">
-        <h1>开源社区需要终身仁慈的独裁者吗？</h1>
-        <div class="post-meta">
-          <span class="post-meta-cats"><a href="/categories/%E7%BC%96%E7%A8%8B%E9%9A%8F%E7%AC%94/">编程随笔</a></span>
+        <p class="eyebrow post-eyebrow">
           <span>2022-01-20</span>
-          <span>919 字</span>
-          <span>2 分钟</span>
+          <span class="post-eyebrow-cats"><a href="/categories/%E7%BC%96%E7%A8%8B%E9%9A%8F%E7%AC%94/">编程随笔</a></span>
+        </p>
+        <div class="post-title-row">
+          <h1>开源社区需要终身仁慈的独裁者吗？</h1>
+          <div class="post-title-meta">
+            <span>919 字</span>
+            <span>2 分钟</span>
+          </div>
+        </div>
+        <div class="post-meta">
+          <ul class="tag-list post-meta-tags">
+            <li><a href="/tags/%E7%BC%96%E7%A8%8B%E9%9A%8F%E7%AC%94/"># 编程随笔</a></li>
+          </ul>
         </div>
       </header>
 
@@ -112,12 +128,8 @@
 <p>问题讨论到这里其实很明晰了，开源社区真的需要 BDFL 吗？不一定，但核心开发者们一定要把握住项目的绝对主导权。开源项目与商业项目，究其本质都是软件工程，因其实践的相似性，而存在着可以互相借鉴的地方。商业公司对于需求的管理，是许多开源开发者所望尘莫及的。许多开源开发者是有意放弃在这方面的努力，最终，将自己被迫处于用户之下，这是往往是开发者自己造成的，需要开发者们自己努力。</p>
 
       </div>
-
       <div class="post-finial" aria-hidden="true"></div>
       <footer class="post-footer">
-        <ul class="tag-list">
-          <li><a href="/tags/%E7%BC%96%E7%A8%8B%E9%9A%8F%E7%AC%94/"># 编程随笔</a></li>
-        </ul>
         <nav class="post-nav" aria-label="相邻文章">
           <a class="prev" href="/post/php-study-1/">
             <span class="nav-label">← 上一篇</span>
@@ -177,5 +189,6 @@
   }
 </script>
 <script src="/js/main.min.0409c3d2a41c0b1ff7f7389e5db4929f931096d9815274c22a66ef449dff30fd.js" integrity="sha256-BAnD0qQcCx/39zieXbSSn5MQltmBUnTCKmbvRJ3/MP0=" defer></script>
+    <script src="/js/zoom.min.4454122a15c82d54ee2f69432ba22d38df3453d1f19546b3bb2b4287c6b18766.js" integrity="sha256-RFQSKhXILVTuL2lDK6ItON80U9HxlUazuytCh8axh2Y=" defer></script>
   </body>
 </html>

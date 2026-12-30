@@ -1,15 +1,16 @@
 <!doctype html>
 <html lang="zh-CN">
-  <head><meta charset="utf-8">
+  <head><script src="/livereload.js?mindelay=10&amp;v=2&amp;port=1313&amp;path=livereload" data-no-instant defer></script><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Bigshans&#39; Blog</title>
 <meta name="description" content="记录技术、阅读与生活。">
 <meta name="author" content="bigshans">
 <meta name="generator" content="Hugo 0.174.0-DEV">
-<link rel="canonical" href="https://bigshans.github.io/">
-<link rel="alternate" type="application/rss+xml" href="https://bigshans.github.io/index.xml" title="Bigshans&#39; Blog">
+<link rel="canonical" href="http://localhost:1313/">
+<link rel="alternate" type="application/rss+xml" href="http://localhost:1313/index.xml" title="Bigshans&#39; Blog">
 <link rel="preload" href="/fonts/apple-chancery-webfont.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/fonts/newsreader-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <link rel="icon" type="image/png" sizes="64x64" href="/favicon.png">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="sitemap" type="application/xml" href="/sitemap.xml">
@@ -31,12 +32,18 @@
     }, 1500);
   })();
 </script>
-<link rel="stylesheet" href="/css/main.min.78abc0ca3e1a19f24f2110fdb033a7e930f6c5208458564e0b11d1c42072e437.css" integrity="sha256-eKvAyj4aGfJPIRD9sDOn6TD2xSCEWFZOCxHRxCBy5Dc=">
+<link rel="stylesheet" href="/css/main.min.32551834cc4ab3f57569565d6163047c500e0358d757b7d90f96dc3f00dc97b3.css" integrity="sha256-MlUYNMxKs/V1aVZdYWMEfFAOA1jXV7fZD5bcPwDcl7M=">
+<link rel="stylesheet" href="/css/deconstruct.min.e439266574d823507b248a08fc62426daf45285a05fd900ce2c3b82d964d6e77.css" integrity="sha256-5DkmZXTYI1B7JIoI/GJCba9FKFoF/ZAM4sO4LZZNbnc=">
+<link rel="stylesheet" href="/css/frame.min.93e11f2aab89cd8195f17e56d143104af25048d399c5993cf2a6cecdcfc087ea.css" integrity="sha256-k&#43;EfKquJzYGV8X5W0UMQSvJQSNOZxZk88qbOzc/Ah&#43;o=">
+<link rel="stylesheet" href="/css/zoom.min.280f3512b5ba61883c229d2698ca6943481f557686d79860fcb986c945d05220.css" integrity="sha256-KA81ErW6YYg8Ip0mmMppQ0gfVXaG15hg/LmGyUXQUiA=">
+<link rel="stylesheet" href="/css/reader.min.789f779ffe40133d6e26236348d30d2bfdca16fcac55f0d39173ea431d73133a.css" integrity="sha256-eJ93n/5AEz1uJiNjSNMNK/3KFvysVfDTkXPqQx1zEzo=">
+<link rel="stylesheet" href="/css/listing.min.e01fc8a4562573a3e0b69416c1fc106b7ead5f9345e4663eaa02806a68693f2d.css" integrity="sha256-4B/IpFYlc6PgtpQWwfwQa36tX5NF5GY&#43;qgKAamhpPy0=">
 </head>
   <body>
     <a class="skip-link" href="#main">跳到正文</a><header class="site-header">
   <div class="wrap header-inner">
     <a class="brand" href="/" aria-label="Bigshans&#39; Blog">
+      <span class="brand-icon" aria-hidden="true"></span>
       <span class="brand-text">Bigshans&#39; Blog</span>
     </a>
     <nav class="site-nav" aria-label="主导航">
@@ -79,8 +86,7 @@
 <main id="main">
       <div class="wrap"><section class="masthead">
     <div class="masthead-copy">
-      <p class="eyebrow">Since 2020</p>
-      <h1 class="masthead-title">记录技术、阅读<span class="mark">与生活</span>。</h1>
+      <p class="eyebrow">Since 2020</p><h1 class="masthead-title">记录技术、阅读<span class="mark">与生活</span>。</h1>
       <ul class="masthead-stats">
         <li><a href="/post/"><span class="stat-num">228</span><span class="stat-label">文章</span></a></li>
         <li><a href="/tags/"><span class="stat-num">185</span><span class="stat-label">标签</span></a></li>
@@ -89,88 +95,90 @@
     </div>
   </section>
 
-  <div class="home-list"><ul class="post-list">
-  <li data-reveal style="--d: 0ms">
-    <time class="post-date" datetime="2021-10-22">2021-10-22</time>
-    <div class="post-entry">
-      <a class="post-link" href="/post/hugo-patch-with-pandoc/">给 Hugo 增加一些 Pandoc 支持增强</a>
-      <p class="post-summary">Hugo 可以使用不同的 markdown 引擎来解析 md ，pandoc 就是其中之一。不过问题在于，使用 pandoc 就不会有 TOC ，如果在意这个的话使用起来还是挺麻烦的。
+  <ul class="stream">
+    <li class="stream-year">
+      <h2 class="stream-year-num">2021</h2>
+      <span class="stream-year-count">10 篇</span>
+    </li>
+    <li class="stream-row" data-reveal style="--d: 0ms">
+      <time class="post-date" datetime="2021-10-22">10-22</time>
+      <div class="post-entry">
+        <a class="post-link" href="/post/hugo-patch-with-pandoc/">给 Hugo 增加一些 Pandoc 支持增强</a>
+        <p class="post-summary">Hugo 可以使用不同的 markdown 引擎来解析 md ，pandoc 就是其中之一。不过问题在于，使用 pandoc 就不会有 TOC ，如果在意这个的话使用起来还是挺麻烦的。
 缘起 我个人使用 pandoc 主 …</p>
-    </div>
-  </li>
-  <li data-reveal style="--d: 40ms">
-    <time class="post-date" datetime="2021-10-18">2021-10-18</time>
-    <div class="post-entry">
-      <a class="post-link" href="/post/tensorflow-tutorial-math-basis/">Tensorflow 入门之数学基础</a>
-      <p class="post-summary">数学是通往机器学习不可避免的路径，它即是阶梯也是拦路虎。本篇以 d2l 第二版所提供的数学知识作为阅读内容进行学习。换而言之，本篇是 d2l 的读书笔记。我尽量把我能弄懂弄清楚，所以，开始吧！</p>
-    </div>
-  </li>
-  <li data-reveal style="--d: 80ms">
-    <time class="post-date" datetime="2021-10-14">2021-10-14</time>
-    <div class="post-entry">
-      <a class="post-link" href="/post/collabora-install/">安装 Collabora Office</a>
-      <p class="post-summary">最近在配置 Nextcloud 的 Office 功能，尝试了一下 OnlyOffice ，实在是太不稳定了。我最终选择了 Collabora Office 作为替代。
+      </div>
+    </li>
+    <li class="stream-row" data-reveal style="--d: 40ms">
+      <time class="post-date" datetime="2021-10-18">10-18</time>
+      <div class="post-entry">
+        <a class="post-link" href="/post/tensorflow-tutorial-math-basis/">Tensorflow 入门之数学基础</a>
+        <p class="post-summary">数学是通往机器学习不可避免的路径，它即是阶梯也是拦路虎。本篇以 d2l 第二版所提供的数学知识作为阅读内容进行学习。换而言之，本篇是 d2l 的读书笔记。我尽量把我能弄懂弄清楚，所以，开始吧！</p>
+      </div>
+    </li>
+    <li class="stream-row" data-reveal style="--d: 80ms">
+      <time class="post-date" datetime="2021-10-14">10-14</time>
+      <div class="post-entry">
+        <a class="post-link" href="/post/collabora-install/">安装 Collabora Office</a>
+        <p class="post-summary">最近在配置 Nextcloud 的 Office 功能，尝试了一下 OnlyOffice ，实在是太不稳定了。我最终选择了 Collabora Office 作为替代。
 首先，极其不推荐使用 Docker 部署，因为 …</p>
-    </div>
-  </li>
-  <li data-reveal style="--d: 120ms">
-    <time class="post-date" datetime="2021-10-08">2021-10-08</time>
-    <div class="post-entry">
-      <a class="post-link" href="/post/win-numb/">赢麻了</a>
-      <p class="post-summary">这个词我都快看麻了=.= 。在经济下行的今天，社会环境真是越来越焦躁了。
+      </div>
+    </li>
+    <li class="stream-row" data-reveal style="--d: 120ms">
+      <time class="post-date" datetime="2021-10-08">10-08</time>
+      <div class="post-entry">
+        <a class="post-link" href="/post/win-numb/">赢麻了</a>
+        <p class="post-summary">这个词我都快看麻了=.= 。在经济下行的今天，社会环境真是越来越焦躁了。
 我在此并不发表什么政治观点，我只是在输出情绪。
 首先，政府对于未来的预测总是盲目乐观，总是低估风险。政府总是说，我们要对未来充满信心，但未来也会有 …</p>
-    </div>
-  </li>
-  <li data-reveal style="--d: 160ms">
-    <time class="post-date" datetime="2021-10-02">2021-10-02</time>
-    <div class="post-entry">
-      <a class="post-link" href="/post/rxjs-exploration/">RxJs 初探 —— 基于事件为中心的编程</a>
-      <p class="post-summary">这是我学习 RxJs 的一些整理 ，其实 RxJs 是个 FRP 库，理解它应该从 FRP 来落脚，但一开始就讲函数式就太难了，而且放在初学者面前未免喧宾夺主了，所以我从事件开始讲，把函数式放到一边，然而这个其实也是 …</p>
-    </div>
-  </li>
-  <li data-reveal style="--d: 200ms">
-    <time class="post-date" datetime="2021-10-01">2021-10-01</time>
-    <div class="post-entry">
-      <a class="post-link" href="/post/on-concrete-people-and-abstract-people/">论具体的人与抽象的人</a>
-      <p class="post-summary">本篇的内容本来是突发的，要不要写本来是随意的，但随着我对这个问题更多的思考，兹文也处于不得不写之状态了。
+      </div>
+    </li>
+    <li class="stream-row" data-reveal style="--d: 160ms">
+      <time class="post-date" datetime="2021-10-02">10-02</time>
+      <div class="post-entry">
+        <a class="post-link" href="/post/rxjs-exploration/">RxJs 初探 —— 基于事件为中心的编程</a>
+        <p class="post-summary">这是我学习 RxJs 的一些整理 ，其实 RxJs 是个 FRP 库，理解它应该从 FRP 来落脚，但一开始就讲函数式就太难了，而且放在初学者面前未免喧宾夺主了，所以我从事件开始讲，把函数式放到一边，然而这个其实也是 …</p>
+      </div>
+    </li>
+    <li class="stream-row" data-reveal style="--d: 200ms">
+      <time class="post-date" datetime="2021-10-01">10-01</time>
+      <div class="post-entry">
+        <a class="post-link" href="/post/on-concrete-people-and-abstract-people/">论具体的人与抽象的人</a>
+        <p class="post-summary">本篇的内容本来是突发的，要不要写本来是随意的，但随着我对这个问题更多的思考，兹文也处于不得不写之状态了。
 具体的人与抽象的人，分别指的是什么？简单来说就是符号与实在的差别。具体的人就是先于抽象的实在，它是人抽象前提，是人 …</p>
-    </div>
-  </li>
-  <li data-reveal style="--d: 0ms">
-    <time class="post-date" datetime="2021-09-27">2021-09-27</time>
-    <div class="post-entry">
-      <a class="post-link" href="/post/sku-algorithm/">Sku 算法浅讲</a>
-      <p class="post-summary">一个重复写过几次的老算法了，今天总结一下大体思路。这是一个在电商领域非常常见的算法，就是选择商品 Sku 时的算法。
+      </div>
+    </li>
+    <li class="stream-row" data-reveal style="--d: 0ms">
+      <time class="post-date" datetime="2021-09-27">09-27</time>
+      <div class="post-entry">
+        <a class="post-link" href="/post/sku-algorithm/">Sku 算法浅讲</a>
+        <p class="post-summary">一个重复写过几次的老算法了，今天总结一下大体思路。这是一个在电商领域非常常见的算法，就是选择商品 Sku 时的算法。
 这个算法的写法非常只多，往往需要根据你自己的数据结构，还有业务的各种奇怪的需求。</p>
-    </div>
-  </li>
-  <li data-reveal style="--d: 40ms">
-    <time class="post-date" datetime="2021-09-27">2021-09-27</time>
-    <div class="post-entry">
-      <a class="post-link" href="/post/essay-1/">随笔之一</a>
-      <p class="post-summary">现在回看我几个月前的想法又觉得可笑了。
+      </div>
+    </li>
+    <li class="stream-row" data-reveal style="--d: 40ms">
+      <time class="post-date" datetime="2021-09-27">09-27</time>
+      <div class="post-entry">
+        <a class="post-link" href="/post/essay-1/">随笔之一</a>
+        <p class="post-summary">现在回看我几个月前的想法又觉得可笑了。
 想法总是在变的，这是好事。对于我来说，就是越来越能够将自己的觉得不对的地方表达出来了。但此种动态不意味着没有边界，任意为他人所欺凌，恰恰相反，反而要执着己见。因为，自我的形成总是无 …</p>
-    </div>
-  </li>
-  <li data-reveal style="--d: 80ms">
-    <time class="post-date" datetime="2021-09-27">2021-09-27</time>
-    <div class="post-entry">
-      <a class="post-link" href="/post/git-merge-unrealted-histories/">如何合并 Git 无关历史</a>
-      <p class="post-summary">由于每次线上建仓库总会给我留一个文件，导致我仓库连接远程总是提示无法合并无关代码。这里就写统一写一下这个问题如何解决。
+      </div>
+    </li>
+    <li class="stream-row" data-reveal style="--d: 80ms">
+      <time class="post-date" datetime="2021-09-27">09-27</time>
+      <div class="post-entry">
+        <a class="post-link" href="/post/git-merge-unrealted-histories/">如何合并 Git 无关历史</a>
+        <p class="post-summary">由于每次线上建仓库总会给我留一个文件，导致我仓库连接远程总是提示无法合并无关代码。这里就写统一写一下这个问题如何解决。
 git pull origin master --allow-unrelated-histories …</p>
-    </div>
-  </li>
-  <li data-reveal style="--d: 120ms">
-    <time class="post-date" datetime="2021-09-22">2021-09-22</time>
-    <div class="post-entry">
-      <a class="post-link" href="/post/minikube-introduction/">Minikube 简介</a>
-      <p class="post-summary">k8s 是个非常著名的容器编排框架，凡稍有涉足运维后端者，未尝有不曾听闻。但是， k8s 本身非常庞大，安装复杂，对于学习和测试 k8s 来说，空耗于安装之上，未免失于实务，逐于稍末了，故 k8s 团队开发了 …</p>
-    </div>
-  </li>
-</ul>
-
-  </div>
+      </div>
+    </li>
+    <li class="stream-row" data-reveal style="--d: 120ms">
+      <time class="post-date" datetime="2021-09-22">09-22</time>
+      <div class="post-entry">
+        <a class="post-link" href="/post/minikube-introduction/">Minikube 简介</a>
+        <p class="post-summary">k8s 是个非常著名的容器编排框架，凡稍有涉足运维后端者，未尝有不曾听闻。但是， k8s 本身非常庞大，安装复杂，对于学习和测试 k8s 来说，空耗于安装之上，未免失于实务，逐于稍末了，故 k8s 团队开发了 …</p>
+      </div>
+    </li>
+  </ul>
 <nav class="pagination" aria-label="分页">
   <a href="/page/12/" rel="prev">← 上一页</a>
   <span class="pager-status">13 / 23</span>
@@ -223,5 +231,6 @@ git pull origin master --allow-unrelated-histories …</p>
   }
 </script>
 <script src="/js/main.min.0409c3d2a41c0b1ff7f7389e5db4929f931096d9815274c22a66ef449dff30fd.js" integrity="sha256-BAnD0qQcCx/39zieXbSSn5MQltmBUnTCKmbvRJ3/MP0=" defer></script>
+    <script src="/js/zoom.min.4454122a15c82d54ee2f69432ba22d38df3453d1f19546b3bb2b4287c6b18766.js" integrity="sha256-RFQSKhXILVTuL2lDK6ItON80U9HxlUazuytCh8axh2Y=" defer></script>
   </body>
 </html>
