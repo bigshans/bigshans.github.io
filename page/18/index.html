@@ -97,7 +97,7 @@
     <div class="masthead-copy">
       <p class="eyebrow">Since 2020</p><h1 class="masthead-title">记录技术、阅读<span class="mark">与生活</span>。</h1>
       <ul class="masthead-stats">
-        <li><a href="/post/"><span class="stat-num">228</span><span class="stat-label">文章</span></a></li>
+        <li><a href="/post/"><span class="stat-num">229</span><span class="stat-label">文章</span></a></li>
         <li><a href="/tags/"><span class="stat-num">185</span><span class="stat-label">标签</span></a></li>
         <li><a href="/categories/"><span class="stat-num">42</span><span class="stat-label">分类</span></a></li>
       </ul>
@@ -107,16 +107,23 @@
   <ul class="stream">
     <li class="stream-year">
       <h2 class="stream-year-num">2020</h2>
-      <span class="stream-year-count">2 篇</span>
+      <span class="stream-year-count">3 篇</span>
     </li>
     <li class="stream-row" data-reveal style="--d: 0ms">
+      <time class="post-date" datetime="2020-02-15">02-15</time>
+      <div class="post-entry">
+        <a class="post-link" href="/post/rinted/">rinted 做端口转发</a>
+        <p class="post-summary">因为腾讯云的 Mongo 和 Redis 都是内网的地址，不能访问，官方说内网进行内网转发就行，于是就用 rinted 做了一个内网转发。</p>
+      </div>
+    </li>
+    <li class="stream-row" data-reveal style="--d: 40ms">
       <time class="post-date" datetime="2020-01-27">01-27</time>
       <div class="post-entry">
         <a class="post-link" href="/post/qosnodejs/">写个简单的 QOS</a>
         <p class="post-summary">最近客户端发生了 bug ，导致我们的服务被疯狂请求， QPS 高达 1000 ！数据压力很大，tjt 让我写个 qos ，就是限制接口访问次数，我粗略写了个，还可以。</p>
       </div>
     </li>
-    <li class="stream-row" data-reveal style="--d: 40ms">
+    <li class="stream-row" data-reveal style="--d: 80ms">
       <time class="post-date" datetime="2020-01-18">01-18</time>
       <div class="post-entry">
         <a class="post-link" href="/post/mysqlfix/">解决 mysql 进程无法启动的问题</a>
@@ -125,7 +132,7 @@
     </li>
     <li class="stream-year">
       <h2 class="stream-year-num">2019</h2>
-      <span class="stream-year-count">8 篇</span>
+      <span class="stream-year-count">7 篇</span>
     </li>
     <li class="stream-row" data-reveal style="--d: 0ms">
       <time class="post-date" datetime="2019-12-31">12-31</time>
@@ -175,13 +182,6 @@ const express = require(&#39;express&#39;); const app = express(); app.get(&#39;
       <div class="post-entry">
         <a class="post-link" href="/post/linux-backup/">在 linux 下备份系统</a>
         <p class="post-summary">新买的移动硬盘到了，着手做新的启动盘。在硬盘上分了一个 G ，然后用 Deepin 的启动盘制作工具做了一个启动盘。然后重启，启动 Deepin live cd ，然后还备份还是失败了。没办法，只能另寻他路。</p>
-      </div>
-    </li>
-    <li class="stream-row" data-reveal style="--d: 40ms">
-      <time class="post-date" datetime="2019-11-10">11-10</time>
-      <div class="post-entry">
-        <a class="post-link" href="/post/docker-emacs/">玩玩 docker emacs</a>
-        <p class="post-summary">最近倒腾公司电脑，结果装不上 emacs 26，我的很多配置无法启用，在这里我要批评一下 deepin 。我真的是很少有听过降系统升级的。 deepin 还在 Debian stretch 上，如今 Debian 都上 …</p>
       </div>
     </li>
   </ul>

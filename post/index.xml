@@ -12,7 +12,7 @@
 			<copyright>bigshans</copyright>
 		
 		
-			<lastBuildDate>Wed, 04 Mar 2026 19:46:28 +0800</lastBuildDate>
+			<lastBuildDate>Thu, 31 Dec 2026 15:35:13 +0800</lastBuildDate>
 		
 			<atom:link href="https://bigshans.github.io/post/index.xml" rel="self" type="application/rss+xml" />
 			<item>
@@ -28,6 +28,13 @@
 				<pubDate>Wed, 18 May 2022 09:07:16 +0800</pubDate>
 				<guid>https://bigshans.github.io/post/%E5%A4%87%E5%BF%98%E5%BD%95/</guid>
 				<description>&lt;p&gt;文章备忘录：&lt;/p&gt;&#xA;&lt;ol&gt;&#xA;&lt;li&gt;&lt;a href=&#34;../arch-pack-memo&#34;&gt;Arch 打包备忘录&lt;/a&gt;&lt;/li&gt;&#xA;&lt;li&gt;&lt;a href=&#34;../trivial&#34;&gt;琐碎备录&lt;/a&gt;&lt;/li&gt;&#xA;&lt;li&gt;&lt;a href=&#34;../git-merge-unrealted-histories&#34;&gt;如何合并 Git 无关历史&lt;/a&gt;&lt;/li&gt;&#xA;&lt;li&gt;&lt;a href=&#34;../latex&#34;&gt;latex 部分常用公式代码&lt;/a&gt;&lt;/li&gt;&#xA;&lt;li&gt;&lt;a href=&#34;../critical-outline&#34;&gt;批判纲要&lt;/a&gt;&lt;/li&gt;&#xA;&lt;li&gt;&lt;a href=&#34;../how-to-use-wine-wechat-setup&#34;&gt;如何使用 wine-wechat-setup&lt;/a&gt;&lt;/li&gt;&#xA;&lt;li&gt;&lt;a href=&#34;../%E8%AF%97&#34;&gt;诗&lt;/a&gt;&lt;/li&gt;&#xA;&lt;li&gt;&lt;a href=&#34;../%E9%87%8D%E8%A3%85arch&#34;&gt;重装 arch&lt;/a&gt;&lt;/li&gt;&#xA;&lt;/ol&gt;</description>
+			</item>
+			<item>
+				<title>2026年终总结</title>
+				<link>https://bigshans.github.io/post/2026%E5%B9%B4%E7%BB%88%E6%80%BB%E7%BB%93/</link>
+				<pubDate>Thu, 31 Dec 2026 15:35:13 +0800</pubDate>
+				<guid>https://bigshans.github.io/post/2026%E5%B9%B4%E7%BB%88%E6%80%BB%E7%BB%93/</guid>
+				<description>&lt;p&gt;我也没想到结局是这样的，荒谬可笑！人还没有老去，却已经开始被社会抛弃了。在 AI 面前，所有以思想为工具进行工作的人们，与工业革命时代的工人无异。愈发廉价是人在这个资本主义社会里不可逃脱的命运——毕竟，机器没钱就无法运转，但人不发钱还会自我养活。&lt;/p&gt;</description>
 			</item>
 			<item>
 				<title>Vue 的响应式原理</title>
@@ -357,13 +364,6 @@
 				<pubDate>Fri, 09 Sep 2022 14:54:41 +0800</pubDate>
 				<guid>https://bigshans.github.io/post/konsole-emoji-show/</guid>
 				<description>&lt;p&gt;解决方法很简单，就是配置 fontconfig 。同时，该方案也解决了在其他一些软件内 emoji 显示异常的问题，比如说 qv2ray 。&lt;/p&gt;&#xA;&lt;p&gt;这里借助 Noto Emoji 来处理。 Arch 下安装 &lt;code&gt;noto-fonts-emoji&lt;/code&gt; 包，然后将下面内容保存到 &lt;code&gt;~/.config/fontconfig/conf.d/99-noto-mono-color-emoji.conf&lt;/code&gt; 中去。&lt;/p&gt;</description>
-			</item>
-			<item>
-				<title>将 snap 打包成 AUR</title>
-				<link>https://bigshans.github.io/post/package-snap-to-pkg/</link>
-				<pubDate>Fri, 09 Sep 2022 14:31:52 +0800</pubDate>
-				<guid>https://bigshans.github.io/post/package-snap-to-pkg/</guid>
-				<description>&lt;p&gt;masscode 仅仅提供了 snap 包给 Linux 版，但我并不想使用 snap ，所以就想单独打包。由于 masscode 是 electron 应用，所以理论上只需要拿到 &lt;code&gt;resources/app.asar&lt;/code&gt; 就万事大吉了。&lt;/p&gt;&#xA;&lt;p&gt;snap 包实际上是一个 squashfs ，所以打包需要使用 squashfs-tools 。解包直接运行命令 &lt;code&gt;unsquashfs &amp;lt;snap-name&amp;gt;&lt;/code&gt; 即可，包的内容放在当前目录的 &lt;code&gt;squashfs-root&lt;/code&gt; 文件夹下。进入文件夹就会发现与一般的 electron 应用无异了。接着可以按照一般的 electron 应用打包。&lt;/p&gt;</description>
 			</item>
 	</channel>
 </rss>
