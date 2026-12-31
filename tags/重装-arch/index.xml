@@ -2,7 +2,7 @@
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
 	<channel>
 		<title>重装 Arch on Bigshans&#39; Blog</title>
-		<link>http://localhost:1313/tags/%E9%87%8D%E8%A3%85-arch/</link>
+		<link>https://bigshans.github.io/tags/%E9%87%8D%E8%A3%85-arch/</link>
 		<description>Recent content in 重装 Arch on Bigshans&#39; Blog</description>
 		<generator>Hugo</generator>
 		<language>zh-CN</language>
@@ -14,12 +14,12 @@
 		
 			<lastBuildDate>Sun, 26 Feb 2023 14:01:31 +0800</lastBuildDate>
 		
-			<atom:link href="http://localhost:1313/tags/%E9%87%8D%E8%A3%85-arch/index.xml" rel="self" type="application/rss+xml" />
+			<atom:link href="https://bigshans.github.io/tags/%E9%87%8D%E8%A3%85-arch/index.xml" rel="self" type="application/rss+xml" />
 			<item>
 				<title>重装 arch</title>
-				<link>http://localhost:1313/post/%E9%87%8D%E8%A3%85arch/</link>
+				<link>https://bigshans.github.io/post/%E9%87%8D%E8%A3%85arch/</link>
 				<pubDate>Sun, 26 Feb 2023 14:01:31 +0800</pubDate>
-				<guid>http://localhost:1313/post/%E9%87%8D%E8%A3%85arch/</guid>
+				<guid>https://bigshans.github.io/post/%E9%87%8D%E8%A3%85arch/</guid>
 				<description>&lt;p&gt;昨天 KDE 不知道什么原因滚挂了，于是我决定重装系统。最近 KDE 在我的机子上经常崩溃，我也不想修了，因为真的修不起来。距离上一次重装不知道什么时候了，但 Arch 的稳定程度其实是可以的，只要你不是故意去 Arch Testing 。&lt;/p&gt;</description>
 			</item>
 	</channel>

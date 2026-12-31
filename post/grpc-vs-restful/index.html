@@ -1,12 +1,12 @@
 <!doctype html>
 <html lang="zh-CN">
-  <head><script src="/livereload.js?mindelay=10&amp;v=2&amp;port=1313&amp;path=livereload" data-no-instant defer></script><meta charset="utf-8">
+  <head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>gRPC vs RESTful · Bigshans&#39; Blog</title>
 <meta name="description" content="gRPC 和 RESTful 的比较是两套 API 风格的比较。虽然 gRPC 采取了 HTTP2 ，但这并不代表 RESTful 不能基于 HTTP2 ，但 RESTful 也可以采用 HTTP1 ，这是因为二者的着眼点有所不同。 gRPC 采用了二进制的方式进行传输，目的是为 …">
 <meta name="author" content="bigshans">
 <meta name="generator" content="Hugo 0.174.0-DEV">
-<link rel="canonical" href="http://localhost:1313/post/grpc-vs-restful/">
+<link rel="canonical" href="https://bigshans.github.io/post/grpc-vs-restful/">
 <link rel="preload" href="/fonts/apple-chancery-webfont.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/fonts/newsreader-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
@@ -36,7 +36,8 @@
 <link rel="stylesheet" href="/css/frame.min.93e11f2aab89cd8195f17e56d143104af25048d399c5993cf2a6cecdcfc087ea.css" integrity="sha256-k&#43;EfKquJzYGV8X5W0UMQSvJQSNOZxZk88qbOzc/Ah&#43;o=">
 <link rel="stylesheet" href="/css/zoom.min.280f3512b5ba61883c229d2698ca6943481f557686d79860fcb986c945d05220.css" integrity="sha256-KA81ErW6YYg8Ip0mmMppQ0gfVXaG15hg/LmGyUXQUiA=">
 <link rel="stylesheet" href="/css/reader.min.789f779ffe40133d6e26236348d30d2bfdca16fcac55f0d39173ea431d73133a.css" integrity="sha256-eJ93n/5AEz1uJiNjSNMNK/3KFvysVfDTkXPqQx1zEzo=">
-<link rel="stylesheet" href="/css/listing.min.e01fc8a4562573a3e0b69416c1fc106b7ead5f9345e4663eaa02806a68693f2d.css" integrity="sha256-4B/IpFYlc6PgtpQWwfwQa36tX5NF5GY&#43;qgKAamhpPy0="><meta property="og:url" content="http://localhost:1313/post/grpc-vs-restful/">
+<link rel="stylesheet" href="/css/listing.min.e01fc8a4562573a3e0b69416c1fc106b7ead5f9345e4663eaa02806a68693f2d.css" integrity="sha256-4B/IpFYlc6PgtpQWwfwQa36tX5NF5GY&#43;qgKAamhpPy0=">
+<link rel="stylesheet" href="/css/mobile.min.faddaa3356253f55e79272587a665a0eb8313f97d8603126aad5c0f3e739fc51.css" integrity="sha256-&#43;t2qM1YlP1XnknJYemZaDrgxP5fYYDEmqtXA8&#43;c5/FE="><meta property="og:url" content="https://bigshans.github.io/post/grpc-vs-restful/">
 	<meta property="og:site_name" content="Bigshans&#39; Blog">
 	<meta property="og:title" content="gRPC vs RESTful">
 	<meta property="og:description" content="gRPC 和 RESTful 的比较是两套 API 风格的比较。虽然 gRPC 采取了 HTTP2 ，但这并不代表 RESTful 不能基于 HTTP2 ，但 RESTful 也可以采用 HTTP1 ，这是因为二者的着眼点有所不同。 gRPC 采用了二进制的方式进行传输，目的是为了更快、更多样化的传输数据，而 RESTful 采用 JSON 作为传输数据的格式，相应的也就牺牲了速度与传输数据的多样化，但同时收获了数据的可读性。我们深入进去就会发现，为了数据的可读性， RESTful 必须对数据进行冗余，以此来保证传输数据的可读性，而 gRPC 则对数据进行压缩，以保证大数据能够被更快的传输过去，但同时加深了调试的难度。因此，当我们传输的数据越大的时候， gRPC 就越具有优势，因为当数据量过大是，可读性反而成了拖累，速度会反向影响调试和可读性。且二进制对于计算机来说是比 JSON 结构好读的， JSON 解析必然是一大负担，当 JSON 足够大时，解析也会变得十分困难，而栈帧的结构对于计算机来说更好。">
@@ -62,7 +63,15 @@
       <span class="brand-icon" aria-hidden="true"></span>
       <span class="brand-text">Bigshans&#39; Blog</span>
     </a>
-    <nav class="site-nav" aria-label="主导航">
+    <button class="nav-toggle" type="button" aria-controls="site-nav" aria-expanded="false" aria-label="展开导航菜单">
+      <svg class="icon-menu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="square" aria-hidden="true">
+        <path d="M3 6h18M3 12h18M3 18h18"/>
+      </svg>
+      <svg class="icon-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="square" aria-hidden="true">
+        <path d="M5 5l14 14M19 5 5 19"/>
+      </svg>
+    </button>
+    <nav class="site-nav" id="site-nav" aria-label="主导航">
       <a href="/">
         <span class="nav-icon" aria-hidden="true">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/><path d="M10 21v-6h4v6"/></svg>
@@ -199,7 +208,7 @@
     start();
   }
 </script>
-<script src="/js/main.min.0409c3d2a41c0b1ff7f7389e5db4929f931096d9815274c22a66ef449dff30fd.js" integrity="sha256-BAnD0qQcCx/39zieXbSSn5MQltmBUnTCKmbvRJ3/MP0=" defer></script>
+<script src="/js/main.min.9a7b88acb7a7269483c6e0eb0a803aeeea3e8a009ec27615fcb844200ff5a8af.js" integrity="sha256-mnuIrLenJpSDxuDrCoA67uo&#43;igCewnYV/LhEIA/1qK8=" defer></script>
     <script src="/js/zoom.min.4454122a15c82d54ee2f69432ba22d38df3453d1f19546b3bb2b4287c6b18766.js" integrity="sha256-RFQSKhXILVTuL2lDK6ItON80U9HxlUazuytCh8axh2Y=" defer></script>
   </body>
 </html>

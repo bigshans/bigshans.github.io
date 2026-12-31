@@ -2,7 +2,7 @@
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
 	<channel>
 		<title>Google on Bigshans&#39; Blog</title>
-		<link>http://localhost:1313/tags/google/</link>
+		<link>https://bigshans.github.io/tags/google/</link>
 		<description>Recent content in Google on Bigshans&#39; Blog</description>
 		<generator>Hugo</generator>
 		<language>zh-CN</language>
@@ -14,12 +14,12 @@
 		
 			<lastBuildDate>Sun, 30 May 2021 03:40:00 +0800</lastBuildDate>
 		
-			<atom:link href="http://localhost:1313/tags/google/index.xml" rel="self" type="application/rss+xml" />
+			<atom:link href="https://bigshans.github.io/tags/google/index.xml" rel="self" type="application/rss+xml" />
 			<item>
 				<title>使用 Whoogle 自建搜索网站</title>
-				<link>http://localhost:1313/post/whoogle-self-host/</link>
+				<link>https://bigshans.github.io/post/whoogle-self-host/</link>
 				<pubDate>Sun, 30 May 2021 03:40:00 +0800</pubDate>
-				<guid>http://localhost:1313/post/whoogle-self-host/</guid>
+				<guid>https://bigshans.github.io/post/whoogle-self-host/</guid>
 				<description>&lt;p&gt;准确来说，Whoogle 是一个元搜索引擎，他主要将 Google 的搜索结果过滤，并去除掉其中的隐私追踪部分。与 Whoogle 差不多的另一个网站框架是 SearX ，两者都是自建的元搜索引擎，二者代码都开源到了 Github 上。&lt;/p&gt;</description>
 			</item>
 	</channel>
